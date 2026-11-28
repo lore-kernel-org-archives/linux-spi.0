@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795902358;
-	b=Fh+ygTf5pUWdEXQrRECgVEbIlGdco62EXzCSlZnuQKahrUOJ2C6L126Cw1BwOiXc2fjL
-	 E5Xu4uNr9rbUBYrorjbmqsUWw3j4+r2B//BCtQ2vamQJHTbJ2ZsmU2oAcNLm8wSREg/om
-	 632OI0g8hkOXuvlXKDtPpzEd/tkdp6m0bA3JvJBOieFC08+9RS3k/xUFc4R7q3Q041s3y
-	 gtELPAdqZeAaS6v1eQSNH3WviemwSU21J8CjeEo98IftQjqItkroDYMtHXmNw7UUm9t3u
-	 PY19jX6Anqgr4A4FfAWW7XHQi73DKxaMd+mfwHLkWTFHaWKMhr4+bq2aT/S1Vrw9Oww==
+	t=1795903738;
+	b=Urtbm6Tr3wQg8M9iPnxWDGuheLE6JH2IYYbEsbBb0wL9BRHfldsOIqshqkBA2uIG1ZNd
+	 Z4R341iAbYhM3UPCQeNpBap/n/qPd3evVgVKeZFojVLQjj8dhDzTaoSQZUyj1ykcDwGNF
+	 t9WcJb9phevyHPI93NAQuqQ2hov20sdarOJWlKVnfJyQux0bSwkkvnxJqoaH3M6Pltlir
+	 Kusw0h8p8+MRMEc1eKiRelxijc8dZGnfD3bzoNxebHeQb7kjtJ/yaTmj4eKSTzxm2rp5N
+	 G3HTdZWijLPqJHycOj1qHiIEW3CH+jqd+DipOZkNXUiNgyfV2Nr5FcaT2EPqU2GAmUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795902358;
-	h=Received:DKIM-Signature:Message-ID:From:To:Cc:Subject:Date;
-	bh=s1E/tZ9m8XsggnMpAXQVDqnWVT8CrNTx/3k12XsuYJM=;
-	b=fH7dulYVv9sts5kUYRQSZyv5CbmaNQOp6fbG7aNqS5zmCFbMMs1QENNlNIUSN6nSm8ln
-	 ASsBDfOpDbTwf8wS7ZC0kWUUh1fkYV5Yn6T9EVBvWpqOGW7AXQuOdThHPK2anPQVDat3P
-	 oV1oV3/u61RINw1zHBU24SUHzACTeHqKy/Xq6ltLfohDXdmdA5HprVFRiLhzfq7YwoId5
-	 pto2XChZw+nYHMJbyqahn+9f9q8jCn+0Y9vq7L5/wQcjD0faGJ9Jdi51LaIC61PMLoBx3
-	 +GaupON5SIEJajvNTWS+hv2RRxAYR7N+7ociXGEn5A0OuAbb+4npcQGge9Xx2+x2x5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903738;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=QUwZrvGtckZDskyTPwVLiQz8mCpMJnnBMRyEZiTLfD8=;
+	b=nl+ag3EfRDnqUNS+hMGTtfsyjEcIbM/LulJf15U3bxYbUDpK2sdX5lpCZrcmiPHBd5+C
+	 ThQMVul9Z6EPFXSc0VZkmExJ2UvC/9pJaGOw9b+DK3HOWQ+Jum8/eJLrJYgmJ9qfoSMgw
+	 bBw5j1vaFV5Q3ySFPGeVU0vRUnz7X2DBK5nM7qpWpBrG37i4QjA3IFXoaj4tEkyNjvqsg
+	 //XTiYmJq/v5I8zg1ZJ8K076okRIwd3hGZUGMs48xDn4lMpf0rMiyqRqifEneaA8OD9Dv
+	 uLQv7sPAyM/6qap7SW1bE9tOx5jODDLV/iiAskS4sCbkYmKp2+F+QfcJRRoIez5+Rjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVhL3/0q";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0imZBCw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E97A6606A31C;
-	Sat, 28 Nov 2026 21:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FB4606A324;
+	Sat, 28 Nov 2026 22:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVhL3/0q
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 44A391F000C1;
-	Sat, 28 Nov 2026 21:45:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0imZBCw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129641F00899;
+	Sat, 28 Nov 2026 22:08:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795902357;
-	bh=s1E/tZ9m8XsggnMpAXQVDqnWVT8CrNTx/3k12XsuYJM=;
-	h=From:To:Cc:Subject:Date;
-	b=gVhL3/0qdRf6FyZRq9sRoRM61LARVwGWS3D5L0FsAM5KV2o9J8m0Zf9XIwHK1OrAe
-	 cX5g1wrcW7gC6eJIvuYJblexa//wdA3+Zs3BVebuLg+3RUET9aZ3xxxzdSf/ltLGhR
-	 Uaqi+PMBM0FxcjU5Urb4CkKp34wef0Cyw+GKzpbXa46KHAT2j/Q69V6+u/HJQdyAvZ
-	 6QXlMbWIZDgF79kmDIEy309s6fW9NlsTU67mgO34zBU4QMbCsrXMda2C/2DyQKILAr
-	 j4zR51lW2wyvhB2qLgLt93z3zgtIf8QzU0Kc/VaQTFMPqQtF++Z2P2K5sfvk5yLcPW
-	 OhqQ7I1r5T36A==
-Message-ID: <5fcbb185663a76e9668598adc3d5d6e7@kernel.org>
-From: Mark Brown <broonie@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Subject: [GIT PULL] SPI fixes for v7.4-rc4
-Date: Sat, 28 Nov 2026 21:45:04 +0000
+	s=k20260515; t=1795903738;
+	bh=QUwZrvGtckZDskyTPwVLiQz8mCpMJnnBMRyEZiTLfD8=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=W0imZBCw0CffWaxLtvyh+AL9J+zHKKbhoTmIQ6BtwDKRd+qd1Ca4k4DKNBMWsHR/P
+	 NTeRomHZzzt6paynmVtToVZwTllWScqNdJqk3EO2fswnkxDJ1AS3046XrWPHTndmTp
+	 m69nxGO6I73KYiIMNkI3+H7Aqy8BQsdHqzy/SM0mVfpWM5ta8WX6M8Dc3Uljkwl9am
+	 Hfytte3aXXY6vuvcFG7pOPhc1t31GH2iCEQO4x3m3POXRsJAiFwjk+VZBDYjH+tl8Z
+	 48ctYcWwUAV+6q36/FRUynjYumdnO0r633NjATCQHfUd+AHYlF5nZLqKEBwvA/bhYA
+	 jahgBeVXF2tRA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EEDD5392B1C6;
+	Sat, 28 Nov 2026 22:08:57 +0000 (UTC)
+Subject: Re: [GIT PULL] SPI fixes for v7.4-rc4
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <5fcbb185663a76e9668598adc3d5d6e7@kernel.org>
+References: <5fcbb185663a76e9668598adc3d5d6e7@kernel.org>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <5fcbb185663a76e9668598adc3d5d6e7@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git tags/spi-fix-v7.4-rc4
+X-PR-Tracked-Commit-Id: 5bb070e3f968b58901b5899b6a8970042ecf2882
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 946d9ed1aa021d572467a1cdcdc2991f89b788a1
+Message-Id: <179590373640.2061507.4242869147373845750.pr-tracker-bot@kernel.org>
+Date: Sat, 28 Nov 2026 22:08:56 +0000
+To: Mark Brown <broonie@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -53,28 +68,15 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+The pull request you sent on Sat, 28 Nov 2026 21:45:04 +0000:
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+> https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git tags/spi-fix-v7.4-rc4
 
-are available in the Git repository at:
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/946d9ed1aa021d572467a1cdcdc2991f89b788a1
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git tags/spi-fix-v7.4-rc4
+Thank you!
 
-for you to fetch changes up to 5bb070e3f968b58901b5899b6a8970042ecf2882:
-
-  spi: geni-qcom: Fix sub-byte transfer packing and length calculation (2026-11-23 19:21:12 +0000)
-
-----------------------------------------------------------------
-spi: Fix for v7.4
-
-One Qualcomm specific driver fix that fixes issues reproduced on actual
-hardware that could cause data corruption with some client drivers that
-use an unusual bits per word configuration.
-
-----------------------------------------------------------------
-Somesh Dey (1):
-      spi: geni-qcom: Fix sub-byte transfer packing and length calculation
-
- drivers/spi/spi-geni-qcom.c | 81 +++++++++++++++++++--------------------------
- 1 file changed, 34 insertions(+), 47 deletions(-)
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html

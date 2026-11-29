@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961624;
-	b=dcnd+mgBwg1IGfjZbiNPKG/NLrZHMRYQiDwVF9i/HqwTbOHyWNyRGE1YmAxlsmvaSPaI
-	 Jca6Oo1aycmdaaOHeztOETC/2QmRGk/rY1pc7pqwLZy+vJnj8/IQt5BIt2xHyVEGCuRGc
-	 Q0iu8RYvZ5ryGOrVHeywqnZAz8+DJG1cAiVxzG2jVFQY7h3p8aViz4m4I1V7lQHuKzKQh
-	 dPsyBEkbIreNeM1/XCapMdQWZXxKSkzARD1ljPumJjU4YCBb+StYc4aoMryuBOWTmOFRC
-	 O/Si7OW9/BZjtU+5Vy7CgzW/A1P4HWw/gjxVrYHRBkCIswceWi7tk2dBF9+1u6xU9fg==
+	t=1795961809;
+	b=Rzb0sB8+jIm2gefQ+rn2fxLxnvnH5uYc6a51K4QX7kodSoOfuQ1JL3qOhs1mvapsCfdV
+	 X1bfL1wLPgT20kawJn4qvs8GZVPo14HP7418FT+mhtFXX8KCLfCA+Rd1lNMqcTNub2azz
+	 COf3HmTeUeG47LCeuV8Gog/leaicR7FSdxMC2GEH5doYfqd2q9zRZcaVoLzlgxkam7ZM7
+	 /GC+hVM/iIgyW6xZxB8Z+acCMinx3yFWphYniKQP7rqa+3br4EMsqJmndw00odNefeR1S
+	 ONhmkVoeApg0F9DVqARiBbKIL1S5P3kcdB15veZXqQ/x3xG4Tdrq/BqIc7q2jKeFmsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961809;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=KA586x/Yw77iUp4hA8zozrn8u04++JcnN13mApo8Uyc=;
-	b=5cb19k/Xvqz2YSQ6iZbV7uAHEFciU4PvUy4cSKSASfg+dSLCltRGfDn0/QMWEOp76+09
-	 yPucEnV4i/RuewLMWXRHSFIxgCAlOo4s8n+p6yQvFnPCpUlbYaw0tLYHp096uB0MTaCXE
-	 Wg77Zub/oIErxc/tEEqvb/OwWL50XkH5rMtB87hpcn6j9KacX3hPCu4dd1yoHOSIXMPXD
-	 OQmYQBLADcHZbvJ8UNofNCqjeHFJiQkw5MAfoM5h8Krdk/JXBcGv5Bj08Pj2s91ZbZOab
-	 F6T1uPKl63X4XWU0xBuK4AinAqGNbt19LCO+a9KIKrVF2KjtI70d4C6PqzfQ1DccBJw==
+	bh=t8hl+mCp3kNSNVPwYqIih6wKDoutwHo18Yd0USH3zpU=;
+	b=alfGJ/ew9PPsJyKl9Z7aIL9dQqZXXhKVFiXrviKapJP3b4SMplDO+VOjaAO4ZlasWBYt
+	 fk4rEwBZuNERT3FeBmVTGCFw3LPbTLkn6S0+CT359tQ4hB2/KRt08gDk6GJPPd3gbM6hq
+	 VmYn14mKGfksH8urgjSMA/5bwA8IEazh9sJe54YNB1EGGGXDAjZWCsn4IjqIhW6XIx7JD
+	 GSFmZ7bn91dt/x53KDWtSJzINmIz0sF6ePxg/58wBTAy9WM7kTKfoqKFj5parvsVwKg3j
+	 gWP6y39t9qAdEo/EnvztJn4SgJ1vcoFH2aybO2UlQNKBkGHMr3t82vskbe/gBbKTl5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eNHs0CTT;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eDo2HuF8;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17260606A31C;
-	Sun, 29 Nov 2026 14:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17260606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC7A606A31C;
+	Sun, 29 Nov 2026 14:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC7A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eNHs0CTT
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eDo2HuF8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795961618; bh=KA586x/Yw77iUp4hA8zozrn8u04++JcnN13mApo8Uyc=;
+	t=1795961804; bh=t8hl+mCp3kNSNVPwYqIih6wKDoutwHo18Yd0USH3zpU=;
 	h=From:Date:Subject:To:Cc;
-	b=eNHs0CTTpRB7MErYERdzK4ItzqrgfFotk/+lGbla10rtVCskHYe4B/drDflHicdCa
-	 eE2Pm8MFLemLiYAszBqLGL9KLZQPMH44lYcdtTAejxNyTEkWj98dA7F6R9PoCTNJ/b
-	 yWngtuw7ejVbVlfTIOrFdDjrzXBBvX3B0txUwHS8=
+	b=eDo2HuF87RPaOuoqnQAP1W+CF4s5EmU5OdV8J0BiYpL/bha/fH9GYEBmxWZsh0FRa
+	 wV3RCU8hvGFHGJfBxy8XiBoMkPi2NVIHzjdPcIuel6asN8oKFDs/HcsSIbtVFW0kTS
+	 FAq+XnqmEH6NPNY5/ce7C555P2zAOueB1Pdoxmpw=
 Received: from [127.0.1.1] ([5.195.0.150])
 	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
 	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795961556twknkza2x
-Message-ID: <tencent_0DA73C40B35F904A82FAD3A21DC836DD4407@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GJrUXGnzabS8Pd2F5rUL/xdPADRXiZKIaNrBYUAQP0Ni32vH5Gb
-	 ZDLxwTCa7B9D+I2x3/ZgGwBAtCo24dFuhS/8JRTPeHEbFjXxoMhgk/LJfk3Y4C+obzTDqfgjgi9d
-	 UVyH/jmplAl67Z1/jbD0ZZqYrKr4uxXDpN5Ro9tZwA8zDfsly+dskTXlcboS7CsAmpuV/3GKcaVN
-	 hROERCpPOCufzTXBhycfF+wOGIJNvXX7/DMIAO5n3tMod1opyj2mQRVG6CMXPoTUnTXOuaXxaiVc
-	 hsO6tmyoMD2ld1AFW6qENQBapMlAj5M4Xq0F+VryOJsn97vCM03EdD6K1Xoh7v++1aUQUn/7Zycg
-	 ui9aq/lXywZ48QggOLO7OLiLY+C2vIhr5CYuUHNXx+vERGfnUQ/TAMeeUFhoWQs9VMjCp5LJdO0F
-	 s0rE9pcoGBag7LiYjDc7toLJx4OcTTj4H+igstshQbbiaH+7xIS0pHCg5Nf67KYMLeb5M4/E5wGJ
-	 I+cUNOZnmQZaN1ZDWr3SYwM3E1Nwbe58PF9VYNCUJh9+xWmX8dtra4L26Hp2bK6JvoYLbJr1UEb8
-	 0PuRcJezXrpjTA1mqe1lT6f8fdw8L21Z2dJA4m/i0WNoybud3MKssDl2lihgvwWVf7oUMznWfO73
-	 FKnYmVR8nUsWoVOu+6tdcMF7k2yuxucAskrTlk5PredNcIzula0pTZpUjVm4PzpDZ95LLcVuTDEI
-	 hk1HMKPnOIh83sQreu3qf+jA6XC6HzHs75cCkUgFp1YeeC2bSOJAWoDkzWOKXuT/SThcgEgXYEGi
-	 6+rg7wQeYFTzWaZOLSbDJ7Wg+PK7prfAV+7ARqygsq/VigZwTocOGSXCyVHAIkc4cKStN1gqnj6i
-	 MqahMUerMyn+fJ9HwHp4KMpO/aKtPkN7UkL7JSJ5mVc2S+JMzsDcJMHUeo6fRXN2e3Jk4iIBovq+
-	 woIWfRp/9m1UGMVbsa0GZ2FceF62/J/b0TdPZhJs6yMtsFaBlcXokTrHxKBBJwsSqezxZLCR+bPL
-	 r3OPXChOHMoKSbKd9uDprmqTVIi28J90UR9eZL6A==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-mid: xmsmtpt1795961741thse7s3ac
+Message-ID: <tencent_015F90CAC1FAFF2227C828DD26A74D40AD07@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJ74CSQwHRKoRJDS3tuAgaA+1LUUy/QaLK0+Z3nOd1peahaX3o6R
+	 dnh66VgufcdIqqI93xN6hqY9H3aMZiJ75kpcIPc3DX1omyNMze4GvoDca20kr+OCuYbex2uVa3AJ
+	 pBfg++YDp8edVpFxU9eJKkxLOyREOOdXs5E/Gu7Qm9myt3qjiJzZWLmJxqDUyLIvwB6LrBzwa0xP
+	 5+9DLR+Daub5SWy4SZLFxVW7rH5fGdi9EkzOyvVX+YHi2JbgphA6mF8lOuegWxXmE6xA346Fej8I
+	 CsZefyKJM83X2LQvXJ0ramPiKPhtDe+3cHFMt+Upo5dx7+8HQMu5ZIK49nCBcUdzB0jHbSBfYr/p
+	 okZwMd9AP7LdTbvQR1701ikxU0EWx2AqKc3j76gn+lqD8NJ090ybxFCBzBy2nE/I6g2Dlb1J64tf
+	 zEBvNcX9kDjNsoiv3fqdgzknwkkkITWFGlV8G+Lovho2VPHx2cIBvTZI2JWbjUGdjedsUUhjSNyN
+	 bG3gfl7iM2rmKpqWP3iowc0W0DJb1k56xa2eyr54MKUVjV7sPcbs23uJdA9gA+cbK5WdpSc9Y7gq
+	 rcpDAcJrHJLrPmbm8E1SZ71kIAbul+PahjleSNgE+3V6vmaNq+YwQ69hKqT1ThddnTMR8CDh+Sb4
+	 vJiJ8mkGWjzWIqa2khfpjLho4mHyvIRMePDCnfI8LZe/h2NMh6TdWXEm57/V8X392Nci+F1+Li8x
+	 /0SQ25ScVepMpudzi+jyrFwwdRQN+m2BcLgfsr++uIHAG6T+fH4ikuLKZXj2Ps96+V3IldRBpEqy
+	 uZ3qiE9PtiyrCtlAAW8AyrBveYTSUyvK7guqQGJCwCyXFDrptHlPFAPowoCvSgxIsi7MdEzOVy+k
+	 iozLKPYrWv1Qo24D9oSSVND2mV5f4sngxEmotYgD2LA/YXyxRjComOZ2GbSqTYy5r0O/JyByOMct
+	 Ca8G64Boufg+Qd5rW/RtVTX5NMNeMV089zGjqxopHCWVQ7H5Bi02isCCa+KBBsWoVJBlBikLl+5+
+	 B7ruvOiZ3NJdZvOUEC3vUub4O2qtxqudy4682nIA==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:25:56 +0400
-Subject: [PATCH] spi: dw-mmio: handle clock enable failures during resume
+Date: Sun, 29 Nov 2026 16:33:47 +0400
+Subject: [PATCH] spi: pci1xxxx: propagate controller resume failures
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-spi@vger.kernel.org
@@ -75,45 +75,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <64260b6b48359e3a1abb.1.20261129141236245154@1298662399.qq.com>
+X-OQ-MSGID: <7daf3bb38fac1de872c7.1.20261129141541824518@1298662399.qq.com>
 
-dw_spi_mmio_resume() ignores failures from re-enabling the controller and
-register-interface clocks after system suspend. It can then deassert reset
-and access controller registers without the required clocks, and report a
-successful resume even though the hardware is unusable.
+pci1xxxx_spi_resume() ignores the result of spi_controller_resume() and
+always reports success. If a previous suspend timed out waiting for the
+SPI queue to drain, the next queue restart returns -EBUSY, but device
+resume completes without recording the failure.
 
-Propagate the controller-clock error directly. If the interface clock
-fails, release the controller clock before returning so the partially
-restored state is unwound.
+Keep the first controller error while restoring every hardware instance,
+then return it after all instances have been processed.
 
-Fixes: a8b6e3738c87 ("spi: dw-mmio: support suspend/resume")
+Fixes: 7ba63521a1e9 ("spi: microchip: pci1xxxx: Add suspend and resume support for PCI1XXXX SPI driver")
 Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
- drivers/spi/spi-dw-mmio.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/spi/spi-pci1xxxx.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/spi/spi-dw-mmio.c b/drivers/spi/spi-dw-mmio.c
-index dd703c1e56c51..66a48089f21d0 100644
---- a/drivers/spi/spi-dw-mmio.c
-+++ b/drivers/spi/spi-dw-mmio.c
-@@ -472,8 +472,15 @@ static int dw_spi_mmio_resume(struct device *dev)
- 	struct dw_spi_mmio *dwsmmio = dev_get_drvdata(dev);
- 	int ret;
+diff --git a/drivers/spi/spi-pci1xxxx.c b/drivers/spi/spi-pci1xxxx.c
+index e00b59ed823ab..e6e71358d9235 100644
+--- a/drivers/spi/spi-pci1xxxx.c
++++ b/drivers/spi/spi-pci1xxxx.c
+@@ -1041,11 +1041,14 @@ static int pci1xxxx_spi_resume(struct device *dev)
+ 	struct pci1xxxx_spi *spi_ptr = dev_get_drvdata(dev);
+ 	struct pci1xxxx_spi_internal *spi_sub_ptr;
+ 	u32 regval = SPI_RESUME_CONFIG;
++	int ret = 0, err;
+ 	u8 iter;
  
--	clk_prepare_enable(dwsmmio->clk);
--	clk_prepare_enable(dwsmmio->pclk);
-+	ret = clk_prepare_enable(dwsmmio->clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = clk_prepare_enable(dwsmmio->pclk);
-+	if (ret) {
-+		clk_disable_unprepare(dwsmmio->clk);
-+		return ret;
-+	}
+ 	for (iter = 0; iter < spi_ptr->total_hw_instances; iter++) {
+ 		spi_sub_ptr = spi_ptr->spi_int[iter];
+-		spi_controller_resume(spi_sub_ptr->spi_host);
++		err = spi_controller_resume(spi_sub_ptr->spi_host);
++		if (err && !ret)
++			ret = err;
+ 		writel(regval, spi_ptr->reg_base +
+ 		       SPI_MST_EVENT_MASK_REG_OFFSET(iter));
  
- 	reset_control_deassert(dwsmmio->rstc);
+@@ -1053,7 +1056,7 @@ static int pci1xxxx_spi_resume(struct device *dev)
+ 		store_restore_config(spi_ptr, spi_sub_ptr, iter, 0);
+ 	}
  
+-	return 0;
++	return ret;
+ }
+ 
+ static int pci1xxxx_spi_suspend(struct device *dev)
 -- 
 2.34.1
 

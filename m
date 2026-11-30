@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796047163;
-	b=30SB4OREzz+3690EHLfSfG3WRe8TQMJksmVC+6NSu2cA+8xZy1qEDz2RlRuzqL4/JKCB
-	 PLH00xUu+XlEJvvgefxrXqZ849mkYx+AOEHIxJTTydUv4SFcC3kDKiR9LkJ/AaCG/MwnQ
-	 MoNY+xTtg7sp9cS2WHjA+0EMlKrOl0l63Nqyl61eYCjFgLnB1l+0WhczrWqt4jrpp8hDK
-	 I2c+c1YYqq01dZU33DpUo4WGm7u5Qbjm7Y34oY8ceXxnmQ7Nqo8342k57SGB4fhftnidU
-	 4CoAhowIHslQktAzj+2FoWos8AxoFV5mfPjcuG+z4nnJX65OUoXh1m+LBRc4cfzApXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047163;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Disclaimer:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DCZOuzstOMTp40TPaNnr0nqaS1zRZAbwmeCuvEuvdgY=;
-	b=lmx9CYmXLutfIYAzvarxAKriEmAw3qkRaiBzvETZ+2D+4AW2Ldpge3xKyC2a3PIL7IkH
-	 TwaeGEblK+H3zwSUXbB1FdZZreNxxiSkXnalPwsY4BADULavTF+yltgHz4hTMLEcKp1M1
-	 sAGYOgGOKaUUg3NB81Tg0iOZ00ks0nLyYfP/qfyfnaipVYbWgtHkiInMKTggllbcZWcZR
-	 ySGBBNgCJL5P5mGahrqC+8Jc5HlvT+RcF6sQeYw8ASOmItX1Tyl6gn+8z+U1chXtjrdpI
-	 09Q3d6KRmWBUY9+JZzQ9gyGCZZ9hQCZs+2U/+Y5PQ+PODe+5UL2NaJTTOCXvEzPCCdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=aOc0aBWh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.42
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013042.outbound.protection.outlook.com [40.107.159.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796047952;
+	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
+	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
+	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
+	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
+	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
+	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
+	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
+	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
+	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E55606A31C;
-	Mon, 30 Nov 2026 13:59:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E55606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
+	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=aOc0aBWh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sCgT+Es2DREm81WFT93GVKPFHtU6/CIg30wvedM3vs2Olu1Vasj807mSRPHQCrAIzL4PMPXSNA51Ms2YqsU2TxniY75WxYPM5vXuuorrmxRBjNLIklzqEZewnp3CZvZuVt3R9BBOFVipptd/4i7nE7ZEhHQbeCamWCBBqY/Kel30+Gbc0MiYXDQS0nEu1vzqu4VhaA0KmuPiECP/H9ftqYQErYZNNXSoc0YaMUL3Y0eHnFM6gzBKWLf6q6zigBYxf0VFZjOOgRtfBpw6tPQnymXhu4dvSHmi/nWGuXJxcWqVIQY90YMIzC6tMNvIJbIDSxAGfxWn9j9CjDR4c5Qn1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DCZOuzstOMTp40TPaNnr0nqaS1zRZAbwmeCuvEuvdgY=;
- b=SiVgdNkpDohna1qIsL1RhIM3hi+lIglbJwH+DK2KtFC41nE47vXLNYk2M7+1qhlTauaGMv+YjsqiaT7aXrweyZUyyLndBHGxlFb50drqXldHTQFSIqfjvUhOUtza0jevyAVxDpawLG1BnHK6KtX4mMR26TIusNwevqVrNb+fH3oh0za7ymTsc13tHi+Pquj0Szdl74f8eNx0YAUrItknIxkehWShEBuqoYc+NKcYvEt/A9OMqjO609LjbVhj36fQtVnF3Y4fPCbUjSoMksXrGDWuc+XTbdRFH/9bvkfPEsK3bqq/98tPDItmI55wSTRJurxTd/LkEzJl/jnZsK8gnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=163.com smtp.mailfrom=foss.st.com; dmarc=fail
- (p=none sp=none pct=100) action=none header.from=foss.st.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DCZOuzstOMTp40TPaNnr0nqaS1zRZAbwmeCuvEuvdgY=;
- b=aOc0aBWh3Hh7jopeYp4Z29kN3Bv7p4OpGBTKDX0yfc0xjaVYzq5R0Jko/c+SagiB5nUxrrWbRiUA0YxPWo+y+iRdMrHpEAFUWsu/X4w/YknT2BNmzEjZJNBYaroHQjUesGn+LtiPF5DZ/UGmoeb4E7qY4PuNZC8Zqo/Vw/icAOiN/9kkZSx5e77LJlwdqbyuUwNl4gpseTyfkn+LvZHCwB5tKBGYSADbGo3TSJKOtbyzSKJsixTN/mEzKYJiAroQhDAcuMj1t+3q/mmIKxpGaI5ARMWCg8rRPssRLUko+KaS7WSLQ3pcrjXLLjaw5/iS157+yWQYh99GgxPzgS9gvA==
-Received: from PAZP264CA0146.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1f9::6)
- by AMCPR10MB992219.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:77d::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.7; Mon, 30 Nov
- 2026 13:59:18 +0000
-Received: from MAD0EPF000008C2.eurprd05.prod.outlook.com
- (2603:10a6:102:1f9:cafe::95) by PAZP264CA0146.outlook.office365.com
- (2603:10a6:102:1f9::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 13:59:18 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MAD0EPF000008C2.mail.protection.outlook.com (10.167.241.198) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Mon, 30 Nov 2026 13:59:17 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
- 2026 15:00:30 +0100
-Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
- STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 14:59:11 +0100
-Date: Mon, 30 Nov 2026 14:59:04 +0100
-From: Alain Volmat <alain.volmat@foss.st.com>
-To: Pengpeng Hou <hppiscas@163.com>
-CC: <broonie@kernel.org>, <mcoquelin.stm32@gmail.com>,
-	<alexandre.torgue@foss.st.com>, <linux-spi@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] spi: stm32: select GENERIC_ALLOCATOR
-Message-ID: <aw2BKKZYx8SJEqdj@gnbcxd0016.gnb.st.com.gnb.st.com>
-References: <20261130124050.73934-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
+	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047951;
+	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
+	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
+	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
+	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
+	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
+	 WRqtpf8Cy0MBA==
+Date: Mon, 30 Nov 2026 15:12:24 +0100
+From: Benjamin Tissoires <bentiss@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jingyuan Liang <jingyliang@chromium.org>
+Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
+	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
+	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
+Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
+Message-ID: <aw2D9rP-d63n4PcK@beelink>
+References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+ <179603667800.328104.9375209355503748002.b4-ty@b4>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -111,79 +65,56 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130124050.73934-1-hppiscas@163.com>
-X-Disclaimer: ce message est personnel / this message is private
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008C2:EE_|AMCPR10MB992219:EE_
-X-MS-Office365-Filtering-Correlation-Id: ee240653-501a-4815-6163-08df4eea2021
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|1800799024|23010399003|82310400026|10067099003|56012099006|11063799006|261021121427099003|261021135927099003|261102123227099003|261009223027099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	e8dx53OtacJ/RyH1P9mm5R9mlw20/KqBK5/Q+mAchWNifdps8jZMm240CmGHgcUDKml1w2NqgpmGODzqkkfcmLb6LVX7fQW2FLLYSFI/4qDye/eyf3OB/OjI5QvMIuF7uTwdBRTwAZlJSgXCjZ21anaJBENesfK5H4nlrIic9CwnZjXEdaZDk/yqaWF7xLZ9FBBLJuQC/Q7AXiwu1Mw6H2GMmUA3K391ErZv022igGHqbTbk1GISSHBvo0fzPb4pS1MfsI64UEAaqICdMiwAMQHKieounq4RE7izVHTo3GU0SUfEbaopS1cDR263Dzqb8DcatdCJacYFiWfrPJtNIr2ETljIiHmwVa6zcgqOcXhKA2GAn48Zq5gHcr+BPedwtSAYliKbGuafM7qfwV8ajomnjFdcgww+5hTSxz04YbIKMXRWbrnMPG8i5ONAtf0LyZJ9HBbamh3gI4PPCNAAXzOfj/gBZysqC0ZETsWU9RdV15iTNZDq50GS6dTX/NYXME4WNktGD8lFPVP1gmurP9Tj/i38FoO0AH8IZL412YxmKx/APT9B5GQLhzq+3YuGjbVPPUZptihT3KIfNbrzckgvG5mDV6A5RBe17IYos/XRBSOtub0UsHf6LOfP72+FjdSf3X+HD9gVscC4jZ3D0fd5j4qmb6VdYsDUDAm6M4Ax2JQ7RisF0IzDI5Q7uSMfy+0HkNZHN+PC00O+c6h5ww==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(1800799024)(23010399003)(82310400026)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021135927099003)(261102123227099003)(261009223027099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	wObNz5khcuvvj9pAjUawJsrxolwzMGQnKt/wtOiDEEBRH0XN/BPg5RpsfxykZIi4JLIYd9kSTuOTRadqgf6+v6DzbtyCzDpG0iEeWOjJZrllz3/tfwA4eHi5uka5j/X0T322vVET93G+R/B6EiAheGpUR5WfUzNmZUHbSDsRpMDVZGSXbf6z4qKxKoM6iKYOAxaHz7uQKwj70ebU8BUrUVI2kz8bNKI4bRykFdHhBwdnwbR1p+bTOQxxWnk74a/LcB72WJAyT+/Eyjl5FARz/xM6KPPfclwH0+WCJzAtIFU7H0/k/2PSz02p6LVnObrd8SfIXG/osKYxouLFxTmee2QVT3emHn6+hkTQVGxEGd+kfEsNVyRcybfpYQAQYsCn9S6/ELDK1hZpEcUPb0ZwOx8U5dKi6xkMW+Pj92YgwkwMc26fTycbS1DY5Q8y8w6B
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:59:17.7177
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ee240653-501a-4815-6163-08df4eea2021
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MAD0EPF000008C2.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMCPR10MB992219
+In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
 
-Hi,
+On Nov 30 2026, Benjamin Tissoires wrote:
+> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
+> > Add spi-hid transport driver
+> > 
+> > This series picks up the spi-hid driver work originally started by
+> > Microsoft. The patch breakdown has been modified and the implementation
+> > has been refactored to address upstream feedback and testing issues. We
+> > are submitting this as a new series while keeping the original sign-off
+> > chain to reflect the history.
+> > 
+> > [...]
+> 
+> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
 
-thanks for your patch.
+I've temporarily dropped the series from for-next. We are missing SoB
+from Jarrett in patches 1, 2, and 9.
 
-On Mon, Nov 30, 2026 at 08:40:50PM +0800, Pengpeng Hou wrote:
-> The STM32 SPI SRAM-buffer path calls of_gen_pool_get() and gen_pool
-> allocation helpers. SPI_STM32 does not select GENERIC_ALLOCATOR, so
-> a COMPILE_TEST configuration can build the SPI driver without the
-> genalloc implementation and fail to link.
-> 
-> Select GENERIC_ALLOCATOR from SPI_STM32 so the SRAM-buffer path also
-> links in supported compile-test configurations.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: d17dd2f1d8a1 ("spi: stm32: use STM32 DMA with STM32 MDMA to enhance DDR use")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
-> AI assistance: gpt 5 (patch preparation and review).
-> 
->  drivers/spi/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
-> index 49088e5..b22eb37 100644
-> --- a/drivers/spi/Kconfig
-> +++ b/drivers/spi/Kconfig
-> @@ -1141,6 +1141,7 @@ config SPI_STM32
->  	tristate "STMicroelectronics STM32 SPI controller"
->  	depends on ARCH_STM32 || COMPILE_TEST
->  	select SPI_SLAVE
-> +	select GENERIC_ALLOCATOR
->  	help
->  	  SPI driver for STMicroelectronics STM32 SoCs.
->  
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> 
+Cheers,
+Benjamin
 
-Reviewed-by: Alain Volmat <alain.volmat@foss.st.com>
-
-Regards,
-Alain
+> 
+> [01/11] Documentation: Correction in HID output_report callback description.
+>         https://git.kernel.org/hid/hid/c/13e66e46f131
+> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
+>         https://git.kernel.org/hid/hid/c/5650fa1193f2
+> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
+>         https://git.kernel.org/hid/hid/c/228adae75caa
+> [04/11] HID: spi-hid: add spi-hid driver HID layer
+>         https://git.kernel.org/hid/hid/c/198270c33dc0
+> [05/11] HID: spi-hid: add HID SPI protocol implementation
+>         https://git.kernel.org/hid/hid/c/bfa737d083ac
+> [06/11] HID: spi-hid: add spi_hid traces
+>         https://git.kernel.org/hid/hid/c/10e0ca21496a
+> [07/11] HID: spi-hid: add ACPI support for HID over SPI
+>         https://git.kernel.org/hid/hid/c/53a73eb282b9
+> [08/11] dt-bindings: input: Document hid-over-spi DT schema
+>         https://git.kernel.org/hid/hid/c/373cb0928cbe
+> [09/11] HID: spi-hid: add device tree support for HID over SPI
+>         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
+> [10/11] HID: spi-hid: add power management implementation
+>         https://git.kernel.org/hid/hid/c/547efcd26b57
+> [11/11] HID: spi-hid: add panel follower support
+>         https://git.kernel.org/hid/hid/c/b0515d0016cb
+> 
+> Cheers,
+> -- 
+> Benjamin Tissoires <bentiss@kernel.org>
+> 
+> 

@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004713;
-	b=zbAGydWQAshoBlKAzjC/mmC9NPEI8gciTcCR3hWlwg9x/YHbZghC1IY6FVepvKW1eER8
-	 tBYcD1CV/lqJaN8CbZDrkPwtR3wrkhsoDcHz79vWgbu6ICz/pRFYWlQ8leSpMOXfvDaIP
-	 UgT9FhuX+koCjHBCLdhBb3qdUuSlyBk5p54kmrm4aoi6PpD5ytumVTqaWRZtVEMZ3su9g
-	 l7I3VOdNeF2lo1cXaZ8XAQskd7sEqMN/D8zeebAMG+jpgfzZBAND4NLcum07QI/J+69IV
-	 Eb84al5dr3KZM4dfdTUQn2Z2oARxvg1DYFnLV4ffb49FeLYSOjr4wDFzWgCvRe4ojSQ==
+	t=1796004712;
+	b=2OGJoHrt8AFM9rO2Pf27Qtu9Y1wm7zDsk2wPYHw8oNujT+bTnDi1Vh9lpSvUQl36zwDG
+	 jHuJle5uMv2ydSRKEwy4BaA2jplKrIFHVZNaxhnxGe6f4zm/pmZVnrNLvs7UOtjvHJrWx
+	 t40YLbtx3A2Ig81zxnmC8zNkVmj77dEzP0nxwSg7s3zqvpfX4QrABfwaZHczkGQtRHo8v
+	 ANH7xnbHKKYtKqmtydj4ZJjztVPwPDztUBqVEZak9RqVuB+TUQhdkSEusKTYvIzNQrFbV
+	 /IsX3XE0xt80x5DtI+b6HWK+j1RTRELniML4aV47w4aR5tvTN+sQDfFL+MWT5b6iDsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tj5SFD77zSMhnfjTCraYL3zY9h3bV1PVNva63FUdr9o=;
-	b=lz6yT6+LwDdahm5pE1BxsdWIt8DGPdhaPGPNbLZgjvjLrXNF8brPLkfKLdr6oZ02LTPT
-	 QF3obNeqlHSA63z1GlEy6LPmtHe+WwETmu1NSvilQQvztrIy6JB77jAkJZuEzYlQkQ1SX
-	 UVFiZke8+wqy5GmOjwHal9ALdG7Vg4SyVGKR1niuety9/fXRQepb+aXk5X8j7b3IuSBVW
-	 s6kZW4D3SH2d8WNns1ifULvbuvcEKspgxsng5oNfyWfJRnK81qnZsJMA406Iu51jnQy2O
-	 QqOiywNOs6nvkXF44MTjH5iOCXlhwGrwvR00/lDJGGSZ98x7hNNDv8L5xtidl4Aer4A==
+	bh=hPT18ym7N07AML16itR3OzdUzkcLKsK8ybtrWEha0q8=;
+	b=nyLPZeblbPM+tQHqCN+7TYxVKCe0kQzOwk+5P8B+I2tFMgxPuhz/G3yvWOyOOLQOCzMa
+	 Ne9Twb0W6SmjMabFwE9sNYrADcYX3+KGc+S+J7OyAkLpsraKn8uJBe/xzFpSTk56KhR+1
+	 JDMnfKZFxCxDoGR6+DTErigvTF3LDxCaKbpu2Wma9ibwwwJmT450RvPhooy/eQDxInuY1
+	 eQKAOzaLvd5XmGVXl9zytMYaPfgPS9jGcU2TXa76iHs4gWLIYW1sYrHPbgpo4x2TYqKbK
+	 sOOnL4ea0CqB2Wek0gFYC8wD5h7nePusF1FNHiBIhSAclIugAReOig0LxS7o9dWpDfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OclLHRJa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsqsdj4J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F125606A685
-	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 02:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DFB606A31D
+	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OclLHRJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54B511F0092B;
-	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsqsdj4J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C5F1F0089A;
+	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004713;
-	bh=tj5SFD77zSMhnfjTCraYL3zY9h3bV1PVNva63FUdr9o=;
+	s=k20260515; t=1796004711;
+	bh=hPT18ym7N07AML16itR3OzdUzkcLKsK8ybtrWEha0q8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OclLHRJarNPaMkggOqBdyMx6+ejjJlpfqLckhPhXIpQp+O1lxbC+T6r2dMNJRLSzK
-	 Q1t3yAzflp60CEmo67Gun/8FmmmKybaOo+V47Y/IYI6+Po91bPdgnITXUmqoC9Q232
-	 QcuT3PuUfDnW4lZ2Jk3TJOJ51Cbk0W3/1wmZRriXE2zXs0e4vRKmZQOxhwTjAoukea
-	 FHSla3scEDYaDxxe34Bj5Zo7eoaM6yHQa/Yxs08awdWJ6t3NMxR7Oc00aWAD7xOLht
-	 XkdQtfSXjpx12zDK3/VAqK6Wb9oDEoXXpkmVjDdJUwI2fr1sY7my8YzRzFBcZJTEBn
-	 IkiacoFNme5eQ==
-Date: Mon, 30 Nov 2026 03:11:49 +0100
+	b=Nsqsdj4J5DNx2xWkk9OehMeqF+V18j/IqahXAiJYCchaOejfc7fs+ORAK+PvQMhyN
+	 FTNSr24V/bPGbDu3uXjGqX02/i/k4Ral4yWQ+CNxuscFrPMLzydnteLCcy1/fjzFzp
+	 bakz8EWySRRqoC1cKb0i42q62KfMe84kIgZsQ4mFhvz1/xNyBKacKH24WFE2tBr0xv
+	 CEaDbT7DSvKdlINL2F7nhb30KTrPirAdZ8uDsz12x6WRDEcVsgBe3ViYFyP4i69HnK
+	 30HDuKy7BRvWRjk/s3B6Uifp9bIWtH6n902Tz4tBXEGasDkELfLp4Za529T6Sztbt/
+	 0UCOEOK1DWl7w==
+Date: Mon, 30 Nov 2026 03:11:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Subject: Re: [PATCH] spi: pci1xxxx: Abort suspend when an SPI queue fails to
- stop
-Message-ID: <20261130-keen-warm-petrel-da3bfa@quoll>
-References: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
+Cc: linux-spi@vger.kernel.org, Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] spi: rzv2m-csi: Handle reset deassertion failure in probe
+Message-ID: <20261130-strong-practical-mongoose-b14bbf@quoll>
+References: <179598034450.2.8783713391624183041.pattern-ext-149.28@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -58,31 +57,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
+In-Reply-To: <179598034450.2.8783713391624183041.pattern-ext-149.28@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> The driver's per-transfer wait can finish while the SPI core still has
-> queued work. If the queue fails to drain, spi_controller_suspend()
-> returns -EBUSY. The driver ignores the error, applies a mask that can
-> suppress SPI completion interrupts, and reports success to PCI PM.
+> When a board enables CSI0 or CSI4, the first shared reset deassertion
+> can return -ETIMEDOUT if the RZ/V2M CPG still reports the line asserted
+> at the end of its poll. rzv2m_csi_probe() ignores the error and can
+> register an SPI controller whose hardware is still in reset. Host
+> transfers can then time out.
 > 
-> Stop all queues before saving configuration or applying suspend masks.
-> If any stop fails, resume the attempted hosts in reverse order and
-> return the original error to PCI PM. Include the failed host because
-> the SPI core marks it suspended even when its queue remains running.
-> The resume helper clears that flag before attempting to start the queue.
+> Return the reset error through dev_err_probe() before issuing the CSI
+> software reset. Failed-probe devres cleanup releases the resources
+> acquired up to that point.
 > 
-> Reviewed the success and rollback
-> paths, passed git diff --check and checkpatch.pl, and built the x86-64
-> driver object with CONFIG_PM_SLEEP enabled and disabled. No runtime or
-> hardware reproduction was performed.
+> Verification included source
+> inspection, an ARM64 Renesas defconfig build of the driver object,
+> git diff --check, and checkpatch. Runtime and hardware reproduction
+> were not performed.
 > 
-> Fixes: 7ba63521a1e9 ("spi: microchip: pci1xxxx: Add suspend and resume support for PCI1XXXX SPI driver")
+> Fixes: da235d2fac212 ("clk: renesas: rzg2l: Check reset monitor registers")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/spi/spi-pci1xxxx.c | 19 +++++++++++++++++--
->  1 file changed, 17 insertions(+), 2 deletions(-)
+>  drivers/spi/spi-rzv2m-csi.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent

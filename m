@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128035;
-	b=V9v5MiHnjCxieXULqjSjnhSegP0IKzpOFPZjwRIcvqQoxuWAh+U7mQZMrrSsYzQbBOq1
-	 uzCA0Y86kR3MXwu4Hp9ARaTS4xm2ymFjYi8gB6BJSHTeNtTRYcfc4FRd1fOrCzCGeFt7X
-	 Xq5Azdpec8O8bOaoIinqEKTfg4ic9uiXnmj8LJ82Hdh3uJ4V0VcMpZoxF1MfjMTcQG7dL
-	 X1KyARyvdWv59shmx9v9gxXsXh47c7xddDDrvU8XOVRPYP0QFxOXV/rR1jpVxrj06b+om
-	 3myvaKmn6bAImxSDJ4m7qgk3WpsnGGIW2VI/AVhdt24jFqtmdN7YP54n1CNszzongsw==
+	t=1796128031;
+	b=UHnLTcDhFO0EsVBIEqJtMO4xamIi0kIlO72htDDKcgU3GxUjPLuc2V3hN/Ff8Qr0eRtI
+	 SOMImWETDOPsLtpL4mYvLaUQEbr2q+i036K9IIwPMmjv/vU6WA7w2lf08xi6G9sic/5qe
+	 3pbqubehykzrb2fspDhEAQSdjmFOVyi7MMYdU/nzTw49ADF9tEogVkMFtNthbpedaaxi5
+	 j670z8wQeDoLi9s0gcwSUd5UlW56hFWa459bQX1skRgdJhP/f6aFFB3a7ljVoj0TvLLbz
+	 1BiUiZIPFQzh2a7HgYytI2vnRRqyoLJtHmyApzqW7vYP5sowcxW7KcHNxTAYdVWLl5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128031;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XvefY8oEuug6iVpxy1zRQJA+yJvotyLpsmcattKCpKo=;
-	b=TRFC5qJNmiTDyd6ghhEd/PWcPxmZ5kCHeRipoRtX8mbxTWfgjFuuC96OdZLqzbKe/zMV
-	 0wS5+tYp5OfIGQWuhsISh5l7mjkvwettDpQyyN4Gkef4u7ahJe9pXDFE/dqgtdieDJReV
-	 h/N1vP3zE2gxpCBepdNbtp1s4VjmkRAi/hfy35RasPp6Hi9/BKOPOWwpKspe8XkUXWdKq
-	 eXFM9v19K+FgUHee/rlp+81TscDGEDj9CXsAcrFba0dxsV4v8c7u8l1HZkY2jJgthanby
-	 CeGq6PQQpXkqoGMBXysDlg+jwK76hLLHZP59H/+2houEnDiJETtehS1EZd2vqrWY/eA==
+	bh=kdFeUPD7Zog8ntePvqfax7Gk0m4K5OnpsCfMoM3CE1k=;
+	b=igvDMd67g4tbiLbnN1ATDt6yAvsUKj2BilVEribMeU2AIJ6VHBtxOYjZldkROVLy4M5l
+	 L2Iq6CHCBIYw/iJ5grSAe6nn7ptJxQaCXzhRJvfLMHqxhb/mBtafiBva8LFnBh3ytcgjp
+	 IGRWs92/Iini5/MvitbrwfwCAF32sAk4sEynssADilcUzQD8u+xKramFaVEpvTROGYEc/
+	 of+nIcAW29U5hrxbW2gD0gNrl6YjgEZfBygX1fJeZA4qRxyNP5ntn90xT0HjWX5+zNWmG
+	 IxK0HgnU2xtM5s6Jaj56HmymNNXjlzDcS500MUMYQCHmp3nY41ZlOZj5/UlqE/tHNHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7Ph0dEP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZUd5uXb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA26606A32E;
-	Tue,  1 Dec 2026 12:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B86606A327;
+	Tue,  1 Dec 2026 12:27:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7Ph0dEP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196AB1F00897;
-	Tue,  1 Dec 2026 12:27:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZUd5uXb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3B61F0089A;
+	Tue,  1 Dec 2026 12:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128034;
-	bh=XvefY8oEuug6iVpxy1zRQJA+yJvotyLpsmcattKCpKo=;
+	s=k20260515; t=1796128031;
+	bh=kdFeUPD7Zog8ntePvqfax7Gk0m4K5OnpsCfMoM3CE1k=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=i7Ph0dEP/AvDZL6NykcdFAp9plxV5V7iOsFEWig59/uemGGMGmtenK7CQhC9JMnMF
-	 rWJDKr5Z+WS9rYiBUnh8iZ20k5UZiXClrfUUD6JNR7S+txj0+NUguC6U7YLBvz2g9V
-	 v7nN79ZJfJ2OC0PJOpCZN+nU9VRCX0ACQM9V+9mkgvPHmCjN0JYA9jXrIEXj69jFdA
-	 6pKoCP0/V8kSIlPThnD+Uqej7iZBWx8JYCb9U3soJg1AMRuHp0dagAqVoydUaixm4h
-	 d3EFDbGkOzCMBFZqZoLEgGLbj22uSXKeSeGFZklR8bgg1q2VG/NRZIynSy4AbrIKwG
-	 SA1ae4OCLew4w==
+	b=CZUd5uXbqo1vjHA1E4ED2B2gypFZkAk1dV28S1LB2QfGTbMlBigeIupRqYIsbHXjG
+	 P707aw4yBwV/kEktrkpHtg2pH8t/hz0mFVzHpVX4lV/aLxmb5Hlr0gGYOWJ0zqdCTa
+	 J6Z0kRgdBWJbbZnKOMEh+MTpyV5zadMgqxR7ZlqCkfkuey/RcMcsaX8F3vRjGwCklC
+	 HNfrbu4XkjZvHrXgmZ/53pOLXVPOBQual4VN9lgAkRm0C47uku/V5bSbf2cLc0m1bf
+	 seJjuZHUnQ4J/PCDchMEEfrF9jQFIk4tRQOXrjDFNgQljX4/2qDdSgyZ+xbugjJVnC
+	 9DWPqdPqYlPxQ==
 From: Mark Brown <broonie@kernel.org>
 To: Pengpeng Hou <hppiscas@163.com>
-Cc: chris.packham@alliedtelesis.co.nz, linux-spi@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130132531.83759-1-hppiscas@163.com>
-References: <20261130132531.83759-1-hppiscas@163.com>
-Subject: Re: [PATCH] spi: realtek-snand: select the MMIO regmap backend
-Message-Id: <179606409214.253439.6469066162028973998.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:41:32 +0000
+Cc: andrew@codeconstruct.com.au, avifishman70@gmail.com, 
+ tmaimon77@gmail.com, tali.perry1@gmail.com, venture@google.com, 
+ yuenn@google.com, benjaminfair@google.com, linux-spi@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130133643.86108-1-hppiscas@163.com>
+References: <20261130133643.86108-1-hppiscas@163.com>
+Subject: Re: [PATCH] spi: npcm-fiu: select REGMAP_MMIO
+Message-Id: <179606393326.253439.9447377559776405647.b4-ty@b4>
+Date: Mon, 30 Nov 2026 18:38:53 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -61,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
- h=from:subject:message-id; bh=OFaB+ghIu8iELmGWiDxHXAy6hhgMPCZM+WedUQTp4uw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL59irM3u24cDKHxebqfyV8AcveOydNK0ysqXBVF/usK
- K1x6LFiRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACbyZxPD/3jJbfslflm8CTFf
- LfHv9/ZN9l+72LrvLvDPZBf8rsk29Rojw+FVIqmsF6+08LT+3rZoNZeq7MRfXx74fXULcfGa02z
- MxgcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1080; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=WdsxszjW67grmxgTDzlqvOpaSXKG8fI57MMbVK5KEbo=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL59kov9Vn3jd+5Y0d1S1jqrY3akmeU/p00FrCWvNbGs
+ KuXYf7zjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyEYxHDP8WJZ1qP7PJZvqpg
+ jk7NyYW+jd82B2adWMcfbbA8u+9T7zGGv5J5tXxWxT8MOcQcu5/ujmnn5cib9paPZ5OG/PlfjpW
+ ijAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 21:25:31 +0800, Pengpeng Hou wrote:
-> spi: realtek-snand: select the MMIO regmap backend
+On Mon, 30 Nov 2026 21:36:43 +0800, Pengpeng Hou wrote:
+> spi: npcm-fiu: select REGMAP_MMIO
 
 Applied to
 
@@ -79,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] spi: realtek-snand: select the MMIO regmap backend
-      https://git.kernel.org/broonie/spi/c/7421e67a5c66
+[1/1] spi: npcm-fiu: select REGMAP_MMIO
+      https://git.kernel.org/broonie/spi/c/fc8786328c96
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

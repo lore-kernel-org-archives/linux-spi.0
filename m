@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796011503;
-	b=bRzzdZe/5CWmyMbIOhmndnwvkFCqbborZgGQDmGBA5oIrxIeiiYKEzFCTBQZg4YWmI4d
-	 NjSXh3mIetFTL1OWu1223fczl06wdkNVianC/wZpnpr7e4Z6hzzgaHxyWfV/UZ7Usbvt3
-	 iGeCa3gj2y1+wPR1OkQt2CngS8fYb1GKSpRJVeax3cuwKi7J1bb79BId7rOKyJDZgRPs6
-	 lwBhhNPvMISHh1nrIldpcyqraASH1PuBBD4RsQ6bepIBsNuWSTNBbcKbl13RD06PC5aBq
-	 Z03Q7esu8h62TsGbeX/lQjgbKbkM+FgWdThGZWaR146BsH0qmx5dl1gkYzzqMvRjEag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796011503;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gmaeZZMyusLLx5KIh+BgdLsZCMecJLrVuAQ9eOjNZGQ=;
-	b=OZibQ+7xqnx0sFkvpFrIIuCBrziKrAh68CyeZMXdPtu4XeIo40thYNnr4gUkxXeuzdam
-	 l+kWdpzRyNwHkJYbYSKtdKBbTAHE8ZDe7/e9cVrEXGBn8I/i9mHQmklM8ECIVuLoX/QE4
-	 3eS+uX95C71I8K82y6nZ03atqLbM7J/dlGemMpct3iSiZFpgK6+UrW4gavzJt9BFyfOT7
-	 BuJYegr7QG5MiOEqyydu4yin0K96rEBEViCHtKRcYjHFrL3USgezo3I8s5hP+IEJFUL6g
-	 smOMFqy15sKh+Qx1EDA5uVebGnJAA6RiWRWCfSgewZ1UIjWnbfq630LXtFRWH6/P7Sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYexrj+6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928ED606A31C;
-	Mon, 30 Nov 2026 04:05:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYexrj+6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796011503;
-	b=ehYxmTfKqXSQrB97dBjdM33u2XXxqpXjaGkVlf6jyeZdmYFS0BtvPaYSc7js2xWK0Pww
-	 mKv2E9PGhVGKtweuU3tbHBw7yynCB1ZAja3ndZS8+PD1U7OZfoeadRLPPItW9af666B9H
-	 hjhK3PAnlSny/47qoLs4CSF+02s3NQr+uO+R7/8CV5ueS9k5HcF2hTgAOpZmP4bBp3B+6
-	 a47UE2YYsX47O0WX1whi8wvDVctQEims51NL4p1gr73rjmWwi/ergUbaGjgzwrPM2G+Hh
-	 l95br8MPe9cRTx4taPy3fCSn46yW8kkxtgmx++8N7GN+/bbvG16LXNugxGXTV4DZVow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796011503;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gmaeZZMyusLLx5KIh+BgdLsZCMecJLrVuAQ9eOjNZGQ=;
-	b=kV7S8zYVOyNcJUpqcCRxwHvW59wsQM7No59IR4u0MgVCZEtA0QrpDYGfXyaICg68FE1Z
-	 cQ8qH6T3djyxroCb9GwJFTEf/b9djwrwI2nBaoV51Y5n32jrvbxIBN6an04wkH78tqb8M
-	 4jpXmJujDSNSmeAwsPUYFxEXPUVmnbwHtRAXQN4eaWmbyDDsaCGqOQhSvUNnEppSDW7lu
-	 m6MIBEuY6oZtdBUUx+ZRcxte14Rg+5U9q91y2dcYlDHFKCycEF+uWJrWSZKJ7Ft1IN/7g
-	 1QJB1HfPkiZdjkNtWQ5uR4XdbK5w95vwRDBpCwuOnHqFTWMqguoEfy83C6S88vLapww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796017801;
+	b=sI6X2XX83aqrFgzvn5gRuKMRGj0iKe91YfCOmLwOcaC1yOtlGLGlH13LAqedJPbbza8Y
+	 gi0R5ODGCqKKUsqFsGyQcpH5XnhvaUCHZBn+zcbzwJtyUQt9cloUpUC8nNCCYmSQcRSSK
+	 OsZJC3JgikS1mP0yZjflVk7fU5gFaQPCtZJrOAZbskjXwW9Dm5qgbbxSPUi/kK9ySyEGX
+	 E3s9tMKjSehxAsONK7jyTjA7S3bdDdN7+hRcNTe6bZypToDIpEQ9YG7qCXdhunbN3G+e5
+	 5s9f3+F8+Hp52UiOsvYfmwwUot7uJQk2br/JzSmt72uTKEZzFTP9XwLN50sx17f2Peg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Received:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZAsYU3hrnJB0Ql1o1nVgnbBJsWfnBL/QeJ8pagTK78A=;
+	b=kO91vRSxaVEjs5PxWZFELBCBentBnW6QDAdUmbQhWebA4nFeWAR9P50Wd5pM1tY0RdOo
+	 qq2QrB2KiY615XxOOqkq7BfjYlElhEhxBhMnf+GnK2XPvXeMS/8Ull7w9EhJwJbAUAOAa
+	 TSgQzXuvPAV4Inaa2caYs7DM/hDgeuk4bKhznZaOoM5Edkbsk2Q/JBA/K/kSpfgv2aON1
+	 2gQL7ceYCq0aa7Qvo8fYTltU8sH18aQGzOza+OgJDhTKAnJ4kkrrYCnjwZllCi8xv9SNm
+	 kFwrNG+eRXAXwzKTwGqaZ5XC9xDNYhcJf3fsuDn1r0u4vG2dVmr9ynZjAJ+VJQ/VKHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDAeCYgJ;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9355E1F00896;
-	Mon, 30 Nov 2026 04:04:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796011503;
-	bh=gmaeZZMyusLLx5KIh+BgdLsZCMecJLrVuAQ9eOjNZGQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jYexrj+60urFiWh0n4nPgUE/ezN9+vszT0+qPef8EH6rOwTKJjrc5SLWHD76qyWz8
-	 Hj+oKccU0DZDioiQIjR8RNQGVRs8f+iDRrhZ9DgE0IfiNssLB/vYDXN4N2UZJFDXtn
-	 UiVfip84AckfmG+BSgTmr8ooE/xYiOI9USR9CZOsf1gN8YfP6xyTqRWDIcWdInh9tK
-	 wkzoa2OuLrIYzDPPGh1CStJVzPWVjZeIX9SybG4pMIVJa0Xtca7glWHVWqtN2iI4FY
-	 n1H/9jXi6eMcWpM1vLkqUNvo3XiUyHNkXEBag9n8TyJsLVI3NBasJfk8QXGTGAFKIm
-	 yFxtzAjNyae9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E60CE4E688;
-	Mon, 30 Nov 2026 04:04:58 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 22:04:59 -0600
-Subject: [PATCH] spi: spi-pci1xxxx: Fix out-of-bounds spi_int[] access in
- PIO ISR
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCA9606A329
+	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 05:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCA9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDAeCYgJ
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f03920c4a0so60802465ad.3
+        for <linux-spi@vger.kernel.org>; Sun, 29 Nov 2026 21:50:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796017801; x=1796622601; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZAsYU3hrnJB0Ql1o1nVgnbBJsWfnBL/QeJ8pagTK78A=;
+        b=vDAeCYgJxusGh5JPhIp06p1kEC6Vdh54dbrYD3g7hYZfETmrnxs9jv6/VFRQOl53RU
+         NZuIfPJ/Dr1hXNyW62/YwDD55SWke66J7hoE3nns+lamIU/8Nr7pBBVqiiuQ6J24lHKt
+         k5io6i8Mx9sM0bhJvGHhFNSkv8jZXxfePfnjaSSAmfYq5rqugSENGQwoaukt+FjofQXL
+         wLWb2wFg2i0/3M05OY1W9lJ8Bhhl8tDGWrs975Wv2Pjjp8eJVCKawWdSbjl3G1gyogAN
+         e7yf/bJMOd44ACG8EWSFkT61jeEB9ciCitqG0h++oF5tQFHjw+J258Nrq3OgcyUU1+ZH
+         5dJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796017801; x=1796622601;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZAsYU3hrnJB0Ql1o1nVgnbBJsWfnBL/QeJ8pagTK78A=;
+        b=Up4OdXoQfVfx0c2c8jH2uGKFMj0rB/LVKbOSv3rOPqS6MryYejc+IlbGjlciX8PpT/
+         8KqHiCgwpOdRR14PZBoDOgRXg65ZREmDXH2vANfZB3jE8AwwYv3jnVFryRmOQqotRMPf
+         gXYW74Ef/oH1Rnw/TogbOOpLoJslbTGLr+ekDqx2kQ+w8iAtbU9/aAMVOyedlKMzbhTd
+         DHeRjG0+2tpp4FQsX7hC3oCCGOv19Tn2ceVD+d0CbywSTFqhGFYz4KD6e7vHgWkgdukF
+         uv3fMP4WzjFBM+NRMxT55mQc8ou1DmzOZMQldYUAPUiwPny0pnK/Wvbbnu7NrinGvbHj
+         92Rg==
+X-Gm-Message-State: APuU4Z9t/B1TkHsN6QHpoEBE8fG0pFWyidB0cEZNQ+vPdbIShghz2XNB
+	LFhuH0ixj2rGz5hnhYc2/k+GiG6mbWPvFGiFi7Wkd6VaiyRYa5cQw4uJG8tDtA==
+X-Gm-Gg: AZFdTZeeAiavpEjW6mQf5iPmwOV5Y6Q/Ve1GiZgHsIFCjArbGEi4o8xtU+jY26c0SHc
+	aj55yU5+EyHYrk5p8AyVd6AGYUO/aXygcbF1VikNTrDBltyR7yS2wLZO0M+OjSfcGKrtrR3f7Ct
+	ZdWuiqUMneQcVUq2BbGm9VSi2HcY7yDMZRLzhhDhDMzpSDUnZBfvZllnXmv5iWYQuSr7GFPd/n9
+	Gzk2phmWDTUkQgSp7rsRORyYiVK970cQH9Y7OzH9eS9FVERnbDXY/ZD9EvDr6DR7qGyaLFBgO8H
+	CLwjC9fC2lYgeYyHgjFtBIYmhSOBEKbx67eRCMJ3sL5EOtWaKBIkxdBZwmNV/CgFswAHwp+sN/9
+	YkCWws6u8Q+QuW/d0hJk9N6dyzORzWOoJW/oz+GXCookMjEmrPHa4paRy1+M/xhu1sDKScMZlHm
+	XWqBIKtgiA4vbeWakAhYoUL1ndyBPQ4K4x4PjYdyJTQm2mHTDn/IRl+h/lWkoqYeZiEFOz6WcOj
+	bQiMdEygJNaDjENJS2Tf84MdoxQkQ/9A1FTw+j8fqb0t7tmNJDDl+0Y2B2Wz6D//oJc+OIwmP53
+	u8aChAs3+JWU6UGGLH+FRa8QKzNaaIxGwd8uKOCI+JMrvonYitY=
+X-Received: by 2002:a17:903:2f87:b0:2e4:a360:fcc6 with SMTP id d9443c01a7336-2f03f1b6f35mr335295765ad.35.1796017800938;
+        Sun, 29 Nov 2026 21:50:00 -0800 (PST)
+Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfcadffsm17082544a12.9.2026.11.29.21.50.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:50:00 -0800 (PST)
+From: Cheng Ming Lin <linchengming884@gmail.com>
+X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
+Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
+	by twhmp6px (Postfix) with ESMTPS id 547DC4163B74;
+	Mon, 30 Nov 2026 13:49:58 +0800 (CST)
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-spi@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	alvinzhou@mxic.com.tw
+Subject: [PATCH 0/2] spi: spidev: Allow userspace to request DTR transfers
+Date: Mon, 30 Nov 2026 13:49:29 +0800
+Message-Id: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -83,94 +99,29 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-kbug-l032-v1-1-1d8c3bde584e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAOr1DGsC/yXM0QpAMBSA4VfRubZyJlu8ilxsHByENqTk3Q2XX
- /39F3hyTB6K6AJHB3te5gCMI6h7M3ckuAkGmUiFKHMx2r0TU5JKYXWKGpXJFGkI/eqo5fN7ldV
- vv9uB6u0dwH0/OMlK2W0AAAA=
-X-Change-ID: 20261129-kbug-l032-b731716a56e7
-To: Mark Brown <broonie@kernel.org>
-Cc: Thangaraj Samynathan <thangaraj.s@microchip.com>, 
- linux-spi@vger.kernel.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796011498; l=2574;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=QJn4He4aR8JBMfYzm+B8xD+m+lr1eMkR8PGie8MwWBE=;
- b=oH0FJKZLWtmoBrDEzs1+zwjbPz3rs8JX3OXJGsiMRDXPri+sTr8MBDdvcO5R16nQypXP8Now/
- LMT7XeW4dX5DxpCCq/5uCYPhNMmjuLRu+3h+teI5nw5deMvYTa8i7Xm
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+The SPI core can perform Double Transfer Rate transfers through
+spi_transfer.dtr_mode on controllers advertising dtr_caps, but there
+is currently no way for userspace to request them through spidev.
 
-pci1xxxx_spi_isr_io() completes a PIO transfer through
-p->parent->spi_int[p->hw_inst]. spi_int[] is filled in probe order
-starting at 0, but hw_inst is the hardware instance number. The two
-differ on devices with subsystem ID 0x0003 (driver_data 0x11), where
-only the second SPI instance is used: probe allocates a single entry,
-spi_int[0], and sets its hw_inst to 1.
+The first patch turns the last padding byte of struct spi_ioc_transfer
+into a flags field and adds SPI_IOC_XFER_DTR to set dtr_mode on the
+corresponding transfer. The struct size and layout are unchanged.
 
-On those devices the handler reads spi_int[1], past the end of the
-array, and passes that pointer to complete() in interrupt context. Even
-if this does not crash, the transfer waiting on spi_int[0] is never
-woken up and fails with -ETIMEDOUT.
+The second patch adds a matching -x/--dtr option to spidev_test.
 
-The handler is already passed the right instance, so complete its
-spi_xfer_done directly, as the code did before DMA support was added.
+Cheng Ming Lin (2):
+  spi: spidev: Allow userspace to request DTR transfers
+  spi: spidev_test: Add an option to request DTR transfers
 
-Found by an automated code-checking tool.
+ drivers/spi/spidev.c            | 12 +++++++++++-
+ include/uapi/linux/spi/spidev.h |  9 ++++++++-
+ tools/spi/spidev_test.c         | 13 +++++++++++--
+ 3 files changed, 30 insertions(+), 4 deletions(-)
 
-Fixes: 9538edeb72c9 ("spi: mchp-pci1xxxx: DMA support for copying data to and from SPI Buf")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-Not tested on hardware; this needs a PCI1xxxx with subsystem ID 0x0003.
 
-One thing that could not be checked without the device: probe unmasks
-SPI_INTR before hw_inst is assigned, so on these devices it touches
-instance 0's mask register instead of instance 1's. If that interrupt
-is masked after reset, PIO transfers time out with or without this
-patch, and probe needs a fix of its own.
-
-v6.9 to v6.16 also have a spi_int[SPI1] lookup in the old DMA interrupt
-handler, which this patch does not cover.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/spi/spi-pci1xxxx.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
-
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
----
- drivers/spi/spi-pci1xxxx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/spi/spi-pci1xxxx.c b/drivers/spi/spi-pci1xxxx.c
-index e00b59ed823a..5d3bfa1815e0 100644
---- a/drivers/spi/spi-pci1xxxx.c
-+++ b/drivers/spi/spi-pci1xxxx.c
-@@ -713,7 +713,7 @@ static irqreturn_t pci1xxxx_spi_isr_io(int irq, void *dev)
- 			writel(p->hw_inst, p->parent->dma_offset_bar +
- 			       SPI_DMA_WR_DOORBELL_REG);
- 		else
--			complete(&p->parent->spi_int[p->hw_inst]->spi_xfer_done);
-+			complete(&p->spi_xfer_done);
- 		spi_int_fired = IRQ_HANDLED;
- 	}
- 	writel(regval, p->parent->reg_base + SPI_MST_EVENT_REG_OFFSET(p->hw_inst));
-
----
-base-commit: a8e3a6453f2a83790fa29b462cd8079667912a18
-change-id: 20261129-kbug-l032-b731716a56e7
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+base-commit: 543bc7b4337302ae75119059bdeff6df8eb34b56
+-- 
+2.25.1
 

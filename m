@@ -1,47 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.205.14.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056725;
-	b=MvEk0T3A3Cp47vWrB3i/DvfTZrDc4C1iOpiTY5gxv2MaWMqT1Cd/1SP7WSQnpDHWUX0n
-	 zsFGiazKwFkhbtUBJir8t0/cQHgi72GpldiXm+ED1Uf6q7MgEpNhF+xQdT92RAH9GTEPF
-	 vBryL5NAoitnJePZKDcCGvGvYrwscLSSPAcBJAIez5rzGa0u4yXaJvjhkGFVnbEpQzEm6
-	 tGkopX/0f62Zt6YaYZ+UWa7kNHu8plT/UJBZLGlwJdfbJVsXgo3sNpAbEy2TqwmX8U3s2
-	 mQwwAms33KTvgli1FxTJax5ViSl3fgZ6HeqoEdvlmvU6ZXcvOwBUvwtmDblw+QE9aVQ==
+	t=1796056746;
+	b=PZaYVyZoB14vkt0VpxDLDWfDXyzXxoqCF5TXv0tV9flbf9pXMhs+pJ2auiA29IPAU159
+	 /H2A5DO6rTY4cTx5uTioJSgpbwOs88+32rnTDvZv8eQWHnSr6qFmoYuZHGEGLRCapuh5j
+	 hHJPvJI2H2Z+bldXJsKPQ6C7y5T/hU2HVr98lTOH6MeakkLqOxjuXJax3ug9m+7tVMAmR
+	 DW2wSx1ul0oUCEgSPofodAkR9OHszwmFYemqkWI/PeD3/nKpjKsMxOKsMWfHracfWkhOm
+	 CzXISTDE093FjZrXaiC9xgcgG2EUhSrsgMxZovgUBS6RfpOzDQbfrznE3tO1ziawTCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056725;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vCz3TeHzH7ZQ4gqdkgH4TXXRu1cwun3byTu0hn2V0so=;
-	b=hBngYmCicYSNhGenYoR3Wehr4CBnuD3VkHT2zRuGZnimD8g4nlebZT03hhyCDnZwj+s6
-	 TZT8f7fLTP2Wv5FA83dV31WVTpyzdSgJHQYXoOCVfUfRvX6ZWDhv2slC+UzIKjDFcqGve
-	 11mCnUSgvW3keJsjSvRmdTFw5ktU8guarV2RoIDi8UyCeIOYSgj+pqcBUs0ZNRP8cZOk3
-	 3Qez/ghlHB7GpTV8WesU8NhUr2gERRg+UsmFiVOhP4mvfpZ+xrHiFXId2UpDbZe3THeIA
-	 wgaWBwA/fg3nKxKX9rhGdkQ37h3ti31S+/bfl6yMVJ4CVWVv0SLC/0Cunmny8KGBrLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056746;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=i2Fas3ezTqqe/fiwv8PA6ymbQkHakZEGN1ZeEK8ud+s=;
+	b=obTAw8o3EzVvPdt953Y6O14JeZyjLSQJNRhtuk1wrWz8DrtUjyV6n1p+W1BMB9fsUoaE
+	 qHr2QPsSp6PLeybDD5YzlGOYGzW+fjVfemSwwG5q6MoXSxkIRa9w5CGa67iyXRvWdaFry
+	 mb8VkBIG6d7VS2Ys2AQF192Jr0k1bBJi3zpJ1Ps5Js1NTB69Qp6JFG9HcQIVIi3vCb8cb
+	 k0OVetLrfqdIV3kpJu8QSHvXbDI21RsHq0ULm1Jf8v3jkZKtwDDHvhgbNwDB5OJK7Z2P1
+	 c5APp1qJUXJMNh0pe5F+Dx8x4jl+O3VStRdYCZQtIkZx6eflLLm8fCR/CVF/2N+BFSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gpxsee.org;
-	spf=pass smtp.mailfrom=gpxsee.org;
-	arc=none smtp.remote-ip=37.205.14.76
-Received: from mx.gpxsee.org (mx.gpxsee.org [37.205.14.76])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3mHT2xx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0EC606A335
-	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 16:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0EC606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gpxsee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gpxsee.org
-Received: from localhost (unknown [62.77.71.229])
-	by mx.gpxsee.org (Postfix) with ESMTPSA id DD1D0C94EE;
-	Mon, 30 Nov 2026 17:38:42 +0100 (CET)
-From: tumic@gpxsee.org
-To: Mark Brown <broonie@kernel.org>,
-	Michal Simek <michal.simek@amd.com>
-Cc: =?UTF-8?q?Martin=20T=C5=AFma?= <martin.tuma@digiteqautomotive.com>,
-	linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] spi: xilinx: Fix broken PM suspend/resume
-Date: Mon, 30 Nov 2026 17:37:14 +0100
-Message-ID: <20261130163715.4835-1-tumic@gpxsee.org>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47A606A31C;
+	Mon, 30 Nov 2026 16:39:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3mHT2xx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E7B1F00923;
+	Mon, 30 Nov 2026 16:39:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796056746;
+	bh=i2Fas3ezTqqe/fiwv8PA6ymbQkHakZEGN1ZeEK8ud+s=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=R3mHT2xxp6FT++NUryF5o88eMePY358dLNyGfWxltUMEp8JD6VkFJ9kZM47b+7DXK
+	 Qkhu9gcjwHKpxwDkyuhESOK0ntbRrnTRHh0BYvH3Y9wFDJWLv1pmZXnNJqByqgQMFP
+	 d024AawxWFv7M3ryL15coydTOpuOuZRj/NwPzKb7uOCsfvTQaJT4afA5XLJmbTcEVQ
+	 FIx9lgk32OXoWmvXuu8TqRhcWPN3N4wk8U5rvsmC7IhZFZLRbJciHl+8MswlNxwYbG
+	 S47g/dmk2iO2ZmtDGc306xpZQvKuZt1yUgygYWBXUfwDII8qa1zUPb30pqk8wXykHf
+	 SkgmqCvo7D7XQ==
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -51,73 +49,47 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] spi: spidev: Allow userspace to request DTR
+ transfers
+From: Mark Brown <broonie@kernel.org>
+To: Cheng Ming Lin <linchengming884@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org, 
+ linux-api@vger.kernel.org, Miquel Raynal <miquel.raynal@bootlin.com>, 
+ alvinzhou@mxic.com.tw
+In-Reply-To: <20261130054931.2441438-2-chengminglin@mxic.com.tw>
+References: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
+ <20261130054931.2441438-2-chengminglin@mxic.com.tw>
+Date: Mon, 30 Nov 2026 16:39:02 +0000
+Message-Id: <179605674208.253439.2718923999424060425.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=754; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Q8O+vFZpZaoVcW7xYZzSI7KFeE053jJsNr88GwBdoo0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5ly3LqVM5rBL52myCnYZg0faHj+dILCmcfO11gW3Cp
+ SzdppagjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyk6xcjw0Np7odS+y6oT/mt
+ el5hv+FvFs7bu21tA97Ns7I26X3aKcLIMPMv228jkz0CzjWHrjkvCdNqnRswVSfPwlFjcWZPvk0
+ uFwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-From: Martin Tůma <martin.tuma@digiteqautomotive.com>
+> The SPI core supports Double Transfer Rate transfers through
+> spi_transfer.dtr_mode, which __spi_validate() checks against
+> spi_controller.dtr_caps, and the spi-mem fallback to the regular SPI
+> API already makes use of it. However, there is no way for userspace to
+> request such a transfer through spidev: struct spi_ioc_transfer only
+> carries the bus width in tx_nbits and rx_nbits.
 
-Add the missing PM suspend/resume callbacks that properly reconfigure
-the xilinx spi HW on PCIe suspend/resume.
+> @@ -80,7 +84,7 @@ struct spi_ioc_transfer {
+>  	__u8		tx_nbits;
+>  	__u8		rx_nbits;
+>  	__u8		word_delay_usecs;
+> -	__u8		pad;
+> +	__u8		flags;
 
-This is required in cases where the HW is on a PCIe card connected using
-one of the Xilinx PCIe cores (e.g. XDMA) like in the case of the Digiteq
-Automotive FG4 grabber card (mgb4 module).
+To avoid build breaks for something that initialises pad explicitly
+rather than memset()ing the struct this probably ought to be an
+anonymous union with pad.
 
-Signed-off-by: Martin Tůma <martin.tuma@digiteqautomotive.com>
----
- drivers/spi/spi-xilinx.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/drivers/spi/spi-xilinx.c b/drivers/spi/spi-xilinx.c
-index df4ea99a5427..f9256978e175 100644
---- a/drivers/spi/spi-xilinx.c
-+++ b/drivers/spi/spi-xilinx.c
-@@ -528,15 +528,43 @@ static void xilinx_spi_remove(struct platform_device *pdev)
- 	xspi->write_fn(0, regs_base + XIPIF_V123B_DGIER_OFFSET);
- }
- 
-+static int xilinx_spi_suspend(struct device *dev)
-+{
-+	struct spi_controller *host = dev_get_drvdata(dev);
-+	struct xilinx_spi *xspi = spi_controller_get_devdata(host);
-+	void __iomem *regs_base = xspi->regs;
-+
-+	xspi->write_fn(0, regs_base + XIPIF_V123B_IIER_OFFSET);
-+	xspi->write_fn(0, regs_base + XIPIF_V123B_DGIER_OFFSET);
-+
-+	return 0;
-+}
-+
-+static int xilinx_spi_resume(struct device *dev)
-+{
-+	struct spi_controller *host = dev_get_drvdata(dev);
-+	struct xilinx_spi *xspi = spi_controller_get_devdata(host);
-+
-+	xspi_init_hw(xspi);
-+
-+	return 0;
-+}
-+
- /* work with hotplug and coldplug */
- MODULE_ALIAS("platform:" XILINX_SPI_NAME);
- 
-+static const struct dev_pm_ops xilinx_spi_dev_pm_ops = {
-+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(xilinx_spi_suspend,
-+				      xilinx_spi_resume)
-+};
-+
- static struct platform_driver xilinx_spi_driver = {
- 	.probe = xilinx_spi_probe,
- 	.remove = xilinx_spi_remove,
- 	.driver = {
- 		.name = XILINX_SPI_NAME,
- 		.of_match_table = xilinx_spi_of_match,
-+		.pm = &xilinx_spi_dev_pm_ops,
- 	},
- };
- module_platform_driver(xilinx_spi_driver);
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1
-
+Mark Brown <broonie@kernel.org>

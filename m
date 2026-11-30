@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004712;
-	b=BlURAcoDY2ItCf93hxyYbh2TXCCiySe86PS30N2Og/SI/wT3Mg6gNl8vHuOyBR2OkWty
-	 iAYvscRtGp2JbJXFqAqU3eFgDEBvGHzbs6UHRHlIzw8UrodpBhThxIAbEMs3NeHYbL1TX
-	 NPZatwTvg28rcD2U8CJPaX2V13VhmesdxbMZqEX8H/JZUTNvzj7SfpzxnzEiGuvL9lRv0
-	 0d/0/ueQDF9bKNqpfZknGPKhvYubxabHdDDycQVN2GDhGDV0xRIcILLhqBpO4M0PLaTf+
-	 59FzqLgiX2h4EBndPNYIkzhI89lPuf/hsLoJmDB/8CTnnySrNR/lCUoYdtCurMfpbxw==
+	t=1796004713;
+	b=zbAGydWQAshoBlKAzjC/mmC9NPEI8gciTcCR3hWlwg9x/YHbZghC1IY6FVepvKW1eER8
+	 tBYcD1CV/lqJaN8CbZDrkPwtR3wrkhsoDcHz79vWgbu6ICz/pRFYWlQ8leSpMOXfvDaIP
+	 UgT9FhuX+koCjHBCLdhBb3qdUuSlyBk5p54kmrm4aoi6PpD5ytumVTqaWRZtVEMZ3su9g
+	 l7I3VOdNeF2lo1cXaZ8XAQskd7sEqMN/D8zeebAMG+jpgfzZBAND4NLcum07QI/J+69IV
+	 Eb84al5dr3KZM4dfdTUQn2Z2oARxvg1DYFnLV4ffb49FeLYSOjr4wDFzWgCvRe4ojSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004713;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3eSigTfIkS6uaD2+sbIvZXr39yaFnGlOa4BQO9/fI1A=;
-	b=bEHvQ2eVt4omaG2Qb+JbUAdnbgU9VL6Bo3yHcCzj34tRlEPdenFys5gevqYEjhrg7p5P
-	 B0o0x3aoutNB96q+Ppg7Zw/zoR2Q9EPzqDFeQp8q9QYZJOi5zArvSd4eNCZEKjgdwuJj5
-	 LDsSKPZgn73aH4NqWKJrqE/ZKV85d8tSBA3zRyudaxRdpRPBjP+jS9C8bGOYHOdHbvnTw
-	 ngBS7Y1D7/+f0n4x6L3QZOOV2C62+udEdY1GEdh3yYz5C4p4mhrXD2aP3YBVzm6cl3CAA
-	 vIsDEqhTiqNdVmoQ4kBJXhbpmvqwgAB+DkaKYtV/IwwzeFIUPbdz3xSvkzsTFS0zRLQ==
+	bh=tj5SFD77zSMhnfjTCraYL3zY9h3bV1PVNva63FUdr9o=;
+	b=lz6yT6+LwDdahm5pE1BxsdWIt8DGPdhaPGPNbLZgjvjLrXNF8brPLkfKLdr6oZ02LTPT
+	 QF3obNeqlHSA63z1GlEy6LPmtHe+WwETmu1NSvilQQvztrIy6JB77jAkJZuEzYlQkQ1SX
+	 UVFiZke8+wqy5GmOjwHal9ALdG7Vg4SyVGKR1niuety9/fXRQepb+aXk5X8j7b3IuSBVW
+	 s6kZW4D3SH2d8WNns1ifULvbuvcEKspgxsng5oNfyWfJRnK81qnZsJMA406Iu51jnQy2O
+	 QqOiywNOs6nvkXF44MTjH5iOCXlhwGrwvR00/lDJGGSZ98x7hNNDv8L5xtidl4Aer4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqXiqnkk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OclLHRJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950C8606A334
-	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F125606A685
+	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 02:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqXiqnkk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405F11F0089F;
-	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OclLHRJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54B511F0092B;
+	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004712;
-	bh=3eSigTfIkS6uaD2+sbIvZXr39yaFnGlOa4BQO9/fI1A=;
+	s=k20260515; t=1796004713;
+	bh=tj5SFD77zSMhnfjTCraYL3zY9h3bV1PVNva63FUdr9o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iqXiqnkkhaMgz00zjBKwr3xOSV1V5Q0pxSschgatRast9EOMvIBMbx6trjYFqXJSI
-	 mIu6vedw4F58HWYEi0K+qIocI3mvvU7KqrL/7ZD+ByBIqYUUETXuNPGtTfNbxNPnpp
-	 SWbbVHSCgZZT5f9AMFP03gioLlcMPsa4yUvhU88LvNcJ0K78Hj4eQb8FjAbpBCuTJL
-	 j3Ws5lJZY5mrrx2nmfK8Kn7FbgKMOiXoaDf/gHH0iK5Ye0+6CA81W3YaFR3J9K08iG
-	 AvZP3ihyH9QayxxvZgXnCtSvCzBh+QwzVd4edW9lBdLjZ+aDVPry+Ml3p6Gnuc8eFs
-	 RK1KGfP2fpvnA==
-Date: Mon, 30 Nov 2026 03:11:48 +0100
+	b=OclLHRJarNPaMkggOqBdyMx6+ejjJlpfqLckhPhXIpQp+O1lxbC+T6r2dMNJRLSzK
+	 Q1t3yAzflp60CEmo67Gun/8FmmmKybaOo+V47Y/IYI6+Po91bPdgnITXUmqoC9Q232
+	 QcuT3PuUfDnW4lZ2Jk3TJOJ51Cbk0W3/1wmZRriXE2zXs0e4vRKmZQOxhwTjAoukea
+	 FHSla3scEDYaDxxe34Bj5Zo7eoaM6yHQa/Yxs08awdWJ6t3NMxR7Oc00aWAD7xOLht
+	 XkdQtfSXjpx12zDK3/VAqK6Wb9oDEoXXpkmVjDdJUwI2fr1sY7my8YzRzFBcZJTEBn
+	 IkiacoFNme5eQ==
+Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-spi@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH] spi: cadence-quadspi: Fail probe on reference reset
- deassertion error
-Message-ID: <20261130-impressive-furry-sparrow-bf5dbc@quoll>
-References: <179598034377.2.7621737283468520430.pattern-ext-147.26@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Subject: Re: [PATCH] spi: pci1xxxx: Abort suspend when an SPI queue fails to
+ stop
+Message-ID: <20261130-keen-warm-petrel-da3bfa@quoll>
+References: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -58,30 +58,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598034377.2.7621737283468520430.pattern-ext-147.26@gmail.com>
+In-Reply-To: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> On StarFive JH7110, cqspi_probe() deasserts the QSPI reference reset
-> through the SYSCRG reset controller. The provider returns -ETIMEDOUT
-> if hardware does not acknowledge deassertion. Ignoring the error can
-> leave the driver initializing and registering a controller still in
-> reset, preventing SPI NOR identification.
+> The driver's per-transfer wait can finish while the SPI core still has
+> queued work. If the queue fails to drain, spi_controller_suspend()
+> returns -EBUSY. The driver ignores the error, applies a mask that can
+> suppress SPI completion interrupts, and reports success to PCI PM.
 > 
-> Report the deassert error with dev_err_probe() and use the existing
-> clock cleanup path to return the original errno before IRQ registration
-> or controller initialization.
+> Stop all queues before saving configuration or applying suspend masks.
+> If any stop fails, resume the attempted hosts in reverse order and
+> return the original error to PCI PM. Include the failed host because
+> the SPI core marks it suspended even when its queue remains running.
+> The resume helper clears that flag before attempting to start the queue.
 > 
-> Verified by source review,
-> git diff --check, checkpatch, and driver object builds on RISC-V
-> StarFive with reset support enabled and x86-64 with it disabled.
-> Runtime and hardware reproduction were not performed.
+> Reviewed the success and rollback
+> paths, passed git diff --check and checkpatch.pl, and built the x86-64
+> driver object with CONFIG_PM_SLEEP enabled and disabled. No runtime or
+> hardware reproduction was performed.
 > 
-> Fixes: 47fef94afeae ("spi: cadence-quadspi: Add support for StarFive JH7110 QSPI")
+> Fixes: 7ba63521a1e9 ("spi: microchip: pci1xxxx: Add suspend and resume support for PCI1XXXX SPI driver")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/spi/spi-cadence-quadspi.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
+>  drivers/spi/spi-pci1xxxx.c | 19 +++++++++++++++++--
+>  1 file changed, 17 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent

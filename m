@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047952;
-	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
-	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
-	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
-	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
-	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+	t=1796048239;
+	b=GECSq6TFoADwbeChby5bOUQvlKVFZMcvS6qC/1zR2B2qzJORrdE7AUjkG13pT6CIkDNQ
+	 0eoAHThL20KG/HN0KWcf0svlxusCb1WJ7vYPTmyHV6qssOowIVU2L8qlJkO6cdn4K0zPC
+	 K2Fn2b46pId08Et0VVlLrIBFsZ2LsILecOMy87vpA/BUoxhD5uob2lQmTDQrBiIppUUoF
+	 RQfT30IoIhlSCA7G5NflNRFY00B0+5Q3XLKXGP81AdPXE+fqXxacsrBugNTiNP0WMn6e6
+	 jLrgGmocuqORXdVPPSXEiTJBV5PcAZag9hynLcAFaY2kkisjf0KQp/6q76b2C+ns2FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048239;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
-	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
-	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
-	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
-	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=8BtrMFNvG+biT4L58zqc52JS5UlbxvWeUAZFJgKH2NM=;
+	b=mXaajHgSSP36XkUoWWEXDQnM43pg1myYJosCZN0g6nuRaNXP6YNP0Nuv4tG0A5GRBCaA
+	 5NRwwkaktalIBzD89TpSoSPdkszC6o5butCEr/+ZAopJfnLKxo5LOsHEn3vT0RJa/oDqL
+	 OR3qNYwZ1s4KuxKqyEc5ArKzuOlVk759biERVti162fLbLlxOVn0jYKnUmSPvwG3nLl5z
+	 l0d7TADKuyuuWOvEdeikL69DJ3uQX+r44ipTuMTiqNWHpflLvfeKaiRSonbQ0WzcMbYvs
+	 uJIxsH5oTsJs8SBgYY8xaudgshdNQaUvLGe3iv5VnhF5ZOsBhdLCo/syHurhMasFKtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovSrkobc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
-	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD759606A68D;
+	Mon, 30 Nov 2026 14:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
-	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovSrkobc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7EE41F00897;
+	Mon, 30 Nov 2026 14:17:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047951;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	s=k20260515; t=1796048239;
+	bh=8BtrMFNvG+biT4L58zqc52JS5UlbxvWeUAZFJgKH2NM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
-	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
-	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
-	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
-	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
-	 WRqtpf8Cy0MBA==
-Date: Mon, 30 Nov 2026 15:12:24 +0100
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
-	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
-	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-ID: <aw2D9rP-d63n4PcK@beelink>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
- <179603667800.328104.9375209355503748002.b4-ty@b4>
+	b=ovSrkobcuFhX8FPfrW4UjRVz56KBkkzetm/+hDsXATyxo8kWWZRVnk6KjUP2CF6Em
+	 yKf7UxPj+WROkTbRCor5c+zOtBhOisL1RNTBRuS2XLe7EwQbSCDMlN4pJMOhsteOzV
+	 MuZa5ReODGOTyKI4N0zwZVRjg+wttsXVzQeALpoNnyD2kyIkbWJagb2/4D/yDoBocy
+	 hKcB+erXRxPFPxeF/MOqamSk244E/lhLNIZDvELbI3FeO/tkrJJ4mTtIQzaRthljOY
+	 6oLmln1hWaGjxBH3uyDvEeGS+rbhqItc54NAF5jzzB0aC268jEpuHOzjaqtTayymiM
+	 pDOX9v620BHtA==
+Date: Mon, 30 Nov 2026 14:17:15 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Alain Volmat <alain.volmat@foss.st.com>
+Cc: Pengpeng Hou <hppiscas@163.com>, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-spi@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] spi: stm32: select GENERIC_ALLOCATOR
+Message-ID: <5d993c47-3e17-42f2-9249-408aa799d0c3@sirena.org.uk>
+References: <20261130124050.73934-1-hppiscas@163.com>
+ <aw2BKKZYx8SJEqdj@gnbcxd0016.gnb.st.com.gnb.st.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -65,56 +60,46 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="dSIPUgIAGFbIZlLA"
+Content-Disposition: inline
+In-Reply-To: <aw2BKKZYx8SJEqdj@gnbcxd0016.gnb.st.com.gnb.st.com>
+X-Cookie: The Moral Majority is neither.
+
+
+--dSIPUgIAGFbIZlLA
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
+Content-Transfer-Encoding: quoted-printable
 
-On Nov 30 2026, Benjamin Tissoires wrote:
-> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> > Add spi-hid transport driver
-> > 
-> > This series picks up the spi-hid driver work originally started by
-> > Microsoft. The patch breakdown has been modified and the implementation
-> > has been refactored to address upstream feedback and testing issues. We
-> > are submitting this as a new series while keeping the original sign-off
-> > chain to reflect the history.
-> > 
-> > [...]
-> 
-> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+On Mon, Nov 30, 2026 at 02:59:04PM +0100, Alain Volmat wrote:
+> Hi,
+>=20
+> thanks for your patch.
+>=20
+> On Mon, Nov 30, 2026 at 08:40:50PM +0800, Pengpeng Hou wrote:
+> > The STM32 SPI SRAM-buffer path calls of_gen_pool_get() and gen_pool
+> > allocation helpers. SPI_STM32 does not select GENERIC_ALLOCATOR, so
+> > a COMPILE_TEST configuration can build the SPI driver without the
 
-I've temporarily dropped the series from for-next. We are missing SoB
-from Jarrett in patches 1, 2, and 9.
+Please delete unneeded context from mails when replying.  Doing this
+makes it much easier to find your reply in the message, helping ensure
+it won't be missed by people scrolling through the irrelevant quoted
+material.
 
-Cheers,
-Benjamin
+--dSIPUgIAGFbIZlLA
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> 
-> [01/11] Documentation: Correction in HID output_report callback description.
->         https://git.kernel.org/hid/hid/c/13e66e46f131
-> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
->         https://git.kernel.org/hid/hid/c/5650fa1193f2
-> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
->         https://git.kernel.org/hid/hid/c/228adae75caa
-> [04/11] HID: spi-hid: add spi-hid driver HID layer
->         https://git.kernel.org/hid/hid/c/198270c33dc0
-> [05/11] HID: spi-hid: add HID SPI protocol implementation
->         https://git.kernel.org/hid/hid/c/bfa737d083ac
-> [06/11] HID: spi-hid: add spi_hid traces
->         https://git.kernel.org/hid/hid/c/10e0ca21496a
-> [07/11] HID: spi-hid: add ACPI support for HID over SPI
->         https://git.kernel.org/hid/hid/c/53a73eb282b9
-> [08/11] dt-bindings: input: Document hid-over-spi DT schema
->         https://git.kernel.org/hid/hid/c/373cb0928cbe
-> [09/11] HID: spi-hid: add device tree support for HID over SPI
->         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-> [10/11] HID: spi-hid: add power management implementation
->         https://git.kernel.org/hid/hid/c/547efcd26b57
-> [11/11] HID: spi-hid: add panel follower support
->         https://git.kernel.org/hid/hid/c/b0515d0016cb
-> 
-> Cheers,
-> -- 
-> Benjamin Tissoires <bentiss@kernel.org>
-> 
-> 
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNhWoACgkQJNaLcl1U
+h9AJ7Af/ew/SwJxQeMbiRY3ZivT9+BS4eTwtfGBCNfDiiAhEzn90OCTy9ffdlMHD
+Ee4FMVgZZ/ciyKdNS1sSSMXyGhasUsCS8qLkTiKyHS/Jwx2B/AQwSiDZJdGUWe+O
+SuAIwUSrnY3SAPY+PmdolOhZv9i+E5qZYUtt6QmMMHpqMqSsxlhsw1rEfrjL3pYj
+qDO/GTd3bcNl79BarRmnOzFkjX04f4tNMdiHAWQnad355yn+ND3EwDNyQvmk/Izd
+yvxpxfcZufeklIgWuOqUlyzAhwQBDrAx3GEL2w3/BbUhub2TbtK2ae0DnjR43Off
+c+l2sADNpcJARsLihOLN9SG6EjsOJQ==
+=iEL2
+-----END PGP SIGNATURE-----
+
+--dSIPUgIAGFbIZlLA--

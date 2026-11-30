@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046339;
-	b=fqx9qaoCCL543Pu8voNn9vRfAnCIj/mctzIp0f5Bp652Tyeq5wimxxVqmV7m5Oy9FGDE
-	 fJ3txO2nQMcl+IJGQYMl/xQHXygeWMz+ju+Dfre54CeJckXpybUf0JDg/6MFpL2E+0D4X
-	 XqgPS8tD1a0agnyDTp4ncd48ohraUBWPIj1+46Vo33bxYWqFHsmzIgmlgmP8iYXrBnCZU
-	 fnzBibtWtlosYNxGXPMQke7IqeSUw7lqs0BIHZce2roEC6h/25WzH6NPfrcdK8drTI4SG
-	 4muulmYY9nmoLQnddzVDoPzp/8EpbGJRBXcmbN7RS+pRKTeUSeCUyshVSkPd0+GWLPQ==
+	t=1796047156;
+	b=DacQeJvbhcPG9wzwBi5d8U9m6JJDiXQ/8kaVGRZKPbfyTO+iJTKbq5X7XwqVhw/DRFcU
+	 F7GUe91kRc4i0QlWpzdfy5iyZbMPyoIHDd2I6Zv7pC1FU4z6T4kQwnwnYQBteXIlstiIv
+	 Vd82R6Ajnl0Dyg9cLt9h5piU0/WgPIAbHuPVApkIm2ORsmvyBgnh2yjgogmNdwsh7Y0pz
+	 KvkTsDJeyKaq6n9o9rMGz0jkpOLEE7SqiSehBkXbrqNTLEPiPF7l2NoMTffRr+Cyza4TJ
+	 D7YYBcJdy1aa5KyPtnANtIBMS37iSFx40BRrdq5+Gs0n78bbvRxwRbhw8uG343XHZNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046339;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=XkfR908DYvR54NGEKsm4D3sj29FyKOZWCiZhUaUP/Mc=;
-	b=LNkyfOTiJF0ZvHuIUFH0MxfaUu2gcjdHVKPmSo9z4VfEFpjv7sFFWsR9qREnXr+wE2wY
-	 T+OwsaogFkZrTUO6ZzKe1ykPQDskxvLsW3zjk6/Mb2UArFv1ShYQ3tpcKaqEIUGkYt/au
-	 vVNQH8PykCve9l60Hn1LLCvCUcCCiz9IwAKb8MmOYEbrpNzztPUf9HA6oxPhR7UaR+1Eb
-	 /1Jw8WoUPHd7xEtxTgrr0+Uem0MpG6N8RXbdJ8ZFCfOJl0YAR/FfRZwgh7QRNAfCf5KFJ
-	 1/m9SPZf3h9LjxltZrujkctL0XRBK97LmppKpx6jSk0WAamVmhRVhCfxIvi0YlnGNAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047156;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=wVx6GVXsaG+fZjD697++s2DDgAwBGhYXP2SCBNoXniI=;
+	b=TpF8EClMghV5iUB3QidDGb9iQerBEtY3IRLeMx0IG3XLvKtp8123HuAQejSQrr/lJeSg
+	 gdGTIVjilSrjRpdrMPz0qP1qxFFMQHoB5WHyzBheWAbqSTKUVXY0JkqX8uHNdq9VOaEAu
+	 ZxiN8cVhz8zCn7tbvEY8hgeRR6LMdOK50eTP9WjgbVuFRBAHeRXPebzWHM+pISvTvFgLR
+	 oIyelKlpBchYv2D18U7L+EnjC6HIZ/mLyFWVIwzMgGBtNCnG+SyNqiVsEbFcaULvvCrLx
+	 TeG+vqrY3SN5UOYYfQHbMHVqk8+s8Hv7VYSc/ZPcxPAlaXb1s1H3il3NNnRtnNvN0Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HES612Bj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKvCvW8F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330C9606A68B;
-	Mon, 30 Nov 2026 13:45:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675F5606A690;
+	Mon, 30 Nov 2026 13:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HES612Bj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC6E1F00926;
-	Mon, 30 Nov 2026 13:45:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKvCvW8F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D9D1F00A3F;
+	Mon, 30 Nov 2026 13:59:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046338;
-	bh=XkfR908DYvR54NGEKsm4D3sj29FyKOZWCiZhUaUP/Mc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HES612BjSRc3DxmQcWrGSfz+Os7Lw+Fcq8nhyOMA8NOYEtsHP7pbKxlfU0FMWoEuO
-	 9+ArYHx1WKPbAxylGKwjFeEKYd3r/gkqP/LS52WsT/wseT93uicAIJmafhbxq1NXsn
-	 bOdDbDgbwwtniYwgWG5RayBKpkcfSdu9NzjR2bWPu1dgP8cJ0XLwa3aGpduRua3gdO
-	 i6UAh7isusURxQHpRqnwwtAaqhlVpL259xX/xH81J3M3kdZIgLIejwxq/vIObQ/W9H
-	 V+tZVlN2ctJ/EFOT17GD0ChAlOoXJDb3u3wh1QWsCjZ5D2NrVIlkR+NJyAdxPii6m4
-	 ltyCSnpmwgA4Q==
-Date: Mon, 30 Nov 2026 13:45:35 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Jiawen Liu <1298662399@qq.com>
-Cc: Yinbo Zhu <zhuyinbo@loongson.cn>, linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] spi: don't mark the controller suspended if queue
- stop fails
-Message-ID: <0072a1df-2671-42b7-9689-7b24901a8080@sirena.org.uk>
-References: <tencent_E3561AD45714CD407AEA6E39D1013AFDEA0A@qq.com>
+	s=k20260515; t=1796047156;
+	bh=wVx6GVXsaG+fZjD697++s2DDgAwBGhYXP2SCBNoXniI=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=dKvCvW8FQd4h1yB1GBSuzyWiTxlY6sfZfV49byoEQB8EBoLvXaaBXDTyhV1vE6Ku0
+	 FHt8S2cRbspc8WeQEDKJSfuUZEz67CUveK/cJlzS+txxhcCO+QDKY/AmtEoI9ebgir
+	 4ni7FSoH94BTIzgMKg/nmi/Ul+C+Zo0PjMrX/sQUaLuJg4EK53GVQJ3RFkYzYZhHeO
+	 dWawOKahLb5f1i1aFpKs51fzEcBvACn+4mvJTwK+LFu/+KOgWrNxFRRs43bduePV6x
+	 f8njnirZTbqyPZyw5VBQ/3M9Lyab/Ts7yo0DK8n34B6HvJAK5eUTTAWaEtlmMxCFCl
+	 dBwYxzHFokSpA==
+Date: Mon, 30 Nov 2026 07:59:14 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -58,47 +51,67 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uJmkZWrSZfjTxzV3"
-Content-Disposition: inline
-In-Reply-To: <tencent_E3561AD45714CD407AEA6E39D1013AFDEA0A@qq.com>
-X-Cookie: One planet is all you get.
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Siddhant Kumar <Siddhant.Kumar@synopsys.com>, 
+ Jose Abreu <Jose.Abreu@synopsys.com>, 
+ Nelson Costa <Nelson.Costa@synopsys.com>, Mark Brown <broonie@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-spi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Zabel <p.zabel@pengutronix.de>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+In-Reply-To: <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+References: <cover.1795683279.git.prakriti@synopsys.com>
+ <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+Message-Id: <179604700387.3823158.13881837132457286271.robh@kernel.org>
+Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC
+ SSI v2.02a controller binding
 
 
---uJmkZWrSZfjTxzV3
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Mon, 30 Nov 2026 08:09:35 +0530, Prakriti Sharma wrote:
+> From: Siddhant Kumar <sidkumar@synopsys.com>
+> 
+> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+> (DWC_ssi v2.02a) SPI controller to enable support for this hardware.
+> Describe the MMIO register region, the optional XIP memory-mapped region,
+> interrupt topology, and properties for XIP, continuous read, and prefetch
+> modes to guide SoC integrators and driver authors in describing hardware
+> properly in Device Tree.
+> 
+> This binding is required to support systems integrating the DWC SSI v2.02a
+> controller, which features per-chip-select register banks and advanced SPI
+> modes.
+> 
+> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+> ---
+>  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 191 ++++++++++++++++++
+>  MAINTAINERS                                   |   7 +
+>  2 files changed, 198 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> 
 
-On Sun, Nov 29, 2026 at 04:38:06PM +0400, Jiawen Liu wrote:
-> spi_controller_suspend() logs and returns spi_stop_queue() failure but
-> still marks the controller suspended. Device PM does not call resume for
-> a device whose suspend callback fails, so a caller that checks the error
-> leaves the controller permanently marked suspended and blocks further
-> transfers.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-This doesn't apply against current code, please check and resend.  Also
-the threading for your series is broken, there's two messages as
-separate threads with no cover letter.
+yamllint warnings/errors:
+./Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml:148:36: [warning] too few spaces after comma (commas)
+./Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml:149:34: [warning] too few spaces after comma (commas)
 
-You might want to look at b4 to send the patches, especially it's web
-submission endpoint which avoids having to configure mail:
+dtschema/dtc warnings/errors:
 
-   https://b4.docs.kernel.org/en/latest/contributor/overview.html
+doc reference errors (make refcheckdocs):
 
+See https://patchwork.kernel.org/project/devicetree/patch/ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com
 
---uJmkZWrSZfjTxzV3
-Content-Type: application/pgp-signature; name="signature.asc"
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
 
------BEGIN PGP SIGNATURE-----
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNff4ACgkQJNaLcl1U
-h9Dn3gf7B7k6j+KLcbWdXN9MzljXvbr11dwWiMwzruUGUm1nkrTcoPKp4T3nQlbS
-fw+x2if10elLTiUHYdsxucjQe+7qGu2woeoqVd2c3usJNBNq40s7x5KRToRvRcek
-1LaXryilctkW57qaINIJ5wbG860NPkWLw0vvNsXso+sDbtSIRMJpu+T+qqWH/yeu
-ko0KYCp2USGjXVZ7J6YGUBQSptB8FoJaDpFUn0TdyGrALUQpGCoOKCw30Q3JUf4v
-W+OWEx7B9QOM6hMAnCJzWSMUITwz32raVesE85Rv6lU9eFbaA6N6nY2EMsC5ih3b
-05gX5B5DZxNbdWdma93nLhkuMy16iQ==
-=Pd09
------END PGP SIGNATURE-----
+pip3 install dtschema --upgrade
 
---uJmkZWrSZfjTxzV3--
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+

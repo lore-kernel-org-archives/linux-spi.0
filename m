@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795985878;
-	b=kBkCEHe8J0eeaMg+g+LbuPFGLCIhZUfVb8i1rVNTpwAeOZz1XL0a/RmdtNPl9T1eLRhG
-	 jUxdY1XlWj39EQzZc4GhokTZ6pj+WfSIqFILWP+SgDC5gg3VuVO1MkjmFMXdqua9myp01
-	 zxUNxxlQmuWiOo1wUFoaojUrwp1AgCo092s9fVP0gXheDCOOTqEOVtzhBCvSWtY5tqGLL
-	 RFNwtEGUTgsWipNU4opVwFN4br0315cZrGAdYSYxBlRtlJTVlC3x2uWo02vtsSW4iP11H
-	 Oh0kpTIHQEXg1QS5s8LzY6Kp/Lng1NJcPo2zGRE9WHdtZUDd51UDvtlKRMRjNYLPpUA==
+	t=1796004712;
+	b=IV3mJoAKs8WT3C/A6a/LAyrnZbRzRMrJLHmIcZwAgAfIbQeLoIF1aDyPSPc5+pbCcYBE
+	 QtvrKRqpnvXumhNhdcJqSOMsKAOYA1pFrX5tc+SpHhFiN7hyopq0ozUeu3Z8Y4SX7DngC
+	 BszkDPsyvuyW0UxqR+IP/vEP7fD+EZJ7qdsFYk+GH+Blt9V+nq4MMk0fwig/tZXqSJD1/
+	 igp9ide89O5r3HpgGiP0RGonHG9NIvmYebN1J1kZrZcHHrmBNzNBef6YZdeM/UaSKHoKO
+	 cYi0p4jyTne6GMFCVMzjPUBnjo6jmIx9oauxFPRIt1N90xh7G9F31tXyywy6+xLKvNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795985878;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=HUqb0NE7Acvf5jvQ/1f52SfWzQrk83j+WaJLHVpiQJ4=;
-	b=1EqI0466YPyluV5MGh2cucyDXWYbxacG2j7GjOW/m6S8tJJrWH0BFBa+mqbMypxWU2e0
-	 1nxV4uuizZxx/pb+sMWJuA+HDYwTLUEjU6/Jxhxls070ju522tkp1CVK10tCCzh9tTU9z
-	 HAamPtJdyg3OlLHbNyEVlKwsWglN9fe3q9Dec4q3vyL93jxiGKHU7T/87ciFNesmz+XsW
-	 mljh3tHQMQXiqr3YK09s6qjWTmuOB29C+prftAVRZDeopdLGZEep7/UTAWUriQifQ69oY
-	 AQ5cClf5vzlyOAAb/34og6m4/ZGE00QU1G+RJYz+Brxnye78+4ASEWt7ALylJa+zRSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XN28KcdntO/aVHHVS3LhEmJvQPNuUy08TG6SVr2BuOI=;
+	b=vdR6VbC/+kZGyDXWw5Ci1NzD+tiIfB2dL6RHZFepZeQ3h4jyiYDc2gT3r212IKnUXyg5
+	 +l6zhzNVyRvAoZ7taPHqRz7PZPeigKY7RvWTy4c0Od1rvpHfEqeGYGQx+a+xs+cQm+7E/
+	 A18oiqfSWIeAsOsJHis1FwW8rkFbMrirgN+Be42yE79vOC9BhSdt5ve8vhfr3yrvOfFe3
+	 oPGhZFCIHf87waOxaT3818nsfKt72Oxd2PI9oRoNSo/ClOHjVHAqzwodQKpyBeNYgyp5I
+	 vvszp7EmO9P17QZ1f4COf+BiY++nZtZh1PDCJMZ5gqqLPdmOXp4AR2H5X4Kkz0NGxOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9qYrOtV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5mwIoRP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E25C606A31C
-	for <linux-spi@vger.kernel.org>; Sun, 29 Nov 2026 20:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CAB606A31C
+	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9qYrOtV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3D5C1F00896;
-	Sun, 29 Nov 2026 20:57:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5mwIoRP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CE201F00898;
+	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795985877;
-	bh=HUqb0NE7Acvf5jvQ/1f52SfWzQrk83j+WaJLHVpiQJ4=;
-	h=Subject:From:Date:To;
-	b=T9qYrOtVM/g/G1grDMXhJNbEekYibGyzHY/1ytA1z2XkXcXqPkShp4vkRDrKz2LIA
-	 zNhMZgDrAS9GCJmTbT5HTqHVI5Lyc0ygzvscDtElI9DqThWUAytwWP+WO0wWGLqJsO
-	 MingQRi30DwztGGH35liRPyoZxsO7aROYNCBvzoGoAQzybvMt0w7cO/5n+izBFmp4Y
-	 TAOO2iqUiAfy4eev1YqFLsgwBk345OgQN/1F9QI06U56CVVsqcMsJCTZWGRagcaqmJ
-	 jzJffd89iSaGit1GcU4WrCyLpjd6E9sDhIPqmYCErTzZXq9ULxUIZ7tEL8aLvv7GMw
-	 T7vBq05OKBKMw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B0F68392E9E6;
-	Sun, 29 Nov 2026 20:57:57 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796004711;
+	bh=XN28KcdntO/aVHHVS3LhEmJvQPNuUy08TG6SVr2BuOI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c5mwIoRPGFIY7ebKklTCbdDrX21us15sgyMSNDPN6MwLMByo6+1gSeEsIc0FCKOAb
+	 cwnjFlkGUIDRwXdyyioRcFdFNbwi3OfwPIzaNd/e4kxKZoyDWVQ8Q+PmVgANmkIH/Y
+	 p3pKiLwVXdhwH0+v+OFV6oMLJj43GLb7gCpE1vBeCZeufK9EKB5ZA+tXLMPYpOx4VS
+	 RQ2mgGBel3YtJgrHRDl2E2dkshKMTOnIgo/L3jf8N+XGJTj3Zxx860NKtv7nH2iBQd
+	 AuDuSz9j3AkgWCq55AfN1B9HRAFVxkMmEgzlrJUZaz8kjGyeOvGwrm0rA/+Cunj251
+	 ss9GQPO4pisXw==
+Date: Mon, 30 Nov 2026 03:11:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: linux-spi@vger.kernel.org, Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] spi: cadence: Fail probe when reset deassertion fails
+Message-ID: <20261130-curvy-toucanet-of-dignity-ece9ec@quoll>
+References: <179598034413.2.7277099477406023893.pattern-ext-148.27@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,23 +55,55 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Patchwork housekeeping for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179598587638.2432624.17850033427188105590.git-patchwork-housekeeping@kernel.org>
-Date: Sun, 29 Nov 2026 20:57:56 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
-
-Latest series: [v2] spi: serialize OF notifier device removal with controller removal (2026-11-29T20:50:08)
-  Superseding: [v1] spi: serialize OF notifier device removal with controller removal (2026-11-28T02:48:30):
-    spi: serialize OF notifier device removal with controller removal
-
-Checked 257 series in 2.59 seconds.
-This project currently has 17298 active patches.
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179598034413.2.7277099477406023893.pattern-ext-148.27@gmail.com>
 
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
+> A Cadence SPI device with a named "spi" reset can receive an error from
+> its reset provider when releasing the line. For example, the ZynqMP
+> reset provider propagates firmware errors. Probe currently ignores the
+> error and can register a controller still held in reset, causing host
+> transfers to time out.
+> 
+> Return the original error via dev_err_probe() before accessing the SPI
+> registers. The resources acquired up to that point are managed and
+> released on probe failure.
+> 
+> Verification
+> covered source control flow and cleanup, checkpatch, and x86-64 driver
+> object builds with CONFIG_RESET_CONTROLLER enabled and disabled.
+> Runtime or hardware reproduction was not performed.
+> 
+> Fixes: 6cf3c0f84d40 ("spi: spi-cadence: Add optional reset control support")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+> ---
+>  drivers/spi/spi-cadence.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
+
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+Best regards,
+Krzysztof
+
+
+
 

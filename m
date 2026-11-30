@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061526;
-	b=f8F+kUwRMq5eEb7fCrxdVmb/2sptZvhpRa3Jcyn2WfzJP+0oGjqPf7LOu+gRmivdtyeU
-	 2G9kg1oFn3SR8DIaouv3+wNo4x8xaWJLLmxQaihNbdzhZDI2DS/io+GfnDkvqEWInOYf9
-	 CLtFPhIkFX4cmcsaC8jNeKno++DmJ+7HhMyb/85iyu/seloyfShmcIjKuEQ6XmqFHdr5c
-	 WTPBsGt4WswS2qv4ZklgLVnw8dBbn65r3RJz5i4l6oxn7TT+e32nU1IZHugKUWl5pSuFh
-	 x8FikvIXFmeIQZnBiAXR/uyLbdIp+NnRpnCJ7hpYe8R6ptKEjn0Gsy6mThINMaFhFKw==
+	t=1796065719;
+	b=XyNjXIzZZpGG7XeZb/dkYOjZtO/UJ1w8Xd5bwaYVlzUlZ+9Olz8RJGQSlvQK4QBdkUZ3
+	 aY7IPidpC+YUhfEca8+yxI7UG5EpLs1hPQmySW5rE5zM90Lb13Za156lHrIqKZmhBR7ix
+	 bESmjzzI7W7cSCYq/8qnj7glg7ERLtz9HXi6PCtJvGc1v+uBMivGVj8a8yQKUBOwqg2oD
+	 ZkWCwnIDTIAHtWP5pRBjvSmJjKD7JMM0V/77cwirEjeqN8jjQ3MR8DzYD1ZgPuY1CUnck
+	 64U/88Tk4loNUBUTqGrCIL+u8zXDemC+I7FAYgxALYVKgdvCw9HM1UmKeqG2w1QTaFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=vY8/nikKH/AeNhdfA+E7fHTxDkoPONrzgcrfp5Am/Do=;
-	b=1/HgP3Etx3mp2CV8NAW4IBHiGWd2EaMZ+hwKvhIT4Bje41Tz9IgTi/N9qcrr/wG08XcT
-	 4w/FfQ627TxPhZ1sYyHSsNKcVLGY/i6j/Ey+RBw0OmL33MP4T+uT+22rNqqX7BaaaRbQk
-	 I6duhkK7WbGJuEVd+ehL3px7gCWdJleUlvc3NQlkY7ZnVIlEO3dJyKbZ5O229p69r6gL0
-	 Su2L8/V83gMYKTl1KAFIDykGvriz5ugyBXysn5q7d0AQFQsi2WVPBmvTg4Pz3opNcLLzG
-	 hOeI5tYJKOnhC3K+2B+WcLtugUIrLWDXPc553wEGoy7ioY1QWAVyhxcI8oKvFFibXug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065719;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=39TqH0FgiOJRV1WCcTN1xAtHrnYVuhloEBQ/IU66NCk=;
+	b=zNKAE69oymRgEztZntK+4coW/9ztfGoIKyxnsWXz3SXijw0zYtymvAUN7c5i5f+9PbBH
+	 0iV9Afb3K19eapPMdzi9KvKmNtCdjIMUzSqm0MfxDDCO9eu60JiTz/De5ikWheM+jcNll
+	 n0QsHRNQ5uqakm0YtEKn8CVt6vJryuL4/bag61mDCB5vi2JuJX2ZfoFifJBD7xetDbIAG
+	 D5z0q7nFJ0wd/PwZlz3vA7+m64ik0HplZZgV+8b8Y/z0tbRqzSRm/oNLT2cDLULL9hIaC
+	 mlAqwtc8/EVPeuM6OGePjv4M1W5cSQWh5OQvOdJ/3uuobay0FU+Xp9CsHRy3UKrW7Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vE8h0QzO;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTKce03o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A1C606A325
-	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 17:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A1C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB66606A31C
+	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 19:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vE8h0QzO
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-49412eb1474so7245115f8f.3
-        for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 09:58:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796061524; x=1796666324; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vY8/nikKH/AeNhdfA+E7fHTxDkoPONrzgcrfp5Am/Do=;
-        b=vE8h0QzOtkLKzWeZbd6yUDYEJMoN43o0J+WvPHUHO8ZFMEU5An5CXl04XirXBS+i2B
-         +u47trZ1/H/jzz41VK4kNHNHI/C0hrzFXwqDHuAY2KmQmJDdgzTXrglskZjb1wMmW+IG
-         VrK8Mn6U942YxXsiOEoBOcIlxu1oOAF/QY9/O3Xr4k8aDQH6KJWhuCeyxydDJzoKWazT
-         NrEl9WauE4irgoDBAhGn7nlxGE09ZnFBmILVlJBMlBPv9M0c5bFiPX809iqscnjEl7gb
-         HO8vXencbAPwUGFqpOq/tBHzk83UwkkRmb23aVBxDXjUaZOYEgntWiQILtW79RBuKgQ3
-         wVyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061524; x=1796666324;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=vY8/nikKH/AeNhdfA+E7fHTxDkoPONrzgcrfp5Am/Do=;
-        b=bzK3fE9A619CygPSBk9soFtsMDLbOl9XjQVcWvO53plR3KeZYMZZnMheRHbe+m7jbl
-         +SjArUZZBzGzn+7ncsdGaOx1v/tUxRLax7qsnr6vucs9vR8Fp0/1NuNvDXKImdwwQBaO
-         vl6oNoDUvPs0dWwvCAp3ZvNOoZrCTRCklXUKJ3P6igu/RTJDx4YoddAo5hDLLXa/1y20
-         fZVArgVhSYIKAs61Q63SbowxXBqc84r2fHlbMCLy0+S6K6H1g7bTGUV3zGQrSf9ApnVo
-         GKglBNzFvLXCocR1ypaaGjZmMIybqV9LvDTVBm/lqIroFUOWwVR4uhkRjUSQitUC2A5z
-         4Opw==
-X-Gm-Message-State: APuU4Z+Vkk8MRD7pZZfmOmOJppF+snxiBnSWOJY7p4tcudtv8rzMngcZ
-	6E8BDYyG+EJtHKYusTWWthK7ccF85LdcHxx75Hy30Oe/Sa8VQ9nTOENDG7b5Tg==
-X-Gm-Gg: AZFdTZcMBH8wSh3byTS9/0K7vzLPTy67drXMkRFRxme3sxzARhs0Xm/r3Dm0vXKIYoT
-	Q5vaysTyvT/bVfdz7zcBW0c+7FSwMuVosZ/8cZF3chK+L1OZFzDqwf1LqrkK6GAGQz9JA1hPsV/
-	iyutBajVO6SvGCNE6VJou71TZm9wMk05FFWkFJmqYEK7zfWUEzQUWtu1+Ve5/fnonGNoF+d3t+P
-	jxcBt2rht594Gh4JbfQ/Ebxq+tNxCdh4ZomLPRxIBRKCNkVuuJiuNqRHadYke0UbCkgxAZzdIBT
-	BNblhlaOjoEC+lJgnVimbwfuqBz/c9WcvFrHSPZHVeQoViva9b55LL9rp/Cqy97bAFhLsS/1PQy
-	vDB5oIOl0Wmy1mrvn/AxT+EpU/kjPrLwQJ0deOLzUGJT6/vzdvRxgM7MSUFWtgBBiixhLGRONRg
-	9x3Wsvpa6njzhLQvXAyXXW3jm2CxN5ajRbiV43UznlrpEKGC2+kRdyzc4bFf31bTk+O4QsCkvMr
-	fFtkoe9bctFNaf2aOuo948c59p1wFCyUJgZLoxZUw6zRtktvEesy31cASmombayvq66vnuMPwEQ
-	HlImHjLzha7aJv5G9LF3Z5zSLg9p76uvlPA1aqb9Sm7lTZzvjFCkpCpCWQ==
-X-Received: by 2002:a05:600c:4e0d:b0:4a5:e6fd:65e5 with SMTP id 5b1f17b1804b1-4bb88922a67mr655385715e9.31.1796061523873;
-        Mon, 30 Nov 2026 09:58:43 -0800 (PST)
-Received: from [192.168.0.253] (5403F394.catv.pool.telekom.hu. [84.3.243.148])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb906817ccsm600614795e9.5.2026.11.30.09.58.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:58:43 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Mon, 30 Nov 2026 18:58:36 +0100
-Subject: [PATCH] spi: amlogic: spifc-a4: fix typo in a constant name
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTKce03o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62E6B1F00899;
+	Mon, 30 Nov 2026 19:08:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796065719;
+	bh=39TqH0FgiOJRV1WCcTN1xAtHrnYVuhloEBQ/IU66NCk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=iTKce03ore8DNGybD2IwkYICcnLVXMthyIM4muf9YVOcGU8zG4wcZdRV5bJOXSbmd
+	 bT29bwPmoubyRh3TyMLFJ1xy5XrxKKrq0+qmoIEIuySDnos50wM/QFlokNDn+wMZ3h
+	 vFt65/It6DVSOIs6UVkfe2AERwGCbXHXhqtjxOkkC/CkAZokq+9l5xxAcODaVvZxu0
+	 D9Csjkv8iYNEqywvuE3lAwzEUeQOSzoUpTTZ4en7kb7+D7YKZwTvlX7PCXwWzbfwBp
+	 6oSuGYGi7ihZdQeyy0LyDJy9JckHnAt/9uXQyQDBIWqkpQIMaTgCW5yOeZcgHEoLcC
+	 x87F2MEpOn4lw==
+From: Mark Brown <broonie@kernel.org>
+To: Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: linux-spi@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261129-s2p-c25-v1-1-6630ecdf4660@mbzuai.ac.ae>
+References: <20261129-s2p-c25-v1-1-6630ecdf4660@mbzuai.ac.ae>
+Subject: Re: [PATCH] spi: stm32-ospi: Fix runtime PM leak on resume error
+Message-Id: <179605120955.253439.7749707113070868318.b4-ty@b4>
+Date: Mon, 30 Nov 2026 15:06:49 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -91,52 +64,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-amlogic-spifc-a4-fix-typo-v1-1-4b869f6e68e0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvxJ7bmFNKegr0UFsq4VK0Ygi/HvSc
- RhmXkgchRP01QuRL0nijwKqrsCt9lgYZSoMDTWtUprQ7ptfxGEKMju0Bme58XyCR21YU+dIGbJ
- Q+hC5uP89jDl/e871r2sAAAA=
-X-Change-ID: 20261130-amlogic-spifc-a4-fix-typo-34e307c0140a
-To: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>, 
- Feng Chen <feng.chen@amlogic.com>, Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: linux-spi@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1122; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Sx76Ogb+tdS0pO0bq/ER7V+A7NyLSibc5YRawC0FZM0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5T246onnigq1XD9/O5uUf38VM//63mtXehCtzxZJL6
+ TtVi6XUO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARhUsM//Tyc47qlE5as6Lp
+ xYriHQ9UdFZOvLo63GDu7dAVFvxmtVMZ/kpl2ux5UDTrw6aHqXwJGZfY0vRX7mW+9Do4wKD6LNd
+ 5EQYA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Rename the SFC_XFER_MDOE_MASK constant to SFC_XFER_MODE_MASK.
+On Sun, 29 Nov 2026 11:26:48 +0400, Arina Kharlamova wrote:
+> spi: stm32-ospi: Fix runtime PM leak on resume error
 
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
----
- drivers/spi/spi-amlogic-spifc-a4.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Applied to
 
-diff --git a/drivers/spi/spi-amlogic-spifc-a4.c b/drivers/spi/spi-amlogic-spifc-a4.c
-index 16346f50c7d9..e44c7dc4575b 100644
---- a/drivers/spi/spi-amlogic-spifc-a4.c
-+++ b/drivers/spi/spi-amlogic-spifc-a4.c
-@@ -135,7 +135,7 @@
- #define SFC_DATA_OOB			BIT(4)
- #define SFC_AUTO_OOB			BIT(5)
- #define SFC_RAW_RW			BIT(6)
--#define SFC_XFER_MDOE_MASK		GENMASK(6, 2)
-+#define SFC_XFER_MODE_MASK		GENMASK(6, 2)
- 
- #define SFC_DATABUF_SIZE		8192
- #define SFC_INFOBUF_SIZE		256
-@@ -1019,7 +1019,7 @@ static int aml_sfc_ecc_prepare_io_req(struct nand_device *nand,
- 	struct aml_sfc *sfc = nand_to_aml_sfc(nand);
- 	struct spinand_device *spinand = nand_to_spinand(nand);
- 
--	sfc->flags &= ~SFC_XFER_MDOE_MASK;
-+	sfc->flags &= ~SFC_XFER_MODE_MASK;
- 
- 	if (req->datalen && !req->ooblen)
- 		sfc->flags |= SFC_DATA_ONLY;
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
----
-base-commit: 5bbcf53fbf6e9928c840d87baafff682ad76040a
-change-id: 20261130-amlogic-spifc-a4-fix-typo-34e307c0140a
+Thanks!
 
-Best regards,
--- 
-Gabor Juhos <j4g8y7@gmail.com>
+[1/1] spi: stm32-ospi: Fix runtime PM leak on resume error
+      https://git.kernel.org/broonie/spi/c/20b16e641e21
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 

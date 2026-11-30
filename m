@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796017802;
-	b=exa/17E1BqCLkvxp/pTfwqPT8d2c1B02/21MBVDqHwnhJwKK4hImlRHRkWS1N0uCiZfK
-	 xXyxeDOsng7KODora9vhP9Wy2Wt5i2IxiIkuUsq4tIKd2ymf99o47ZTI9Y1K05lVoPaDZ
-	 ZpOWi5RneNcxBLW/I/GNhXJweX78eBfOYZvCqNDbvzbztk6iBsuiRSrYf4zPXxbtwgR6Z
-	 G5uaORNNt5Z+snwCx7B6tBciwbnLuzTtx6HnFaPs0lT30TO6iT+JDsE5CvTpi/FddxO9h
-	 qJyyb3U7yfo1yQzZGy38hgxci8VHV8qhLld8LRhrHDKenLGExYrbtyg3eWRfyobMsMQ==
+	b=4CHQUB/NMVBZ8Vax3+BFREhTMtKhYL+dGRz5CiscGqQ1Bbft4b8hnbgGoKWROj0wCpNV
+	 FMec8sPtrlJFGvymJG5F1vZXbc4AxfNYZhM9LkIimD0DYhA1VQKMhysOc78byhldXdfj7
+	 FQs6g9x4ygEvgMSXNqpUur86iH1vZgWLnOO2qh9NGjaHKgX1WxSZTIqM5/7+IPsUoZiN1
+	 e7tRvC3yNfG45RkyOwsB6xy6Wd+pgmCVKbcATmqd+DgN4/GP6CU9/d9YtStCaRHwVg7ef
+	 GaFBj9xEkUUjf/qcpUYhmG6ZXcP+JJN3iz5XlFodrux0k78p0E2dLSFuA52rj/ORNBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796017802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,84 +13,84 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Google-Original-From:Received:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1rl/8rx4EkKhaMcqmtxmTMKcWabYrV7pHyovnVkx5JQ=;
-	b=3RQeJGUwDXj3iNsocBkdofwQKi5yHxST5hps7L0fPqom2R/RXbkRiw2RkEKp+EoWwwN3
-	 uTslmeSP30EG81HEMFrRGMDFYkBlNeZQ6lMuSvwg86VnWt87hJf6bOYTkPJ06pIAVHtAY
-	 FYJdRQNr3Qc25g+uOMd8xjUeDVQPTwv34GEd2DPbK2KEjlJ7drT4E5AjoQhuOKdMnTW1+
-	 X2+Qkva+qGtaPi88/kE78EnWypaUwaaC7Rh7vw8oUUItzHf51ekLULLa1+Z1WmPooRMhc
-	 +8CXbcGDPjtxEZRnsGVGry0qOJDLkkjn+Z75bVVLJ6fOxArP7s+eKBz3NsvQWZT66NQ==
+	bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
+	b=LxAROVacpw5l/T9vK5PvQEiD65DyMTkV0GAYR1aTB9/d31PphqVYhJpl5q/zUtnAy0vp
+	 fs/pTo6rnUo25m6DY494fP6I54MScZ+YPUVOn99MG9Fr36Dla02j9Xb1pUwopHsM3wN/5
+	 aw7eQNRR6KdNRfeQ+fV1ej3yuw/AGCX6pOJRFB1OyXvx+LKJOTAmNdYIXtTYY3vGoeHjn
+	 zpsYFsCqoczdRjDS3Leq0L1uiyIdAPLYkbzxHG7U/xWn6antGmkkwC5YMOzhjDzjPQADz
+	 9i76RBNUt+Ttf50fZCy395HcxCjGIQq6fS1Srn3VDUUbpQ6MX3JRbfXj1mzuytL8mIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hOZyV56E;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLOlwQeK;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6F1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F50606A32F
 	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 05:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E6F1606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F50606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hOZyV56E
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0621eec70so72058305ad.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLOlwQeK
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cde827b7b95so3395019a12.0
         for <linux-spi@vger.kernel.org>; Sun, 29 Nov 2026 21:50:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796017801; x=1796622601; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1rl/8rx4EkKhaMcqmtxmTMKcWabYrV7pHyovnVkx5JQ=;
-        b=hOZyV56EY6B1VaC8YOieQQPq7GrPmwRYTJtNCEsHvlQL/vnoY+CICi7M0HkF9ZjisP
-         hmLDFyFHJbcU1rRHFzxOoy/oVEm+V+fo9Y/n420g09/p6HXKSKfoJa2OJ5FHfEm1dew2
-         /U0qxQoWsb1/JO6h9RBGMZy8Ds9nGYulgEBq6EZVWIgCxcoTn6bMPgMWZj0CSUQ4x8xX
-         T8SRHdrxmALYcobKOJs1boFdS23eWO1HKLL4HtPnaZ3q18SyXEa/cdNC4o1UGsKpxf4F
-         /2oJ6MDYg+KAZyvWuJ4F6wULGFvCfR3UG84mmNSZ8vTOQj1gTkYDtQxTQc0liTrzEfY1
-         RGdQ==
+        bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
+        b=nLOlwQeKajsqGYr756Ljo4aEjDB/4iOMSSAtMLqPO4alF9woMOPCuznB9J8tvdVU7O
+         rLocub4Jpqmt0rBiuK8EQu8wtUiVO7WglNRZ7y2lOC0+IMRS5zCbbw9m9QM4kv8ZYt1X
+         Yj0mv8wq1YD0SKJ6/F14me+0ZOoWA772e/RmJtFWabdx03U/xpiHZX1j77C2AnC4tR6T
+         eJ/ZM+PooejmWhNgo+Vs9k664+9EKGxA3qllK+M3j8vlFlTr0FPnOQwUUWeqJk7QW1cY
+         Eqpe3VA/yRc+CwB4wTjEAnZ5Oxg4LEvw78+nXjdUAw/fmGxrw1Ueno/MUvOKPQWe561K
+         BS1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796017801; x=1796622601;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1rl/8rx4EkKhaMcqmtxmTMKcWabYrV7pHyovnVkx5JQ=;
-        b=gIvJLLMf1VTyduPd4z8Uw4x+74us0FB1LAWLfjxvmB2GTQyEkMapBk4x7yB4xROq+w
-         wWJWrDHf5llzynYs/K+GyEOHLxkI+WWpjkRBUWjnG2ipouLwFw1kRGjvRFTf6FaF/RYn
-         cbyJs0NoXOipBVfSywbaCN3sDD61s9dBaCIn215B27y1SjyFbdFUG/ZGVteWOQfe2WDF
-         y5j/34FJIEBC6+W1doth1r8j7ZhRtLKjykZnF2gsu4A73+0G3Z1CrNoYgKN2IQK0nKu0
-         mMu+D4cQLwNcLWAQahv+hW1bS7EEQLd6lRECtYsi34tu+ruji50cRW8hvLO1sR6Li1+Q
-         kIqQ==
-X-Gm-Message-State: APuU4Z9R2aWQuUdwOjIFkEONk1665CJVwduSivgGT7RL7HN3U5LaBKUD
-	y97rL4GOEsDVrujEBpSfC1cIUhUhJ9z8gDzw00I42qfvgee3uNDdtnZ7
-X-Gm-Gg: AZFdTZf23TvOwUMf1bfRo1lbycdNSqhn5FoUOe4/AW3nOC2lhtJ9wR8jtTGaCsXfdob
-	c87RNox9JllTOTzaa8SpbQIcVN6nVjvOyKkZENqwHOws0lVPSOlB8QleCiwpf5XhjGOKM366ZXQ
-	m9tzCEkL+3uCtOUoGFa1FWqEIa9bffBtrCNU7412Dts6NtfY0DSlRVpvdteoM5H8Wyyz/Sy8/a8
-	kK+P1EF+2VJs+fzr+uqRFsnKOAghWJMtCzI1Qr8MdAa4LRKWiJrXo3wNF0gSCtutfH7nnO551HC
-	6pYuT2tZz7ppZKMQfrc6I/QJyuk4Yl/9VuXhc8L4jrykXbvLuJCSrLG8SY+8DQx+96lmj1MfzYg
-	2qVQV5E1X7T9gg7ZBwuwzc8p+T1mjZxAprS2V3MxvdNqqQPlaXIj8mEVT+pCsM1sxcJ1DVpdKBn
-	O/fnM3Ba/9RBb0jVPmxoZcu991epFEhveQp7iX3g9ErV0CuAzxBgl0p4oahrxdbdQkpO7VbLxOF
-	5EMRafAo1UusDkfH6K3QN2LZ/6vL++SUTsSiKlXbLk6bFbgjdZsBo57QTk6jQQh3rGpVBVkiPQ4
-	Gcm+IWBGqRWG5QRA9LA9kquRX0mboPEXtJ9XOpp1d7byaair9A==
-X-Received: by 2002:a17:902:cccc:b0:2f0:d976:651d with SMTP id d9443c01a7336-2f0d9767d6amr166043995ad.14.1796017800508;
-        Sun, 29 Nov 2026 21:50:00 -0800 (PST)
+        bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
+        b=OXo5t/N2AA4wr8FFQnw30XBgJNMJ3yNLvDbTrrFq8MlcUOKl8w3Bbd4PjjMX0QbB5q
+         UaPqCBY+oFjT5oLGAeMaxXgMkI1b940VW2Fc9z/tJAnc8aLM1EXYbamAYoYs1M4wgrIP
+         Y5uX9teDuKcp3jTvUbxnQmNPv3ThPZZJuBTTOa/gRD7kWFlqj1r60wzhkj2ljEmW0QCY
+         2XZlU/aex/66B4D74IElxG7fnBpcGOyk+AsDkKENICvEK9sZuh0SdYjr1J3poLlCjSRf
+         aisqd25s6f1jJA4jZYDH48AUzzX3MRulDx6xE0O85IC60ols7BAj5SvsqdAYecSZSCSD
+         aVLQ==
+X-Gm-Message-State: APuU4Z9DHTKvq6YKRdGSxgPLVnCAPuTTT6xleSfFZWTT9D2WKSa8YNS7
+	AdweL0zDWqomOiPUDpLbPe01hMDoWONYgNM95QAuROxvBIg12HnqLAAj
+X-Gm-Gg: AZFdTZdJ5yH7CESrVMVM5wrB/2rLaPkAi3I9X8CmeatVtZ+Xj0/y+Emj2I6weljdKKN
+	7YSMspHMTKqmJimpUa0ouohelMAvH3WxllFgh3ck4tFeep/jEEefw03pVlisbMhoXyB50qxtiBZ
+	G+cxZceZweDoXmONeWkkIZTK6hQCVCqg/MnUDE/B+NzIYRi5w5JFg4GEAMJAucX31oLKk20roTZ
+	Az2l3bPstgm+8qtXQ93WLoZveJkTlVk38LF0sZXssDcy1hzwmusvbu/7HGGlU865jUnK4JzFRP9
+	De38iONe9xvyhI2bEh8csaALzeL/kHajYnhSNIERc7ctheAQf9cpR7jSyqqrd7LIF4GLN55cw+B
+	vJT75Q+dnjsivA8Qj3WGVO/gTO0LuoVrlhK30qs0NJ3cQauF/Nga9W2ObNETuBKtMdi11tVIUJx
+	t/RPqECMeqH3MqtflCiaFS+q5JZyL/RkjaI4TgSSeMPIK1GjbIQI6EscNu6N6Sl8GlsTTZdUgP5
+	G56l7WkHtbp2NBxJxxHMRLyiHKsnmAvflDSBqHS4YRDmy6ngZ+932QH1PEuiiwTrVQ64ekBRvNf
+	mQwwK77jTl74vwdScg1XzTdrYnLNYcS5KEg9+RXBnmZTqcg5Lg==
+X-Received: by 2002:a17:90b:4ac5:b0:3ab:c80:936f with SMTP id 98e67ed59e1d1-3b41c8e16e3mr26868521a91.16.1796017801357;
+        Sun, 29 Nov 2026 21:50:01 -0800 (PST)
 Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0667679d8sm141564605ad.48.2026.11.29.21.50.00
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7185261a91.14.2026.11.29.21.50.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:50:00 -0800 (PST)
+        Sun, 29 Nov 2026 21:50:01 -0800 (PST)
 From: Cheng Ming Lin <linchengming884@gmail.com>
 X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
 Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
-	by twhmp6px (Postfix) with ESMTPS id 561D94163B7F;
+	by twhmp6px (Postfix) with ESMTPS id 61CB24168D41;
 	Mon, 30 Nov 2026 13:49:58 +0800 (CST)
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-spi@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	alvinzhou@mxic.com.tw
-Subject: [PATCH 1/2] spi: spidev: Allow userspace to request DTR transfers
-Date: Mon, 30 Nov 2026 13:49:30 +0800
-Message-Id: <20261130054931.2441438-2-chengminglin@mxic.com.tw>
+Subject: [PATCH 2/2] spi: spidev_test: Add an option to request DTR transfers
+Date: Mon, 30 Nov 2026 13:49:31 +0800
+Message-Id: <20261130054931.2441438-3-chengminglin@mxic.com.tw>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
 References: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
@@ -105,113 +105,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The SPI core supports Double Transfer Rate transfers through
-spi_transfer.dtr_mode, which __spi_validate() checks against
-spi_controller.dtr_caps, and the spi-mem fallback to the regular SPI
-API already makes use of it. However, there is no way for userspace to
-request such a transfer through spidev: struct spi_ioc_transfer only
-carries the bus width in tx_nbits and rx_nbits.
+Add a -x/--dtr option setting SPI_IOC_XFER_DTR on every transfer of the
+message, so that Double Transfer Rate transfers can be exercised with
+spidev_test. Like the bus width options, it applies to all the
+transfers. Report it along with the other device settings.
 
-The size of struct spi_ioc_transfer is encoded in SPI_IOC_MESSAGE(N)
-and cannot change, so turn the last padding byte into a flags field and
-add SPI_IOC_XFER_DTR to set dtr_mode on the corresponding transfer. The
-uapi header already asks userspace to zero-initialize the unused fields
-for future updates, and commit 2ed6692e8ce9 ("spi: spidev: Enable
-control of inter-word delays") used part of the same padding for
-word_delay_usecs.
-
-Reject unknown flags so that more of them can be added later. DTR
-transfers on controllers without dtr_caps are still rejected by
-__spi_validate().
+Controllers without DTR support reject such transfers, in which case
+spidev_test reports that the message could not be sent.
 
 Signed-off-by: Cheng Ming Lin <chengminglin@mxic.com.tw>
 ---
- drivers/spi/spidev.c            | 12 +++++++++++-
- include/uapi/linux/spi/spidev.h |  9 ++++++++-
- 2 files changed, 19 insertions(+), 2 deletions(-)
+ tools/spi/spidev_test.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/spi/spidev.c b/drivers/spi/spidev.c
-index 15d2aaeb0..276ad9f7f 100644
---- a/drivers/spi/spidev.c
-+++ b/drivers/spi/spidev.c
-@@ -66,6 +66,9 @@ static_assert(N_SPI_MINORS > 0 && N_SPI_MINORS <= 256);
- 				| SPI_RX_CPHA_FLIP | SPI_3WIRE_HIZ \
- 				| SPI_MOSI_IDLE_LOW)
+diff --git a/tools/spi/spidev_test.c b/tools/spi/spidev_test.c
+index 5bd3159f6..dd429a94c 100644
+--- a/tools/spi/spidev_test.c
++++ b/tools/spi/spidev_test.c
+@@ -41,6 +41,7 @@ static char *output_file;
+ static uint32_t speed = 500000;
+ static uint16_t delay;
+ static uint16_t word_delay;
++static int dtr;
+ static int verbose;
+ static int transfer_size = -1;
+ static int transfers = 1;
+@@ -169,6 +170,7 @@ static void transfer(int fd, uint8_t const * const tx, uint8_t const * const rx,
+ 			.word_delay_usecs = word_delay,
+ 			.speed_hz = speed,
+ 			.bits_per_word = bits,
++			.flags = dtr ? SPI_IOC_XFER_DTR : 0,
+ 		};
  
-+/* Flags userspace may set in spi_ioc_transfer.flags */
-+#define SPIDEV_XFER_VALID_FLAGS	(SPI_IOC_XFER_DTR)
-+
- struct spidev_data {
- 	dev_t			devt;
- 	struct mutex		spi_lock;
-@@ -234,6 +237,11 @@ static int spidev_message(struct spidev_data *spidev,
- 		 */
- 		unsigned int len_aligned = ALIGN(u_tmp->len, ARCH_DMA_MINALIGN);
+ 		if (tx_buf)
+@@ -244,7 +246,7 @@ static void transfer(int fd, uint8_t const * const tx, uint8_t const * const rx,
  
-+		if (u_tmp->flags & ~SPIDEV_XFER_VALID_FLAGS) {
-+			status = -EINVAL;
-+			goto done;
-+		}
-+
- 		k_tmp->len = u_tmp->len;
+ static void print_usage(const char *prog)
+ {
+-	printf("Usage: %s [-2348CDFHILMNOPRSTZbcdiloprstvwz]\n", prog);
++	printf("Usage: %s [-2348CDFHILMNOPRSTZbcdiloprstvwxz]\n", prog);
+ 	puts("general device settings:\n"
+ 		 "  -D --device         device to use (default /dev/spidev1.1)\n"
+ 		 "  -s --speed          max speed (Hz)\n"
+@@ -262,6 +264,7 @@ static void print_usage(const char *prog)
+ 		 "  -2 --dual           dual transfer\n"
+ 		 "  -4 --quad           quad transfer\n"
+ 		 "  -8 --octal          octal transfer\n"
++		 "  -x --dtr            double transfer rate\n"
+ 		 "  -3 --3wire          SI/SO signals shared\n"
+ 		 "  -Z --3wire-hiz      high impedance turnaround\n"
+ 		 "data:\n"
+@@ -318,12 +321,13 @@ static void parse_opts(int argc, char *argv[])
+ 			{ "mosi-idle-low", 0, 0, 'M' },
+ 			{ "predictable",   1, 0, 'P' },
+ 			{ "transfers",     1, 0, 'T' },
++			{ "dtr",           0, 0, 'x' },
+ 			{ "verbose",       0, 0, 'v' },
+ 			{ NULL, 0, 0, 0 },
+ 		};
+ 		int c;
  
- 		total += k_tmp->len;
-@@ -275,6 +283,7 @@ static int spidev_message(struct spidev_data *spidev,
- 		k_tmp->cs_change = !!u_tmp->cs_change;
- 		k_tmp->tx_nbits = u_tmp->tx_nbits;
- 		k_tmp->rx_nbits = u_tmp->rx_nbits;
-+		k_tmp->dtr_mode = u_tmp->flags & SPI_IOC_XFER_DTR;
- 		k_tmp->bits_per_word = u_tmp->bits_per_word;
- 		k_tmp->delay.value = u_tmp->delay_usecs;
- 		k_tmp->delay.unit = SPI_DELAY_UNIT_USECS;
-@@ -285,11 +294,12 @@ static int spidev_message(struct spidev_data *spidev,
- 			k_tmp->speed_hz = spidev->speed_hz;
- #ifdef VERBOSE
- 		dev_dbg(&spidev->spi->dev,
--			"  xfer len %u %s%s%s%dbits %u usec %u usec %uHz\n",
-+			"  xfer len %u %s%s%s%s%dbits %u usec %u usec %uHz\n",
- 			k_tmp->len,
- 			k_tmp->rx_buf ? "rx " : "",
- 			k_tmp->tx_buf ? "tx " : "",
- 			k_tmp->cs_change ? "cs " : "",
-+			k_tmp->dtr_mode ? "dtr " : "",
- 			k_tmp->bits_per_word ? : spidev->spi->bits_per_word,
- 			k_tmp->delay.value,
- 			k_tmp->word_delay.value,
-diff --git a/include/uapi/linux/spi/spidev.h b/include/uapi/linux/spi/spidev.h
-index 0c3da08f2..f43acf6db 100644
---- a/include/uapi/linux/spi/spidev.h
-+++ b/include/uapi/linux/spi/spidev.h
-@@ -45,6 +45,10 @@
-  * @word_delay_usecs: If nonzero, how long to wait between words within one
-  *	transfer. This property needs explicit support in the SPI controller,
-  *	otherwise it is silently ignored.
-+ * @flags: Bitmask of SPI_IOC_XFER_* flags. SPI_IOC_XFER_DTR requests a
-+ *	Double Transfer Rate transfer and needs explicit support in the SPI
-+ *	controller, otherwise the message is rejected. Unknown flags are
-+ *	rejected as well.
-  *
-  * This structure is mapped directly to the kernel spi_transfer structure;
-  * the fields have the same meanings, except of course that the pointers
-@@ -80,7 +84,7 @@ struct spi_ioc_transfer {
- 	__u8		tx_nbits;
- 	__u8		rx_nbits;
- 	__u8		word_delay_usecs;
--	__u8		pad;
-+	__u8		flags;
+-		c = getopt_long(argc, argv, "D:s:d:w:b:i:o:lctrHOLC3ZFMNR248p:P:T:vS:zI:",
++		c = getopt_long(argc, argv, "D:s:d:w:b:i:o:lctrHOLC3ZFMNR248p:P:T:vS:zI:x",
+ 				lopts, NULL);
  
- 	/* If the contents of 'struct spi_ioc_transfer' ever change
- 	 * incompatibly, then the ioctl number (currently 0) must change;
-@@ -91,6 +95,9 @@ struct spi_ioc_transfer {
- 	 */
- };
+ 		if (c == -1)
+@@ -429,6 +433,9 @@ static void parse_opts(int argc, char *argv[])
+ 		case 'I':
+ 			iterations = atoi(optarg);
+ 			break;
++		case 'x':
++			dtr = 1;
++			break;
+ 		default:
+ 			print_usage(argv[0]);
+ 		}
+@@ -648,6 +655,8 @@ int main(int argc, char *argv[])
+ 	printf("spi mode: 0x%x\n", mode);
+ 	printf("bits per word: %u\n", bits);
+ 	printf("max speed: %u Hz (%u kHz)\n", speed, speed/1000);
++	if (dtr)
++		printf("dtr: on\n");
  
-+/* Flags for spi_ioc_transfer.flags */
-+#define SPI_IOC_XFER_DTR		_BITUL(0)	/* Double Transfer Rate */
-+
- /* not all platforms use <asm-generic/ioctl.h> or _IOC_TYPECHECK() ... */
- #define SPI_MSGSIZE(N) \
- 	((((N)*(sizeof (struct spi_ioc_transfer))) < (1 << _IOC_SIZEBITS)) \
+ 	if (input_tx)
+ 		transfer_escaped_string(fd, input_tx);
 -- 
 2.25.1
 

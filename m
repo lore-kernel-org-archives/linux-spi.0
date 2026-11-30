@@ -1,64 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045870;
-	b=xTieXeBbw+++SJvwFidH1wEb2Ga34W74VvP5M0UkfEBZU3MJTBYk8nu1Q1Foj9SrGzIo
-	 Jl92tEAry/5oBzDsl83Ncnpd2/rtlCzxyyboSnYNQqEw7Evx/TLcMLAFCdKTTl92q27za
-	 0YgD1yNusDrVbUCm4OtkrJYV7tMm+3yrmeXW559hLYSeGXsKd5UVyui85FbXheLODUrWQ
-	 cRkA0MXiRovbYFupFkgPrEZgwv19SWu7myeICojYefLODn7ns6wcnbVPU99F2wMwdKxuT
-	 1I3Fm6TrRcp500PC+9FxRHuF5qp7zQMWwhZk1voJhcCm0fU/datgcY2hQW1i1rtt/dg==
+	t=1796046177;
+	b=M6bSkgKojB6tmh8LDXe5DPrUqZni172gBGMg8fV2IHvxHbm6GXL0A/+6xp0F1htS2/iK
+	 ODGR08e9AU79lLRd2NIUhrVO+DH8DuX+Ab6UI/q16KGRjJz7XyI66X5wHtiop5BDqnQLT
+	 h7xsay1nDi+5EVACmJV3GJ9c0CBaxp96Z1ycJZ6iIBfXBxVBvm+dRVIMFbwKLfHLoiP6S
+	 hzmFXX5iVU1nfFXChq/N01/8LwuHJypq9aUiAtNZsUIR8XSs+dDg79Ka3/d4Ky1jWWCtQ
+	 TYzIzDVyukE9Em9FjszeiYxKx5LamWgBkPlotEKiQS0NaSNLy8AfJ/+ZwhWct4XgpUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045870;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=j0aX29xX1PQyqZBB71phKjVBS1n6ZhjtnP+Jgb+gi7A=;
-	b=KDoqyeTOCe/LW9bE0m4x+LRVSB89PYPsGaauyXXlRoJClGED6Z9+i6p5lUrquRrWTfNh
-	 1Ic0bER+t4JnKZ/CcmGNV03oeUqrWC8o7Aa4i2U7TK0ud6PNehNSx3/WOqCGbAijpD3+e
-	 bcHSR5LnQgW5B89fKxpfQ4WV2522f2f/Qb1TWGi03xNW55PgECRR92HyMrIzwm7PQHxVh
-	 ftsyl3Dzvio+UDr8/x9fdFtL5RkosbEOeTHXqJhOkJX/tlLZwDMXMaSeHrCpE3dK2yixE
-	 w+L/1iksPDZuOWd3V5D4opmrUWJbrHkjyR3o9Khtb+jlJOxz/5ibj50FsQorJpdLHJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=oSv2OsAluasNcZ66ZHnH0ymBKf5OojtwLsN9x2hqbPM=;
+	b=UF50+JQ23QE2oygwwiIYS/2C43vf9k4OFb4M4Ma0wrssateTXlNcg9wETXAA4XNmlYbC
+	 RbJ55eosmoScgxAGSIHng5dc4eLJEGWLm5xiY+n8fWWtVQzV7QvAGqpXtntcLF6UVPNyw
+	 jXVG2c1+ur891jKxOuYnu0OwJQ5FXNgWnhF4tGIY8FAa2wQX1Onv8+d1pjCYtX6LoiyA7
+	 XftdEnobYORpK9OplZbqxymnyL7pTnZxVkxlD5902WRRBVnIM3s6b6/1CMarGlLI0pTdz
+	 O2YEoMuvaGeAeAPQEqHzm402LyNIBtokd5g/4TcKHhhtdbyFWZm8O/fcsI8bCA5LvQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k53aD6ao;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMumBFz9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50FB606A335;
-	Mon, 30 Nov 2026 13:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B50FB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6A9606A32F;
+	Mon, 30 Nov 2026 13:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k53aD6ao
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=j0
-	aX29xX1PQyqZBB71phKjVBS1n6ZhjtnP+Jgb+gi7A=; b=k53aD6ao4032p4DTxB
-	Yk52E/dXDZYk3asK7ASFPHEU6nO4tU4WZb00h0Sb4IrHwNBPq4w8oQ1vUU/mUIV0
-	daXenGM43hfxuRuvovD1cF03XREeM4QkpxfJIpocnbxZFBojWh6lm/gFoQL6uhGU
-	uCWIEX0GTjg8LyDcVisn2rADY=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXX8_tew1rHTdrLA--.45525S2;
-	Mon, 30 Nov 2026 21:36:46 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: broonie@kernel.org
-Cc: andrew@codeconstruct.com.au,
-	avifishman70@gmail.com,
-	tmaimon77@gmail.com,
-	tali.perry1@gmail.com,
-	venture@google.com,
-	yuenn@google.com,
-	benjaminfair@google.com,
-	linux-spi@vger.kernel.org,
-	openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] spi: npcm-fiu: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:36:43 +0800
-Message-ID: <20261130133643.86108-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMumBFz9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22FDE1F0089C;
+	Mon, 30 Nov 2026 13:42:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796046176;
+	bh=oSv2OsAluasNcZ66ZHnH0ymBKf5OojtwLsN9x2hqbPM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BMumBFz9ruiv10GzjIW4eFJV61hUVnuE/toMhR7MvsS4moV2c0/V9V1nSqxazWE6v
+	 COzAaJnqx3QsDe+N21NRZtoewv3NQba1PGH30SvnRyr8r6EMnUEh52Iym56ykGyVWS
+	 9NoRONdNmpunomG77daWBKttboNZJ0JzD1QBom/MLhwVCsmSc21bCvSKMvglOS6q7i
+	 zJKHF795DUJ1zSnPZLjAEg/9QKrbr5KS1CKLfMcRJ+luvk8bPHH2JrK8fpvdk2akM4
+	 iWTusCtGxI/ubAEXOwgE7Pqm2lXowlLukmgQkmiFESYrNPCh6RTzmyNx6fTqsnxidJ
+	 uRf2i2Nte1cPw==
+Date: Mon, 30 Nov 2026 13:42:53 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Jiawen Liu <1298662399@qq.com>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] spi: dw-mmio: handle clock enable failures during resume
+Message-ID: <414d78a1-d55e-436a-b717-b4ae12ab424d@sirena.org.uk>
+References: <tencent_0DA73C40B35F904A82FAD3A21DC836DD4407@qq.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -68,45 +56,38 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXX8_tew1rHTdrLA--.45525S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr4DJF18Xr47XFW7KF48Zwb_yoWkuFX_ua
-	9Ygr47Jan09rZFkFnFgF4fZryS9as8Wr1xA3Z5K3s3Zw1SvF9agws0kF9Yvw17GayUJF1q
-	qwnYy3Wq9r13tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUgdjtUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7g44AWsNe+6NNgAA3R
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="he+9QO8hSMGzXDem"
+Content-Disposition: inline
+In-Reply-To: <tencent_0DA73C40B35F904A82FAD3A21DC836DD4407@qq.com>
+X-Cookie: One planet is all you get.
 
-spi-npcm-fiu.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but SPI_NPCM_FIU does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+--he+9QO8hSMGzXDem
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The issue was found by our static-analysis tool and manually reviewed.
+On Sun, Nov 29, 2026 at 04:25:56PM +0400, Jiawen Liu wrote:
+> dw_spi_mmio_resume() ignores failures from re-enabling the controller and
+> register-interface clocks after system suspend. It can then deassert reset
+> and access controller registers without the required clocks, and report a
+> successful resume even though the hardware is unusable.
 
-Fixes: ace55c411b11 ("spi: npcm-fiu: add NPCM FIU controller driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+This doesn't apply against current code, please check and resend.
 
- drivers/spi/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+--he+9QO8hSMGzXDem
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
-index 49088e5..0e29ce6 100644
---- a/drivers/spi/Kconfig
-+++ b/drivers/spi/Kconfig
-@@ -804,6 +804,7 @@ config SPI_NPCM_FIU
- 	tristate "Nuvoton NPCM FLASH Interface Unit"
- 	depends on ARCH_NPCM || COMPILE_TEST
- 	depends on OF && HAS_IOMEM
-+	select REGMAP_MMIO
- 	help
- 	  This enables support for the Flash Interface Unit SPI controller
- 	  in master mode.
+-----BEGIN PGP SIGNATURE-----
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNfVwACgkQJNaLcl1U
+h9B9ygf+Kw1feXXUOhD8oXs12/7k/i2MNdIABRgFmFcKM1cGn920vxuHgT4goFKa
+0yJeNUuO3IPwAO0bovZM7rfrFREbDMB4HwPKFUvmN48/q/lnzFCdp0QsF1TGEnle
+rZs8XSLJVO3uF6bNcPp7gsXkWoPFnq3mT8VFLHGHdbojZQhUvL+bKfNv9QGY6x9K
+b/P9QzmQkoY1hhvHWo55/Cp1RKxGJC44aFBlUWi/kJFCZZJynuIhpyI1OxdDCBBg
+65McrTEpPntNcXk2kJL6LOFKCXtgoNMONPZDg7uypn7fEuCoXePqPwPDwvFiWSLh
+VCwbFlLq+8zeeHhzfULfgCLdXULyFQ==
+=EQk5
+-----END PGP SIGNATURE-----
 
+--he+9QO8hSMGzXDem--

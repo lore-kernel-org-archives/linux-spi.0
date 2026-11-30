@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006038;
-	b=Atdrl2rcmE6QXvY/yIEF65DFFDNtJ90f+UGYUVu4T2aND3ECxsHHN17HATngJgPK2XEN
-	 7se7ogQSW9/R206W9mc8qF4vCD0DFLlJ0VRoZBjDoB8VrL/mxgFtkDb4idWc88rtpL59I
-	 je7usGOJV6WBi++iaMOlgA68rMKCYut5W67N/U3EvYoMZzvUS+IJvI4lP4i065533iWL1
-	 q5U1aiZf3j9LlIK/7F26UdDE7FzxMWZc48IEHxIwjox/PypWfgEBZA8/05k9m0FSyi/zW
-	 rLOglqf8T9/adH+WIsTGWEhRxiQPBrC01iNpm3WodWk8JzSCXbb4KhVaMO8WR7NQ2pw==
+	t=1796006427;
+	b=gLUXgp6DBhHhFr4qISt47/LQdnv6wEfO3zEwBexM6x8FjieKmt7ztIDQZlY8ggAI8A3V
+	 e5FWvsaW7KeumvXXpTVAk390lq1VupLnGuLjh6Kprc6SMi+nfGGIvyuImrIThMZOmxL7e
+	 ylelD6fV9fxzhHXH3R+en11mdSDA+7fTOV1NzQL1lrQykMUtMPIIF5txoqdY4skmfLfc1
+	 fCeT4g4WVmm4px38I6uySAWBbHuOJ4iAdhjnoj7hx8/z3kZk0D7rGE01aJfhzRS4plyem
+	 cK5n67ekuBu82y08HuB6u5KkwtWmE09N0tpH/qTYdvGMm8+ya4aupKBWOCQw0CG5xVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006038;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=QYZRjnFM2gXm/Pmcv5FPYlj2zPmRuMjTa0ye+SYewPc=;
-	b=Xu3RohGTsRcbhSo558W1ju3lAwg1O4k5EDaiGu6WDHxJLDu/3SyJ0jeJI+tt32T//cyt
-	 YlgBfqNwsH1XRhYdOZcSsqArRgGi6FbfnFcYzVP56wMggmVvCtfIlRd4tDwf1pcc7RFHX
-	 Q/WQ5hKeSTXaE+B4/NZg2s1vISs/Dq3wzjXsimlxTPZtDPNjR7/6lVXiQhp6+27VFItv+
-	 cP9HKjf6UdU+X18V7f+PnNHuBpCUzuSfxiCE/IRRN5U3PxCIgBEhqwkxK5qTQA4kFnB2J
-	 a8NobWRvul11oJV2QGcVqES0GKQGmNGr3dzxe5GQYnrkA8Q7qXqUX4cX6Ved1JRdb9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006427;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=N8YdXurfEoEjA3RDcYpV6xz5eOodvun1z2R1mIiKd2c=;
+	b=wy6j1SGEotAUkkJN4+9sxnesKwpdrpEqwSn2CylPqZA8cWeOcytXdVVq+svwCU0J13Jw
+	 IyA6n2poWtsxgTxuz2ofWqxXpg55xBE6JCCAHt05+GcwSKrCXeDIMObzExJHXzT1kPVO3
+	 AGZhLhFXRHyd4AAqsB7nbOUtGCBFzvVlTLDVHjsTjodCspunmZistuAE/Z60thWh3CF34
+	 l49pgVkhrOMEKtAZ+/WmsHrW8SIZuqWd3u/HTMPIuOT7LyDwQe0o4UhCa8Q2P8j8LPelr
+	 VaAJVf4CJiXsekBGP7/LPMfdZlsgxAAGZPGyiZoGQyelCyxTJMtFJOPKgBnX3/YCrMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2202606A32A;
-	Mon, 30 Nov 2026 02:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2202606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8BxrtKU4AxrfiEkAA--.36648S3;
-	Mon, 30 Nov 2026 10:33:56 +0800 (CST)
-Received: from kernelserver (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJAxmM2S4AxrXyk4AA--.44194S3;
-	Mon, 30 Nov 2026 10:33:55 +0800 (CST)
-From: Binbin Zhou <zhoubinbin@loongson.cn>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>,
-	Mark Brown <broonie@kernel.org>
-Cc: Huacai Chen <chenhuacai@kernel.org>,
-	Xuerui Wang <kernel@xen0n.name>,
-	loongarch@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bingxiong Li <libingxiong@loongson.cn>,
-	Binbin Zhou <zhoubinbin@loongson.cn>
-Subject: [PATCH v2 5/5] MAINTAINERS: Add myself as Loongson SPI maintainer
-Date: Mon, 30 Nov 2026 10:33:38 +0800
-Message-ID: <cc4427b388c3c197bc3830acc96fb715852ae410.1796005812.git.zhoubinbin@loongson.cn>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <cover.1796005812.git.zhoubinbin@loongson.cn>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=Jw7BIfbn;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=aSF1mXJ7;
+	arc=none smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0854C606A31C;
+	Mon, 30 Nov 2026 02:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0854C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=Jw7BIfbn;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=aSF1mXJ7
+Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
+	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0iQMZ2461065;
+	Sun, 29 Nov 2026 18:39:56 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pfptdkimsnps; bh=N8YdXurfEoEjA3RDcYpV6xz5eOodvun1
+	z2R1mIiKd2c=; b=Jw7BIfbnFUa/QAsD4NGDHXW3/9iqnElGhdRb9oiKCJ9pO5zQ
+	xhIo8S2/R6BGnOJ22kSxCJkxJyV5x6zxaj5CR1ZjHgCytMThzCfezw56fusPd6yO
+	siuF9vR5HWMJ+qZlqvuJRYDPdaUZp8o0O8eNp07AVIY38FMvOza1Rtf2J7VmXLIX
+	66+LhzBLUvxyDOEWhXQg7ISsbKziOK9XvYTDBgwHt4JG9QA1ntpeIqYTm2u2g15d
+	+rNeUVcn0Ttl4d4aRySF9NFEuGuP3UMGFx59KabbULt1GF9jfvogVYNGc5OV3L44
+	jJaav/lcIqPoI8rqi+goB0j3rtVE+1gwkTpqfQ==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
+	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4j7xfkuk8y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 18:39:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796006395; bh=8df+8i8jqZoKtlXi9qRfLJps8R7JaDlYBWc31MEiLWw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=aSF1mXJ7GX1De1FLqp8M98kcXVfKHSreX/EULTYUqT/ZGnH/L2ZuMM7BWGt5ixHrd
+	 ium+QpRjVWAd0Pgf2PfOUpz+R6VL4+g+7z7rNUvJQxQfHjcH4bgzCqSrIfHz45p4oC
+	 QCsIIdWI//6HNUqeUfi2KZycNGHiQSnY0nbSsWSzDIL9bkNOKeNXYB70HSwl1ljFGx
+	 vcGrhAfDu9aLTj1koVyOqIQcXBOAWFZ4TgCVyp5X59PABr4ztNiRLcTljNK8s7sDz2
+	 PJ/LKI5DhxZ9e/9URcp6SqTZDK3/YXbGHXGPY5p/UJkrSIzPn2w4AJqT9hE7j6/4dg
+	 TUKpV5Cy9gU/g==
+Received: from mailhost.synopsys.com (eudc-mailhost2.synopsys.com [10.213.161.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id E92B84024D;
+	Mon, 30 Nov 2026 02:39:54 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.11.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 9EEFFC13EA;
+	Mon, 30 Nov 2026 02:39:49 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org,
+        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+        Jose Abreu <Jose.Abreu@synopsys.com>,
+        Nelson Costa <Nelson.Costa@synopsys.com>,
+        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: [PATCH v2 0/5] spi: dw-g2: add Synopsys DWC SSI v2.02a controller support
+Date: Mon, 30 Nov 2026 08:09:34 +0530
+Message-Id: <cover.1795683279.git.prakriti@synopsys.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -65,47 +100,82 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxmM2S4AxrXyk4AA--.44194S3
-X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEHCGsM2X0AhgAAsK
-X-Coremail-Antispam: 1Uk129KBj9xXoW7Gr4UAw1Utw1rKFy8Ar47GFX_yoW3Jwc_A3
-	4xJa1xWr1kAF17C3yvvFZ2vFyaqa1xZ3WfC3ZFqwsrAa4kt3s8tryqk3ZrKa43CrZ8urnx
-	ua1xGryxurWfZosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbIAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
-	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7
-	AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
-	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GF
-	ylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
-	W8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU
-	46RRDUUUU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfX0hIHQ6PW75CR
+ eQrNrlhvD0dxD0attFl4a3Ihh/67zfmYrHzGmWGFwpoHnFfn2KwocGwLu/lSg4yDsmL/k8hb3Km
+ /dZRceFHBX4KeAz+Zhx5bUORt0079+1Sm6MVpibGUcAg4eV1N9q5JlnIPBq03E5mTtT1cxRAIds
+ ZeISYxUb8lC3eRfrBOQ3RMr+cKTT20LzNo+wgMBkuj0wE/7U3hbI4pKVGjFRnZ10I1sUpvdX+/a
+ ksk0ppCgP9F/WKne3nAjCHFTpxc1JpfT1c1GZ3Yit/0nehy+GbMrsoBAYo8WEZEwsJOafcqAgAv
+ UGHx4T/ikFoP6nlVI85731+jQAxTmko0VqEbcMLNCGVYFv23TjBj4DSEcY/HsKPGw9x5V6USK/j
+ wqJg6lP0l+iqlAOwZ61j2rSA8v4Y+J50h4IOu1vHi2umKPyd5e/I9v6eKQUibeSjpx0oY4dDm2p
+ iBzCQfOqdaM6WmUyx8w==
+X-Proofpoint-GUID: Y01Cm9x_FNa5F-g4oqpOzrnHfv3HivMn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfX+VWv9oeGBUO/
+ Sa5+z3xIaovV8V8MUg8B2ERNl4bY8G/iIDS4e7GE+V/yG6oTwMKMJGfsiiferpuvskrGtcqZ1Fy
+ hPOXl1Ev/gnQLqGLGUnVrXp7obunFD4=
+X-Proofpoint-ORIG-GUID: Y01Cm9x_FNa5F-g4oqpOzrnHfv3HivMn
+X-Authority-Analysis: v=2.4 cv=GtvXaU1C c=1 sm=1 tr=0 ts=6b0ce1fc cx=c_pps
+ a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
+ a=zJRp6_cAMcgA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22 a=VwQbUJbxAAAA:8
+ a=jIQo8A4GAAAA:8 a=7tXny1CENDexQAHsk1QA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 adultscore=0 priorityscore=1501
+ suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015 spamscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 classifier=typeunknown
+ authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2611040001 definitions=main-2611300010
 
-Add myself as a maintainer for the Loongson SPI driver. I have been
-working on the Loongson SPI and SPI IO controller drivers and would
-like to help review and maintain them.
+Add a driver and Device Tree binding for the Synopsys DesignWare SSI Gen2
+(DWC_ssi v2.02a) controller.
 
-Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+The controller uses a per-chip-select register map. This posting covers the
+MMIO glue, IRQ-driven transfer_one() for regular SPI (spi-mem stays polled),
+spi-mem command-only and short register ops, FIFO indirect reads/writes,
+SPI-NAND handling, and memory-mapped XIP through spi-mem direct mapping.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index fd12d7e68774..3acc7a7ebf72 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15732,6 +15732,7 @@ F:	include/dt-bindings/clock/loongson,ls2k-clk.h
- 
- LOONGSON SPI DRIVER
- M:	Yinbo Zhu <zhuyinbo@loongson.cn>
-+M:	Binbin Zhou <zhoubinbin@loongson.cn>
- L:	linux-spi@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+The series was exercised with SPI-NOR and Winbond W25N01JW SPI-NAND.
+
+Changes in v2 (addressing v1 review on linux-spi):
+- One complete binding in patch 1/5: spi: dt-bindings: subject prefix,
+  interrupts required, num-cs 1..4, XIP/reg properties.
+- (base driver): MAINTAINERS spi-dw-g2*; drop debugfs;
+  dev_warn_once; scaled FIFO timeouts; IRQ full-duplex transfer_one/set_cs;
+  selective ICR; mandatory named IRQs; num-cs validation; devm probe.
+- (XIP): sysfs-only knobs (no debugfs); normal conditionals; no
+  module_param; reject illegal continuous-mode toggles with -EINVAL.
+- bitfield.h, kernel-doc section banners, unused tx_entries dropped.
+
+Prakriti Sharma (4):
+  spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+  spi: dw-g2: Add support for indirect read and write for spi-mem
+    transfers
+  spi: dw-g2: Add support for SPI-NAND devices
+  spi: dw-g2: Add support for memory-mapped XIP
+
+Siddhant Kumar (1):
+  spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
+    binding
+
+ .../bindings/spi/snps,dwc-ssi-2.02a.yaml      |  191 ++
+ MAINTAINERS                                   |    8 +
+ drivers/spi/Kconfig                           |   21 +
+ drivers/spi/Makefile                          |    3 +
+ drivers/spi/spi-dw-g2-core.c                  | 2154 +++++++++++++++++
+ drivers/spi/spi-dw-g2-mmio.c                  |  403 +++
+ drivers/spi/spi-dw-g2.h                       |  489 ++++
+ 7 files changed, 3269 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+ create mode 100644 drivers/spi/spi-dw-g2-core.c
+ create mode 100644 drivers/spi/spi-dw-g2-mmio.c
+ create mode 100644 drivers/spi/spi-dw-g2.h
+
+
+base-commit: 6ac2371c7e3134613584b34e439fd3e8f6185a6f
+v1: https://lore.kernel.org/linux-spi/20261119100513.433044-1-prakriti@synopsys.com/
+
 -- 
-2.52.0
+2.34.1
 

@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017802;
-	b=4CHQUB/NMVBZ8Vax3+BFREhTMtKhYL+dGRz5CiscGqQ1Bbft4b8hnbgGoKWROj0wCpNV
-	 FMec8sPtrlJFGvymJG5F1vZXbc4AxfNYZhM9LkIimD0DYhA1VQKMhysOc78byhldXdfj7
-	 FQs6g9x4ygEvgMSXNqpUur86iH1vZgWLnOO2qh9NGjaHKgX1WxSZTIqM5/7+IPsUoZiN1
-	 e7tRvC3yNfG45RkyOwsB6xy6Wd+pgmCVKbcATmqd+DgN4/GP6CU9/d9YtStCaRHwVg7ef
-	 GaFBj9xEkUUjf/qcpUYhmG6ZXcP+JJN3iz5XlFodrux0k78p0E2dLSFuA52rj/ORNBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017802;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Received:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
-	b=LxAROVacpw5l/T9vK5PvQEiD65DyMTkV0GAYR1aTB9/d31PphqVYhJpl5q/zUtnAy0vp
-	 fs/pTo6rnUo25m6DY494fP6I54MScZ+YPUVOn99MG9Fr36Dla02j9Xb1pUwopHsM3wN/5
-	 aw7eQNRR6KdNRfeQ+fV1ej3yuw/AGCX6pOJRFB1OyXvx+LKJOTAmNdYIXtTYY3vGoeHjn
-	 zpsYFsCqoczdRjDS3Leq0L1uiyIdAPLYkbzxHG7U/xWn6antGmkkwC5YMOzhjDzjPQADz
-	 9i76RBNUt+Ttf50fZCy395HcxCjGIQq6fS1Srn3VDUUbpQ6MX3JRbfXj1mzuytL8mIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLOlwQeK;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796024685;
+	b=Klo8fA0MM2C6shbl+ACRkMqg1wWG02c1twTj4zkletzBIllbfaYFDqLxm1QySg+8ThPk
+	 1wNiaCiidTV2UAb8UkFWf3GT93MKHeDvpq801XRTGtxtagUV/EaXumqP9FITaXIsD2HLu
+	 xx5mNFi91Gddo5YfwA6CyR4zZ5WPOy0h08GL0kD4YQ5KpuRe1/dr+GrY1pVrzhwSkyCYK
+	 LjSE2rkI9XxB7Y8AJPgR2vl1XbmESzg8UT3g0omyLTgo4kJUuIkzNm9xmaEiY25s6oyAa
+	 jE3e5e4b02Bd/wJI67bd1WgKEjfNh6qB+WY7ex13+XnN14DY94ZnTxVn2HIYaY63jdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024685;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5S1YqtMW41P+al17cWPf2V2vozBiM7sqWQUGTN//Jsg=;
+	b=XZYI6mAx2IDUbF4YRCI3fwI4JOk3bwJj3Au3iLEI1XJgslvyoODxiGAerw0voh2dIJtf
+	 Dw0sh5VPtfSmMJytUl+yx06q88gtdueoVCQhrJRFnC5ertgRZEQcy+NshlQ7uYJBexbv0
+	 OfVMJmSYGRzIEVpmLm2ncDMCrAQ8vckX+BxRrg0RN4i4QYLqINvv0qiPWfV/7AEuCuRjg
+	 kqGmGn2SLacE895NyB4eWPFAQZDv1p+qq4Ng5vIXnXiMFosfc5pt3Rxzfwb3Qrv75ysUp
+	 kr5S7F//khineArDpnO7WTfG+Fxf9nVra//QBI3nBLi7+uSlBdnoVTOUfwAk/FFnd8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=koLIKMWJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.28
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011028.outbound.protection.outlook.com [52.101.70.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F50606A32F
-	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 05:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F50606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C068F606A31C
+	for <linux-spi@vger.kernel.org>; Mon, 30 Nov 2026 07:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C068F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLOlwQeK
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cde827b7b95so3395019a12.0
-        for <linux-spi@vger.kernel.org>; Sun, 29 Nov 2026 21:50:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017801; x=1796622601; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
-        b=nLOlwQeKajsqGYr756Ljo4aEjDB/4iOMSSAtMLqPO4alF9woMOPCuznB9J8tvdVU7O
-         rLocub4Jpqmt0rBiuK8EQu8wtUiVO7WglNRZ7y2lOC0+IMRS5zCbbw9m9QM4kv8ZYt1X
-         Yj0mv8wq1YD0SKJ6/F14me+0ZOoWA772e/RmJtFWabdx03U/xpiHZX1j77C2AnC4tR6T
-         eJ/ZM+PooejmWhNgo+Vs9k664+9EKGxA3qllK+M3j8vlFlTr0FPnOQwUUWeqJk7QW1cY
-         Eqpe3VA/yRc+CwB4wTjEAnZ5Oxg4LEvw78+nXjdUAw/fmGxrw1Ueno/MUvOKPQWe561K
-         BS1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017801; x=1796622601;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
-        b=OXo5t/N2AA4wr8FFQnw30XBgJNMJ3yNLvDbTrrFq8MlcUOKl8w3Bbd4PjjMX0QbB5q
-         UaPqCBY+oFjT5oLGAeMaxXgMkI1b940VW2Fc9z/tJAnc8aLM1EXYbamAYoYs1M4wgrIP
-         Y5uX9teDuKcp3jTvUbxnQmNPv3ThPZZJuBTTOa/gRD7kWFlqj1r60wzhkj2ljEmW0QCY
-         2XZlU/aex/66B4D74IElxG7fnBpcGOyk+AsDkKENICvEK9sZuh0SdYjr1J3poLlCjSRf
-         aisqd25s6f1jJA4jZYDH48AUzzX3MRulDx6xE0O85IC60ols7BAj5SvsqdAYecSZSCSD
-         aVLQ==
-X-Gm-Message-State: APuU4Z9DHTKvq6YKRdGSxgPLVnCAPuTTT6xleSfFZWTT9D2WKSa8YNS7
-	AdweL0zDWqomOiPUDpLbPe01hMDoWONYgNM95QAuROxvBIg12HnqLAAj
-X-Gm-Gg: AZFdTZdJ5yH7CESrVMVM5wrB/2rLaPkAi3I9X8CmeatVtZ+Xj0/y+Emj2I6weljdKKN
-	7YSMspHMTKqmJimpUa0ouohelMAvH3WxllFgh3ck4tFeep/jEEefw03pVlisbMhoXyB50qxtiBZ
-	G+cxZceZweDoXmONeWkkIZTK6hQCVCqg/MnUDE/B+NzIYRi5w5JFg4GEAMJAucX31oLKk20roTZ
-	Az2l3bPstgm+8qtXQ93WLoZveJkTlVk38LF0sZXssDcy1hzwmusvbu/7HGGlU865jUnK4JzFRP9
-	De38iONe9xvyhI2bEh8csaALzeL/kHajYnhSNIERc7ctheAQf9cpR7jSyqqrd7LIF4GLN55cw+B
-	vJT75Q+dnjsivA8Qj3WGVO/gTO0LuoVrlhK30qs0NJ3cQauF/Nga9W2ObNETuBKtMdi11tVIUJx
-	t/RPqECMeqH3MqtflCiaFS+q5JZyL/RkjaI4TgSSeMPIK1GjbIQI6EscNu6N6Sl8GlsTTZdUgP5
-	G56l7WkHtbp2NBxJxxHMRLyiHKsnmAvflDSBqHS4YRDmy6ngZ+932QH1PEuiiwTrVQ64ekBRvNf
-	mQwwK77jTl74vwdScg1XzTdrYnLNYcS5KEg9+RXBnmZTqcg5Lg==
-X-Received: by 2002:a17:90b:4ac5:b0:3ab:c80:936f with SMTP id 98e67ed59e1d1-3b41c8e16e3mr26868521a91.16.1796017801357;
-        Sun, 29 Nov 2026 21:50:01 -0800 (PST)
-Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7185261a91.14.2026.11.29.21.50.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:50:01 -0800 (PST)
-From: Cheng Ming Lin <linchengming884@gmail.com>
-X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
-Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
-	by twhmp6px (Postfix) with ESMTPS id 61CB24168D41;
-	Mon, 30 Nov 2026 13:49:58 +0800 (CST)
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	alvinzhou@mxic.com.tw
-Subject: [PATCH 2/2] spi: spidev_test: Add an option to request DTR transfers
-Date: Mon, 30 Nov 2026 13:49:31 +0800
-Message-Id: <20261130054931.2441438-3-chengminglin@mxic.com.tw>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
-References: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=koLIKMWJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ygE8SJQ7bzOlFGqJjT4tH7hGJ/Zas8SwmnmaLJdk+TSYzwgTnE3yzNZE3vBuayEEEC+vFv1btsGfybPifi53Ns+iHxgWitip2sRa+Yh0L96iYOt17QggBWI9rN/mG6MLJcC0Gl09x6qc7hLNWzgjEKmD9N8yjcCs/3mwS/fwGRJabO3Pq3gZVZu41VjTO9v/wl526I17KntahDZe+Mj3IDPI4ScxmIUTk3ljVg+IS9kAB22FhPa9bA0IrXEj8Bwx4KIw3F9NkKz4pL1vZi/3fhE643NeKoby5X649bV8GsG11qIrkbjIXkZq6Uv6GhIssWj9PPdiT47h/XFFVzN/2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5S1YqtMW41P+al17cWPf2V2vozBiM7sqWQUGTN//Jsg=;
+ b=pUp5V+h1uYv/QHwfawDsWf9W/bNHpyECI4MjZQGCllao6yRpDTcFn7GbwTXtZz7bkvfOjHh43in0+qI2IG7B8qajrpM1I/t7tJpv9jy/a408rW45Hf2B6jMd4/dMm/wizSBRkS1+R5pZtQOyx1flOzfnJI9tn8NmNk0cHgehgvD7OXUKScV15TTAHKvN+e3ML9uNiymQNlrFESb09OHkLJPSitwhrcBXy9NsT1v89ZJx/62aAAro18v3w3julBE6aEgAzoe6WooGFfl6yRCqmED+4fJVcrJxPN8Musomib/BkNfjxQIiT2NV1m2s1LOiw6w/Hxd8EPsGQaucNwHONQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=mbzuai.ac.ae smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5S1YqtMW41P+al17cWPf2V2vozBiM7sqWQUGTN//Jsg=;
+ b=koLIKMWJPen3EsBOMILjwafc2ALfAhoBSMv487K0zWQFoSIJYZwOKtkv6938SMcJvkb2ILPFckWydTKQhlyeuO0anf6+Sh3H/C6fn2ZDcdxj9MLelUv2LcbuY6Dec0+7w75xvoHe23C9RsoAqTIYAsLxJ6ME6ukfMqNPo8ru0/a1LwpPTVKpE9PiFM5DGzQP4GVqLGDcYCPKZY8WRulr0vgKTTjhqvLCtuuOXltWPe1Of0ALN1z3J+Wc6Vz1mGEYhWfEtMUshnanfT6Zdf0wezcvB0+jTTwK/R4ctX75SVgDNoyBKsM6auVOX+3/2PDWYSCUrwno6c2eRIFkxzMCFA==
+Received: from DUZPR01CA0311.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4ba::12) by MI9PR10MB361623.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:290:d0::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 30 Nov
+ 2026 07:44:40 +0000
+Received: from MAD0EPF000008A9.eurprd04.prod.outlook.com
+ (2603:10a6:10:4ba:cafe::31) by DUZPR01CA0311.outlook.office365.com
+ (2603:10a6:10:4ba::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 07:44:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MAD0EPF000008A9.mail.protection.outlook.com (10.167.241.181) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Mon, 30 Nov 2026 07:44:38 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 08:45:55 +0100
+Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 08:44:36 +0100
+Message-ID: <f44bf245-0306-4c5c-af87-2c934562bbea@foss.st.com>
+Date: Mon, 30 Nov 2026 08:44:29 +0100
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -103,92 +104,95 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] spi: stm32-ospi: Fix runtime PM leak on resume error
+To: <arina.kharlamova@mbzuai.ac.ae>, Mark Brown <broonie@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>
+CC: <linux-spi@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>
+References: <20261129-s2p-c25-v1-1-6630ecdf4660@mbzuai.ac.ae>
+Content-Language: en-US
+From: Patrice CHOTARD <patrice.chotard@foss.st.com>
+In-Reply-To: <20261129-s2p-c25-v1-1-6630ecdf4660@mbzuai.ac.ae>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008A9:EE_|MI9PR10MB361623:EE_
+X-MS-Office365-Filtering-Correlation-Id: d633c149-f4f5-4dc7-1519-08df4eb5c973
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|5023799004|11063799006|6133799003|261009223027099003|261009221227099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	ALJB90uxg2a95dxLzP6XXegTn5F32RQAEeYetFnkAVb16gZDm2ADo4VrHDlFXrvqHS4jtZP+JUNzKBnsezRy4r5Oc/sduGFCjIpGrzqWxCD1RPEpmbTb0zzotBjKbnG1Gll7DWi+MogNaDuz8CHpFvFeIoiB+Ti2uLu1Ji6SwWvN97U6mE3XWrsa7onFw10j6pYi0hJU93LjkWoCSbO9Jn7tcDk1qDrDoLPOFxo8qLjPKIRY/utX7pek1xw/LXkGp6BTgGz7F0HKIq2fOqjrPBZhPQvm0TR+2Hm2MWj3fNab/IHZpyTuaMDP0oI53Ys6juE8M/yp3fN1E1U4IKwBe4itcFXePoVqfxZFcX5PFV1NpnR0WlJztZ2f3zDrHaNow3v2Mib834L+RypaSaP/fDsozly3xKj1BPXYt8bJ4qcORB33cMFjgedH0RWh+AnV0XL0WjqZf6dKJYQ2bRSqPliUmuBfO+qIkniOi7yKcAS9yhwfVjerfeCguHTV8aDvDvpMlLGN4Kxq/djEXzdAZnxF2pheArvxLFBT53RERJuH7ysU7l4PFkCwvNewzpBQ8LVogTLU8mFvLG5k+1z8AXvHhzbIwI+qz805VaNo+EnFPjDghk7Zbp4hgqrF4IQ2LJhRcbB3ndTUZvOg9LAeCg9K2BWezGmIK7Pg4MoP/K3hZvXvm2dJEnF2pq8T6kBOsOcvhnY8+TRQ+4f5rNwOwA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	5onPDedY01/rY8Mt4FQ6+HgqZxOgx2NZFAZ9I6ygposqRdFI3Fg8ecuZlTugKEEYCyoG9eiG6jpFBHghi3s2tfyMlWqWniQYZCP0iT+R/fbOxB2Qw0blXWtb/HHBCYzRP9n3ozlEwCIpd4Kka8SS66fM11+Sy1aJWR5WXY2eF0HsMRvEyhlxuNePB2DZNTj1CPf4jgWyCbyf3dKdrw+pTY0AJw3REmGIRnubjGO97bAMJXRIDjEqjgQNkEt776EoKs0RmxlI5WIE7pSYdyVdXMjnCV1J07xN+TpV0dNiFY+MjXLtSXSeDsrF7Wk70h72Y1TMWOEPMJ8HwKo5mlyCj9FEpypGlNnsMepL/0maXIONEDT8hEKyCJRKP2iavgq5DAHe7SexfrPuHGakrtw8071QUAx2dRLn92CJZuC5/lj/mjT9EwThlpMKzf1rdIJg
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:44:38.4521
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d633c149-f4f5-4dc7-1519-08df4eb5c973
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MAD0EPF000008A9.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR10MB361623
 
-Add a -x/--dtr option setting SPI_IOC_XFER_DTR on every transfer of the
-message, so that Double Transfer Rate transfers can be exercised with
-spidev_test. Like the bus width options, it applies to all the
-transfers. Report it along with the other device settings.
 
-Controllers without DTR support reject such transfers, in which case
-spidev_test reports that the message could not be sent.
 
-Signed-off-by: Cheng Ming Lin <chengminglin@mxic.com.tw>
----
- tools/spi/spidev_test.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+On 11/29/26 08:26, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> 
+> stm32_ospi_resume() returns when reset_control_acquire() fails, after
+> pm_runtime_resume_and_get() has taken a reference. The reference is not
+> dropped, so each failed resume leaks one usage count.
+> 
+> Drop the reference on that error path.
+> 
+> Fixes: cf2c3eceb757 ("spi: stm32-ospi: Make usage of reset_control_acquire/release() API")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+>  drivers/spi/spi-stm32-ospi.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/spi/spi-stm32-ospi.c b/drivers/spi/spi-stm32-ospi.c
+> index fa0e8e83cb1b..21fe0fbc9cfa 100644
+> --- a/drivers/spi/spi-stm32-ospi.c
+> +++ b/drivers/spi/spi-stm32-ospi.c
+> @@ -1035,6 +1035,7 @@ static int stm32_ospi_resume(struct device *dev)
+>  	ret = reset_control_acquire(ospi->rstc);
+>  	if (ret) {
+>  		dev_err(dev, "Can not acquire reset\n");
+> +		pm_runtime_put_autosuspend(ospi->dev);
+>  		return ret;
+>  	}
+>  
+> 
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261129-s2p-c25-4da9c48c734d
+> 
+> Best regards,
+> --  
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-diff --git a/tools/spi/spidev_test.c b/tools/spi/spidev_test.c
-index 5bd3159f6..dd429a94c 100644
---- a/tools/spi/spidev_test.c
-+++ b/tools/spi/spidev_test.c
-@@ -41,6 +41,7 @@ static char *output_file;
- static uint32_t speed = 500000;
- static uint16_t delay;
- static uint16_t word_delay;
-+static int dtr;
- static int verbose;
- static int transfer_size = -1;
- static int transfers = 1;
-@@ -169,6 +170,7 @@ static void transfer(int fd, uint8_t const * const tx, uint8_t const * const rx,
- 			.word_delay_usecs = word_delay,
- 			.speed_hz = speed,
- 			.bits_per_word = bits,
-+			.flags = dtr ? SPI_IOC_XFER_DTR : 0,
- 		};
- 
- 		if (tx_buf)
-@@ -244,7 +246,7 @@ static void transfer(int fd, uint8_t const * const tx, uint8_t const * const rx,
- 
- static void print_usage(const char *prog)
- {
--	printf("Usage: %s [-2348CDFHILMNOPRSTZbcdiloprstvwz]\n", prog);
-+	printf("Usage: %s [-2348CDFHILMNOPRSTZbcdiloprstvwxz]\n", prog);
- 	puts("general device settings:\n"
- 		 "  -D --device         device to use (default /dev/spidev1.1)\n"
- 		 "  -s --speed          max speed (Hz)\n"
-@@ -262,6 +264,7 @@ static void print_usage(const char *prog)
- 		 "  -2 --dual           dual transfer\n"
- 		 "  -4 --quad           quad transfer\n"
- 		 "  -8 --octal          octal transfer\n"
-+		 "  -x --dtr            double transfer rate\n"
- 		 "  -3 --3wire          SI/SO signals shared\n"
- 		 "  -Z --3wire-hiz      high impedance turnaround\n"
- 		 "data:\n"
-@@ -318,12 +321,13 @@ static void parse_opts(int argc, char *argv[])
- 			{ "mosi-idle-low", 0, 0, 'M' },
- 			{ "predictable",   1, 0, 'P' },
- 			{ "transfers",     1, 0, 'T' },
-+			{ "dtr",           0, 0, 'x' },
- 			{ "verbose",       0, 0, 'v' },
- 			{ NULL, 0, 0, 0 },
- 		};
- 		int c;
- 
--		c = getopt_long(argc, argv, "D:s:d:w:b:i:o:lctrHOLC3ZFMNR248p:P:T:vS:zI:",
-+		c = getopt_long(argc, argv, "D:s:d:w:b:i:o:lctrHOLC3ZFMNR248p:P:T:vS:zI:x",
- 				lopts, NULL);
- 
- 		if (c == -1)
-@@ -429,6 +433,9 @@ static void parse_opts(int argc, char *argv[])
- 		case 'I':
- 			iterations = atoi(optarg);
- 			break;
-+		case 'x':
-+			dtr = 1;
-+			break;
- 		default:
- 			print_usage(argv[0]);
- 		}
-@@ -648,6 +655,8 @@ int main(int argc, char *argv[])
- 	printf("spi mode: 0x%x\n", mode);
- 	printf("bits per word: %u\n", bits);
- 	printf("max speed: %u Hz (%u kHz)\n", speed, speed/1000);
-+	if (dtr)
-+		printf("dtr: on\n");
- 
- 	if (input_tx)
- 		transfer_escaped_string(fd, input_tx);
--- 
-2.25.1
+Hi Arina
+
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+
+Thanks
+Patrice
+
 

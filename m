@@ -1,56 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124236;
-	b=aBiGF26NTpO+TKiKi2lrtSjYpAFq5zz6NNpQMsUdxD6UCx2oukw5Js8zqUGsRv//ZUA0
-	 kCIo5PKr12U6p4f4EBqiFzDRYlDmJM4YIJZXgdhCgWHHNjUpeQJdWyD16D9/48B1CeBQd
-	 GW9w+WlJavIZ66KAOQ3pUTBQZ9FEJmDiuW5krXWPk6k+2m3v/q7XniUfxY5Cjtpe8Gnh5
-	 G05uIrOVA6W04AcBiblBSFEobIjc75jB2sm12pRq11ac05pTwlVhYp4c8u+kWPcDFiBIq
-	 3CqN4yj2H72Mgjty/VzEISl2NTM81CnQ2jGSSzveGZ+9PnNAF7m/UEQWVq+STWQ1kGg==
+	t=1796124606;
+	b=IMJNjIDWcpnUhDGcQ0unZNe0E5f6MY2MAc5wyIVSmcTBakIpFCsOgLaBMRNmbBMSWHCk
+	 D87JMWFr16jPF1J/fhfqp+6If0jWnsKpIWop5N/mCEfjPuV+SM4PQuu4JpDdLKFLiLev/
+	 x/ijj4AvkdH+r9BysK9qB8uwcifRoy/x6VqZMeiWtkWfv6O2coB4ism992H7tznrpfuzP
+	 cF+bvETUFgW1al0DvgnlnRyQAo7OyTtwjnEgFbzld9iN4RvSOZR5uyYmB9HFZnl1koMwD
+	 7DKSJSm2HZuzQz3L4NTEhlBAD0cPNZKKNiulZLdvMnsEjlAolxnsCpUKhMoMDzzVZ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124236;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xDnGdIO+L2nWRo6W6TZz3zw+dKfB6F/mdMV9HOTfC6w=;
-	b=5e7pPxUzHOsT0sQtLOEL9SjKd0opWyWii6f7w+WzIjW3DQbDb4fDLO3Q4hS6NG0lvxZ5
-	 7r9Ts2O5BcSCBbToCIx2RgM1u2PXgaC2D3e4NW8l9KdiKwvNeG2aB7Ai1pLHL4AvSFkRt
-	 j58QhSq1A3l8qRziNH4oHcWUOo0myy4nLYSgVftUbvX2W2P7EO9pwMADt7g9HehZpb+hA
-	 YUKrBkKtUd+JcmAn5F+JBYfEJ6zuXw3BRFsYgqkbweM82+gF7x7r9mb3FcmFbmUqka5/H
-	 P0N9HiJhmw73y8/JM28vbmFZ0FgU4D47HNnu7xT17UXSDxJoo/bClv80usmzfuYasEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
+	bh=lbB9+ykJAefBQFZNLDoq+3U7v7QxJ+de7MWSWbjHYpM=;
+	b=r8IHv9/aY3PsgwrNFpHt2CboyZVFOY6gr8gdgUpUaMG4qGCGT9Er67Wm053LeCnRiW0d
+	 PwyZ169i0wi47ZTv02NUEaCpwjTKfo6uDH0QCHlBh+j23AbA1LaZbcLG93kHogbV/NDER
+	 DaxjVqPUamOeQTvMA3Ut3kyT3OQPa9lE1r7rzNcX6232uBlRT6VEdSSIES+qwmMIliwZB
+	 48MS/M2A9aTFgB5YcD+a2vEniaR5RKYAIShUaDQc4B4deSldJ6MBQT7/nb4CbDf23nKvw
+	 Anils2v57ih+oMUqaLq6aqfX8vfRQXmNGWLsmmMqwDw8JjiGr0eIPPlXsoxaBahS4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHwI9J5J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvBpWeNE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C16606A31A;
-	Tue,  1 Dec 2026 11:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4675F606A327
+	for <linux-spi@vger.kernel.org>; Tue,  1 Dec 2026 11:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHwI9J5J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82F21F00893;
-	Tue,  1 Dec 2026 11:23:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvBpWeNE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E831F000C1;
+	Tue,  1 Dec 2026 11:30:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124236;
-	bh=xDnGdIO+L2nWRo6W6TZz3zw+dKfB6F/mdMV9HOTfC6w=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CHwI9J5J2qu1+ZPL9RAQYkg0rk4twWZ/ZNVB7B/iTBmZ/1RHuzG18OuSSijclr2R+
-	 sGVJbooq9o0k0PBUxVVr2N2KQMu9wLfENIjDp88vUs6YJfQmguG3BsAjhGaU+UJ9jW
-	 1pdzuwbCPayg7NlfjtGQNuJieOHGf3WJw6O311IdNFmSjuOFJAdeT3VXZDcgvdm02l
-	 dLMySs911t3fOLqlQIE6Qdb0lBG5x2/J2NbLz3FQiP24wIXsqnqqwrebBZhPX8lPkp
-	 mM8q1zrS+y76inMsZD9r36Da1KXPx0h2Yrrq3QAplS2ckuAu3kJwGG0NB0Hc7vpKc8
-	 azHLiFmLc7+AQ==
-From: Mark Brown <broonie@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: alain.volmat@foss.st.com, mcoquelin.stm32@gmail.com, 
- alexandre.torgue@foss.st.com, linux-spi@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261130124050.73934-1-hppiscas@163.com>
-References: <20261130124050.73934-1-hppiscas@163.com>
-Subject: Re: [PATCH] spi: stm32: select GENERIC_ALLOCATOR
-Message-Id: <179605700540.253439.596064498853598505.b4-ty@b4>
-Date: Mon, 30 Nov 2026 16:43:25 +0000
+	s=k20260515; t=1796124605;
+	bh=lbB9+ykJAefBQFZNLDoq+3U7v7QxJ+de7MWSWbjHYpM=;
+	h=Subject:From:Date:To;
+	b=EvBpWeNEvu6abgCjPrOb4ferCMzpdQPNc80wXPWSSc6V8LOXb3MUlH05ONoMNhfq2
+	 wXDO7eZo4GyoAVRQio4/zZz2+tMWdSnKsKmyjfs1MbM9pcmKjQAE6xpuOjF2nulOzE
+	 yNY/YkWr3JqGxZ7teB0+7xBS78jG15rVycHYMKp20ovM6/3BvTZuseIFtaAwceTjNX
+	 EOsqd/Vbd2LDvuUcFZH8xt41baXNO7RRGTekcikacolmHKMri8IP2+/0C1Ijz/64by
+	 gR5Leo4fNzt7yv7JfDEdMu42p/g0/cLE60XFdF0P7Ik1r7x/9lHnF192mfNkubImm+
+	 IRaX++gIdlwwQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B10D838068C0;
+	Tue,  1 Dec 2026 11:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -60,46 +52,30 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1086; i=broonie@kernel.org;
- h=from:subject:message-id; bh=nE7fTCm7cg21x8KlHZA7eKvc/lxvIacJRjQv9EJrGc8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51nmul/+WnRk5zT88VCS1zd93I8uNLN9zW66HbdZdW
- Gs4yVKzo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABM57cHwP5H32tt44e23Xn43
- ri3MZ5vA/cR6IkvDdxeXjZ/9ViVdU2b4Kyy88V7NkYLg969eVDAtlZmbzrPWs3nLs4h3dW3mT0J
- uMQMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+Subject: Patchwork summary for: spi-devel-general
+From: patchwork-bot+spi-devel-general@kernel.org
+Message-Id: 
+ <179612460424.208624.4804524613829629150.git-patchwork-summary@kernel.org>
+Date: Tue, 01 Dec 2026 11:30:04 +0000
+To: linux-spi@vger.kernel.org, broonie@kernel.org
 
-On Mon, 30 Nov 2026 20:40:50 +0800, Pengpeng Hou wrote:
-> spi: stm32: select GENERIC_ALLOCATOR
+Hello:
 
-Applied to
+The following patches were marked "accepted", because they were applied to
+broonie/spi.git (for-next):
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+Patch: spi: virtio: fix mode bits propagation from device to driver
+  Submitter: Francesco Valla <francesco@valla.it>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1226034/
+  Lore link: https://lore.kernel.org/r/20261129-spi-virtio-modebits-fix-v1-1-0a406aff25f7@valla.it
 
-Thanks!
 
-[1/1] spi: stm32: select GENERIC_ALLOCATOR
-      https://git.kernel.org/broonie/spi/c/123d35f02ecf
+Total patches: 1
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 

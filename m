@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098144;
-	b=bM4GxtEPWT6sT7TjfZGsMXWC6YvWrrenaVYZbgrP5+Gv5pikr4/V5KEh021npzhqKkBY
-	 D7S2iRJ5NHGttWIOXwTD6ctTcJMlrAXoS3JYD3uMbTB1T+8Afvev3bqIBMWybzR31SvVP
-	 16LIOGL/KLLDW0VDehLT112NSHLyAY29TO1pAlmlWRfixF/S5MuqKZZq90ARzi8uy1cWi
-	 svXeMkAUbvnCLlN4lCcbqZTiw9CUwdfMolAWi/axDQBoPz8y33wmTr9wgC/goYOP4UPRp
-	 LLoyEU1qIiLpf9yO49LDFgWQhYzYScw/oDMOqbMaS+2jdvOHiVLTKk/lZPGayLHJkhA==
+	t=1796098360;
+	b=txJiHKAhHKdFadoPcWnpzW/LHQDV1gmwSXS7lmiz9ZmF4YTav3pVEIVbBb6FgTC5zHdR
+	 NhkFCAktN2tr3Ff/iyvpnQTwuDCFZFropgSflXv5veugKL7NjdKOW4BEC1QBj/k8D19zh
+	 8FV6DI96Ri89nv1fAQF5iThPnPJw8EXFamSVx5n6HrFn0RrJOq6iKWlFJ/y8b5HqGRUpW
+	 4J4iYaAv0WGukdSXXzpzc4pK76JAetc228QF0fRll5OCIPcBC52UoFBwdot+uIGRFYoce
+	 PXCVEDM0zpNgxXYWWJIst9mUhFr8al9sBgfPQyqSsGybMTOCj5SfmQXSE2rQ9LSG7bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098360;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
 	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
 	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=33emhFyhesJ9mzMVBffxnc2b54RnyHdiwUga2k90BDs=;
-	b=OsxUhBjCF11s7nhMiFbp5+4aqrOOFFnuyw6uo1XwwGQEW2C3bvvcgXispZTV7Q49GBoC
-	 UHABdAUA0l1mqkND+Np8jQKFvgy1xxAbyPEy35LzW14Pire/tMltsC3YzV7UQZN8ahjw5
-	 9iqLHH/10BOAU8vzOJ8Wz3qY1zV/ag+xuqo6vn6Qn6P+PwOwIknqLzJO3YpflAYzGreSx
-	 OE6vQ/TrO7L8ZmW2Fi35E1gq/pSHgffZDZwETTvaUhbBfIhfbaGqhE+wLHzVKWzcbEOC6
-	 8aTbncqP+pzfpzyaJ+F/5QktmngCtj+dcnz+XxOspmLx2bdr4vphDN/QaFswSZLTvAA==
+	bh=3Fr2rxWjOCa0Yh23xlGIlcBmuOfRvXHkmSbeoOk2tb4=;
+	b=LqoBC1mDU1g3t5mVLgTwQHKjzUV1Td6wQVgRwgWeisLFNuHNz7PkyUoi7pemuqX6raKc
+	 tmT4T4HYDRwG3csdoyqTIebxK9eV/0OBIfCZJYe8lJheIGI3M0PZg22wknOQVqe2tUIXb
+	 tpA9kkLvUEzOVYCJI/YbcDCpQKrT3ZXmAmDf7HTqL8/AP+Y9ig5PIkxjgUWs5aieXchK6
+	 N+9Pp1jau1COopQUarUu4LW1XE3vtqTJWoJXHUO7yGJQXJKZGt/VLWL9cgzG7dUOCUsxJ
+	 bqTsSbKWAGG2rPJR+KU7PNUHy9ervTi1COB/cxTabMb4xaPLwLXe6RK00M4prQBUY7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fqwqf.xyz;
 	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=rBpuNTjE;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=TndLXUlD;
-	arc=none smtp.remote-ip=23.251.234.51
-Received: from e234-51.smtp-out.ap-northeast-1.amazonses.com (e234-51.smtp-out.ap-northeast-1.amazonses.com [23.251.234.51])
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=hmRSIXjk;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NlOmejru;
+	arc=none smtp.remote-ip=23.251.234.50
+Received: from e234-50.smtp-out.ap-northeast-1.amazonses.com (e234-50.smtp-out.ap-northeast-1.amazonses.com [23.251.234.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63045606A31A;
-	Tue,  1 Dec 2026 04:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63045606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A0C606A320;
+	Tue,  1 Dec 2026 04:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1A0C606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=rBpuNTjE;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=TndLXUlD
+	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=hmRSIXjk;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NlOmejru
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1796098143;
+	d=fqwqf.xyz; t=1796098358;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=Mti1V+B/5eUAoNMHqyZDvAYwoUGg2k8f4WpafpgLo2k=;
-	b=rBpuNTjE+FytMz5GJY4IP9QloOIsUrVscSILtOXBEgXiTIy0K5gVdB2PZ9EYGXg9
-	0719RgRdva1x//yiGEGzB6F+C10UdBKNepP5rkouS3L7nKHROrzTJOtoRDmDoZ2779Z
-	mZb0HYlR4aeNoiuA75HEXagVBQk3Q/T2k3xfHJ1Q=
+	bh=8WslzwoSXcmR1uTYnCnvqmitqwcu/xugja3M1t8/Mw4=;
+	b=hmRSIXjkWkWGZ0gvCXmPcCvgPwgPqxg2rP/wPJXZqEbv7j6YTAC0l/WytIGC4pig
+	0EnskCDgnK8KN1+DWLwrh4GpQq2VIs31LaGFJYdMjgIBvHF562mzufdcy9py4TdNDPu
+	mO3PnPIZHazDb6eGO8SSisYiW4JA9kQHtE0jXKxc=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796098143;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796098358;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=Mti1V+B/5eUAoNMHqyZDvAYwoUGg2k8f4WpafpgLo2k=;
-	b=TndLXUlDdaGsw6faqG+S32mhS7uXX+BCuTex6K0yagO4tGnA1R+cZUTTyBPtStgz
-	RQc0iM/SuvKUw3M99LoBYJUdQgP9T/Xivl4K3VWB7HcEESzOXowpdtuW0UXJS2p0SsG
-	pFDvnIJ2e7ZcG01kGudJs4CI/KG2W8JcjLhPJX2c=
+	bh=8WslzwoSXcmR1uTYnCnvqmitqwcu/xugja3M1t8/Mw4=;
+	b=NlOmejrudnBi0HkEJ6uySZGBJR1F7ImuJbecYoKkydrPmNso6CdEFy1yl0M6kIbe
+	LEPEcMmLtm1i5u4+GSbqJxQ8bXhQoFfbUGy36K3V5wpSEbKpiDtiVuqclJBoEskuv1T
+	LCIBKa6hS/g2VSFya9D66iJjh68HbPZi7DhjOML0=
 In-Reply-To:
- <010601a1ad274a9c-ca2fc8f5-d3fb-435d-8572-c0d3eb701649-000000@ap-northeast-1.amazonses.com>
+ <010601a22fcab279-8d1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com>
 References:
- <010601a1ad274a9c-ca2fc8f5-d3fb-435d-8572-c0d3eb701649-000000@ap-northeast-1.amazonses.com>
+ <010601a22fcab279-8d1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com>
 X-Mailer: git-send-email 2.53.0
 From: Jizhou Tong <fqwqf@fqwqf.xyz>
 To: Jingyuan Liang <jingyliang@chromium.org>
@@ -61,11 +61,11 @@ Cc: jikos@kernel.org, bentiss@kernel.org, dmitry.torokhov@gmail.com,
 	daleyo@gmail.com, broonie@kernel.org, u.kleine-koenig@baylibre.com, 
 	linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
 	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Subject: [RFC PATCH v4 0/5] HID: spi-hid: add quad-SPI support for
- Romulus13
-Message-ID: <010601a22fcab279-8d1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com>
+Subject: [RFC PATCH v4 1/5] HID: spi-hid: isolate DMA transfers from
+ protocol buffers
+Message-ID: <010601a22fcdfd0b-f430ecea-23d6-4a94-a299-80778f7e80ff-000000@ap-northeast-1.amazonses.com>
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 1 Dec 2026 04:09:02 +0000
+Date: Tue, 1 Dec 2026 04:12:38 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -77,64 +77,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.01-23.251.234.51
+X-SES-Outgoing: 2026.12.01-23.251.234.50
 
-Hi Jingyuan, Dale,
+SPI controllers may DMA-map the transfer buffers. Pointers into the
+protocol buffers do not guarantee DMA alignment or isolation from
+adjacent data during cache maintenance.
 
-This updates the quad-SPI RFC on top of for-7.5/spi-hid=
- at b0515d0016cb
-and the two reset-GPIO fixes [2]. Patch 1 now reserves the=
- full five-byte
-read approval before RX, rounded to ARCH_DMA_MINALIGN. It =
-uses the same
-offset for the allocation and the bounds check.
+Allocate a separate transfer =
+buffer with explicitly aligned TX and RX
+regions, and copy protocol data =
+into and out of it under io_lock. Keep
+the original allocation pointer for =
+managed ownership and publish the
+new capacity only after allocation =
+succeeds.
 
-This fixes the TX/RX overlap reported by Sashiko [1] when DMA alignment
-is two or four. Eight through 256 byte alignments, including the SL7's
-128-byte layout, retain their previous layout. Patches 2-5 carry the same
-changes as v3, adjusted for the corrected allocation context. Patch 4
-carries Conor Dooley's Ack for the binding.
+Reserve the full five-byte read approval before RX, rounded up =
+to the
+DMA alignment, including when that alignment is smaller than five.
 
-Validation: W=3D1 ARM64 =
-core/ACPI/OF module build; actual allocator and
-single-lane/quad transport =
-tests under ASan/UBSan at alignments 2, 4, 8,
-16, 32, 64, 128 and 256. The =
-v3 code fails the new small-alignment checks.
-The 18 positive/negative =
-common-binding checks also pass. The reset and
-protocol code is unchanged =
-from the previously tested version.
-Hardware evidence remains the tested =
-downstream SL7 stack with the
-separate GENI/GPI controller and board =
-changes; no new hardware test is
-claimed for this reroll.
+Link: https://lore.kernel.org/all/sashiko-outbox-199924@kernel.org/
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+---
+ drivers/hid/spi-hid/spi-h=
+id-core.c | 34 ++++++++++++++++++++++++------
+ drivers/hid/spi-hid/spi-hid-=
+core.h |  3 +++
+ 2 files changed, 31 insertions(+), 6 deletions(-)
 
-[1] https://lore.kernel.org/all/sashiko-outbox-199924@kernel.org/
-[2] https://lore.kernel.org/all/010601a1ad16c6ff-c0275058-3f89-4341-81eb-ca=
-26372f8d70-000000@ap-northeast-1.amazonses.com/
-
-Jizhou Tong (5):
-  HID: spi-hid: isolate DMA transfers from protocol buffers
-  HID: spi-hid: add spi-mem quad-SPI transfers
-  HID: spi-hid: assemble =
-bounded fragmented input reports
-  dt-bindings: input: hid-over-spi: add =
-the Surface Laptop 7 touchpad
-  HID: spi-hid: support the Romulus13 QSPI =
-touchpad
-
- .../bindings/input/hid-over-spi.yaml          |  40 ++++
- drivers/hid/spi-hid/Kconfig                   |   2 +-
- drivers/hid/spi-hid/spi-hid-acpi.c            |  26 +--
- drivers/hid/spi-hid/spi-hid-core.c            | 184 +++++++++++++++---
- drivers/hid/spi-hid/spi-hid-core.h            |   8 +
- drivers/hid/spi-hid/spi-hid-of.c              |  44 +++--
- drivers/hid/spi-hid/spi-hid.h                 |   8 +-
- 7 files changed, 250 insertions(+), 62 deletions(-)
-
-
-base-commit: b0515d0016cbd3c8922e635f87178b77ba1c977c
-prerequisite-patch-id: 24df0c559e4b401af9acd4bc7bad99dd4b4724d4
-prerequisite-patch-id: 3163173e775b674a9f6b8b5f683e0a522e2ea4a0
+diff --git a/drivers/hid/spi-hid/spi-hid-core.c b/drivers/hid/spi-hid/spi-h=
+id-core.c
+index f2b21066003cbe2fc78a2afafdef31ee98e36155..=
+0754ce81c585f62da934a51206fe8e7814ec4b39 100644
+--- =
+a/drivers/hid/spi-hid/spi-hid-core.c
++++ b/drivers/hid/spi-hid/spi-hid-core=
+.c
+@@ -67,6 +67,7 @@
+ /* Protocol message size constants */
+ #define SPI_HID_READ_APPROVAL_LEN		5
+ #define SPI_HID_OUTPUT_HEADER_LEN		8
++#define SPI_HID_RX_OFFSET	ALIGN(SPI_HID_READ_APPROVAL_LEN, =
+ARCH_DMA_MINALIGN)
+=20
+ /* flags */
+ /*
+@@ -193,14 +194,19 @@ static void =
+spi_hid_populate_output_header(u8 *buf,
+ static int =
+spi_hid_input_sync(struct spi_hid *shid, void *buf, u16 length,
+ 			      bool is_header)
+ {
++	u8 *rx =3D shid->xfer_buf + =
+SPI_HID_RX_OFFSET;
+ 	int error;
+=20
+-	shid->input_transfer[0].tx_buf =3D =
+is_header ?
+-					 shid->read_approval_header :
+-					 =
+shid->read_approval_body;
++	if (length > shid->xfer_size - =
+SPI_HID_RX_OFFSET)
++		return -EMSGSIZE;
++
++	memcpy(shid->xfer_buf, =
+is_header ? shid->read_approval_header :
++					 shid->read_approval_body,
++	       SPI_HID_READ_APPROVAL_LEN);
++	shid->input_transfer[0].tx_buf =3D =
+shid->xfer_buf;
+ 	shid->input_transfer[0].len =3D SPI_HID_READ_APPROVAL_LEN=
+;
+=20
+-	shid->input_transfer[1].rx_buf =3D buf;
++	shid->input_transfer[1].=
+rx_buf =3D rx;
+ 	shid->input_transfer[1].len =3D length;
+=20
+ 	spi_message_init_with_transfers(&shid->input_message,
+@@ -217,12 +223,17 @@ static int spi_hid_input_sync(struct spi_hid *shid, =
+void *buf, u16 length,
+ 		return error;
+ 	}
+=20
++	memcpy(buf, rx, length);
+ 	return 0;
+ }
+=20
+ static int spi_hid_output(struct spi_hid *shid, const =
+void *buf, u16 length)
+ {
+-	return spi_write(shid->spi, buf, length);
++	if (length > shid->xfer_size)
++		return -EMSGSIZE;
++
++	memcpy(shid->xfer_buf, buf, length);
++	return spi_write(shid->spi, =
+shid->xfer_buf, length);
+ }
+=20
+ static const char *spi_hid_power_mode_stri=
+ng(enum hidspi_power_state power_state)
+@@ -1203,6 +1214,7 @@ static int =
+spi_hid_alloc_buffers(struct spi_hid *shid, size_t report_size)
+ 	int inbufsize =3D round_up(sizeof(shid->input->header) +
+ 				 sizeof(shid->input->body) + report_size, 4);
+ 	int outbufsize =3D =
+round_up(sizeof(shid->output->header) + report_size, 4);
++	size_t xfer_size;
+ 	void *tmp;
+=20
+ 	tmp =3D devm_krealloc(dev, =
+shid->output, outbufsize, GFP_KERNEL | __GFP_ZERO);
+@@ -1220,8 +1232,18 @@ static int spi_hid_alloc_buffers(struct spi_hid =
+*shid, size_t report_size)
+ 		return -ENOMEM;
+ 	shid->response =3D tmp;
+=20
+-	if (!shid->output || !shid->input || !shid->response)
++	/* io_lock serializes the separate, DMA-aligned TX and RX regions. */
++	xfer_size =3D ALIGN(max(inbufsize, outbufsize), ARCH_DMA_MINALIGN) +
++		    SPI_HID_RX_OFFSET;
++	/* Keep ownership separate from the explicitly =
+aligned DMA view. */
++	tmp =3D devm_krealloc(dev, shid->xfer_alloc,
++			    xfer_size + ARCH_DMA_MINALIGN - 1,
++			    GFP_KERNEL | =
+__GFP_ZERO);
++	if (!tmp)
+ 		return -ENOMEM;
++	shid->xfer_alloc =3D tmp;
++	shid->xfer_buf =3D PTR_ALIGN(tmp, ARCH_DMA_MINALIGN);
++	shid->xfer_size =3D xfer_size;
+=20
+ 	shid->bufsize =3D report_size;
+=20
+diff --git a/drivers/hid/spi-hid/spi-hid-core.h b/drivers/hid/spi-hid/spi-h=
+id-core.h
+index 28e9880ad464eab48b970c165f6660030586c210..=
+3419472844c8b5b86fbed5d1b4d2c16bec8118b1 100644
+--- =
+a/drivers/hid/spi-hid/spi-hid-core.h
++++ b/drivers/hid/spi-hid/spi-hid-core=
+.h
+@@ -44,6 +44,9 @@ struct spi_hid_device_descriptor {
+=20
+ /* Driver context */
+ struct spi_hid {
++	void *xfer_alloc;
++	u8 *xfer_buf;
++	size_t xfer_size;
+ 	struct spi_device	*spi;	/* spi device. */
+ 	struct hid_device	*hid;	/* pointer to corresponding HID dev. */
+=20

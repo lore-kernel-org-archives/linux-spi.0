@@ -1,54 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126812;
-	b=bpjDRRsxWU7mGWPWEHVnTzNg3Abj9O/3oKbSyXj4WKIORXnpdIc4gWZwShtYA5OcQumM
-	 q30xpBHQI69HaL5srxjzvnrSIi/aOinc8CwV+5+vc/L7HMy10r1eNR3EP4QKKCM143y3L
-	 bhTVd1XfXBY38HBlNJX/AiAcQWQVX3dnIqVJcOL8Bg7gEKDcTxwtEllrbfUw3VZvkV38o
-	 jux0OjXexzhtUIfgCh2inXaTiaovWVR2500T5dUHYhPOnOrFEF7LeCqe8Mzkf5asTi4Su
-	 mA7PDowKHHIMDo8r4FBCx5oK/JBiCBzPmn57qoFrZWTXxIffTspfoLRn+l0dVEqUIng==
+	t=1796127012;
+	b=SOIkNvwfIq0wMSzEjQxpJxkSXS7eyBdQi+zUlWvkcg0t8EPAKCwRDe+NssbIldWhQyjH
+	 PTq2zikVOLNW24JlZZte6etocxkIQuKQKU9KM3u5xvAkFr+JDP2NefexDFdCL23h+W2Dz
+	 Tl8QGIjm41LgSlrr7lESpta7zLkF2l7HGIGBdwY3I1xZJ+fg8e7JQdigoHxiDa+snnItD
+	 hlSJawUcWKu9xpOdPCDrJlHhRH4fYKdVjO+YBgLYkzcUeN0OTYMk7nmv9oye6ysIf2pr/
+	 oNW8B9LqkS5nnOK+YjC4QOJZCufDkll+ZdTL/ggux1ES7fqmV2ECSwkmByiSL/aN8mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126812;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3D/VKUdkCoDm0Emg3ax4FoeeE6wRavmCMabkKR/guu0=;
-	b=EJJqJCDLxYcjSMHhxaCzoNRqwfigogAPyVuSxOrJWxyvCIcScbvcDPe4eMrYbrRQkdgF
-	 DvufOpVKMamHOsLw/QNoUCd4Hn/OxJXXeuqzfbUf2kPUqMNtgmDw4uOgjWoGGsvD5rXQ3
-	 PrnMYHK4yOjXYs2VMxw1tvPTmOV6/Lt8R3oGCo8zR5Y70+Jcto+1z8EwAwcoWtOwDRiBp
-	 t2wMR2BpaVMGPbeUi1SKYXTMOoEFEWWeQ+DyeN2nruGRgxEjzdEDLGMYE0yD6bZ10+eOd
-	 yHr9ox6OgB7UM9GpnfrMFdkms8RkxQEqhsquA4sZUGWsVbc3fuiDCfHMbugPXwV+8wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127012;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
+	bh=GZvanvYDs7a/Z/nxGMRr+L65cDRnlKWaEFoFwGE7iZA=;
+	b=DqnMefGWDmoNZLU2aRDwKJvbN1ffhwaSHSHnMlRAQMEK8Jc8EQxqP+bK8Q07yAWkyFcX
+	 CFE3+cZrzWvXsLm+eKyQfy1RiCw8u9Jw7gNT9YS3txTi4Eae77g5zf2vR++Q4Hb6dlAPz
+	 L5Zq7ufi+wiJHfIK8caYCH6IJjZNsRq5VxSQRE6KDmSGAieD0sYDumyHCeU0nyuDm4gbL
+	 D0Yi8TAS9VDcQg6VkR70IIn+g1hlEVVPl9N/HOiHA1StdQBcpHYB3Z6VwcoIhIDpmtSVY
+	 MgcKVlI4aiKTzbY8IZEzU+8qm0i57HUX7TTaoBncwLwL3VwXrMcSmK55zSRESpaVkDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBLXE1ec;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nbw6K7C1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A15606A335
-	for <linux-spi@vger.kernel.org>; Tue,  1 Dec 2026 12:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C7E606A31A
+	for <linux-spi@vger.kernel.org>; Tue,  1 Dec 2026 12:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBLXE1ec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B411F00929;
-	Tue,  1 Dec 2026 12:06:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nbw6K7C1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6438E1F00898;
+	Tue,  1 Dec 2026 12:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126811;
-	bh=3D/VKUdkCoDm0Emg3ax4FoeeE6wRavmCMabkKR/guu0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FBLXE1ec7/cKzoa3xyO105GPRZzLTSU9nTq5i2EmsgRpwCbaenRSI3E1afeo68Du6
-	 GC6ph7ufo0tWsZ8vBSqthPTe5GKr0munLnt5qOj8ujyvHLlcxaT0M7mPknMbDhqvVP
-	 9y2OpUnVQ8KA3416W6rXxvNPdGYaZrkVpiRP7hvP6XhIWRBSWPTjVcncgX8sRPYf6w
-	 JxzS3Ib+V4FpKoIoITnvb4jzX+aLSK40COPEgf4oZlwuLJF2D9p/FvnbUyZtQiNkq5
-	 VCl+2Rtp2cq2YogfrfMMsYDD/C4sL4zO6A13/T4btRUcrsREU9jPhpnuQ4qyDrmQjM
-	 4G7dQraDjaozw==
-From: Mark Brown <broonie@kernel.org>
-To: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Gabor Juhos <j4g8y7@gmail.com>
-Cc: linux-spi@vger.kernel.org, linux-amlogic@lists.infradead.org
-In-Reply-To: <20261130-amlogic-spifc-a4-fix-typo-v1-1-4b869f6e68e0@gmail.com>
-References: <20261130-amlogic-spifc-a4-fix-typo-v1-1-4b869f6e68e0@gmail.com>
-Subject: Re: [PATCH] spi: amlogic: spifc-a4: fix typo in a constant name
-Message-Id: <179606214582.253439.16406287816363617342.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:09:05 +0000
+	s=k20260515; t=1796127012;
+	bh=GZvanvYDs7a/Z/nxGMRr+L65cDRnlKWaEFoFwGE7iZA=;
+	h=Subject:From:Date:To;
+	b=Nbw6K7C1AT+zbMW4Tqu1c9yZc2iZmVLgcALb3LfNXN3gie//luvj0gpYcGL6fGi8G
+	 SIa51GAfX23aIW/U96+7M3J6P3CVO1d40+b7ulEwH+kZDxvlhu7mJVfXzylXtrXjsc
+	 /jVwPvk+HBBi3HSZKoX7jMchaSHeXD6mwKYeJRU/uIMip00lnpdWtRHI4IksIeeZem
+	 eNnz/gUWXEIGZJCyzwt7ID2BecH0tS1m5ruQxsCQFSFSL1HQws8EIlc93cOl9Q5b7k
+	 hbng6kk72QrGJUDRE+Db6P69bFZHbL5w8tmGGc5RzrOLPMJywZoBHcco0VnCjVUC8C
+	 IMphrk+TCq5XQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 36DBC38068C0;
+	Tue,  1 Dec 2026 12:10:12 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -58,46 +52,54 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1115; i=broonie@kernel.org;
- h=from:subject:message-id; bh=xkFAK1MoftPmMr0JIRtFI+mvuKuPZ13XEMsGsyKwSRA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dkQ+SjedXVWyX1DAS8wge6mNrkncab7V8w5N2HMzN
- 6XmEot+RykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaiz8HI8G/qjZNXRdVyA+4p
- Jgbvyb5fwLczoceJiS27R78r6hvnNYZ/2uf/B5wUuur4JnTS78QMlaNbJs39/TT3zH3Hwlvm1l1
- 7uAE=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+Subject: Patchwork summary for: spi-devel-general
+From: patchwork-bot+spi-devel-general@kernel.org
+Message-Id: 
+ <179612701075.231696.11201802080735523254.git-patchwork-summary@kernel.org>
+Date: Tue, 01 Dec 2026 12:10:10 +0000
+To: linux-spi@vger.kernel.org, broonie@kernel.org
 
-On Mon, 30 Nov 2026 18:58:36 +0100, Gabor Juhos wrote:
-> spi: amlogic: spifc-a4: fix typo in a constant name
+Hello:
 
-Applied to
+The following patches were marked "accepted", because they were applied to
+broonie/spi.git (for-next):
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+Patch: spi: cadence-xspi: Fixes and ACPI changes
+  Submitter: Paul Cercueil <paul.cercueil@bootlin.com>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1224655/
+  Lore link: https://lore.kernel.org/r/20261127160759.249979-1-paul.cercueil@bootlin.com
 
-Thanks!
+Patch: spi: amlogic: spifc-a4: fix typo in a constant name
+  Submitter: Gabor Juhos <j4g8y7@gmail.com>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1227201/
+  Lore link: https://lore.kernel.org/r/20261130-amlogic-spifc-a4-fix-typo-v1-1-4b869f6e68e0@gmail.com
 
-[1/1] spi: amlogic: spifc-a4: fix typo in a constant name
-      https://git.kernel.org/broonie/spi/c/4409f6869f11
+Patch: spi: sun6i: Release TX DMA channel when RX is unavailable
+  Submitter: Felix Gu <ustc.gu@gmail.com>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1217530/
+  Lore link: https://lore.kernel.org/r/20261121-sun6i-v1-1-ce211aace0e8@gmail.com
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Patch: spi: rockchip-sfc: Only use x2 clock rate on version 10 and later
+  Submitter: Jonas Karlman <jonas@kwiboo.se>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1218862/
+  Lore link: https://lore.kernel.org/r/20261122174357.1295391-1-jonas@kwiboo.se
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+Patch: spi: stm32: select GENERIC_ALLOCATOR
+  Submitter: Pengpeng Hou <hppiscas@163.com>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1226757/
+  Lore link: https://lore.kernel.org/r/20261130124050.73934-1-hppiscas@163.com
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Total patches: 5
 
-Thanks,
-Mark
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 

@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234868;
-	b=DCJLSQkm0u8AUx3aY8WvJ21BC73KccWO/FXrnONdfc0a1qVE/gKZROR7XIO+sMh0AA8f
-	 qZjAIgRsFjW8SBYHT2OWcn+zKu9WIuJ2F6vgtMS9n0bhgqtc1dvv0OHEC+qPJCHA7oo+q
-	 oR/qDkWGfsEYQm3lAZJICHolXTP1FtmBgnpgmii0SyadVEwd7dlO6z6shCOayp12MuqzX
-	 XchI1nX/OlbV1xZ96SpUhuSGt9Pznz5cw5gbbwMm+B570Pe/v+XVgZK4OcG1sWDb8XRQB
-	 CisxfU9ptuc9pyrXcdJFC5rjFHaj2YZ7n9KYjHDPsXkPgraPCy85XemouLpPnjsKkfA==
+	t=1796236287;
+	b=SufaJ1pKEwXK6vDqlF9bkqU5LFMd5i4gVh+9Kq4xFcHBnbIyed/ZU9AdLplQHHKYLddS
+	 W0/NeuecDGvLi03YoI9zDkWqYWQ580l46N4j1YTfXwUGgftLiy3jNZWOrIV9+wpCZ2fXf
+	 UQNtELTskRyu7WeAFFlvrQ4VvExr9O9+6XYU0hR8kLdIQlNmbyCLYoTy5z6cWxbwOrZ1G
+	 yl9Uq5V5HCV0lVTRAjEcYSjWFGlPIB9vPqBTfcKAdUha6TgyoV0tQ4f0LmJBSZ71qbrjU
+	 6UBL5Fvh1b0YGSZvj9G+GN2ZLP1QIEb/5eicrSOpsXeDwK9zvQ5mLuGY7CzgJg34A/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234868;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y4MWXziibLD2KCRcfoygZj4GmcfLwvowrO2AZI6tYF8=;
-	b=gH8Tn4LYuUGAH4APrbhASTeFRfvNjPWrsc4WuIbaKJPrSUdpGY30pEdnOchNAu9Qv05S
-	 6RMr2d7Wj0sYsaI7uqAb0tKI2+s+rOudbQRLWwhk5W3JdGutYDyyyYDpINTAA5je6Q21k
-	 St91C9j1P40Qmq8RmDNcrtUFBqp+CR2hhRlm0hpTiiQAdUWWsnabe8O/ILmGHj+67JFlS
-	 Wbg9jebmiWo0viQVIbb+j0ykU4FaKQkeIwDl8Qast+gsxAULaI4hZ2u8ez2L8jMy2JJ3q
-	 GeBx+kmQSRzFe25lCEd8QixjYRQu827ZkkiVamdV5ifsM7WzLi5n9NR6xXMD7KeSEbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236287;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=QImgy1NhtJZEYnPmoX0ucySHnvmTGx6NHN/qYzbQRbk=;
+	b=ulyXPct/J/83Dplzvo8ExmHXcWQiZcN7MGfIV00gU1KTvxE6sS5CHMToLkjmDLs9RKdT
+	 2sEtYi7LVrPTeuPVe57e2XtR1iWfont3YsI1OyiubSJdcmDFiIWjpo24oSTN1304S6ukd
+	 YY4Sizvou6BJGozJwFP7Dli25Kuzp7v+LlwiJtsV9CpdorLVap72/vUFy1m/djHkinM5+
+	 s7E/Ure4as+OReArlt8S4fpPV9TJf2OWwaQPqKnwMDd28uXGN9D4AMNM8JpyX4EGr5b+3
+	 oMUf1/22R5riClvDzOKEA86bc4SGW7U2TX+ydt34PLOdQ4dU0XuURqSwOpZSURYL59A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdRMD1CT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1723606A682;
-	Wed,  2 Dec 2026 18:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1723606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYok0-00BMcl-1G;
-	Wed, 02 Dec 2026 19:07:40 +0100
-From: John Crispin <john@phrozen.org>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ray Liu <ray.liu@airoha.com>,
-	Mark Brown <broonie@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D367606A33B;
+	Wed,  2 Dec 2026 18:31:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdRMD1CT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9221F00897;
+	Wed,  2 Dec 2026 18:31:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796236286;
+	bh=QImgy1NhtJZEYnPmoX0ucySHnvmTGx6NHN/qYzbQRbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VdRMD1CTuGacy7FJjQKGRJ3zQFRyqF+65YXo+RyArRrgoZzog5RFKWPtg9AhTaQwm
+	 h3lk/bg3ah/HeeJWoTumCrMyyp8zDqNADXJfP4MDXVa8IsmiqyykSuv9iBabXh3Ghn
+	 jtr+Lv3JXE5GP8XzodynnPX1NNMOPHrKvnnEmlZmN5UO+CIcc0ZcCM+C2qKmfxvBET
+	 0/JFngsei2wVdwgvgEdVLgUamPXY+3FUYfyyZ7RmKLiD0ATeWDoAtHZXBXg9vLP5N6
+	 s7Yost5EynWpoS6b3Wt8pC1+PvocOj/3GX3Ye5ALh8Ymi7H58iVhx7+qRIc7N+KoPv
+	 mqBYCmbkhFC5g==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id D008A356AA67; Wed, 02 Dec 2026 18:31:16 +0000 (GMT)
+Date: Wed, 2 Dec 2026 18:31:16 +0000
+From: Mark Brown <broonie@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
+	Conor Dooley <conor+dt@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org, lei.dong@airoha.com,
+	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH 0/2] spi: airoha: add AN7589 support
-Date: Wed,  2 Dec 2026 19:07:33 +0100
-Message-Id: <20261202180735.3591430-1-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
+Message-ID: <6b435a2c-34f7-48bb-b08b-60f60812d3ed@sirena.org.uk>
+References: <20261202180735.3591430-1-john@phrozen.org>
+ <20261202180735.3591430-2-john@phrozen.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -66,28 +68,37 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-The Airoha AN7589 carries the SPI-NAND controller of the EN7581. The
-one difference is the DMA address: the AN7589 takes 36 bits, with the
-upper 4 bits in a second register.
-
-Patch 1 adds the compatible, with airoha,en7581-snand as the fallback.
-Patch 2 adds match data with the width of the DMA address, sets a 36
-bit DMA mask on the AN7589 and writes the upper address bits there.
-
-The series applies to next-20261201 and has no dependencies.
-
-John Crispin (2):
-  dt-bindings: spi: airoha: add AN7589
-  spi: airoha: add support for AN7589
-
- .../bindings/spi/airoha,en7581-snand.yaml     |  1 +
- drivers/spi/spi-airoha-snfi.c                 | 51 ++++++++++++++++---
- 2 files changed, 44 insertions(+), 8 deletions(-)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="9b9hliaOWJSO9c/r"
+Content-Disposition: inline
+In-Reply-To: <20261202180735.3591430-2-john@phrozen.org>
+X-Cookie: A watched clock never boils.
 
 
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
--- 
-2.34.1
+--9b9hliaOWJSO9c/r
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
+On Wed, Dec 02, 2026 at 07:07:34PM +0100, John Crispin wrote:
+> The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
+> wider than 32 bits. Document its compatible as a fallback pair, like
+> the EN7523 one.
+
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
+
+--9b9hliaOWJSO9c/r
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCaxBj8AAKCRAv73Ows9A4
+iWK/AP9q7XfUslXRtxvhh3UaRrZ4z4Y8YaY8HwjzKtq4BVTJAwEAxXgLMKKtNefg
+swdmPXxLa+u8b5eNXI0sCZZhy2PMFQ8=
+=Mo0Q
+-----END PGP SIGNATURE-----
+
+--9b9hliaOWJSO9c/r--

@@ -1,64 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236287;
-	b=SufaJ1pKEwXK6vDqlF9bkqU5LFMd5i4gVh+9Kq4xFcHBnbIyed/ZU9AdLplQHHKYLddS
-	 W0/NeuecDGvLi03YoI9zDkWqYWQ580l46N4j1YTfXwUGgftLiy3jNZWOrIV9+wpCZ2fXf
-	 UQNtELTskRyu7WeAFFlvrQ4VvExr9O9+6XYU0hR8kLdIQlNmbyCLYoTy5z6cWxbwOrZ1G
-	 yl9Uq5V5HCV0lVTRAjEcYSjWFGlPIB9vPqBTfcKAdUha6TgyoV0tQ4f0LmJBSZ71qbrjU
-	 6UBL5Fvh1b0YGSZvj9G+GN2ZLP1QIEb/5eicrSOpsXeDwK9zvQ5mLuGY7CzgJg34A/w==
+	t=1796244053;
+	b=HHwC8mMCpCFsybY4QsLP8WLMT7A5PiUjzudc+3geu/HW+Nw9ejrPCO3nTBOevj512AKr
+	 ebq4xHyASsrAT5e3dyC4YyCB/1JQZ7yD1buhFphRmJRcXgKB2h7/Abwzfbdx8FZXsFM+o
+	 VJqaOsXtL5+Gyo2FT9GaIFCDJWDiZxd9u2WzIiMXvrS4mV0CEXkrTGsgpcaWG97GBslZS
+	 f5/PRdRj7KdpgOlTC9FbIwWx9628rp1U16eC0ctM5bUI4Gmb9FiI5i7wgMW6wvUw0jWeJ
+	 JBRsk3mdcNNdzG9iZxlqCRh2JI3MYQTgO4dwsI2H1RP8fJJ+UExZg/4e8YdgjsXfLxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236287;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=QImgy1NhtJZEYnPmoX0ucySHnvmTGx6NHN/qYzbQRbk=;
-	b=ulyXPct/J/83Dplzvo8ExmHXcWQiZcN7MGfIV00gU1KTvxE6sS5CHMToLkjmDLs9RKdT
-	 2sEtYi7LVrPTeuPVe57e2XtR1iWfont3YsI1OyiubSJdcmDFiIWjpo24oSTN1304S6ukd
-	 YY4Sizvou6BJGozJwFP7Dli25Kuzp7v+LlwiJtsV9CpdorLVap72/vUFy1m/djHkinM5+
-	 s7E/Ure4as+OReArlt8S4fpPV9TJf2OWwaQPqKnwMDd28uXGN9D4AMNM8JpyX4EGr5b+3
-	 oMUf1/22R5riClvDzOKEA86bc4SGW7U2TX+ydt34PLOdQ4dU0XuURqSwOpZSURYL59A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244053;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=01jj0FZG/btjJj7gHDT4izVWPfhOgRvDnodbMgxPeHE=;
+	b=zhaJpnF0uccrdAxIyekkeJWBFc+WMfI08DJAJaV2qqFT5FHcn6iGl2AzxB/f35Re3GjY
+	 alejTcjBtuVE4pJE0qJjfxUMr8sedkp1MmDjxSLgBgtM7YaHbZKImxyzA8R/x4iGC2UCu
+	 aVtTams8GteIrocV+Ln/ws+zcnV6FNJZ/JkE+4UW9dASUp6H683p81b2Cy30jYSN5jdZt
+	 K1IcfBiIoTbPCCHL01efMFivFMxESGLID778l2vmRB+mVeI9qE7ZBhK2QFbFnDwBsN8Y2
+	 PbLd9tlULQGJjFhkDNtt+BMsZidXySc+ZBc5t+mbtzEK7WRdkSoNyloHLiNVVjHCH6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdRMD1CT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z+a5E0/v";
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D367606A33B;
-	Wed,  2 Dec 2026 18:31:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED49606A337
+	for <linux-spi@vger.kernel.org>; Wed,  2 Dec 2026 20:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED49606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdRMD1CT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9221F00897;
-	Wed,  2 Dec 2026 18:31:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796236286;
-	bh=QImgy1NhtJZEYnPmoX0ucySHnvmTGx6NHN/qYzbQRbk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VdRMD1CTuGacy7FJjQKGRJ3zQFRyqF+65YXo+RyArRrgoZzog5RFKWPtg9AhTaQwm
-	 h3lk/bg3ah/HeeJWoTumCrMyyp8zDqNADXJfP4MDXVa8IsmiqyykSuv9iBabXh3Ghn
-	 jtr+Lv3JXE5GP8XzodynnPX1NNMOPHrKvnnEmlZmN5UO+CIcc0ZcCM+C2qKmfxvBET
-	 0/JFngsei2wVdwgvgEdVLgUamPXY+3FUYfyyZ7RmKLiD0ATeWDoAtHZXBXg9vLP5N6
-	 s7Yost5EynWpoS6b3Wt8pC1+PvocOj/3GX3Ye5ALh8Ymi7H58iVhx7+qRIc7N+KoPv
-	 mqBYCmbkhFC5g==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id D008A356AA67; Wed, 02 Dec 2026 18:31:16 +0000 (GMT)
-Date: Wed, 2 Dec 2026 18:31:16 +0000
-From: Mark Brown <broonie@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org, lei.dong@airoha.com,
-	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
-Message-ID: <6b435a2c-34f7-48bb-b08b-60f60812d3ed@sirena.org.uk>
-References: <20261202180735.3591430-1-john@phrozen.org>
- <20261202180735.3591430-2-john@phrozen.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+a5E0/v
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso2004965e9.0
+        for <linux-spi@vger.kernel.org>; Wed, 02 Dec 2026 12:40:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796244051; x=1796848851; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=01jj0FZG/btjJj7gHDT4izVWPfhOgRvDnodbMgxPeHE=;
+        b=Z+a5E0/v0azjVTKEj2gzng8Q31oHDWC1gnGiQE3QhsZCePaHqLdCyCM6cr20twjvD8
+         YPMVF/YcsmjNZ20ninAmBrqDNyNxgSep42Gqpk1Xi391uBqwwmByTFj5IWta2S+C+Tu2
+         a25ttfDb7nEJrOBliaUSFV9dF6V0DB0ZDWsO3EZe6BlhFh3D3DuiVxhyktM0yo4qPMVG
+         /3oV7SoG1D5OQx2sSTHG3haZifxtnFtRz3kCXsODLmd9Y9MRG8J3gQHR67Q3lfg2ClFH
+         0OReZqFi/j3DUpyN/Yn95KXkTPAiuqaSYM9GHFZRBBshwaBBfjULeni6knJ0HITB3+Ce
+         NMmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796244051; x=1796848851;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=01jj0FZG/btjJj7gHDT4izVWPfhOgRvDnodbMgxPeHE=;
+        b=BEG1CXXLn6dnWUtJYU/df/Sgqah21fu67OcLXWZu0zH04ObDRO6uW4HPEOy4DbDSQX
+         FmXy1bnB4uG/xuy1ZYplqWKBpx0ZFRmthCRBfqCIssJkY4lTJ6nYTfGXdQy1A/uf9UPU
+         rWmC/KFvGcM0VD6D5sYetJcJZMBplQtX7V8O3UtxsfJy7dKgoFvOwoiagaTP6wO+ZGzl
+         1EE8bKOdvWPGVrz5KaCQovLhwizJFerkoN782JKT8vJy6cDLwlXLnHQ8lFrxKhU6nAK3
+         FbYiS1XArSE7KGbvouykC+aCyt886IoOhgSe7ko75z4BmFdeN2oRj0bzJrlHhhYT/Q0b
+         /ZWg==
+X-Forwarded-Encrypted: i=1; AL+hErEWq4d6OP38/msEXi1D3+SQe7cABzQFLu6A2VQ/6rnB2I0CxvRr8rbmF35WWKXCnlQiw16Zx39qLwA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Dlr3dMZfX+NJm7ORBP5aN6rEdih/2sM9FPKz8R17w5X/AU2DG
+	arrqVtcYCKCRjrIyABoNz7xuui9b6h8dS7pMu0qt/oCMJebm4eAVoHaijizgxQ==
+X-Gm-Gg: AZFdTZdXHoLAkdOixm0F3YMOPhR9R+JGdtGNr1TpHQDuclN42AzpClkLiQREhljY0H2
+	BWqy/TTcHo99VLMyq/gFBYiVctZ6dy1ocD/X/wmcdfvquQj8zlL3E8JDSc60uphT37WP7otWN33
+	5hoXay5FEL82mrTiPS31msuH3ExgOZ6cnEbyam8TiyOae4tCP1nvRo96C9MZK5G+IRzSqt3s095
+	sS1MwHO3EMiHwcF8A6r/97wINagJVZwPtVGHxnxcIyYVKATk5UF2yN0iptuFI5Fuu5UPR0mE4zZ
+	dcOYdy9+jQYLCuORFNDHwJgKjA94E6/osstXploKR9vEoiJqJFSDQ+6DHD23McELvvHjuP+/7hJ
+	UPvXMvQWXMYdKPkvGQarKND/THYDwuxmR0HxRkBc0mSoXZOOD+skSdJelEJSWbw1JlofHf6Na3v
+	1NFxeSN5h5ImRmMN0IdPRAyfWrFdXp8aZhNn+Tm7RRclCA2eX15fv7hICJIrQ1/E8TjxoRdLoQO
+	+v4yPtiwIsX9z12G29ADrHBi7BFIpmMBpxKxrW4/a3gbCeoccLv36SzS84FeQKqQtsqWSX0NAN5
+	v9xySHfg+gbLHmdcIsj0Xr62OxWlFUtLmIsLk/9ipqjHloWPuyrJHNz9kO8=
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a59 with SMTP id 5b1f17b1804b1-4bbdb7730a3mr43140275e9.14.1796244051205;
+        Wed, 02 Dec 2026 12:40:51 -0800 (PST)
+Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.40.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 12:40:50 -0800 (PST)
+From: Gabor Juhos <j4g8y7@gmail.com>
+Subject: [PATCH v2 0/7] spi: spi-qpic-snand: use generic code from the
+ 'qpic_common' module
+Date: Wed, 02 Dec 2026 21:40:35 +0100
+Message-Id: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -68,37 +92,60 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9b9hliaOWJSO9c/r"
-Content-Disposition: inline
-In-Reply-To: <20261202180735.3591430-2-john@phrozen.org>
-X-Cookie: A watched clock never boils.
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOS27DMAxEr2JwHRUi/amcVe9RZEFJdCIglhPJN
+ loEvnsUp/suh+C8eQ/IkoJkOFYPSLKGHKZYAh0qcBeOZ1HBlwykqUNNRt1vwakcOXq1ZFFuGsc
+ pqmGJbi7VrJAsmsF9MkoLhXJLMoSffeH79M5J7ksZmt9HsPzHCfOxQie9FaqdloZt5532g2HHx
+ C11tmfxTd3qmuDFuoQ8T+l3l19xh+2eqPt/PVdUWqGYTqOQt6b5Oo8crh/lEU7btj0BCv9ASho
+ BAAA=
+X-Change-ID: 20261028-qpic-snand-use-common-functions-12b18fc7a1e5
+To: Mark Brown <broonie@kernel.org>
+Cc: Md Sadre Alam <md.alam@oss.qualcomm.com>, 
+ Sricharan Ramabadhran <quic_srichara@quicinc.com>, 
+ Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>, 
+ linux-spi@vger.kernel.org, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Gabor Juhos <j4g8y7@gmail.com>
+X-Mailer: b4 0.14.3
 
+Since commit cfae2182fa7b ("mtd: rawnand: qcom: move common code to the
+'qpic_common' module"), the 'qpic_common' module provides several generic
+functions which can be utilized from the 'spi-qpic-snand' driver instead
+of the locally implemented code.
 
---9b9hliaOWJSO9c/r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+This series converts the driver to use the common code to reduce code
+duplication.
 
-On Wed, Dec 02, 2026 at 07:07:34PM +0100, John Crispin wrote:
-> The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
-> wider than 32 bits. Document its compatible as a fallback pair, like
-> the EN7523 one.
+In order to make review easier, there are separate patches for each
+functions and another one for reusing the 'qcom_nandc_read_stats'
+structure.
 
-Please submit patches using subject lines reflecting the style for the
-subsystem, this makes it easier for people to identify relevant patches.
-Look at what existing commits in the area you're changing are doing and
-make sure your subject lines visually resemble what they're doing.
-There's no need to resubmit to fix this alone.
+Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+---
+Changes in v2:
+- rebase on tip of spi/for-7.5
+- rework patch 2/7 to remove dependency of change-id:
+  '20260922-qpic-snand-fix-singlecw-readloc-c4c89b4369f5:v2', so the series
+  can be applied without that specific change
+- Link to v1: https://lore.kernel.org/r/20261109-qpic-snand-use-common-functions-v1-0-1e8601e2db84@gmail.com
 
---9b9hliaOWJSO9c/r
-Content-Type: application/pgp-signature; name="signature.asc"
+---
+Gabor Juhos (7):
+      spi: spi-qpic-snand: use the common qcom_nandc_check_flash_errors() function
+      spi: spi-qpic-snand: use the common qcom_nandc_config_page_read() function
+      spi: spi-qpic-snand: use the common qcom_nandc_config_page_write() function
+      spi: spi-qpic-snand: use the common qcom_nandc_config_cw_write() function
+      spi: spi-qpic-snand: use the common qcom_nandc_set_read_loc_first() function
+      spi: spi-qpic-snand: use the common qcom_nandc_set_read_loc_last() function
+      spi: spi-qpic-snand: use the common 'qcom_nandc_read_stats' structure
 
------BEGIN PGP SIGNATURE-----
+ drivers/spi/spi-qpic-snand.c | 137 ++++++++-----------------------------------
+ 1 file changed, 24 insertions(+), 113 deletions(-)
+---
+base-commit: 1ce9be23c0e4ab6dc0df8aca2a526b9aed435032
+change-id: 20261028-qpic-snand-use-common-functions-12b18fc7a1e5
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCaxBj8AAKCRAv73Ows9A4
-iWK/AP9q7XfUslXRtxvhh3UaRrZ4z4Y8YaY8HwjzKtq4BVTJAwEAxXgLMKKtNefg
-swdmPXxLa+u8b5eNXI0sCZZhy2PMFQ8=
-=Mo0Q
------END PGP SIGNATURE-----
+Best regards,
+-- 
+Gabor Juhos <j4g8y7@gmail.com>
 
---9b9hliaOWJSO9c/r--

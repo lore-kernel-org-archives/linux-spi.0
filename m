@@ -1,59 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200351;
-	b=RgQcB+p7Y0jcbpP47cUQSQQiKsYw5mUfHUoCxCviJ8170kxb+R/B8AA7MqMYqRweNJKz
-	 PhPD2SOtrgPb74P8zTeS+D924+B7qNLQ0BJ4MW0+ixvhHnZIz1GIKMDzJgPe4HV8qLZhu
-	 x3EJsr452IIXwNwxkBnXd2EV5bWNTvUMR+FtkKZ1VyIr+Qc8u3vmCWYh194wHgDdZ7mGF
-	 XPoFCpKMwFyGdiyeXfHdi7GBqjGfAdATmLd2V4ipAI9vsqgV640ONjN2DpQHxqDXbvoaQ
-	 RqhCHFhC97EykRksoYZrehpFzYP0Uxnb1s61FcitLilLoTWDlwNVuz0lEV7MdYdztGg==
+	t=1796201902;
+	b=niZIrHPrdyD7Hb2S8jivXsY0Pcd5jHWthFoW7W2V1HM0Q+yx71SqLkXxxVeJlIsXgG0e
+	 2+qHhRCBPLBhiufmj5WU8a8FhzuOGfIuzBUzvOud0QwZDaP6HXSNYn6vIeB9F04182HXE
+	 8iND0MWCZZT6l282cvIoN7BvNU+3bZzlCpouEVGaAWBg4W8Kcz7PDgRqBWIXOHugwqd6F
+	 n618aEqVj7c6TBcuwcrbXPAzRN+6VgiRgiGj3/GvWZ822QqzrPWg/Ulu515A34lEj9J7N
+	 8ylrDXSE2cNJgQBhR0A3ZgWEkbwb91ALxkTuVsgs5+BpQ1xdwju6r7k5Y5X+Od5m7iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200351;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WU578K+dMqTEtlph6MSVzEMkqpgJ4ta3hjWeuSnE7wk=;
-	b=jF085YAoyF2NHaYlJWxSRQPheCTeZ4KM6MEkITR43WFb7Nrq775pFTIs8Xt6bWkzh1Ev
-	 OgO0vZQd53b+Y4zhtEvUOQNyu6vA6GE9RUCECgjosYtrHLpE8oOe/4enLePg4EWk53Aiy
-	 sRb59tR4npUxundj8/1In7AfknRg6FsUpk0EDXoBDxSirmJGh+7+FQ6UCJq8mmgsaWe5P
-	 CTMYUZB4iIg8iBHG4fnT8dJdWMTS76mERXfaDiCJJ5yeELy9eLK52EAJe6kztbWgDqBgE
-	 jW9G2EWYvTIZsj9Auq311GuPDLEqmrPV79D7rFJmmOsGMn16neI/biWJIuiHSWuMaVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201902;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
+	bh=KVX4sWwslFBY0VmBv8rTq+HtewYl86GMEVzAd6xCqRU=;
+	b=ZsXu7sqARKG0MCVd/wXP7h1/RiRe+0EdIo8P83UjrGu3x5VHpqQg55uWHFlGWmvW/anI
+	 iaPP6ZqC0QDw+WY9ouwuJf1t6ih7d7rUZ50qi9/6KcHm2hm6wn0GPVWX3KVczseiM01jd
+	 uaYDpeREAakNM/9yZs6etx0H5jRKrL2daa1im3b6rA1ZCCZLQ8PlGpGL1vF0vMtiroAg1
+	 1v3a+EImQO81UI/MqsMHJ0cUiq9463gYQ8lXqM5NHI125plNQAOZ/nDYZD8lmmhxszo1b
+	 mkR0RCt2kSRTyR8dAsyQ5ULGBaal0y77rLR6+VGcJ3J8vht0uGWqXHXOkrqm+MLYXZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oCWbB+7S;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FycWVl/P";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767C0606A31A;
-	Wed,  2 Dec 2026 08:32:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA28606A333
+	for <linux-spi@vger.kernel.org>; Wed,  2 Dec 2026 08:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oCWbB+7S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=WU
-	578K+dMqTEtlph6MSVzEMkqpgJ4ta3hjWeuSnE7wk=; b=oCWbB+7SBCri+cJlNU
-	lqoYYtEMR1W7uMIIgp0GZ5NdGSyN84Xnv+liCHB4/USuddRZ2mjVShdWS2NgvAGu
-	GBGencULk3f7nE4CVkfwDvyusGWpikZf0zwiZISYEn1GdLOHXLBmWADMkjh3OUjg
-	B7NNQKDO5uJzMcHFhza59toyc=
-Received: from ubuntu.. (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDXUYh71w9rlXOiJQ--.34623S4;
-	Wed, 02 Dec 2026 16:32:00 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
-To: broonie@kernel.org,
-	sbinding@opensource.cirrus.com,
-	hansg@kernel.org
-Cc: linux-spi@vger.kernel.org,
-	akpm@linux-foundation.org,
-	Ma Ke <make_ruc2021@163.com>,
-	stable@vger.kernel.org
-Subject: [RESEND PATCH] spi: Fix controller reference leak in acpi_spi_device_alloc()
-Date: Wed,  2 Dec 2026 16:31:52 +0800
-Message-ID: <20261202083152.1807102-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FycWVl/P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CA6A1F000C1;
+	Wed,  2 Dec 2026 08:58:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201901;
+	bh=KVX4sWwslFBY0VmBv8rTq+HtewYl86GMEVzAd6xCqRU=;
+	h=Subject:From:Date:To;
+	b=FycWVl/Pkdw9rfO9impvQWIdYvjcN1pyIbG7Rom2FsBP4PS7eX4xLA/+WOn6FWaAz
+	 mWyZT6D1Mg7ZixDkTmpU6u9C60Mid9tK+mVJO4Gi7oxFQifX0Avej3crXFDSWAMQAT
+	 us3YwTJE30bfDmc0+5VUTVWk4+H37Jmox1GKPaSKKvCwc/xF80VeI2kMvvIAp/Gdgk
+	 1Jnlilur/AKrZOTb1OzMbOwQMHIyc7IR2A9s3AZH0OtsQfBGC6Fx9nOmt67VROKQUX
+	 yCuGh1qPcF1WNJtL9Fhk0W3DkUo47hJXNVsu32hazAwCvzbcYr/4+RgeCuOZGBUM1k
+	 0Mbs5SYlQ2/WA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 718853808235;
+	Wed,  2 Dec 2026 08:58:21 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -64,115 +53,22 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDXUYh71w9rlXOiJQ--.34623S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1UurWDXF4rGFW3tF1fWFg_yoW5KrykpF
-	WftFW3AFyvgF4rGF1Fqw45GFy3CF40vw43Gws3Jw43uw4S9348XFy5Cr1Yqr15AFZ7ta1D
-	ZFW2qF18CF95Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pE1vVZUUUUU=
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0wC0v2sP14DWSgAA33
+Subject: Patchwork housekeeping for: spi-devel-general
+From: patchwork-bot+spi-devel-general@kernel.org
+Message-Id: 
+ <179620190005.1290803.6643380128618845723.git-patchwork-housekeeping@kernel.org>
+Date: Wed, 02 Dec 2026 08:58:20 +0000
+To: linux-spi@vger.kernel.org, broonie@kernel.org
 
-When acpi_spi_device_alloc() is called with a NULL ctlr, it lets
-acpi_spi_add_resource() look the controller up with
-acpi_spi_find_controller_by_adev(). That one uses class_find_device(),
- so the controller comes back with a reference held and is stored in
- lookup.ctlr.
+Latest series: [v1] spi: Fix controller reference leak in acpi_spi_device_alloc() (2026-12-02T08:31:52)
+  Superseding: [v1] spi: Fix controller reference leak in acpi_spi_device_alloc() (2026-10-12T01:43:49):
+    spi: Fix controller reference leak in acpi_spi_device_alloc()
 
-None of the four return paths of acpi_spi_device_alloc() drops it. The
-three error paths return an ERR_PTR directly and the success path
-returns the spi_device.
+Checked 267 series in 2.74 seconds.
+This project currently has 17325 active patches.
 
-spi_alloc_device() does not consume that reference either. It takes
-its own through spi_controller_get(), which spidev_release() puts back
-when the spi_device is freed. The reference obtained by the lookup
-therefore has no owner.
 
-The controller must not be put when it was supplied by the caller, so
-track whether the lookup was ours.
-
-acpi_spi_notify() in the same file shows both halves of this. It looks
-the controller up with the same helper and puts the reference itself
-after handing the controller to acpi_register_spi_device(), which
-calls acpi_spi_device_alloc() with that controller. The
-caller-supplied case, where the function must not put.
-
-This is reachable from serial_multi_instantiate_probe(), which calls
-acpi_spi_device_alloc() with ctlr == NULL once per resource in a loop.
-
-Found by code review.
-
-Fixes: 87e59b36e5e2 ("spi: Support selection of the index of the ACPI Spi Resource before alloc")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
----
- drivers/spi/spi.c | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index f57f8d5c0434..94c230d748bf 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -3193,11 +3193,13 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	struct acpi_spi_lookup lookup = {};
- 	struct spi_device *spi;
- 	int irq = -1;
-+	bool put_ctlr;
- 	int ret;
- 
- 	if (!ctlr && index == -1)
- 		return ERR_PTR(-EINVAL);
- 
-+	put_ctlr		= !ctlr;
- 	lookup.ctlr		= ctlr;
- 	lookup.device_handle	= acpi_device_handle(adev);
- 	lookup.index		= index;
-@@ -3206,9 +3208,11 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	INIT_LIST_HEAD(&resource_list);
- 	ret = acpi_dev_get_resources(adev, &resource_list,
- 				     acpi_spi_add_resource, &lookup);
--	if (ret < 0)
-+	if (ret < 0) {
- 		/* Found SPI in _CRS but it points to another controller */
--		return ERR_PTR(ret);
-+		spi = ERR_PTR(ret);
-+		goto out_put_ctlr;
-+	}
- 
- 	acpi_dev_free_resource_list(&resource_list);
- 
-@@ -3219,8 +3223,10 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 		acpi_spi_parse_apple_properties(adev, &lookup);
- 	}
- 
--	if (!lookup.max_speed_hz)
--		return ERR_PTR(-ENODEV);
-+	if (!lookup.max_speed_hz) {
-+		spi = ERR_PTR(-ENODEV);
-+		goto out_put_ctlr;
-+	}
- 
- 	/*
- 	 * Only look up the IRQ once we know this is an SPI device for us.
-@@ -3239,7 +3245,8 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	if (!spi) {
- 		dev_err(&lookup.ctlr->dev, "failed to allocate SPI device for %s\n",
- 			dev_name(&adev->dev));
--		return ERR_PTR(-ENOMEM);
-+		spi = ERR_PTR(-ENOMEM);
-+		goto out_put_ctlr;
- 	}
- 
- 	spi_set_chipselect(spi, 0, lookup.chip_select);
-@@ -3255,6 +3262,10 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
- 	 */
- 	spi->cs_index_mask	= BIT(0);
- 
-+out_put_ctlr:
-+	if (put_ctlr && lookup.ctlr)
-+		put_device(&lookup.ctlr->dev);
-+
- 	return spi;
- }
- EXPORT_SYMBOL_GPL(acpi_spi_device_alloc);
 -- 
-2.43.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 

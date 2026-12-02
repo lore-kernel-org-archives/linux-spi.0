@@ -1,78 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212838;
-	b=jBcAr4pSAJNF16X+pOtJEur/8pUsQlmV7mAatg4ONcK3ZDDui2rCMwiLdRu6hKqJ8tXp
-	 lbrR50YXwIJWsUv192GJSdU3Y8Q3wMlPvgUblqdivd2hxsj9RUBbsix+uG6LurgX1Y7m/
-	 C+TOLqwmlX8hAxyso8LVvhoqVKKzUaCa12yF5nhbi0vS7TiP/vMFwg3eBfRcOi4TnfD0b
-	 WeufOyYPRhOVytu2/rEIv3HeCBQPG+Z5A0+TQrC8CQV6hpuuwstYNzXwXoK9IJ7SzDNAr
-	 cWpAE4L/v6/JIiB19IfEyvINlHCwCK/pO2qcP20mP55C40uPIjHcU6GFfPVsJUpjBkg==
+	t=1796217160;
+	b=ZDHC+whtdcokFQs8mov83n2o0KbtbCEgp8objRSrCNyUa37YkNrxcFPMRc1nZ/v0ONTO
+	 AbDjcy6OZqAt1gT0DHn7NT7EwvcMdpXBjg7tXr4nnRauKJ0+KWShM/LPAYB/fheRGNLB4
+	 AkuzwQQUhGRycC/N0twe/eGw4EEKHanPU98uSlqtu7WbsOsvyst48LkovIcZzndtT1os4
+	 2OM16+m6bwF6ofjSAhPStpMNIJcp0ZcydHIFkQsHJX0u3YKM17ASSjoJQRHWQudOz73G2
+	 YNb/XOhwgpyoL5LU1ESrQ97YIpwpTiTIkeBSUyivCqMgSbfCLOdNHebV/2LKSGwb6OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212838;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=riS/7cxDfsny47uZFU/BYLEntask8S0W6ryBqWU1hTc=;
-	b=sLo5ti9Uqrrz9tbdlgCZuOtPCGF9EiDJAdISfEsZJEsAMJ3UZXUSgXWXF3PbxmJQrNxv
-	 vTagb1I7nLbXlJ+jmnJWDtF0Pmz0SycBQ9B+sXBq+FCQdLGWl+DqZa47D6ozngvGejZIo
-	 0wA0Uall/PlwywtVO1foClzCR3T0dBIjLxEx6Zh4J5Rs+hP3k7ORDIpA5nX3fTK6SYE/o
-	 ocMfcKrzRqieoG1KtZoFAGmc9qyztp3QW2gdNlbscevfqJlLaFZ5MGcH5FFaCOC9wHShw
-	 POrj4rsl4CGa7qWQtKIfNBZqpqoG+Sok3uUexV7UE6w6iRuxEd+sbxnqaOIP3BXSlhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217160;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=OG01p06tjtphrl+i0ElUiDKUPI93ka22G4ihcDxbE24=;
+	b=SFLzMs1m4R/rFN619bNnHk5+FJ7lHZNC2Z/MLsL3lGxBp/cRUUXvKWtjOPVWKHXLpkSg
+	 XmfYL+qy5ba/pIain6X/pT1h29Q0jy6QNX8Gt0CubHQHzt0D36wlXs3rnpu7eWSaEURcQ
+	 tTgvwaohf0hM063/vSnB3x4KooxJ6F41U21eldnpSGGAgEGZoLIJFcA4mYs41tOxP81fU
+	 XRGdDXeI0uhcpFPAZZVdmKlfEg6kB0VTtD6N/LKlWHvJSjFd+FW/yKWxvWgd9ccZp+odJ
+	 jrRAwGljx5tDs6zgFPV69LiVSrF4PBztVdtDRvjP/+nHBbR9sQCI2q4DACCCtD75zKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=debian.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EXtJg5RM;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ko1RPQlG;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91446606A325
-	for <linux-spi@vger.kernel.org>; Wed,  2 Dec 2026 12:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91446606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-4f14642adb4so7828783b6e.1
-        for <linux-spi@vger.kernel.org>; Wed, 02 Dec 2026 04:00:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBE9606A327
+	for <linux-spi@vger.kernel.org>; Wed,  2 Dec 2026 13:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CBE9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EXtJg5RM;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ko1RPQlG
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2C0GvO018820
+	for <linux-spi@vger.kernel.org>; Wed, 2 Dec 2026 13:12:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=OG01p06tjtphrl+i0ElUiDKUPI93ka22G4i
+	hcDxbE24=; b=EXtJg5RMgo2BQVBiGiS2LXWwjHdRE1T8SrWk+Q8afK01tHXcTK4
+	s1LWyCQvPj1oTxdMpwC46nBL2nDm3RISGzrn1iaxnm0vrIcAYPquea6Vls8ykQpm
+	2qc+w+JqOoOkPv/bt6DP4J90QS0DMLNTZQh+/wamyoLb6HYd8KTRvwVYiKYS8q8O
+	jzc0Pnh2wMAlCTU1fCofH8raTT7/D4g9FMs0g+LGjSA+f5wRHTYKJ88S3MgbRhS7
+	p/FGDs+jUOdgRiW+GuTf3SthAZQ5lpY8vPSIgqKAvU4DrNH0aoSryv0w92152CHd
+	RMc4k+PBKAm6e0clbuBraIKkRQnIOfWrMuA==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0bnk7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-spi@vger.kernel.org>; Wed, 02 Dec 2026 13:12:38 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2efa9aea3c0so175813675ad.1
+        for <linux-spi@vger.kernel.org>; Wed, 02 Dec 2026 05:12:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796217157; x=1796821957; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OG01p06tjtphrl+i0ElUiDKUPI93ka22G4ihcDxbE24=;
+        b=Ko1RPQlGiV081KI9ZqOZEZf8RUAyE8p0xjF4XQtHkZGvc7KNM3jxriTFseB9RpEtSg
+         WDSEnwzMR6b1X166nRNVytbRXAD8qwU0FxKbyaC22nRVzETViYLU2Z2IHSIcbdcKBCio
+         99EZyjWDEOhEQB3hZyPd+I+7EEC20e3ZbAYMQ9WNq4KWVwua30yKJe2DPaj+Mp4mw4vH
+         eUkPyVVnzweRIfmhrWfqDxJqe0N9MdywURy4JcHmh/U97w6lQaWlQhnYlcc1nddGS+j+
+         OLtZwFC3qOQOhUa/0hADwR3jUX2Q2XUoPPfmgpJPWkegy0TWYxBtdhO7PLjD4nUiFWqO
+         9Uew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212837; x=1796817637;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=riS/7cxDfsny47uZFU/BYLEntask8S0W6ryBqWU1hTc=;
-        b=BzBy4jpOSAQYbUTZPtIoLEBb+Iq5/fPEC+IGdGkijC/eXoMpjp8aYrkLzW5bx299RS
-         c31IlDRHATpff/Z+qigE80kvsKuTXduxh4+fTYCHSESyi51NFt888vLy/BMXF3Nrc6B0
-         tbeU14xj5XdW0fqRcwr/HhN+qc287P9xV6aa69Og3fwPBSYQuGWD6bKz6XjtS4//86Gg
-         t2YD7Ud0YKZcMwvHcZ2pm1/MgvOCfZmHSXMIcvh/UGvddSMDHYS/9KoALogHKGAEXV2B
-         9tWMH3aA5x2q+iRimKcta/O1z7Bv80GewmLN6T2cFX9eTw/JUavNJKQlz1ao4lS4sHm9
-         IlKg==
-X-Forwarded-Encrypted: i=1; AL+hErErcUTaGVOuVfk4yBgBz05EFhw2myY6uxeziziMkjHyr0QF4E4gblaWopk3ZK2s8HzvWyH48mqvsNc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8w9MDIhmjNUTP2ToxYeLOkntoB4Zu4+CUgmCzCiEJeca2WZnSM
-	APC5eYxIcVsESPqv2rFEhspwMu4vLxVfZdpu8q9lZx9f4jzXgKRJURWiJKLxBfcJGg==
-X-Gm-Gg: AZFdTZfKx9WJThh1+0Up/+hBtVwA7B3qOEKzg2vPNZ4ZE8TEnNXU6m2N+8tncsulXTy
-	RjrvvFOfq8TvI5SnDPQk4czndquKcQRyl+yEOa8gGcVC4ws/Fm2G0giGsyojagmt3+BBy5gtzPa
-	WjIyeYp9NeqsTr5N0ZJO2CaGIJwKWaFSGEy/aq7UF+74PAhCi2sx2aKIycP4bXCJaRqVW7WsTbB
-	6r8MKMYyzCLUpQueKmBzlds8dMP8Pw+WqAILzSXUPIMrBbBWr6acgAremEBlubywGdRZotib96z
-	4yIdHFkrVybD3jB8UAsxXIpsNYg3QYRcdKYwMQMHXxRQr87BmlFidmHbHs7MLAN++vjW1wuGFJ5
-	DVwMeU8fTIJ+hjq8QKjTt/mbyNtrDToiIFV9J33tcnZQyqo/GSDCIv91yB+Hd2tMAEgJYO+fsrm
-	M9CzvpQBDCScti0aNf4oW2m26+gU45Ik8urbXehEDlesaVk9oSAQfyinws6305s7Cflh7jCT8oz
-	bT+NUk9WuSv2k8TnP1yGf//SK9O1GTjqjRlTQbulgDAWZVF3hhqasW9Ncs+HxQrmACb+Dv3mdFM
-	WtJdCbj/w+Nv7s1fjl9rNEpkBuM4WdszppvB5MilF1zgZ7E2PCy8d0B5gL8+G1rGlTL0AT3WO1/
-	fzAkqnqh3
-X-Received: by 2002:a05:6808:c1d3:b0:572:f8ec:5334 with SMTP id 5614622812f47-57a0bea7621mr38041714b6e.50.1796212837357;
-        Wed, 02 Dec 2026 04:00:37 -0800 (PST)
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com. [209.85.161.51])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a3485e3ecsm28716328b6e.9.2026.12.02.04.00.36
-        for <linux-spi@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 04:00:36 -0800 (PST)
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-70b875f6f13so10012909eaf.0
-        for <linux-spi@vger.kernel.org>; Wed, 02 Dec 2026 04:00:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHixsmSemrZRcbeaL2EL0Nj4yGtmMRWlbND8SnZBBug8eCdALVZHTK3M0mAinp6n5ezOskF/s4o9yI=@vger.kernel.org
-X-Received: by 2002:a05:6820:604:b0:6f4:9618:bada with SMTP id
- 006d021491bc7-71b7a42a8a4mr23109809eaf.0.1796212836212; Wed, 02 Dec 2026
- 04:00:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796217157; x=1796821957;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OG01p06tjtphrl+i0ElUiDKUPI93ka22G4ihcDxbE24=;
+        b=UV879Fax6LLghmB0BYfzLb7VOc2tco6AJveaP6YtVbkIPsOZdrMjp5ayisXEFXrhRX
+         8Kbkp0vOSRG7IgxUYcpvSUgxrbZoG5YWIxwoEh4A03q52R7L3+9agNPGdN6xTsRYC9IQ
+         Gg/reBQJ8RvVb+3EXVDlKK6f+aTbkjfKh5QLb+5RqK/WztRxoiC1/ySxaBzTi8Snl2As
+         AXyF83qiPLG1zNRMY0RFtXERHQMlKnM9zCSBZg6eCjoTgMJg1AW9RSFCjegcN8QdID6Z
+         ixAwDzO+9cFvT7NyLy2K/qkRkX/RsGO1va/P2pCM5RAIoKPQdwrBONIYd+sB8YEQQ1UQ
+         BQKA==
+X-Forwarded-Encrypted: i=1; AL+hErGPwHDm7lT/l4pErm3O/xOVXMew9QOTVVHws/mHPzVNb0GtLuHoUtGPAQKd741ejS41P4M5TH7QngM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NHj2p3XMve+rLTVUfIVtRSdsjsQUcKewZjEYO8BJ5GAd9+nTF
+	9CF1UJEk2FJmr5t4aHVsXo2i3LU+EsVr/oSkWx4/xSx73Bwk+cCVvHulCuAp6wfI6+sOd3QcuGc
+	vrGRh5XwYRu/hMaSGB+vve7p9KLPffKJxr1vtwpA0GTB0sV8655QpbXXF+QeX8D4=
+X-Gm-Gg: AZFdTZcZN0QroAZEmFvcE4fprb0L8cQKRh3dmXFCfbw1cftNeeaibVRVEzSevH94FK5
+	LvQ6l2Ctd1nfzR2tqCf626Vtq7vKo6EEcltWwnOgAi1ZVNtQlAPYOE+SuYAseSvk5yoVk1oT295
+	Faa50FF4Og2Csr5SQLbct38DiUxcS8akwdiLgrq6XjXZzu85Q2D73UyY9ZRdBYWvp7e/hX58p1Z
+	a4amYNbwQyb+XUfq13t1PlThz7Mkm3AmMRERGc8VkJfSQ8Q5ZixMPCMrYkJS/SGC2vJSE3UkYAM
+	KUbSX8kr5xbbWHNtZ6WrLQtufEVWTcmglwLMi4TBwGWk+r8GsL/0aO4yyOBrqcRGMGVfAhCwBrl
+	pqJNe+2n5i5xj5WNgtKtXsVejUOrzmQPJdh1nPjBm2ZrvOMO5dxEXm7udnRHHc4hD8milFDbdvU
+	KRzhBgdDuPvM4FWXm6VgkCPwC0UCLM/+8zP6SRwZlv5h85fNWW5ilMFwFn
+X-Received: by 2002:a17:902:eccf:b0:2e9:77c0:c7ab with SMTP id d9443c01a7336-2f03f1277f8mr423204615ad.29.1796217157389;
+        Wed, 02 Dec 2026 05:12:37 -0800 (PST)
+X-Received: by 2002:a17:902:eccf:b0:2e9:77c0:c7ab with SMTP id d9443c01a7336-2f03f1277f8mr423204175ad.29.1796217156922;
+        Wed, 02 Dec 2026 05:12:36 -0800 (PST)
+Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0d537a522sm130772695ad.47.2026.12.02.05.12.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:12:36 -0800 (PST)
+From: Yadu M G <yadu.mg@oss.qualcomm.com>
+To: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org,
+        devicetree@vger.kernel.org
+Subject: [PATCH v2] spi: dt-bindings: qcom,sa8255p-geni-spi: Add compatible for Seca
+Date: Wed,  2 Dec 2026 18:42:32 +0530
+Message-ID: <6cb645210eab77f0e8e3a0132088d154f3f63e01.1796217152.git.yadu.mg@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -82,102 +120,83 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260930160629.1822-1-fourdollars@debian.org> <20260930160629.1822-6-fourdollars@debian.org>
- <ar4Ju6oGkWGCOlct@ashevche-desk.local>
-In-Reply-To: <ar4Ju6oGkWGCOlct@ashevche-desk.local>
-From: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
-Date: Wed, 2 Dec 2026 20:00:23 +0800
-X-Gmail-Original-Message-ID: <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
-X-Gm-Features: Aa3M54qiTprPEOfQk2Vy9bJ4_kVTLsV2wPeARP-2kCUy-6FG4Ki3WdWxhXZ3FN0
-Message-ID: <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
-Subject: Re: [PATCH v17 5/6] spi: pxa2xx-pci: restore LPSS private register
- state across S3 resume
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Mark Brown <broonie@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
-	Lukas Wunner <lukas@wunner.de>, Daniel Mack <daniel@zonque.org>, 
-	Haojian Zhuang <haojian.zhuang@gmail.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfX+YuFpKhjRgpJ
+ KkYSktyjEBMg0338L2RJHpFJNZwm41vWdmeoikEPCXMf5svI/WIGsvxMVAsiAx7VeFtYLPX8hqN
+ 5xtKJoziTc5P6URpqpQHcFbdutsTqrjBRTFoVgQEZ+xhJ+EgjyinQhwvXBCnK4xQSjMqySjWMuc
+ jkGgpki9yVuKDUdXPlL1xZ4h6qWBaNGlrJOSLdgdbrGSS4lvLN9qs+LOEWxtFFNxbuCY0iEvBpA
+ xcGoc4q59e8Ubv5EsitECD6Q7HskO8WKttgUzr7uQIvAtHc8Ny+fzYJtjy/T5qMhoF5tT6RDQV8
+ gyy4x7VlJiPb9zpFuIjq1coYnX9CeRrS4wfEtuljVpOBghelO0GwzG/UHwgRZ6iFcNC4+dXXuB2
+ 5rPWk5oPpOXqSqKgxDhk0KnV6wRyurlgpNceTKRF0SzvJpE6iExEYoZdv1r2WHT8lLKnxdT3Eay
+ Z+rlcCuS+/C0BfAX8gQ==
+X-Proofpoint-GUID: OfXq5Hpp6XLcJcdOkjStYHbF7yBLSANg
+X-Proofpoint-ORIG-GUID: OfXq5Hpp6XLcJcdOkjStYHbF7yBLSANg
+X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b101946 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=lHObh2IfMKzVuqTG74EA:9 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfXwMhrhs7tqbqz
+ 4s4cEkrvhDnG3b0L+ERP8l2edjASnLj1jjaSbfnSjSE3fpb+yDW2CHPdWqvvFOWZ8ID6Jk7GT2W
+ wU6AV/8JouD3y05ZQAUMkAtodd4QMhQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020052
 
-Hi Andy,
+Document QUP GENI SPI controller on Qualcomm Seca SoC which is
+compatible with the SA8255P controller.
 
-On Thu, Oct 1, 2026 at 3:20=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Thu, Oct 01, 2026 at 12:06:28AM +0800, Shih-Yuan Lee wrote:
-> > On platforms where Intel LPSS SPI is enumerated as a bare PCI device
-> > (such as the Apple MacBook8,1 on Lynxpoint-LP), the LPSS power island
-> > loses power during system sleep and powers up with the controller held
-> > in reset. Because the device lacks ACPI companion objects or MFD
-> > binding, neither drivers/acpi/x86/lpss.c nor drivers/mfd/intel-lpss.c
-> > restore the private register context across S3 resume.
-> >
-> > This causes memory-mapped I/O reads on resume to return ~0, resulting
-> > in PCIe Completion Timeouts, missing interrupts, and dead
-> > keyboard/touchpad.
-> >
-> > Restore LPSS private registers and deassert functional, APB, and iDMA
-> > resets in the PCI glue layer:
-> > 1. In suspend, quiesce the controller queue via spi_controller_suspend(=
-)
-> >    so no transfers remain in flight and chip select is deasserted.
-> >    Then save the LPSS private registers (LPSS_PRIV_REG_COUNT 9 covering
-> >    up to offset 0x20 including reg_cs_ctrl at 0x18). Ensure the clock i=
-s
-> >    active for reading MMIO registers using pm_runtime_resume_and_get(),
-> >    balanced by pm_runtime_put_noidle(), before calling
-> >    pm_runtime_force_suspend().
-> > 2. In resume, restore LPSS private registers and deassert functional,
-> >    APB, and iDMA resets via pxa2xx_spi_pci_lpss_restore_ctx() before
-> >    calling pm_runtime_force_resume(). Because the controller clock
-> >    remains gated (clk_enabled is false) during this restoration, any
-> >    interrupt arriving on a shared line bails out early in ssp_int()
-> >    without accessing registers on a controller held in reset. Once
-> >    resets are deasserted and private registers are restored, call
-> >    pm_runtime_force_resume() to enable the clock and mark the device
-> >    active, and restart the queue with spi_controller_resume().
-> > 3. In probe, call pci_d3cold_disable() for Lynxpoint-LP (is_lpt) to
-> >    ensure the PCI device cannot enter D3cold during runtime PM,
-> >    guaranteeing that LPSS private registers are retained during S0 idle
-> >    periods and only require restoration across S3 system sleep. Set
-> >    DPM_FLAG_NO_DIRECT_COMPLETE to prevent PCI subsystem direct-complete
-> >    bypassing system sleep callbacks.
-> > 4. Scope LPSS context restoration specifically to Lynxpoint-LP
-> >    (PCI_DEVICE_ID_INTEL_LPT*) devices to avoid perturbing other LPSS
-> >    PCI platforms (BYT, BSW) or non-LPSS platforms.
-> >
-> > Export lpss_ssp_setup() and core runtime PM ops so the PCI glue layer
-> > can invoke them around private register restoration.
->
-> No, as I told earlier please find a way how to not add a code duplication=
-.
+On the Seca automotive (SecaAU) variant this controller is managed by
+firmware over SCMI, so it uses the qcom,secaau- prefix. Blocks managed
+by Linux on Seca use the qcom,seca- prefix.
 
-Agreed =E2=80=94 I will avoid duplicating the LPSS private register save/re=
-store
-logic in v18.
+Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+---
+Seca is a Qualcomm automotive SoC.
 
-As noted in my reply to Mika, on MacBook8,1 (Wildcat Point-LP) the
-controller at 00:15.4 [8086:9ce6] is enumerated as an independent PCI
-function rather than via intel-lpss-pci, and drivers/acpi/x86/lpss.c
-also skips its ACPI companion (\_SB_.PCI0.SPI1 / INT33C1) because it
-uses PCI BAR0 on pci_bus_type.
+The Seca SoC device tree using this compatible will be posted
+separately, once the bindings are in place.
 
-For v18, I am preparing a prerequisite patch that extracts the common
-LPSS private register definitions (LPSS_RESETS*, LPSS_PRV_REG_COUNT) and
-helpers (lpss_deassert_reset(), lpss_save_ctx(), lpss_restore_ctx())
-from drivers/acpi/x86/lpss.c into include/linux/platform_data/x86/lpss.h,
-so both drivers/acpi/x86/lpss.c and drivers/spi/spi-pxa2xx-pci.c share
-the exact same implementation without duplication.
+Changes in v2:
+- Use the spi: dt-bindings: subject prefix (Mark)
+- Fold the new compatible into an enum with the SA8797P entry
+  (Krzysztof, Sashiko)
+- Explain the qcom,secaau- prefix in the commit message (Sashiko)
 
-Would extracting these helpers into <linux/platform_data/x86/lpss.h> be
-acceptable, or would you prefer unifying the PCI-mode LPT/WPT LPSS
-save/restore at the PCI PM layer (similar to drivers/pci/pci-mid.c)?
+v1: https://lore.kernel.org/r/358f1284a656582ef0ea0e2b7bc07224372f9fdf.1795517702.git.yadu.mg@oss.qualcomm.com
 
-(Also, for the other patches in the series: I have dropped Patch 2
-entirely as you and Mark suggested, fixed the probe ordering in Patch 3,
-and applied your style cleanups to Patch 1.)
+This series was prepared with help from an AI coding assistant
+(Claude). It assisted with review on the device tree, bindings and
+driver (formatting and alignment fixes), rewording commit messages,
+and running the validation steps (checkpatch, dt_binding_check,
+dtbs_check and W=1 builds). All changes were reviewed and tested on the
+Seca Ride board.
+---
+ .../devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml        | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Best regards,
-Shih-Yuan Lee
+diff --git a/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml b/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml
+index 33eddb395a0a..e8d476194d20 100644
+--- a/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml
++++ b/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml
+@@ -14,7 +14,9 @@ properties:
+     oneOf:
+       - const: qcom,sa8255p-geni-spi
+       - items:
+-          - const: qcom,sa8797p-geni-spi
++          - enum:
++              - qcom,sa8797p-geni-spi
++              - qcom,secaau-geni-spi
+           - const: qcom,sa8255p-geni-spi
+ 
+   reg:
+
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+-- 
+2.43.0
+

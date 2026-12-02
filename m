@@ -1,86 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191672;
-	b=PBEQ3dUB6F3vNfBsH6xhCgHbZVRX7tSxhjcYq+ah+00OaycUocPzX5y8xRdNUrK/SwTB
-	 NNNKc7lRMki4O9hy87+V8sA3hbAXQo4G9fVtciJDjHYPzb9YXlmobNNum7a5HTP0awipy
-	 n2P1Azq7HMTZjlLp06h07Cnt3nThM9bLc/JrIeBgu2b4nlVbPWs1QKVKDx20/oglOkY9G
-	 /+dkdmS8MZAkKyg1TFfnz/Z54rqrSgZpKlXU786V067faqcbRe/G6jY6cVVsp1TpoQiGo
-	 kHILieyoVQvNaMGVm8zFXIZn2aXupYfanFRcpqVZDl4M7sPo49EljE6FsYfzboRZgeg==
+	t=1796200351;
+	b=RgQcB+p7Y0jcbpP47cUQSQQiKsYw5mUfHUoCxCviJ8170kxb+R/B8AA7MqMYqRweNJKz
+	 PhPD2SOtrgPb74P8zTeS+D924+B7qNLQ0BJ4MW0+ixvhHnZIz1GIKMDzJgPe4HV8qLZhu
+	 x3EJsr452IIXwNwxkBnXd2EV5bWNTvUMR+FtkKZ1VyIr+Qc8u3vmCWYh194wHgDdZ7mGF
+	 XPoFCpKMwFyGdiyeXfHdi7GBqjGfAdATmLd2V4ipAI9vsqgV640ONjN2DpQHxqDXbvoaQ
+	 RqhCHFhC97EykRksoYZrehpFzYP0Uxnb1s61FcitLilLoTWDlwNVuz0lEV7MdYdztGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191672;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=WjEYAt++K7JA8tovT52iSx+smDU4b5SvwDu5h9g3WWw=;
-	b=OuS1ruuTpvuFzafmvKtRtvzZgzF4KsM2ZCPeEULvc5qY9N9CJyidwLuv2LZOh/rRqhSP
-	 r0K3hhQVnCoa6refDzQxgXjxmy+8oolTz2g1waMnGJuei5RG7fli9AfXh5HFHcW3WcGOj
-	 qnirESYou5uiM+Tby4005JmWVISe6fXBx1ulYhL2FzrHr0B5CrFh2Q0z9QEu4x7DoaPl4
-	 iqgtZfEaH0fnA1SvZJyT9VEEwRlBABGjZb0qjMfD2gG7fXCrXJrGCJ8psiCPsz+58EPP6
-	 NeRiCQ/SCm026kUP5dC0Q/L2F+1k/9RSQ16ZbXZvb4mBv9VMR7fUnX1QYSssV9Wpl4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200351;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WU578K+dMqTEtlph6MSVzEMkqpgJ4ta3hjWeuSnE7wk=;
+	b=jF085YAoyF2NHaYlJWxSRQPheCTeZ4KM6MEkITR43WFb7Nrq775pFTIs8Xt6bWkzh1Ev
+	 OgO0vZQd53b+Y4zhtEvUOQNyu6vA6GE9RUCECgjosYtrHLpE8oOe/4enLePg4EWk53Aiy
+	 sRb59tR4npUxundj8/1In7AfknRg6FsUpk0EDXoBDxSirmJGh+7+FQ6UCJq8mmgsaWe5P
+	 CTMYUZB4iIg8iBHG4fnT8dJdWMTS76mERXfaDiCJJ5yeELy9eLK52EAJe6kztbWgDqBgE
+	 jW9G2EWYvTIZsj9Auq311GuPDLEqmrPV79D7rFJmmOsGMn16neI/biWJIuiHSWuMaVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsqPG3BL;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oCWbB+7S;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698A0606A322
-	for <linux-spi@vger.kernel.org>; Wed,  2 Dec 2026 06:07:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698A0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767C0606A31A;
+	Wed,  2 Dec 2026 08:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsqPG3BL
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so7310462c88.1
-        for <linux-spi@vger.kernel.org>; Tue, 01 Dec 2026 22:07:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796191671; x=1796796471; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WjEYAt++K7JA8tovT52iSx+smDU4b5SvwDu5h9g3WWw=;
-        b=bsqPG3BL0Cb/FxPFmNfT6UerkhPn1TERrTOROjjGW8YJ/CBDAm14Ys+RPTkVZpMMCT
-         /UnQ8tvk4UHU+v/vwIbDrd4RKCxX04ICrOfETvSOpQ9PNGHn2JUSfdTB/XUq/GsGC2Pl
-         KkO2uAw9EAMALBj/2E4+3AyE7RhAZe4CYIR34x1+Y1ksi3rTJj3kpaDwp9aHbPorSbCE
-         5RPXEO6rxftF27g4Ld68vbzy1lqQ7HCip5RsHVbypkpnPXuALnZBWBeUDoC9AAuR4ZxZ
-         +LdEO0DYVfh90l9k7JFN2SDsFrZoD5+GmS9w0agmreVKJols8TokQEh5LsQpX65/DGap
-         3DJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191671; x=1796796471;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=WjEYAt++K7JA8tovT52iSx+smDU4b5SvwDu5h9g3WWw=;
-        b=n9x5aBdD5feeqkq010kG9mnQsY9W72CW6N8MfP6d83OH40JSFaw6Cd/7j1NdHYqiYj
-         d3SzjSGy2c44dJipEWSmOTFSXO2PRBEE3LOQROb0j/pRtt0n5DEFExbjjXpMek9rdyyY
-         ZSUf1lN3GbFq1HLzEnhpTOEq2dPZqzAqmoMf/Hf9uHYsuMITlQPyoVncW43jqqJHBVn/
-         ajUi3ZaiFrS227V3rsUljmAElqUdRpEqa5gU8bJhpr+rI4Psa0AHyMXUxtlnwqxijo5X
-         lzSlJ3FMC+y/YJMCQpLSyR07tK78o4fqAv2EovGyHp0NcWB85lZa4eFro9hSW4Agm9x+
-         Bupw==
-X-Gm-Message-State: APuU4Z9OVe+BYuIsB0RfWr2Ux65Dv3L0S/kcoPnCYLzsjc+0rgXtEsz5
-	W2mvH6IGu8KTlKY7pJfETg6r1q96OfYmys0sPvV450OITpkXTCp8mzHR
-X-Gm-Gg: AZFdTZdlOLc0CtcJqm5oxX1ck8MjMAB8EUnkNI1bgpop3pcnob9/aIgHFQRca0N6YR9
-	3fWcTZwJIyiFgA/quebXEAG4mSmTgYKx9Yva0Wh5leNEI9HiVX8t/N3ZsmHS9J24zsTcdQakw8q
-	T04Bt+FRt2XI7R8rGdbg7i7lY0VovjyR1br+P3pgtIB9p+EzojifoW8MptElELd0YtYd+ig2ZMB
-	Chf5j6M4G+QqGxKNr9KEMAK1SXbbTHd0kG6DVcQxWxkDXirL6X5/c2eQIsy+JLz3A46tmQ7/6JS
-	S+Le8I4Ew2+dvHymABgzYcJde3LmriobSaQ12kuaTNa5oklb6phDl+hRaXwQ+N5M33Dw0j960vM
-	G+Emb1r2xqBNSmZiUYcUNVBgypNvOQmnSvA4unzboeb7dgjQDfkU7lqqKmN4aymUQzoGYKJMvR/
-	VJSuYPnIXLpn/IM6ppDIbx35HcSE+Tc5taG4lzgSDwd2djtR2DSRo5fuLIPTgbp1Rjg1FNzOMZ/
-	7inRTFfi1kE1CyJl5k05PkPiVV1V9j+lYAPvwI+FRZ7VYBBvOI4cy/aZ66vg90qv19eqgsR0dAc
-	8usHE/ydruX0qo1yvMO6xqtHLJwe48e1qP/2fzFoUGarfs+Ar9z7pdu+GfiqtqelQ7LZGS95wKv
-	xrB8FYuoGkvlmKDW8
-X-Received: by 2002:a05:693c:8953:20b0:386:a70b:75dc with SMTP id 5a478bee46e88-386a70b7837mr30745144eec.11.1796191671430;
-        Tue, 01 Dec 2026 22:07:51 -0800 (PST)
-Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:2b2:524a:9b40:57c6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm120890317eec.6.2026.12.01.22.07.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:07:50 -0800 (PST)
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Tue, 01 Dec 2026 22:07:33 -0800
-Subject: [PATCH] spi: Only use software node name when explicitly provided
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oCWbB+7S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=WU
+	578K+dMqTEtlph6MSVzEMkqpgJ4ta3hjWeuSnE7wk=; b=oCWbB+7SBCri+cJlNU
+	lqoYYtEMR1W7uMIIgp0GZ5NdGSyN84Xnv+liCHB4/USuddRZ2mjVShdWS2NgvAGu
+	GBGencULk3f7nE4CVkfwDvyusGWpikZf0zwiZISYEn1GdLOHXLBmWADMkjh3OUjg
+	B7NNQKDO5uJzMcHFhza59toyc=
+Received: from ubuntu.. (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDXUYh71w9rlXOiJQ--.34623S4;
+	Wed, 02 Dec 2026 16:32:00 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: broonie@kernel.org,
+	sbinding@opensource.cirrus.com,
+	hansg@kernel.org
+Cc: linux-spi@vger.kernel.org,
+	akpm@linux-foundation.org,
+	Ma Ke <make_ruc2021@163.com>,
+	stable@vger.kernel.org
+Subject: [RESEND PATCH] spi: Fix controller reference leak in acpi_spi_device_alloc()
+Date: Wed,  2 Dec 2026 16:31:52 +0800
+Message-ID: <20261202083152.1807102-1-make_ruc2021@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -90,80 +63,116 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-spi-swnode-name-v1-1-7eafe51b0d0a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKS1D2sC/yXMywqDMBBG4VeRWXcgiVRLX0W6iPFvO4VGyXgD8
- d1N7fJbnLORIgmU7sVGCbOo9DHDXgoKbx9fYOmyyRlXWWcs6yCsS+w7cPRfcFXe0JprbWoEytW
- Q8JT1PDaPv3VqPwjjb0P7fgACV0i5cwAAAA==
-X-Change-ID: 20261201-spi-swnode-name-638eb05707ec
-To: Mark Brown <broonie@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDXUYh71w9rlXOiJQ--.34623S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1UurWDXF4rGFW3tF1fWFg_yoW5KrykpF
+	WftFW3AFyvgF4rGF1Fqw45GFy3CF40vw43Gws3Jw43uw4S9348XFy5Cr1Yqr15AFZ7ta1D
+	ZFW2qF18CF95Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pE1vVZUUUUU=
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0wC0v2sP14DWSgAA33
 
-Commit ed8921188f35 ("spi: Update swnode based SPI devices to use the
-fwnode name") changed SPI device naming so that devices backed by a
-software node are always named after the firmware node.
+When acpi_spi_device_alloc() is called with a NULL ctlr, it lets
+acpi_spi_add_resource() look the controller up with
+acpi_spi_find_controller_by_adev(). That one uses class_find_device(),
+ so the controller comes back with a reference held and is stored in
+ lookup.ctlr.
 
-However, when a software node does not specify a name, the core assigns
-an auto-generated "node<N>" kobject name. Using that name produces
-unpredictable "spi-node<N>" device names instead of the standard
-"<bus>.<cs>" format that board code, regulator supply lookups, and ASoC
-DAI links expect.
+None of the four return paths of acpi_spi_device_alloc() drops it. The
+three error paths return an ERR_PTR directly and the success path
+returns the spi_device.
 
-Check that the software node has an explicit name before using it to
-name the SPI device, falling back to the standard controller and chip
-select naming otherwise.
+spi_alloc_device() does not consume that reference either. It takes
+its own through spi_controller_get(), which spidev_release() puts back
+when the spi_device is freed. The reference obtained by the lookup
+therefore has no owner.
 
-Fixes: ed8921188f35 ("spi: Update swnode based SPI devices to use the fwnode name")
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+The controller must not be put when it was supplied by the caller, so
+track whether the lookup was ours.
+
+acpi_spi_notify() in the same file shows both halves of this. It looks
+the controller up with the same helper and puts the reference itself
+after handing the controller to acpi_register_spi_device(), which
+calls acpi_spi_device_alloc() with that controller. The
+caller-supplied case, where the function must not put.
+
+This is reachable from serial_multi_instantiate_probe(), which calls
+acpi_spi_device_alloc() with ctlr == NULL once per resource in a loop.
+
+Found by code review.
+
+Fixes: 87e59b36e5e2 ("spi: Support selection of the index of the ACPI Spi Resource before alloc")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
 ---
-This fix is motivated by converting the SPI board info entries
-(wm0010, wm5102, wm5110) in arch/arm/mach-s3c/mach-crag6410-module.c
-to unnamed static software nodes. With unnamed software nodes,
-spi_dev_set_name() currently assigns unpredictable "spi-node<N>" device
-names, which breaks regulator supply matching in
-arch/arm/mach-s3c/mach-crag6410.c and ASoC DAI link matching in
-sound/soc/samsung/bells.c and sound/soc/samsung/speyside.c (which
-expect "spi0.0" and "spi0.1").
-
-Existing in-tree SPI software node users (board-nokia770.c, db1000.c,
-lenovo.c, and spi-cs42l43.c) all specify explicit software node names
-and continue to receive identical "spi-<name>" device names.
----
- drivers/spi/spi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/spi/spi.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 0569f30785e9..d329103108d4 100644
+index f57f8d5c0434..94c230d748bf 100644
 --- a/drivers/spi/spi.c
 +++ b/drivers/spi/spi.c
-@@ -782,13 +782,15 @@ static void spi_dev_set_name(struct spi_device *spi)
- {
- 	struct device *dev = &spi->dev;
- 	struct fwnode_handle *fwnode = dev_fwnode(dev);
-+	const struct software_node *swnode;
+@@ -3193,11 +3193,13 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	struct acpi_spi_lookup lookup = {};
+ 	struct spi_device *spi;
+ 	int irq = -1;
++	bool put_ctlr;
+ 	int ret;
  
- 	if (is_acpi_device_node(fwnode)) {
- 		dev_set_name(dev, "spi-%s", acpi_dev_name(to_acpi_device_node(fwnode)));
- 		return;
+ 	if (!ctlr && index == -1)
+ 		return ERR_PTR(-EINVAL);
+ 
++	put_ctlr		= !ctlr;
+ 	lookup.ctlr		= ctlr;
+ 	lookup.device_handle	= acpi_device_handle(adev);
+ 	lookup.index		= index;
+@@ -3206,9 +3208,11 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	INIT_LIST_HEAD(&resource_list);
+ 	ret = acpi_dev_get_resources(adev, &resource_list,
+ 				     acpi_spi_add_resource, &lookup);
+-	if (ret < 0)
++	if (ret < 0) {
+ 		/* Found SPI in _CRS but it points to another controller */
+-		return ERR_PTR(ret);
++		spi = ERR_PTR(ret);
++		goto out_put_ctlr;
++	}
+ 
+ 	acpi_dev_free_resource_list(&resource_list);
+ 
+@@ -3219,8 +3223,10 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 		acpi_spi_parse_apple_properties(adev, &lookup);
  	}
  
--	if (is_software_node(fwnode)) {
-+	swnode = to_software_node(fwnode);
-+	if (swnode && swnode->name) {
- 		dev_set_name(dev, "spi-%pfwP", fwnode);
- 		return;
+-	if (!lookup.max_speed_hz)
+-		return ERR_PTR(-ENODEV);
++	if (!lookup.max_speed_hz) {
++		spi = ERR_PTR(-ENODEV);
++		goto out_put_ctlr;
++	}
+ 
+ 	/*
+ 	 * Only look up the IRQ once we know this is an SPI device for us.
+@@ -3239,7 +3245,8 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	if (!spi) {
+ 		dev_err(&lookup.ctlr->dev, "failed to allocate SPI device for %s\n",
+ 			dev_name(&adev->dev));
+-		return ERR_PTR(-ENOMEM);
++		spi = ERR_PTR(-ENOMEM);
++		goto out_put_ctlr;
  	}
-
----
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-change-id: 20261201-spi-swnode-name-638eb05707ec
-
-Thanks.
-
+ 
+ 	spi_set_chipselect(spi, 0, lookup.chip_select);
+@@ -3255,6 +3262,10 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 	 */
+ 	spi->cs_index_mask	= BIT(0);
+ 
++out_put_ctlr:
++	if (put_ctlr && lookup.ctlr)
++		put_device(&lookup.ctlr->dev);
++
+ 	return spi;
+ }
+ EXPORT_SYMBOL_GPL(acpi_spi_device_alloc);
 -- 
-Dmitry
+2.43.0
 

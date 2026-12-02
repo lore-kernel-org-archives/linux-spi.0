@@ -1,48 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226005;
-	b=4J0SrvZNZ5bKk7LvfuHvn+IT2OVgAuBhEZ+AcnGJRsRvlOANehBZ4wY8gdbBCfMV/owg
-	 7CI+JrzDR3ysnzdHphYpNK4bm+QY4klNeyAtZKWr2+fIlmtM/pyo7jtAr46Z+cC2OYG/I
-	 pr+P55WnyVNt2fizHF14tjMH6NIVHrzhDmuhbuhzNIfRZ3TOMP43ikrxw2oApgdg7HsGc
-	 Ke/n90qvxeA/MpSTqgmmaMfNTgO+ZIfZyUzC2XS7Y7PzoFn5rQNKWPcsLrce50Nsfnhlj
-	 y4ciKckRaPmfINJISYkkPIdyEvD/5vx8hcUbXLxQjzEs2nQkNmwg9wmR+4BPXsLGY0A==
+	t=1796234868;
+	b=oqXiDMy8XIGRvpv/Q8DLjZNIddRquk2StuCdFaEamI0FdF4kJTi5XxV/+I5EWlf16gkt
+	 hVRtE1pz58VxxgvpJqwLwnXYA6E7nkiu9Sf7cfro6eHBCCp57rP5G4JYg1Q0TxUDBSj4j
+	 vjiGFalGo/54hL0tntMAq67TPvMenqTmH/pcm1kPa5/WDEk3Q9nhPEB31lNTE+KdalYI6
+	 m93gdi83tJIx9GM4iCnGj2Cpa9/SxhwtFaajbSlvGWKWCYITnNSmwe0nSUZH5VBRB0/AI
+	 oTbGoxdEhC4knYpVwpL/XO3d2GWvzC/TLIg4WmM4B5kICuu4vGCPyhUiC5oR17wfysw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226005;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=3PyjJDNUfKEjukKA6IS2T8/KkE799FIY13jFa/DEeH4=;
-	b=IWwfM8Yx7HDN29hE1TYJAp2J8/NLkuH/PO3XyRVkfn74jFkvjXx7zSHKiIX32mIVhURd
-	 BUuqw537yYR2LwfFPqnMRdCfD7D8nW9PD/cDpTbd0j8fM5MgDSx49DudM7axwLp3JYTGx
-	 xGCJdpA14xLCL1EOr14PEpv+Rwd2fCT9YNVtIOHyET/98NfsDyYgc8n6LhETXnKMBWYED
-	 /oDogPafcWZt8xM5viaKBnVV2qMKCEqGn7QPh1g57JKNZ0nv+EGaj5NjS8T8ExobyUN/D
-	 PDTbuB6CNIUTu1EC81fAOBXVYaM0abHTCCRhFPiX3bSA0dQKEXIUT3dIYZfrk0LW1aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234868;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Lx2Nz7o1K00XflQc3vovXsCnhMfConqpu1PoUWYYTAE=;
+	b=wynpeNmAtXeodwWjNWeM5uZdAy8w9OAL4cQsaDkLvcCHkmwWa845jdod8aoyMbLC1I3Q
+	 b2KDSHQyQt+tcBHxtsxCFhLLnFgEy76w/A78O3RRwISoswx5OWCCT2z/gprHoXwZngGoL
+	 bRckDTbjwgj1pTPgvHy8JAVpN1j5po5XAa7WUOxDlIEri2aQxfLnLZAHiga5TeT9zpNMB
+	 H90t6UVcBgzEQmlYZeE5+ihZyBq5kBaE3lQYpj+RhXWoPX4jKFwq4jGelwcsDJR3S8/ZX
+	 bYbfYh0EwpaFOfV0wvosKGTFdiDhp6p3HYidPZflm6iUOhCgFmEZPcIfB0uupP+JgoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJLFjmCT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B385C606A31A
-	for <linux-spi@vger.kernel.org>; Wed,  2 Dec 2026 15:40:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJLFjmCT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206251F00893;
-	Wed,  2 Dec 2026 15:40:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796226005;
-	bh=3PyjJDNUfKEjukKA6IS2T8/KkE799FIY13jFa/DEeH4=;
-	h=Subject:From:Date:To;
-	b=GJLFjmCTmD4a/GFrhWbrNPPrQ6OOaynpm+wXoj9z1y7N3u2zdRF+68S78Zvfz6sUd
-	 5vL0BhnBpk5clz4RKxl6W83A4OrmtiYEI47QRd3HwkRGokQj/+DFuaJDcso9B852TC
-	 RfKo6iVCz73u0Am+0z2Iiswl/HT2l3qZq3q+VKqyNEcRyEgtAhvKQankdedo3BR7ay
-	 VUiuaM7bxVQpuban0N0tBPG3lqcg/TEBncWeEc0WQ37K6pY7nyP/5tChCQ3Vt4g+sT
-	 sO6UKGxyNgKWQ2KNMZq1XrkF7dylsAYm3hK014W3lRriZ5AGonZ+YiVj4Fu80VkiaP
-	 3JL/Dk4EGRw+A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EE6E63808235;
-	Wed,  2 Dec 2026 15:40:04 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4F9606A68B;
+	Wed,  2 Dec 2026 18:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4F9606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYok1-00BMcl-0M;
+	Wed, 02 Dec 2026 19:07:41 +0100
+From: John Crispin <john@phrozen.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ray Liu <ray.liu@airoha.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH 2/2] spi: airoha: add support for AN7589
+Date: Wed,  2 Dec 2026 19:07:35 +0100
+Message-Id: <20261202180735.3591430-3-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202180735.3591430-1-john@phrozen.org>
+References: <20261202180735.3591430-1-john@phrozen.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -53,29 +69,130 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179622600354.2012836.7220023445596186459.git-patchwork-summary@kernel.org>
-Date: Wed, 02 Dec 2026 15:40:03 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
 
-Hello:
+The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
+second register at 0x88. Add match data with the width of the DMA
+address, use it for the DMA mask and write the upper register only on
+the AN7589, so the EN7581 and EN7523 never touch an offset they do not
+document.
 
-The following patches were marked "accepted", because they were applied to
-broonie/spi.git (for-next):
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+ drivers/spi/spi-airoha-snfi.c | 51 +++++++++++++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 8 deletions(-)
 
-Patch: spi: Only use software node name when explicitly provided
-  Submitter: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1228975/
-  Lore link: https://lore.kernel.org/r/20261201-spi-swnode-name-v1-1-7eafe51b0d0a@gmail.com
-
-
-Total patches: 1
-
+diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
+index 95bfde7c8e7f..ba2bf11e7f03 100644
+--- a/drivers/spi/spi-airoha-snfi.c
++++ b/drivers/spi/spi-airoha-snfi.c
+@@ -132,6 +132,8 @@
+ #define REG_SPI_NFI_STA				0x0060
+ #define REG_SPI_NFI_FIFOSTA			0x0064
+ #define REG_SPI_NFI_STRADDR			0x0080
++#define REG_SPI_NFI_STRADDR_2			0x0088
++#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
+ #define REG_SPI_NFI_FDM0L			0x00a0
+ #define REG_SPI_NFI_FDM0M			0x00a4
+ #define REG_SPI_NFI_FDM7L			0x00d8
+@@ -218,13 +220,33 @@ enum airoha_snand_cs {
+ 	SPI_CHIP_SEL_LOW,
+ };
+ 
++struct airoha_snand_data {
++	u8 dma_addr_bits;
++};
++
+ struct airoha_snand_ctrl {
+ 	struct device *dev;
+ 	struct regmap *regmap_ctrl;
+ 	struct regmap *regmap_nfi;
+ 	struct clk *spi_clk;
++	const struct airoha_snand_data *data;
+ };
+ 
++static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
++				     dma_addr_t dma_addr)
++{
++	int err;
++
++	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
++			   lower_32_bits(dma_addr));
++	if (err || as_ctrl->data->dma_addr_bits <= 32)
++		return err;
++
++	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
++			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
++				       upper_32_bits(dma_addr)));
++}
++
+ static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
+ 				    u8 op_cmd, int op_len)
+ {
+@@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
+ 	if (err)
+ 		goto error_dma_mode_off;
+ 
+-	/* set dma addr */
+-	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
+-			   dma_addr);
++	err = airoha_snand_set_dma_addr(as_ctrl, dma_addr);
+ 	if (err)
+ 		goto error_dma_unmap;
+ 
+@@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
+ 	if (err)
+ 		goto error_dma_mode_off;
+ 
+-	/* set dma addr */
+-	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
+-			   dma_addr);
++	err = airoha_snand_set_dma_addr(as_ctrl, dma_addr);
+ 	if (err)
+ 		goto error_dma_unmap;
+ 
+@@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_config = {
+ 	.max_register	= REG_SPI_NFI_SNF_NFI_CNFG,
+ };
+ 
++static const struct airoha_snand_data airoha_en7581_snand_data = {
++	.dma_addr_bits = 32,
++};
++
++static const struct airoha_snand_data airoha_an7589_snand_data = {
++	.dma_addr_bits = 36,
++};
++
+ static const struct of_device_id airoha_snand_ids[] = {
+-	{ .compatible	= "airoha,en7581-snand" },
++	{
++		.compatible	= "airoha,an7589-snand",
++		.data		= &airoha_an7589_snand_data,
++	},
++	{
++		.compatible	= "airoha,en7581-snand",
++		.data		= &airoha_en7581_snand_data,
++	},
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, airoha_snand_ids);
+@@ -1073,6 +1106,7 @@ static int airoha_snand_probe(struct platform_device *pdev)
+ 
+ 	as_ctrl = spi_controller_get_devdata(ctrl);
+ 	as_ctrl->dev = dev;
++	as_ctrl->data = device_get_match_data(dev);
+ 
+ 	base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(base))
+@@ -1114,7 +1148,8 @@ static int airoha_snand_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	err = dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
++	err = dma_set_mask(as_ctrl->dev,
++			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
+ 	if (err)
+ 		return err;
+ 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.34.1
 

@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234867;
-	b=V9UL5/gmuXlOLY8sU4tsGuncEkQLRQWrndjXTvlFlCEppboYRrxiYztw90EHOLdBgHlq
-	 hi8pHt3tEPrlKkdU7fLGzbVUs2lDCWVmWDxh4+tS5KDzpMyQrbjI/Ugg+x+4zyEgUL/BK
-	 Eovw/r/+UbfIziWQ07NjROaFA/xI1BOz4BEA33HR9clrl2vWVGsJHg5GH3nraOA2TuM43
-	 mckKH2OL2Ch1dMmSnX/9PUvDaxNpIRwwu4LgnH5NNmmfvVy0AgtpjtLNecJMOTpcqTdpt
-	 /EW1YYQemtKdghXeNpiuRWASDs8es/YRQqxODtprNCskpyQdzIN4lR2UDspb/kY5wlw==
+	t=1796234868;
+	b=DCJLSQkm0u8AUx3aY8WvJ21BC73KccWO/FXrnONdfc0a1qVE/gKZROR7XIO+sMh0AA8f
+	 qZjAIgRsFjW8SBYHT2OWcn+zKu9WIuJ2F6vgtMS9n0bhgqtc1dvv0OHEC+qPJCHA7oo+q
+	 oR/qDkWGfsEYQm3lAZJICHolXTP1FtmBgnpgmii0SyadVEwd7dlO6z6shCOayp12MuqzX
+	 XchI1nX/OlbV1xZ96SpUhuSGt9Pznz5cw5gbbwMm+B570Pe/v+XVgZK4OcG1sWDb8XRQB
+	 CisxfU9ptuc9pyrXcdJFC5rjFHaj2YZ7n9KYjHDPsXkPgraPCy85XemouLpPnjsKkfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234868;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ojb/xJKJtY+wC7twskUDQnOsC/pjqKsEQgHf5uG0G/g=;
-	b=jCAxFZ0mb9FldSAklL00RRLW3pmmiG9qhD0z5W3S5XcwOUJRFJCVnkgJcC0883huYtad
-	 dRs6O42WAtPSJjPdxzhay6v5gRdtyxml8KaFdQTfBp6SgVnnKI7phMX3hyy7+rVhRGmY4
-	 rSoGMae+xvCN2pZDkb7DbtrrPPYWNy9cZWSzdRm/8Pu/obTEcn4WAFeP6gpmu0Kt183Ga
-	 ubydz1i4Mvyp2Z9qxAqaXBoUWwE70yRI7RsSTv23xTsuHnXJBBizJfL2Km13P0nNfRVw0
-	 yDLfW/AzsJZJKvUADbd+yjgMMx2yoY823a1ok9UFg/+QLdzf2la51gaDDOl+ZsNsZVQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Y4MWXziibLD2KCRcfoygZj4GmcfLwvowrO2AZI6tYF8=;
+	b=gH8Tn4LYuUGAH4APrbhASTeFRfvNjPWrsc4WuIbaKJPrSUdpGY30pEdnOchNAu9Qv05S
+	 6RMr2d7Wj0sYsaI7uqAb0tKI2+s+rOudbQRLWwhk5W3JdGutYDyyyYDpINTAA5je6Q21k
+	 St91C9j1P40Qmq8RmDNcrtUFBqp+CR2hhRlm0hpTiiQAdUWWsnabe8O/ILmGHj+67JFlS
+	 Wbg9jebmiWo0viQVIbb+j0ykU4FaKQkeIwDl8Qast+gsxAULaI4hZ2u8ez2L8jMy2JJ3q
+	 GeBx+kmQSRzFe25lCEd8QixjYRQu827ZkkiVamdV5ifsM7WzLi5n9NR6xXMD7KeSEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phrozen.org;
 	spf=pass smtp.mailfrom=phrozen.org;
@@ -24,16 +24,16 @@ Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16C5606A681;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1723606A682;
 	Wed,  2 Dec 2026 18:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16C5606A681
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1723606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
 Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xYok0-00BMcl-2U;
+	id 1xYok0-00BMcl-1G;
 	Wed, 02 Dec 2026 19:07:40 +0100
 From: John Crispin <john@phrozen.org>
 To: Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -53,12 +53,10 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
-Date: Wed,  2 Dec 2026 19:07:34 +0100
-Message-Id: <20261202180735.3591430-2-john@phrozen.org>
+Subject: [PATCH 0/2] spi: airoha: add AN7589 support
+Date: Wed,  2 Dec 2026 19:07:33 +0100
+Message-Id: <20261202180735.3591430-1-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202180735.3591430-1-john@phrozen.org>
-References: <20261202180735.3591430-1-john@phrozen.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -70,27 +68,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
-wider than 32 bits. Document its compatible as a fallback pair, like
-the EN7523 one.
+The Airoha AN7589 carries the SPI-NAND controller of the EN7581. The
+one difference is the DMA address: the AN7589 takes 36 bits, with the
+upper 4 bits in a second register.
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
- Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Patch 1 adds the compatible, with airoha,en7581-snand as the fallback.
+Patch 2 adds match data with the width of the DMA address, sets a 36
+bit DMA mask on the AN7589 and writes the upper address bits there.
 
-diff --git a/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml b/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml
-index 855aa08995b9..e8f73115e7a4 100644
---- a/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml
-+++ b/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml
-@@ -18,6 +18,7 @@ properties:
-       - const: airoha,en7581-snand
-       - items:
-           - enum:
-+              - airoha,an7589-snand
-               - airoha,en7523-snand
-           - const: airoha,en7581-snand
- 
+The series applies to next-20261201 and has no dependencies.
+
+John Crispin (2):
+  dt-bindings: spi: airoha: add AN7589
+  spi: airoha: add support for AN7589
+
+ .../bindings/spi/airoha,en7581-snand.yaml     |  1 +
+ drivers/spi/spi-airoha-snfi.c                 | 51 ++++++++++++++++---
+ 2 files changed, 44 insertions(+), 8 deletions(-)
+
 
 base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
 -- 

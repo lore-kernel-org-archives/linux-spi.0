@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223824;
-	b=PxP0zz05WenJQQ4glOfOUllnRefyRnisdjtd1QwzXERJZIC6y2n8QEwNci9jZM/IkmsV
-	 CpQeM5iv0KBfyUTKdadBqgv9QHcjoz7bFP+2fPiQqIy/b6ydCKKUr3in39VOBYIy1xq6i
-	 eAPbVTsZhPs9WiQQI9rggP1L0dH5xCexQAbQWaf8D9/bE6aGWXIlTOeixVfAPsjAZCqwU
-	 XbKbWwnRY2vEPNL3/tFDSsyuGDgXDMun8m18Yhh46+o/msTqoLZlWnjQHTVe+nuJcc5tx
-	 f6RaF/dfwNMsjeLx0F0eJEbf0hlxZv9mBO0v2WpSuaIKiZxKvleDCwoYN+zNQOV2tvg==
+	t=1796225769;
+	b=XjtQO843L0YbHmN0hZCT7JikhHyjJ3GQPkatGPpCzBTltX0KOpJ7f+iHWPj18Go7cRF9
+	 7RamrlnquME8benNnU4ZnH3iZvVxPlCFbOjlQEvqkd82FqweLcGSBB/F6b0Zap90CoJF2
+	 C1chPiDbqjk2LuxB856ZlSDGVJr/dzQqLTAGfwUIlC/U0L9IXvCh8N1whuciK7rzvYXzb
+	 maBdJTcuPmxXVrP1M5Vr2CQS02+DsjKFq5KGHysI2JObwO+2WEXRJOKRuNiZRoonI1OI4
+	 yWeHxaAdiOMOzSePYzEpp0XKfKfDrHOrwNSWrdhp/ReCBJM5g46uta5VzCT2V/lIilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223824;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=i5Yn3FZdiWKz7ePc4d1tai/nXsfBLBdoA+BXpAy9e9o=;
-	b=LXtrw4Z0qxxHfwHCZXqQjOtDqmUqOT/CzwB1ZCE4MSFH85M9rAgZtdHCVGntcwKganyj
-	 MAp/JpD13+yQnrQ2nkccHleB414Uj8teOpmg7BnOZzDdSTjf4lryULurRM3Qqtn6sXh2Z
-	 0MZCqB1ED8CECU1CCI1AXszehndOcpgmNAoPvS3Y3W2bAbfxMrFWCWnRPIFjb0cV8B2Cd
-	 TwbOrrq9RTIrttD3hZYUw5QdQAt4YULcy8SnL9akrAoy7zn2cvbBdDllpWlyJeCUW2uAo
-	 d+3Q/s5oLkZXXlNr6FP6ZK5/zOeqghZ1cbM6y2mGCUbJpt2V0FiNEwT6tUneN97XyNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225769;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=K8KmfNa8Q3gnV2Z2uENKJbPDXfp9ylsKnbPoBzGIrro=;
+	b=dJ7RtL+PccGXE77h7qx+xjWboiNejiM/T8bF6b/LTKJod9D/ALZ2XzybY4A26rkc6xWX
+	 I2xngIqcYrhkIke/mjXlGnJBBcV1knjBDm8MBo8nIrTVechb+SRkjiqtOhWFxIbA6pbXo
+	 M7OSMCl4rTENCRPq1JZ11dry0fNmXJ6LOL29Y8pPKowQT17CZ9jwOhihCkHmu7sk/Zjau
+	 zKcuKOgH4OYNgtR5FNL8F89VvNQup8dGl4YIvE/74b9e36PWDsEv3U2AAmZgKAoz8Lwku
+	 sa5S85CbNIaQ15XaRSmH1rWGlLA8jwdkRKNLX2HjAyOMJVfKQHZo0QxgnnGFp20tY5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fowb5CYn;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdeiFS0h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FEC606A31A;
-	Wed,  2 Dec 2026 15:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FEC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786B3606A31A;
+	Wed,  2 Dec 2026 15:36:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fowb5CYn
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id B6E81C0133D;
-	Wed,  2 Dec 2026 15:03:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B36676075F;
-	Wed,  2 Dec 2026 15:03:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3597911EA1BC4;
-	Wed, 02 Dec 2026 16:03:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796223821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=i5Yn3FZdiWKz7ePc4d1tai/nXsfBLBdoA+BXpAy9e9o=;
-	b=Fowb5CYnr1OXHr1551lsj0lLfMX/q0Bp8r8eMjQj2gkpCoKMrUlyUmkuA011SV0UuKquJ2
-	VFYFFvFZ2twPrUbGRhjniCk50JCSxW/f5qy5hbsd79PA0UWKkCxLzdHRtkgihKWncoL0Q8
-	Nat5BLZeTx1OJ8E1CEdbNLjrT2CCo6VPoi4a8f9EeVqaOeIs3cTbzSJZD1C1aD/EgbVw3c
-	FLfpWlIHlPEhOTSW/71FDRwe/T2ryL0KxXUf5WiHaB19qi6J6xpv/sq1JhVuraVOi7nGZ8
-	/tZAo8qgWfVEhmTgGzJWZYDF7DoZs5D+BEGNLYF7DauMP9cBoTCgHby+0OC/Og==
-Message-ID: <0196da78c17884c1af3064b1dd7a7e047c8a7e24.camel@bootlin.com>
-Subject: Re: [PATCH v5 0/4] spi: cadence-xspi: Add support for panic mem
- writes
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski
-	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Kees Cook
-	 <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
-	 <gpiccoli@igalia.com>
-Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, Thomas Petazzoni	
- <thomas.petazzoni@bootlin.com>, Sunil Kovvuri Goutham <sgoutham@marvell.com>
-Date: Wed, 02 Dec 2026 16:03:34 +0100
-In-Reply-To: <20261202132135.470814-1-paul.cercueil@bootlin.com>
-References: <20261202132135.470814-1-paul.cercueil@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdeiFS0h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D701F00919;
+	Wed,  2 Dec 2026 15:36:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225769;
+	bh=K8KmfNa8Q3gnV2Z2uENKJbPDXfp9ylsKnbPoBzGIrro=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jdeiFS0hL0iuTkWfUsqxP7lUroObQmsOR02vE2YPlTMbAc+A+NBG26RbnG15WttuO
+	 rEWdv/uAuP2ytBjDH71fDvzvsvMXywEtOY9SPTpfItq77xei8IR54MsO8kLvJwzfhy
+	 xp8BDK9c2jcYkC8Nmz+7sn8bcllgu9k/StdRG+CwiwqGzSvHvIjP7lwgKwB1FWF1g0
+	 4raqPLdgRTa5onGBT2p5HvnmdxtEIGPakHEJIrQTCnxQqa2uOt7YGVg8t6U0X3SQM5
+	 YPfmjYZRAsKsT1+EwPRW1Us94T/5PtydbzDf84oLrq+C7vOSDhTburNQvnPXu6TmSx
+	 aNe5XnkWjAi9g==
+From: Mark Brown <broonie@kernel.org>
+To: Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201-spi-swnode-name-v1-1-7eafe51b0d0a@gmail.com>
+References: <20261201-spi-swnode-name-v1-1-7eafe51b0d0a@gmail.com>
+Subject: Re: [PATCH] spi: Only use software node name when explicitly
+ provided
+Message-Id: <179621711522.5852.12561302910476761614.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:11:55 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -77,62 +60,46 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1131; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=xCT6g1RVVA3Cg5wtSqdNaaFSgnpgkLVdfmYpqrmx4ds=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFrJ6d66qzmuc057fesj0f9eZEf9GTK11/KUg75B2Xx
+ tH2IxtOdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAihT6MDE2cfJzcrBqmbVv2
+ 2u9l2jlXMfG+uhOf6xfP96GHIpcyqDP8lXwfzGnNxfG6+8R09y1vans3VoeGek0SiquMOJ/3efI
+ RTgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Sashiko found some easily fixable medium-level issues, so I'll fix them and=
- send
-a v6 tomorrow.
+On Tue, 01 Dec 2026 22:07:33 -0800, Dmitry Torokhov wrote:
+> spi: Only use software node name when explicitly provided
 
-Cheers,
--Paul
+Applied to
 
-Le mercredi 02 d=C3=A9cembre 2026 =C3=A0 14:21 +0100, Paul Cercueil a =C3=
-=A9crit=C2=A0:
-> Hi Mark,
->=20
-> Here is the v5 of my patchset that updates the cadence-xspi driver to
-> add support for panic mem writes to a memory partition configured as
-> pstore.
->=20
-> I decided to split the spi-nor parts which have to go through a different
-> tree, and they depend on the v4's [1/7] (see [1]) to land on 7.5-rc1.
->=20
-> This version 5 attempts to address a few concerns that Sashiko had. I
-> expect it to still complain about a few things, some of which I will
-> debunk.
->=20
-> Changes in v5:
->=20
-> - [1/4]:
-> =C2=A0=C2=A0=C2=A0 New patch, to address cdns_xspi_is_sdma_ready() not
-> =C2=A0=C2=A0=C2=A0 handling DMA errors.
->=20
-> - [2/4]:
-> =C2=A0 - Use forward declarations for cdns_xspi_is_{sdma,stig}_ready()
-> =C2=A0=C2=A0=C2=A0 instead of moving them.
-> =C2=A0 - Increase MRVL_XSPI_POLL_TIMEOUT_US timeout value
->=20
-> - [3/4]:
-> =C2=A0=C2=A0=C2=A0 Update the new cdns_xspi_sdma_handle() introduced by a=
- third-party
-> =C2=A0=C2=A0=C2=A0 since the v4, so that it will work with panic writes.
->=20
-> Cheers,
-> -Paul
->=20
-> [1]:
-> https://lore.kernel.org/linux-spi/20261016102917.171095-2-paul.cercueil@b=
-ootlin.com/T/
->=20
-> Tanmay Jagdale (4):
-> =C2=A0 spi: cadence-xspi: Handle SDMA errors in cdns_xspi_is_sdma_ready()
-> =C2=A0 spi: cadence-xspi: Add irq-less support
-> =C2=A0 spi: cadence-xspi: Add support for panic writes
-> =C2=A0 spi: dt-bindings: cadence: Make XSPI's IRQ line optional
->=20
-> =C2=A0.../devicetree/bindings/spi/cdns,xspi.yaml=C2=A0=C2=A0=C2=A0 |=C2=
-=A0=C2=A0 1 -
-> =C2=A0drivers/spi/spi-cadence-xspi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 133 +++++++++++---=
-----
-> =C2=A02 files changed, 80 insertions(+), 54 deletions(-)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+
+Thanks!
+
+[1/1] spi: Only use software node name when explicitly provided
+      https://git.kernel.org/broonie/spi/c/1ce9be23c0e4
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+

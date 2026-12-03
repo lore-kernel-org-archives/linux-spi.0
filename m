@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305063;
-	b=mfQeF2x2Ncnlo3Jxab2hFYVbJuWPxfFbskYtJO1pjxOR2SLXuHgwjoWAosUFaXR6ytHN
-	 4zw9ge08K1ZXwLYxEZ0k62AAUs+N7RjTxKVisuWg01wIjQ+bkHIRTCox2YHdFfR6zcV/P
-	 8bdRf7YytVhDHw7dPpu98yH3Vo/J3KOH29yhRzrRzE8wumnn+6GP+Wldnf9OehBhUSxfB
-	 X3zmLtZuASFzMbCnonhqloaqsbmTPiGYvSFhwYgGrloH3eVTT4LWu/VuPOOT0bFPDb3cA
-	 wmttqzr84rkIXViiAZXwvqdDO417zIljEd17fO3RtSNkIxME4J1zBKTTV2k1BxhSQUQ==
+	t=1796308135;
+	b=OX27MGBwuuxDuLaqYFrbl/EpF3/RHB7uq5G5ikrjdeBXSLNkE7K0DIj1W4HuIx9GeY7V
+	 W7Ern5wY8CHGaGnXxUxeVxsEw2iquDRb8tMgvFddCvk07i/dCcXVEvUPLYGiZjwoE19DX
+	 pv8Z1hI7weMRH+be2hN8NfqaXVWD97TInaRq2CdSB0QRzqhkajfNqYBGGA4gv4nkMr8vK
+	 7v9TmjUVv/4BthmJThvOkv+SuFHgEcPZzGEppkd8IPcW5telo17p7ZglT8Jt7Lb2b1576
+	 C74UId/cvGpqouhdZdLMASsSnpHH2qvpAnqKDwU4NAUypXwavovaAoxW2B3YBctYYEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308135;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=MQujFapfrrCNHvpMbL5vlD+SWm3Ww5QpUgLEyA66G1c=;
-	b=0SWHssSzgEdNHzPcPXpZW/Le1P0pGX5arTwQQV1FXLOyivwT0W2s/9irqbBml2uQ0IZ9
-	 2lPvKEo8smnLnhOfL27oPBcCp79HMPEhDP3P2nP/F5W/JHl+3kA4bBPtsGsT1d8DXuigb
-	 l4d2WpTw9aLlso/a65AGhevMHep0REAshWbMTxBW7i7ZAFsuXJffRpR843R0Vp0Tmt41I
-	 16q+ycTcQJifmCQxFWbmnvGYCBEndGLGI5jzemxxBJ/SURWtCzubCdkA2gZb1pRXykxFL
-	 NS80ygh3dSrTocuz6gyNJJ4KNUgWLRX0fUbec1U9ZOUB+BFfcPX0K8nAt91UOfxyWqA==
+	bh=YNwywkpp5R7wKaUOzJDCjV6vLtYW+IrCjvF0YHFwiMQ=;
+	b=f6G97OVdcUrGxnUaqUsEKY7m78Csiy34V3ik7osPF1aQSTrtCgtHFt0cmXXThV7dAv0R
+	 vlV40A3FSCfX3ERq5kUKEkOYS+2gFeNPwifQKFCiOMGHJ3MD6j9931fPA7G23L8OCC6UN
+	 0KKOw/xHPLK/lS1PSh2RRLIOJR8Dq9ntZZQ7tk43KL9mS58zjFcRy/6TDHuN4SuGfaBOL
+	 besjOdQroBJGRGfDRCxVdYxEhDZGFRj600GijdbGE5AvJzxZ+QpFmYQEr/8TZtlP7dua8
+	 P37iZkjDeC3jnuJDIXUgyZ02epJU+ZRnpc1U7LmdlqIcT2Hq461W332ne18DVQHwMdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cd+BaNjG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPxgoZ+b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4996606A33C;
-	Thu,  3 Dec 2026 13:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897C6606A32C;
+	Thu,  3 Dec 2026 14:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cd+BaNjG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF121F00898;
-	Thu,  3 Dec 2026 13:37:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPxgoZ+b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03B31F00924;
+	Thu,  3 Dec 2026 14:28:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305062;
-	bh=MQujFapfrrCNHvpMbL5vlD+SWm3Ww5QpUgLEyA66G1c=;
+	s=k20260515; t=1796308134;
+	bh=YNwywkpp5R7wKaUOzJDCjV6vLtYW+IrCjvF0YHFwiMQ=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Cd+BaNjGCHoCC2GQ4D+9/76C8IK1aLju9IO14ztwsY8r4PWsvgCiOl3yzWp57I0AW
-	 7r9zvW+enMNs6J1eiDIrHYk12zWdgqLUGoc338zqVyQ52BIwiNrhXMupJ3NXsMxsEf
-	 03l4Sin6iSxOlI0Kb6XPbZpJmFck8Y9/seQ/iAWqEks6kR/6fEdzNktYPQPGAlYwx/
-	 U1ftdv6FpJLK/eB/OtPtygltI2MuCHspnaD7OmL8fcNIWGf0pY+keqpRVA5O5yj264
-	 9BSpATQAb4gj4GAXbIe1b6UJnj6mDnE8hjmN3nKpj39Po/l7pttCbwu5VXP3v+6B6I
-	 plSiUbwluaEgw==
+	b=nPxgoZ+b+7M8SCzN2F11zTi12ghVlbwY9qzj5F5OctCK/pAo+9kccbqXlB+x4AsqQ
+	 NJxhGsKXnCr7hxBHzo9OhfZMbWZcmNAJ0y7ZVIlxJ2DQm75X9U7GcfzidJ8OarGAqR
+	 907w/gPnJCBPEMiHc4u9p+MDkvH6OdfuNzLQioFp2zwROHN0m/Cf8ks1FZOqd0RJko
+	 VCqr3rH/Ht/3yx/OjSp52GXEjL1zaapmY6DLgOL09ClxgaaxHpEr3f18ZPZVZ+bro9
+	 ET98OYxVz1id6FTZ1wn4FsW/h/ChsjL8NZDNcbEUJUIEDP2lUNjvnJ9CRzW41zoGR1
+	 y8zHaZFJRn+RA==
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -51,38 +51,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] spi: dt-bindings: qcom,sa8255p-geni-spi: Add
- compatible for Seca
+Subject: Re: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
+ Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Praveen Talari <praveen.talari@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org, 
- devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <6cb645210eab77f0e8e3a0132088d154f3f63e01.1796217152.git.yadu.mg@oss.qualcomm.com>
-References: <6cb645210eab77f0e8e3a0132088d154f3f63e01.1796217152.git.yadu.mg@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:37:38 +0100
-Message-Id: <179630505887.127483.1225454092414687544.b4-reply@b4>
+ Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, 
+ lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+ Weifeng.xu@airoha.com, zhengping.zhang@airoha.com, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261202180735.3591430-2-john@phrozen.org>
+References: <20261202180735.3591430-1-john@phrozen.org>
+ <20261202180735.3591430-2-john@phrozen.org>
+Date: Thu, 03 Dec 2026 15:28:50 +0100
+Message-Id: <179630813091.127483.13240011966374833495.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-02 18:42 +0530, Yadu M G wrote:
-> Document QUP GENI SPI controller on Qualcomm Seca SoC which is
-> compatible with the SA8255P controller.
+On 2026-12-02 19:07 +0100, John Crispin wrote:
+> The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
+> wider than 32 bits. Document its compatible as a fallback pair, like
+> the EN7523 one.
 > 
-> On the Seca automotive (SecaAU) variant this controller is managed by
-> firmware over SCMI, so it uses the qcom,secaau- prefix. Blocks managed
-> by Linux on Seca use the qcom,seca- prefix.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: John Crispin <john@phrozen.org>
 > ---
-> Seca is a Qualcomm automotive SoC.
-> 
-> The Seca SoC device tree using this compatible will be posted
-> separately, once the bindings are in place.
+>  Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 
-Same question, why?
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof

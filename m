@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325843;
-	b=raAB7YKt5yZjLBby34VfqOCEeaG7jPvT/9avXDGymomBRmzej0vmAy6jihkWgXcylLBo
-	 tiH8I0rnzh3QhRy+aNuyEs4ydKfMXLuObmGVjyd9I6/364sMJnHgfuGDs/ILLrL5PQ3GJ
-	 D6XCAQTUH6Qguj24nbpZ2oWXS+F3wQD+nZ4zemtnJAt6Yg+9IhYU0U1GCxY+RVtMtrPZk
-	 XYuAT4olBED7TfPCoZEsQUqk6JNmEAv79d3pZxHLvJjr9f8YUfJnf0nASDkfmIFwLHhdx
-	 TphtT58eG6VCYbkm/4oBpGhW77bSzQgq932ALPB26CAHP1BhKFDRblNRw27bzXAfAkQ==
+	t=1796330961;
+	b=ArCRYsXvvsshntXj8rnGKs+V0IN0c4jsvYuzB/j7po4YR/8tnM3WUc61ivjyKNvOYlaj
+	 3xN0eCWm4PP0+TXrRJ3LoiIjrizO9zl/viyKHRx9idqN1VmTaZWDS/F/Ke1+FrjBoA9Qp
+	 xO/zEZXr9t33q2Y/7ml1hTfu3cEDHwnLXUXWknDRfNs5GQ0yALjNFylL5R3IcHRBJhz2J
+	 Sx8nY4ai1hDSzCsyQLtF6dXV5UG/eYxCcZ6+xX4qcIfQKRnDMJRITJTu/sF5yVr3s3ENY
+	 btI8FRm0lovuhcZn/D1uPYLgZB5BtffJR9BiMIAh9HIyZflrtHeJgk45Z2t9AlxVjRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796330961;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vQ7WX+guH03QCbrWAlUItTktwpAiMIV8hyHhA10ucb8=;
-	b=iQQ6vPIh5MrB2r6DkKZkSaQA76i1hUxnSp71YWQ92/kzGAGwqQMIQIl/ARKWZincmdad
-	 ZoQXKihSVtUYK6EAP793Ap7Op6dZ4bFLsJRUuh8b/48H43QZzWbiXpmXyGh9Nh3pOaoEC
-	 CdEWNG1TazQhNUGmnb6PZ/KMdH+KTk4Dxzk8WAek/FoxT00npsaN+knBaaybV7OpVe+AE
-	 DhLJ9o3zW+Ol1bd2wpbyBIQGuh57WC0X4hh8pU2LDgDpRr8DoB6LFLsPXPyWP2ixzF4ls
-	 PzNJdIz8EGmtPQxx52RivzZS/pDUd7ddG7n794KBUaFGJx4DOSEm9WakJFnFv5SFI5Q==
+	bh=qKHOvbmtUCwSlGHYOOlkNDvzo7Y7IoK4p5NlfHPYJGM=;
+	b=O9Or9238fmkd1uofJAP3w4lFscL1QpyowRDXlvROczzPB//AtghmrUNbVD8IFsoFDoiC
+	 6wRSKsG5ELvO1+Zl+fvLui5XUj82V+/3ABF0A9Flv1nRWTqHOaFAFmaxKCNaomAuFFCc/
+	 BgMz7WmBGFlFcb6chmVQpu2eF/sOBrS9faUFp0suRirpULCIJmKIp9mkReI+JNM4qTc2t
+	 gBF2+0YXpsMzPc/DC+vu0mfVyaQQ/wqMMTtZttrpP/7BRFsjfoJWrywjIktzD5BfY77zK
+	 3+nePhd1jpzZAxhFl0ruOOkJY3z8atxKhKP7PF79H293fEKkWUJA2gQ3oAkqd1ASMtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTwGhvos;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9gha3hZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7C7606A686;
-	Thu,  3 Dec 2026 19:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDB3606A322;
+	Thu,  3 Dec 2026 20:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTwGhvos
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBBD1F000CE;
-	Thu,  3 Dec 2026 19:24:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9gha3hZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D361F000C2;
+	Thu,  3 Dec 2026 20:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325843;
-	bh=vQ7WX+guH03QCbrWAlUItTktwpAiMIV8hyHhA10ucb8=;
+	s=k20260515; t=1796330961;
+	bh=qKHOvbmtUCwSlGHYOOlkNDvzo7Y7IoK4p5NlfHPYJGM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JTwGhvosmGwC0UpbvArFL7ZVyxpBK3AW78UZuEEYmxy0Bgkf4/EDcocbAu9cqeyTn
-	 5RzQwn4C1Is+r9bEQOjocjJMyzMSn0G81D/he0Xg9UjCD/UNY4DI+FBhE+9FC6V+Sd
-	 20DWVU8yrByrJwHHoTVCfJGgPpj/UL5CqwQWPQdyF23eLfIHj0mnzGUSVUXyOWrgSW
-	 BXGuXfodChYpw5b42XBcb7LRqFgcOm9nmzDCTTqQPQ1IR2T4I+ZPFh2PjW8GbuEeik
-	 fmYkXZPYF4lTPjZNoI7SILFVVDO0mRnx1iowVnC3I6HqrBlE9z+FLsj5KJGcTR/p8d
-	 TZklH4IzSV/5Q==
+	b=f9gha3hZyuqHmZ5UZs21SWHmEOYxZi/RAFkrfrSuylOBez+GhMzCqYZCpo1Vlen42
+	 sQ3hrIKDCrbdALWFBOKgUbtz0PoiubUx0Hi2smIdSl0y1jRDVPxShOjaR+G0i9ACaN
+	 CjGh7KK0oWRRiPWwGXROTsMOIevh4vifcxrpSBPGLaduwZgGF96PeDPxObvUh41aRI
+	 Xt0b5KLPb2MJbYjwMXznUMnpnvlWjZpZdUfpMZnNB+rJfCN4wket2OVoHIiv4FzFfZ
+	 1Z3+yMgf3GVUC8X2vJZNaD8aKOdqnWjzv65HrLk05Sb+R71dkSlpBxqdgKBfEXyGNu
+	 CWuRJpI0oJgBg==
 From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Praveen Talari <praveen.talari@oss.qualcomm.com>, 
- Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <358f1284a656582ef0ea0e2b7bc07224372f9fdf.1795517702.git.yadu.mg@oss.qualcomm.com>
-References: <358f1284a656582ef0ea0e2b7bc07224372f9fdf.1795517702.git.yadu.mg@oss.qualcomm.com>
-Subject: Re: [PATCH] dt-bindings: spi: Add compatible for Qualcomm Seca SoC
-Message-Id: <179631744953.72655.17017551916965567923.b4-ty@b4>
-Date: Thu, 03 Dec 2026 17:04:09 +0000
+To: Francesco Valla <francesco@valla.it>
+Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261129-spi-virtio-restore-fix-v1-1-97e99be95d24@valla.it>
+References: <20261129-spi-virtio-restore-fix-v1-1-97e99be95d24@valla.it>
+Subject: Re: [PATCH] spi: virtio: move freeze/restore callbacks to
+ virtio_driver
+Message-Id: <179631899817.72655.5244331220920909747.b4-ty@b4>
+Date: Thu, 03 Dec 2026 17:29:58 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -64,17 +62,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1118; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ZTi98jJrfRHCtR5NrGXKcn5801bPjQJJxTQouh6mPNw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFD54vvRWaInI76N32sq2ffy514zv8wfDDlDgHvgf1V
- 65NyDn6pKOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATyeBm+B/82XfdAR+NTkmt
- xQ1n637Xe4jssrpvt+4A47FNDw9PrvrK8Fe8dYFgbXOm3TP1i4IOIkeOCvqLiipmCXMnp2lYFxS
- t5AIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1135; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=zdoIEHSPVvJYqOOJEQ9l55NG11hgW+Oik/L3vCMyrvo=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFr57VOLP+v8Ck7ieX7zxh1GR+tizWcKlGwYy0EvZrt
+ lnLu6cf7ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEkpUZ/uls0Dy24FqAq+HB
+ uF2CJ37mvVI/XSPT88OD4ymvVoruak+Gv5IHZQ8HCdTNWpwkbjxx/cRjhb8DdTbxOvwP+qZw3O7
+ nVQYA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 24 Nov 2026 16:25:03 +0530, Yadu M G wrote:
-> dt-bindings: spi: Add compatible for Qualcomm Seca SoC
+On Sun, 29 Nov 2026 21:22:06 +0100, Francesco Valla wrote:
+> spi: virtio: move freeze/restore callbacks to virtio_driver
 
 Applied to
 
@@ -82,8 +80,8 @@ Applied to
 
 Thanks!
 
-[1/1] dt-bindings: spi: Add compatible for Qualcomm Seca SoC
-      https://git.kernel.org/broonie/spi/c/bd27156d0b85
+[1/1] spi: virtio: move freeze/restore callbacks to virtio_driver
+      https://git.kernel.org/broonie/spi/c/e8d72fa7728f
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

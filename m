@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319844;
-	b=202CzKAVfhpXOvvLe9TNpYTJwm+WGp9uY5QyqrFEWfqojwlL6jFn06fu8e0/Eezb3nny
-	 p32Vy6cmPD/JcGQiFw9aPWdx/TUoOlJwBzYv5Y+yTOrzdK+2wpjnxAzXvs6ebKGnoiVfG
-	 wtvC4UlcwQJpKHSpei+AhmNvFuE7DLpbN4lcQmMYWAiFWih4yxfiOycm/mTBj+smS0rye
-	 UXqGAZJj8SvU00Gb3JtydGD7uKmE2oxs+ZqNLNMQzKvhr6nMVWniI0fdqxEqVr2JRm9ny
-	 3T/nakLtdNa6jwRJD6Xwq9kgnEO3mKO538hRMOwsqjUC9tOFx2K0hdC2tGIcnp81gsQ==
+	t=1796322667;
+	b=Orh+fuihBFxy6eG2/Lirm34vvB3ihIBnf3dDq52g+FgzwOGXyZUP4BNIr7wwe1EyBbOA
+	 6OyqPV3bGaaDQLjMlns2u/a3SYRRqWrjEdyFpFVxdOXqY3DjW+ygwbRoe8I8Zz3dGHhNP
+	 at/t0pKsFdqouf9gPXvWbRaLrivWv2iagJhko/QJqe/baKQhOdUMfu8Pnrhn2CCcmOXfQ
+	 fSWkMmABqYs4Xa7xZu4dOAI2Eu7WgFKXUk1lr+lKLg6P+xqQMyRnlXISS/ku05GS53HGI
+	 i8ex+du1/5SThjOH7aR5+eKFIYFDRAs3aV/GozTkXAZZB+xcu29v1Q0QDGmcmqHHCBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319844;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=1MJVKRffHEbc+UAh88Nv1hw90HVFo+txKY2+fEs/vwg=;
-	b=cKq6kUp7Nn5fk33VHpkhUVeEimBTO7xtiTSZMFXUPGGvW7sWT5MYk1CWNMPpBky/dKwA
-	 ILmSORSKoYXq55pHidURCZ5v9LMdkUeVfF2oteiCEuq+fQaA1ENUpdiI6EYxIxLO5owSH
-	 f6KTEISVHx3pGBAUtMPt7ImvCoUdy+hoDev8bHjWXPugFB289qhnbVcqI8o2m01MxQCTo
-	 4VU/3u0UYzJe4YwPlWCy0NkyCeFDq742+c7TQfbfNg1wgnGJBjjwJ1mBX7xC220w1ghA3
-	 6oz0X45c1EiVhNYvBORvwRYwcC49JFDedjPPCy+N9ZMeBznCJ5xJMeYa//cYA7/eb2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322667;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XvJvvEWhfR2XtaucLu+b1tCiQf37iuCJNxp8aEUGoL0=;
+	b=ATAlawVouHIO7BuKFjEqampr4G5P7PtHOtMz7Sw/50jpWnLPifDzKVeOuzcEMttzN+o4
+	 nH4XABqmtHgJoLvBI4pnFPS2/C9NvZcGs3xZGlEoz959k9X+nFAKclrc/bQUhaTgVtsKS
+	 GIHlQr4a1+p9k6oGkVjq/xLAFWMDCjFV2Xai2uUCrEZqVpSYneXOnkGMG3T+XRheOncpS
+	 MXr8Y70m2Lo4DIEhwiVpePyMOOKHqqKk5geTEiiPtrkKi3zbtfuSx+pAapCe3ZKgbWtcA
+	 HmMjgjJHB7nP5ZxItxy37LoWw7nhSdBgGs1K8A73B+EfGVtKLbNxRLuSyvekLYef2PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eo+hI+l7;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BvJi/6zh";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41093606A322;
-	Thu,  3 Dec 2026 17:44:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41093606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D83606A32C;
+	Thu,  3 Dec 2026 18:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eo+hI+l7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796319844; x=1827855844;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=1MJVKRffHEbc+UAh88Nv1hw90HVFo+txKY2+fEs/vwg=;
-  b=eo+hI+l7WO7biZJ/0Oo5DHzLbs4p6A3kGgePj1LLJrI/LZFt+qXvT49A
-   S0611SnuJunVCIBNBqSaC8GNfAsIPqg2TEYVzNZTQEaKHgSvqk+8lhk3L
-   5eLQjBf2msJi6w8xhKCYA6mQ8Ig6xHoOud64F1VZpP1KieLxdKGJJe2ZT
-   dvNSMyUgXpWU68PD20pLdyIJsos2yF4FpHFJSkb+DJi/BnTpkpgQmAXly
-   jNgwiqWiHJgoFS8nMAfdCSUtrjAqDG96u4cehRJAPPY1A59dpZVRHPZlF
-   MudA3N9TLBUV5ClY/9uGvyg48RoI2/EUulRPn5TOd6Aa3SOtcGl16ZA+E
-   A==;
-X-CSE-ConnectionGUID: 8FeD8HzURKyuO4qLILhOFw==
-X-CSE-MsgGUID: /SmH5RzyRtKqE6PWDj2otw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5307722"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5307722"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:44:03 -0800
-X-CSE-ConnectionGUID: IZ9hLI7GTmCFR3B60+ZWEQ==
-X-CSE-MsgGUID: U6TG5IZ+SHevB5AlbjURlA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13940740"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:44:01 -0800
-Date: Thu, 3 Dec 2026 19:43:58 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
-Cc: Mark Brown <broonie@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Lukas Wunner <lukas@wunner.de>, Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v17 5/6] spi: pxa2xx-pci: restore LPSS private register
- state across S3 resume
-Message-ID: <axGqXpO5w6ozSGoZ@ashevche-desk.local>
-References: <20260930160629.1822-1-fourdollars@debian.org>
- <20260930160629.1822-6-fourdollars@debian.org>
- <ar4Ju6oGkWGCOlct@ashevche-desk.local>
- <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvJi/6zh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE621F00893;
+	Thu,  3 Dec 2026 18:31:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322667;
+	bh=XvJvvEWhfR2XtaucLu+b1tCiQf37iuCJNxp8aEUGoL0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BvJi/6zhuuxafflLDYfB+dRb2IAy/UF7gTG/TMeNjeEkB+pU4Vvi4+m4zaPg/9lQD
+	 9pzQr4HwxS18R/uGKy02VMm7tti4X1CLb0x9MwBa5YRzQtFv7D1WWTLJu+TZvrrKCd
+	 6PXaOMJxeaDFjuDMDgSZiCLRhaMomh7O/hSqXm8UD7TMYItN/jCxhh2jsqLjR91Pj/
+	 99ix3PLuMRKm5IjRThAczbXqQcFOfWz2ZZVGTkO4/RXIfdFY3HwOdx2kAL9oTaxQaK
+	 Bv/729OnfP1xXvflzPWmRtcYcXH8eiTvwwjkHZqDJQmM+P5QWTjcVxgrOpPRTMO9f6
+	 73WwGze8lYbLw==
+Date: Thu, 3 Dec 2026 12:31:04 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: "Guilherme G. Piccoli" <gpiccoli@igalia.com>, linux-spi@vger.kernel.org,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	devicetree@vger.kernel.org, Tony Luck <tony.luck@intel.com>,
+	Tanmay Jagdale <tanmay@marvell.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Kees Cook <kees@kernel.org>, Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH v6 4/4] spi: dt-bindings: cadence: Make XSPI's IRQ line
+ optional
+Message-ID: <179632266322.120896.17769406217087891902.robh@kernel.org>
+References: <20261203091112.9449-1-paul.cercueil@bootlin.com>
+ <20261203091112.9449-5-paul.cercueil@bootlin.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -87,58 +64,31 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261203091112.9449-5-paul.cercueil@bootlin.com>
 
-On Wed, Dec 02, 2026 at 08:00:23PM +0800, Shih-Yuan Lee (FourDollars) wrote:
-> On Thu, Oct 1, 2026 at 3:20 PM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> > On Thu, Oct 01, 2026 at 12:06:28AM +0800, Shih-Yuan Lee wrote:
 
-...
-
-> > No, as I told earlier please find a way how to not add a code duplication.
+On Thu, 03 Dec 2026 10:11:12 +0100, Paul Cercueil wrote:
+> From: Tanmay Jagdale <tanmay@marvell.com>
 > 
-> Agreed — I will avoid duplicating the LPSS private register save/restore
-> logic in v18.
+> The spi-cadence-xspi driver will happily work without an IRQ line
+> registered, which means that this IRQ line is optional.
 > 
-> As noted in my reply to Mika, on MacBook8,1 (Wildcat Point-LP) the
-> controller at 00:15.4 [8086:9ce6] is enumerated as an independent PCI
-> function rather than via intel-lpss-pci, and drivers/acpi/x86/lpss.c
-> also skips its ACPI companion (\_SB_.PCI0.SPI1 / INT33C1) because it
-> uses PCI BAR0 on pci_bus_type.
+> Signed-off-by: Tanmay Jagdale <tanmay@marvell.com>
+> Co-developed-by: Paul Cercueil <paul.cercueil@bootlin.com>
+> Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+> ---
+> 
+> Changelog:
+> 
+> v3-v6: No change
+> 
+> v2: New patch
+> ---
+>  Documentation/devicetree/bindings/spi/cdns,xspi.yaml | 1 -
+>  1 file changed, 1 deletion(-)
+> 
 
-Yes, I have just read that.
-
-> For v18, I am preparing a prerequisite patch that extracts the common
-> LPSS private register definitions (LPSS_RESETS*, LPSS_PRV_REG_COUNT) and
-> helpers (lpss_deassert_reset(), lpss_save_ctx(), lpss_restore_ctx())
-> from drivers/acpi/x86/lpss.c into include/linux/platform_data/x86/lpss.h,
-> so both drivers/acpi/x86/lpss.c and drivers/spi/spi-pxa2xx-pci.c share
-> the exact same implementation without duplication.
-
-At least it sounds better than v17 approach. Let's see v18 how it will look
-like.
-
-> Would extracting these helpers into <linux/platform_data/x86/lpss.h> be
-> acceptable, or would you prefer unifying the PCI-mode LPT/WPT LPSS
-> save/restore at the PCI PM layer (similar to drivers/pci/pci-mid.c)?
-
-Maybe. Let's research your v18 approach first and then we can see if further
-improvements are possible.
-
-> (Also, for the other patches in the series: I have dropped Patch 2
-> entirely as you and Mark suggested, fixed the probe ordering in Patch 3,
-> and applied your style cleanups to Patch 1.)
-
-OK.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 

@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648200;
-	b=Wdor6B9l2/CcQIgAjIjOU66i1GGbL4phWpATbI7cJw2uBHIdUYg4RIpntQj48T3FknEJ
-	 uqKVQ3yLxK7vj6sjwcqbqcks+hlEDEN5HuO0EfacaVl74SnHJHFZEwJjIfGHGU1uU/pvv
-	 1eobhaGp8pJugy+leJw/fRImXRpAJtn6nG5AY15MiFLxyu9eMh1e0Ed1LcWYwIFhAxOVi
-	 PNnv2VxlO1MgX7hLbX7H/lr8saz+XGVUL+6G1dACcjv2ox4oLn8nDhsLcewpS6SoGwsTD
-	 /4GgPrgKgr5V9K7p0Nw8QweKluNF/oEUtcb00AtTKL9sw16/EleNlcjKPRFNANtpc6A==
+	t=1796648204;
+	b=gs8R82Hd9Fgs5fQ8SzzobMkbfTp+RVHR+1t0hmkQimjyXkeARI6RgBOzbNu0T86FHVJP
+	 heJzPkPMnG7XhL7J73u6rfOSCNEcseTmSQZirI0i4lRd8T8yVGrFYHrt9DjcXd8K2KkVK
+	 G5AEuOBUrmHRrXK/8c6yoSscAprQKrCfEfnN7xVm1VcRLTqCBKR83JCBMwTTDXqzJGycs
+	 YPXKYLdnfhVlgKRgJ5p2PTmgpBQQmBmu8w2pAAeyKeAwLfKWnJzFqWjy5AjHlYz1svNjf
+	 e8P+TEg1LbX6GTImzw2m84No43kT2kPWOvP7rcNPMql+/DBSzlJr2Plfm4Gu6Tk0fnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648204;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mRF/kkGnx5VQdQSqOXJPk4ciILqXlhriQAjIztDeXWI=;
-	b=Gxz758H2DbUvgymoVXCLSL/9qmjvtdbgBCltz/P/MXWPS7gZvd9+rtbxWrE7RmFvr/Q5
-	 etSdt5UN50o9iMDWtwMXfWMjUOC6uLZibTWezHFC0VmJrWzzC7CBhhqR0FHviKXvE6SDF
-	 2nFLl44CKEs87oGYBUQp4fglVo1i9Rf76/AaCRBuZWbhxBBvmyoJvdM6tMyYQ0nr5NPXH
-	 quMqehvuCRjNDV/BHGgTogciGEDCWGqOC3w/8inZL7QalACBmv0ABx1dch7UEcovwu0OL
-	 Gd4Ddx7q1IB7j526Pq5nMUnVXShaJvZQfgGbjf+SgETeJim5gHhRX7VuGREvjSh8VEg==
+	bh=BSU2ZzWKt2MXyYYjqIhTJ8vLWmK7gUh0jixIa6zdUio=;
+	b=W0zRrYfNnZNKgzy5GMIIiSOfqWI54lhAVRYqjPqS8KixbGwA81KUv0/cfIPZP4gCZxuM
+	 UI0+byJmL3ZpKzmCMzw2L/QiQv0+UlIlH7YJIM6dFq3YGGk6pxmeVU+VXyPlHxkoGAaS3
+	 43EMYXea30bHPICESIYahd+ib/SDBMAP0wX5T/27L9Jyg1fBELT25IpnpLnwxBIUCG69a
+	 ZqH7KaPuuG5G4YuMOkmpLXJW0OhPZ/jDnMInTIeF/7dbKN5qyRNcLWVDAaKeEU3vYNFBB
+	 e3sF4ffUaHluc69tGtMexOb09olrK63MFg9Bvo+ElAzQ1051TadNp7KCdG05bCJcx+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnt14LSg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaFEYDiY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10180606A322;
-	Mon,  7 Dec 2026 12:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDA2606A336;
+	Mon,  7 Dec 2026 12:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnt14LSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B472D1F00A22;
-	Mon,  7 Dec 2026 12:56:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaFEYDiY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6EFB1F00A07;
+	Mon,  7 Dec 2026 12:56:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648199;
-	bh=mRF/kkGnx5VQdQSqOXJPk4ciILqXlhriQAjIztDeXWI=;
+	s=k20260515; t=1796648204;
+	bh=BSU2ZzWKt2MXyYYjqIhTJ8vLWmK7gUh0jixIa6zdUio=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hnt14LSgtfK/H2ChTkO9m6Bs1WHPDtMwJ/kJNLPg/ASMIA6T0HJtFAIDn/mVBBbti
-	 JB2uJttQv7crsDjRbhRhkSsxqrSErZAQSEqzqw/9oSrFqblgisNq61AK/ZM8OCcrSC
-	 BX8O+oa7Vb5xdBqk01Vw6zW1dxGwO7QR5LZy1zsyKGUwZktIEP0Te07QbjvVvtGq+Z
-	 OMXqskGU7bX8duPI7leztw8fVCq7TVr2ijJ+ZzNHW3+zaczS80FiJq1s8oI20t6As4
-	 uAflmhCCmVm8TfZo2T4SkDoY+/b3Tgs6/bKOu3Y81qSjKuqc5REmGBVqvuIey/Ox+9
-	 32QTlAacOkHGg==
+	b=UaFEYDiYXLNo10RmTFJhh/VBQZjtQr1eKYPqSnU+eAqZUefq8q5k3rcaYtY13F54m
+	 9gE9dtnBxLNPelqbPNdlXxvpwzttMxlOrmaqTjapolHurJGY3RtWO/4xrmYPDxwmR7
+	 lDYIlhKu9GmyvDJUQM+ChZPZSt4HFAHEUXys288JlLur75/rQQTv1S6emPiMc7UCky
+	 35xXoT9ndXiXzSl+fD1RdmnaKl7DTw+1zbHz6/UEB2E382gfFT4HH4f+6n2OhIlyw+
+	 HGRsMBXacszUAejj0zYH791VmORe3TA7mxoIi3L+poNY3msBG5zjzb9N8gZy9rap0w
+	 3yEmPzEJYrIPw==
 From: Mark Brown <broonie@kernel.org>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yinbo Zhu <zhuyinbo@loongson.cn>, 
- Huacai Chen <chenhuacai@kernel.org>, Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
- loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-spi@vger.kernel.org, Bingxiong Li <libingxiong@loongson.cn>
-In-Reply-To: <cover.1796005812.git.zhoubinbin@loongson.cn>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
-Subject: Re: [PATCH v2 0/5] spi: loongson: SPI-IO driver for
- Loongson-2K0300
-Message-Id: <179640966005.164407.8143107641004101651.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:41:00 +0000
+To: Markus Klotzbuecher <mk@mkio.de>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Vignesh Raghavendra <vigneshr@ti.com>, 
+ dmaengine@vger.kernel.org, Peter Ujfalusi <peter.ujfalusi@gmail.com>, 
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
+In-Reply-To: <20261127080949.1997223-1-mk@mkio.de>
+References: <20261127080949.1997223-1-mk@mkio.de>
+Subject: Re: [PATCH v2] spi: omap2-mcspi: skip the TX drain wait in duplex
+Message-Id: <179641102243.164407.5668220957139795700.b4-ty@b4>
+Date: Fri, 04 Dec 2026 19:03:42 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -64,30 +61,19 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2053; i=broonie@kernel.org;
- h=from:subject:message-id; bh=iEXumyI80ASgf0ZhtVmzU/c0SV5sWgYHiq1goBSmupw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1rJ4xd4yuL7t+aVbS+wZU2acsy5bnJyjcM1e/9XfF
- S5l37/ZdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAikQsYGVb8qnmS5C03OfDr
- 9YZHIkl3dPazWtkfnKH8amHe9+Bt3fyMDO/nmP5Ztl/IO9TIKeKbu5hgua3HpWfquzpDunewqv5
- TZwMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1121; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=RDicgSBi/dKxjE9J5l6T4O1Y/94hA/ugA3rBER3OSnE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1nLuFFt5nyNy3tkiY1+/XBdlqfqvfBtY7i5RfLjn5
+ J7QTP6zHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIjR8jQ7fqX3WW/dONw/hs
+ +vvY056vu3ftomzlrhVKR9mz1W8tWMrIsL3Mvr6rkc+6bJd67ZS6IxFuYRoLnumr3rUJz22+6+7
+ JCQA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 10:32:59 +0800, Binbin Zhou wrote:
-> spi: loongson: SPI-IO driver for Loongson-2K0300
-> 
-> Hi all:
-> 
-> This series adds a new SPI controller driver for the Loongson-2K0300
-> SPI-IO blocks (SPI2 / SPI3). On the Loongson-2K0300 these blocks reside
-> in the chip IO address space (0x1610,c000 – 0x1610,ffff) and only
-> support IO-space access; a separate QSPI controller handles the main
-> SPI pins on the same SoC, so this driver uses the dedicated
-> compatible "loongson,ls2k0300-spi-io".
-> 
-> [...]
+On Fri, 27 Nov 2026 09:09:49 +0100, Markus Klotzbuecher wrote:
+> spi: omap2-mcspi: skip the TX drain wait in duplex
 
 Applied to
 
@@ -95,16 +81,8 @@ Applied to
 
 Thanks!
 
-[1/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi compatible
-      https://git.kernel.org/broonie/spi/c/95d4f0e78e12
-[2/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io compatible
-      https://git.kernel.org/broonie/spi/c/ee9f90f47cd2
-[3/5] spi: loongson: Add spi-io interrupt-driven driver
-      https://git.kernel.org/broonie/spi/c/5f826b02881d
-[4/5] spi: loongson: Add DMA support to SPI-IO driver
-      https://git.kernel.org/broonie/spi/c/0ec25ae95f09
-[5/5] MAINTAINERS: Add myself as Loongson SPI maintainer
-      https://git.kernel.org/broonie/spi/c/5745abe3ffe0
+[1/1] spi: omap2-mcspi: skip the TX drain wait in duplex
+      https://git.kernel.org/broonie/spi/c/51b26a2199f7
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

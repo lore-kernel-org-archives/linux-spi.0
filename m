@@ -1,61 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=42.62.85.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370684;
-	b=ALQRXgqkKKuVqskxHxzlMqyj0Sr+9Uoc0di7mlVADnBZUsYjYoNzkdEmC1JEfWc2o5Hc
-	 DBVyQ8yRqUF0Cvro681uT08E6r7P+7F14KwH+/COxDlshoAf46XSe0kBjWzFJzrTPSM8R
-	 eQabTv66XEcqUBNH2fWfGJfcUr77hCXJo9n0wWVe1/eOHb1uRzsIcHju6XCEQOYfT6vEs
-	 IbSHx0yt6eQye+QwW71E5iv6cq4kYaetXwn1p1tYxQ8Mh+bsah4oTHgoNgUCFDPuFxuEn
-	 6C+SRywLEijvJbUnpGqPUJcmZKvM2oisxFFtjQ07Uh1XXnJ4OnfpdS23jrBynyl6G/g==
+	t=1796381273;
+	b=Fbm4rnWqzwhTdvOLKJiuZiDouIGc8i4yjxsjEaMJAlfw74asDY+UxOPRc4o6nZA96+lB
+	 8bL6gzm+742K2sisw8yMdEFw2A9hP+352AgTQeirwMVHSpvZl5UOKTJYgbx9RC71Rw7lJ
+	 7MGdFfLzfP7bMTbqABT/EcTH7ra6zg8p6HF+BfWs7kIwKYVZ6vBooNbrk7JUBty4yHVvD
+	 TGg7PH/9fRGZ4A5WPy8kUrQKPr0wch7v53r0g0jeRJHbgbj737tcAdIHUcva6CfW3at9O
+	 5pHWaTGoWCMjmwTLYSNgbSsUcN+WFPzoQtdjr3bavBxBzKd7Rj4NRkbKUcDsMX2Tbmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370684;
-	h=DMARC-Filter:Received:Received:X-Lms-Return-Path:Content-Type:To:
-	 Date:X-Mailer:Content-Transfer-Encoding:CC:From:Subject:Message-ID:
-	 MIME-Version:X-Original-From:Received:X-Originating-IP:
-	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL:
-	 DKIM-Signature;
-	bh=UKP22uiopxBNjIQYIcCzpMv0mzM7yA2MhUN1xPWGh3U=;
-	b=jblb7Y1AtT4q8VsD3YRuciRl2ya55yvXZpWZvGO13XRppdck62efBtu6Aeb9Bj7sZiLZ
-	 CkxoDSJxxdSp5v5nTBiUuIkNENEjB2t4gnpFrZ1Ag245MWMkikAlfSIflsb7dH4Apk50w
-	 64DAhGIDldCxw182lGy9MvCCsn/g8U1JNcgVN//qzTFRKu5EG4pcH4ihBl2mP88ReHDgm
-	 u74ceERBLsRtQ9k8EPBzJf5oSPn64yg1mgHhsCEOZDsEvkSzXQwKEbjv/B7PlUQLVSOk/
-	 PtE+qPCJu6SM6rqa/4jxn+P3xcN/eYbaIfdAS6QTrIRHiQlXdyi6ktzv11/V8c3nJIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=uMVE55VIvNE1bk7yjlcwDiDO+GRupLFFO28WZBXv3qC++Cl0Cau6D0N9eCn+qAIx17W9
+	 ER+3PVMcp4nDUDyMrKjzg+vYMf2XKYkDlwIqjY+35ZxX+teX9P2rf9IRn8b1ste7lJmLu
+	 W5BKUnYcM0nrrrFM2SoN6kU0cJB11mKguK+5UKDE9S6QWV5Z8UBxyhH+RyYt5JjOI2CUB
+	 lQvT3mIIJ72QkpZuZiWGDV2MxpTUk78I/eXtnG5jQGKoB3FyiRO4+W5j0OIpbLuKtwBvt
+	 NW1O1fJIW+pmNrI9JmBqFq7wsG+yRU7YXX43Vwko2cWcx5KnAt1iQVvQB3Dkn+VZGPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=d-robotics.cc;
-	spf=pass smtp.mailfrom=d-robotics.cc;
-	dkim=pass header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=eNoDQ+LB;
-	arc=none smtp.remote-ip=42.62.85.75
-Received: from spam01.horizon.auto (spam01.horizon.auto [42.62.85.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FED606A333
-	for <linux-spi@vger.kernel.org>; Fri,  4 Dec 2026 07:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0FED606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=d-robotics.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-robotics.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1189606A333
+	for <linux-spi@vger.kernel.org>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1189606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=eNoDQ+LB
-Received: from spam01.horizon.auto (exchange003.hobot.cc [10.69.1.10])
-	by spam01.horizon.auto with ESMTPS id 6B47nKV7016735
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NO);
-	Fri, 4 Dec 2026 15:49:20 +0800 (+08)
-	(envelope-from tao.lan@d-robotics.cc)
-Received: from localhost (10.9.0.252) by exchange003.hobot.cc (10.69.1.10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_RSA_WITH_AES_128_CBC_SHA256) id 15.1.2308.27; Fri, 4 Dec 2026
- 15:49:20 +0800
-X-Lms-Return-Path: <lba+26b12707e+dd8985+lists.infradead.org+tao.lan@d-robotics.cc>
-Content-Type: text/plain; charset="UTF-8"
-To: <miquel.raynal@bootlin.com>, <linux-mtd@lists.infradead.org>
-Date: Fri, 4 Dec 2026 15:48:39 +0800
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 7bit
-CC: <richard@nod.at>, <vigneshr@ti.com>, <broonie@kernel.org>,
-        <linux-spi@vger.kernel.org>, <vikrantyadav4802@gmail.com>,
-        <linux-kernel@vger.kernel.org>
-From: =?utf-8?q?=E5=85=B0=E6=B6=9B?= <tao.lan@d-robotics.cc>
-Subject: [PATCH] mtd: spinand: Avoid encoding the plane select bit twice
-Message-ID: <20261204074839.3822300-1-tao.lan@d-robotics.cc>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso7414705e9.3
+        for <linux-spi@vger.kernel.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=JGeWTBTfu3LFOEvNJzVqs+cF30lzlt8D6O4uBJ/HAaK/Tu9QPpi9C/7Q3Iymz/rZ+g
+         g/ywmGlP+5dNjRQN8D0qlF+3kk9oQ89mmOcQBBYk+bycj7LBu/49e15XXPswuOg0Q7kU
+         xDZMJsVQOcaTV/dSfkUKzSEZVdq9id82wV14PFB7Yv00QxPHCD+sK6pWJGUdB0thD9AU
+         Rd4+7seEN7ab95qbr4MgFZ0n9/Pgk+wI2lK2sDGvNdroPPwy6TE8Rhi0EYptC0qt0i40
+         eGqxwSlmsOnz99tKhoel7cHw6ZV4d4+p6Q6AMdPXQ4AaJIWZWj8W04m3nWrB12xibDIP
+         Wh3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=ajVTdCfuroJmjCJewHeXvze0FKPz7ZvXzdz9ceey9Re972/et21VmV7vuHygtqvUjf
+         vva+epnLH/09AKpxPKGdp8hR44jNXm3nNZGjM4d8kdkGiL5hAoRUJL+BSyHu4IDIVjD8
+         0WTwx1EtYo/ZuKBjMRss4FH+m2eeESxbCfusU/zilQXD3qcS8LDMvoFsZAywBGahjV0S
+         cEUnkCwScafk0ZiWGmHSh2ZIdZqoSUnqZRzwftYxeg4FnnJcnK1cF/dO/gUP2kkm6HTZ
+         Xm6q0dm6BLDWDDkcfOKLqAluVCtI8bszwPaabdBVExC/TMJZzJVe0RA2/qnuwyeyZQy+
+         j+1w==
+X-Forwarded-Encrypted: i=1; AL+hErEh4iubMu/dtdUVhzo0EpGn9pxlxQsrj8agtC7dIQEkKnNLq7w75AmHsvdrhG52OMMyIkbMmX9S2FQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80kHa4bmypYUjoilg9AVBI5xrCiDFzyBarkQAmKvWpI70/mYH/
+	jt2Yc7EfMWvBU9IspG4myaLcfesuHauyBXESUjTyUDkHSaEtI4fdZu9OBo8dUoJjzHs=
+X-Gm-Gg: AZFdTZeBwYTBwD1pWlAOqphjjtZWsiNRLzeetb2ebGlMVDCaxLRwbqk8zuEEzE/VaSf
+	RqqYtu/FzFw3mMguySKmMVwmtSb1VneITzQMj8siPe3m6H9SkC31+ndTS4o9LqIcr9y0/E34s1v
+	YgaFoAo6jvX4/mv+vfzREitbzEwK7AJZiPlfKDIw7uiVkK/n/mvpzK2lcAd6bAEv73JM5nLfYjv
+	OBfYhAOc8Nfi8HeQYHdfg6/3peK708n7lW2RbPsCjIX3yNfMcCqTZW5F38wDbH0vIp6AfchRx9C
+	4LNjIU9wqj5f9xktMe9uUbzbRYuNs2yS19Ae/xwITqM6iCDcS0OFEoxJZ4umcuTs2j/0TGXcIGj
+	abyEO+kKfL4OWLWaUWtvQW/C9CpPAcuihkVntH0OoD0b6jPGyqbBRdakxQpxJgn6aCR2JIZSW9Q
+	zBL3jqG77a62ipm/gAHUqgbGLraG6nn78hg1VKwmXN7OUYUbqDO3mQQ9KZTAhwE3k6JYEoHeySZ
+	PKrOQzekwfXapXfEyjaLivKB+hPKLye/zOElD4hf18Czv/dBslqJx1WIoSi7bf4h+kdzq/yQMqQ
+	aiCICvnIv44dWkFzwhGTqSFRK9M1fBsmI5EbsQu8leotp8N7+oezAtJ8nb+1+gkr1ZIVbGbxxv1
+	+D/p0C81itbl1MWFq
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -65,86 +171,138 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Original-From: tao.lan@d-robotics.cc
-Received: from server-P1GENOA-D12-ATX.. ([58.250.251.58]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 15:49:17 +0800
-X-ClientProxiedBy: exchange001.hobot.cc (10.9.15.110) To exchange003.hobot.cc
- (10.69.1.10)
-X-DKIM-Results: exchange003.hobot.cc; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam01.horizon.auto 6B47nKV7016735
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-robotics.cc;
-	s=d-robotics; t=1796370569;
-	bh=UKP22uiopxBNjIQYIcCzpMv0mzM7yA2MhUN1xPWGh3U=;
-	h=To:Date:CC:From:Subject;
-	b=eNoDQ+LB4fUnocHI8kSkgKjecSwb1WPTAZzebXSLsoO6Q98KLq2g9V0Y/lt4sBBYl
-	 aTnuZJAnbjil4pIjq1stmMJw7SB6RZ/DKLsOgS3CpHiHPhDn4iyZ/83m2Q+bPm3wcj
-	 jWJtnwEQNze7wsXY3ZYsHLAttxg4JnzGqM89d24/6G4dJhY0rBw5Nl1sWrzuV12CuH
-	 eCgnrTsSqmPQt+YBlVNhsg1bgnIzofDQ3NAx/ZP1+OolzR27FDm1xQ/jUkleDzfXqV
-	 1oWYeayEKnCrun/BTw4hOLv3DrJ7WbcE0ubnd5TR/C3a/cpjGA+JQPF5JFvEN1Y8BR
-	 MjLya7a/RTRww==
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-From: "tao.lan" <tao.lan@d-robotics.cc>
+Hello,
 
-spinand_create_dirmap() already encodes the plane in each descriptor's
-base offset. For devices with an explicit plane-select flag, the cache
-read or write path also encodes it in the column passed to spi-mem.
-The dirmap fallback adds the base and the column, so plane 1 on a device
-with 4 KiB pages starts at column 0x4000 instead of 0x2000.
+here comes v3 of this series, compared to v2[1] the following things
+changed:
 
-On an FPGA platform with an MX35UF4G24AD, programming odd eraseblocks
-completed without an error, but the blocks read back as erased. On the
-vendor kernel, removing the extra encoding stopped the whole-block
-write loss. The tested device sets SPINAND_HAS_PROG_PLANE_SELECT_BIT
-but not SPINAND_HAS_READ_PLANE_SELECT_BIT, so the read-side change was
-not tested on hardware.
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
 
-Keep the plane encoding in the dirmap descriptor only. Pass a column
-relative to that descriptor to both dirmap helpers, as required by the
-spi-mem API.
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
 
-Fixes: ca229bdbef29 ("mtd: spinand: Add support for setting plane select bits")
-Cc: stable@vger.kernel.org
-Signed-off-by: "tao.lan" <tao.lan@d-robotics.cc>
----
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
 
-Notes:
-    OpenAI Codex helped adapt the existing fix for upstream, draft the
-    commit message, and run local build checks. No new hardware tests were run.
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
 
-    The Airoha-only proposal (Message-ID:
-    20261130162743.12168-1-vikrantyadav4802@gmail.com) addresses a controller
-    that interprets offs as a buffer offset. This patch keeps offs relative
-    at the common SPI NAND callsites without changing the spi-mem fallback.
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
 
- drivers/mtd/nand/spi/core.c | 6 ------
- 1 file changed, 6 deletions(-)
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
 
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index e88374529..176fd8bcf 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -531,9 +531,6 @@ static int spinand_read_from_cache_op(struct spinand_device *spinand,
- 	else
- 		rdesc->info.op_tmpl->data.ecc = false;
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
 
--	if (spinand->flags & SPINAND_HAS_READ_PLANE_SELECT_BIT)
--		column |= req->pos.plane << fls(nanddev_page_size(nand));
--
- 	while (nbytes) {
- 		ret = spi_mem_dirmap_read(rdesc, column, nbytes, buf);
- 		if (ret < 0)
-@@ -625,9 +622,6 @@ static int spinand_write_to_cache_op(struct spinand_device *spinand,
- 	else
- 		wdesc->info.op_tmpl->data.ecc = false;
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
--	if (spinand->flags & SPINAND_HAS_PROG_PLANE_SELECT_BIT)
--		column |= req->pos.plane << fls(nanddev_page_size(nand));
--
- 	while (nbytes) {
- 		ret = spi_mem_dirmap_write(wdesc, column, nbytes, buf);
- 		if (ret < 0)
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
 
-base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
---
-2.43.0
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
+
+
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
+
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
+
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
+
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.47.3

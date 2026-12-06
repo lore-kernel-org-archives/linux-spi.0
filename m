@@ -1,61 +1,132 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478303;
-	b=LO0YP/eh1uSF1vYmACFu390x71i8r/8IgAygW1jrIZl6OOc1sIB9sBWU9IV2SI3Zi9TS
-	 /Gxm1t/vkKg7iiBLzompUerc1Dh4FyM4xM7xCXbPHMZHlnr1cUvVKfl0u6TCc6uGHcSAS
-	 Btwuu6KeZgSriZxohvbyDXMjlxRNfDqZkq9LB1VsF+KgQ8p6+jkIIqEj0Msr46jM4t2lj
-	 /PPQWRW734PBnl8y3wYvgIxsbGXOKc8Uz2YDLhtFwDxaoOT3oWOYpsuNI74nUFuUWU+8c
-	 ySRMfuht9BvkehZ8jXCAQx0TJyDnd7Je3uJBm7Kn9D/TI1mHMPhcqqJMwNB9if6Y9Kw==
+	t=1796579574;
+	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
+	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
+	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
+	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
+	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478303;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=;
-	b=z2yGqwBWTFXLwZUKBIpD6kq1IhZH2gwZbv841amLYjdYlClltvrnk/fMidGvykXS8Paj
-	 kjtPMel9O6bAtDN4P1HXjeiGxXgqcOcwnR+fHopO40IV9rkATh3Bpslo7/T0IqoeRm4z7
-	 UttvlnfCfHKuqMVa/JSWiPhJix2IdORgiG9TM4rXjG6ByyQy/qh6ycrfwTnsTe35KNlj/
-	 N3veke8MlD2D3eobUBRbiDsz40wvCgr8hyyos9wXdqIzEY848P0GBPaqyzkmbh0k/hhkc
-	 57xMos9UiSn1GzfKkftkx23un6At7LQIvesUMJAfp2gz/cELJE4GJbfWik+TyakzjVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
+	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
+	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
+	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
+	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
+	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV4SBhF2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA99E606A322;
-	Sat,  5 Dec 2026 13:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
+	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV4SBhF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E490A1F00936;
-	Sat,  5 Dec 2026 13:45:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
+	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478303;
-	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GV4SBhF2UiquuqTU02wzXmTjcIYUXJ3i84LH7B5LmBQLsFx+mWnZYhyBPpAdDiLmn
-	 r4/A+z1hmjItBCB4nvOawEnvuxK4lZE/k9z7cNaZa4e0HoOwdiRjVULsPaY/yvJevK
-	 XwpXQCJe/xs/NUPiDFw2FohfMlTyx68aoUQ9W3eYOf2/6Zr+5AcECCepCjRcUif1oB
-	 w4e+cslCQNjOdmHs6rOGnttJQtgHmDLVCaXNmDzPpaKST3QLMY8KIkKt1To8aoF/ZP
-	 qNPqXmAC7Y9yG/LytbXbGh8UQpKhlzJjpT+22yDHxNn/NdW0CFky86ywmV9gt7DXIF
-	 uZaGZr/xXOTug==
-Date: Sat, 5 Dec 2026 14:45:01 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Ray Liu <ray.liu@airoha.com>, Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org, lei.dong@airoha.com,
-	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH v2 2/2] spi: airoha: add support for AN7589
-Message-ID: <axQVXfr1cDKrTYtx@lore-desk>
-References: <20261204185823.3797250-1-john@phrozen.org>
- <20261204185823.3797250-3-john@phrozen.org>
+	s=k20260515; t=1796579573;
+	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
+	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
+	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
+	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
+	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
+	 cFitDdbObGoEw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Sun,  6 Dec 2026 18:52:33 +0100
+Message-ID: <20261206175233.600437-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Patch-Reply: applied
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -65,185 +136,45 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="XUkczMemohhoLdLL"
-Content-Disposition: inline
-In-Reply-To: <20261204185823.3797250-3-john@phrozen.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---XUkczMemohhoLdLL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
+> [PATCH v3 00/11] driver core: Disable driver overriding by default
 
-> The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
-> second register at 0x88. Add match data with the width of the DMA
-> address, use it for the DMA mask and write the upper register only on
-> the AN7589, so the EN7581 and EN7523 never touch an offset they do not
-> document.
->=20
-> Signed-off-by: John Crispin <john@phrozen.org>
+Applied, thanks!
 
-Hi John,
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-just a couple of nits inline. Fixing them:
+[1/11] driver core: Disable driver overriding by default
+      commit: 9472d33e3998
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+      [ Fix minor checkpatch.pl warning. - Danilo ]
 
-Regards,
-Lorenzo
+[2/11] spi: spidev: Allow untainted use of driver_override
+      commit: 86906ece7c8c
+[3/11] remoteproc: Allow untainted use of driver_override
+      commit: 0593bda788bb
+[4/11] s390/vfio: Allow untainted use of driver_override
+      commit: 590d09489cb3
+[5/11] s390/cio: Allow untainted use of driver_override
+      commit: d3793d6151b5
+[6/11] PCI: Allow untainted driver_override for PCI stub drivers
+      commit: 843169b87ed0
+[7/11] vfio: Allow untainted use of driver_override
+      commit: 17e95515140c
+[8/11] uio: Allow untainted use of driver_override
+      commit: f171b3002c24
+[9/11] clk: imx: scu: Allow untainted use of driver_override
+      commit: 253a46337e85
+[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+      commit: bb17fcdd19af
+[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
+      commit: e573003a3710
 
-> ---
-> Changes in v2:
-> - Fail the probe when there is no match data (Mark).
->=20
->  drivers/spi/spi-airoha-snfi.c | 53+++++++++++++++++++++++++++++------
->  1 file changed, 45 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
-> index 95bfde7c8e7f..aa4b56d1d5cb 100644
-> --- a/drivers/spi/spi-airoha-snfi.c
-> +++ b/drivers/spi/spi-airoha-snfi.c
-> @@ -132,6 +132,8 @@
->  #define REG_SPI_NFI_STA				0x0060
->  #define REG_SPI_NFI_FIFOSTA			0x0064
->  #define REG_SPI_NFI_STRADDR			0x0080
-> +#define REG_SPI_NFI_STRADDR_2			0x0088
-> +#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
-nit: REG_SPI_NFI_STRADDR_HIGH		0x0088
-     SPI_NFI_STRADDR_HIGH		GENMASK(3, 0)
-
->  #define REG_SPI_NFI_FDM0L			0x00a0
->  #define REG_SPI_NFI_FDM0M			0x00a4
->  #define REG_SPI_NFI_FDM7L			0x00d8
-> @@ -218,13 +220,33 @@ enum airoha_snand_cs {
->  	SPI_CHIP_SEL_LOW,
->  };
-> =20
-> +struct airoha_snand_data {
-> +	u8 dma_addr_bits;
-> +};
-> +
->  struct airoha_snand_ctrl {
->  	struct device *dev;
->  	struct regmap *regmap_ctrl;
->  	struct regmap *regmap_nfi;
->  	struct clk *spi_clk;
-> +	const struct airoha_snand_data *data;
->  };
-> =20
-> +static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
-> +				     dma_addr_t dma_addr)
-> +{
-> +	int err;
-> +
-> +	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> +			   lower_32_bits(dma_addr));
-> +	if (err || as_ctrl->data->dma_addr_bits <=3D 32)
-> +		return err;
-
-nit: I guess it is more clear doing:
-
-	if (err)
-		return err;
-
-	if (as_ctrl->data->dma_addr_bits <=3D 32)
-		return 0;
-
-> +
-> +	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
-> +			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
-> +				       upper_32_bits(dma_addr)));
-> +}
-> +
->  static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
->  				    u8 op_cmd, int op_len)
->  {
-> @@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_me=
-m_dirmap_desc *desc,
->  	if (err)
->  		goto error_dma_mode_off;
-> =20
-> -	/* set dma addr */
-> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> -			   dma_addr);
-> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
->  	if (err)
->  		goto error_dma_unmap;
-> =20
-> @@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_m=
-em_dirmap_desc *desc,
->  	if (err)
->  		goto error_dma_mode_off;
-> =20
-> -	/* set dma addr */
-> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> -			   dma_addr);
-> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
->  	if (err)
->  		goto error_dma_unmap;
-> =20
-> @@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_c=
-onfig =3D {
->  	.max_register	=3D REG_SPI_NFI_SNF_NFI_CNFG,
->  };
-> =20
-> +static const struct airoha_snand_data airoha_en7581_snand_data =3D {
-> +	.dma_addr_bits =3D 32,
-> +};
-> +
-> +static const struct airoha_snand_data airoha_an7589_snand_data =3D {
-> +	.dma_addr_bits =3D 36,
-> +};
-> +
->  static const struct of_device_id airoha_snand_ids[] =3D {
-> -	{ .compatible	=3D "airoha,en7581-snand" },
-> +	{
-> +		.compatible	=3D "airoha,an7589-snand",
-> +		.data		=3D &airoha_an7589_snand_data,
-> +	},
-> +	{
-> +		.compatible	=3D "airoha,en7581-snand",
-> +		.data		=3D &airoha_en7581_snand_data,
-> +	},
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, airoha_snand_ids);
-> @@ -1073,6 +1106,9 @@ static int airoha_snand_probe(struct platform_devic=
-e *pdev)
-> =20
->  	as_ctrl =3D spi_controller_get_devdata(ctrl);
->  	as_ctrl->dev =3D dev;
-> +	as_ctrl->data =3D device_get_match_data(dev);
-> +	if (!as_ctrl->data)
-> +		return -ENODEV;
-> =20
->  	base =3D devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(base))
-> @@ -1114,7 +1150,8 @@ static int airoha_snand_probe(struct platform_devic=
-e *pdev)
->  		}
->  	}
-> =20
-> -	err =3D dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
-> +	err =3D dma_set_mask(as_ctrl->dev,
-> +			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
->  	if (err)
->  		return err;
-> =20
-> --=20
-> 2.34.1
->=20
-
---XUkczMemohhoLdLL
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxQVXQAKCRA6cBh0uS2t
-rOP9AQC5TlV4zt6v8PJnTIfLh0NUi5kBbPS8yFU9QzmAr7Kz0wD+Jer3KeutLWGk
-aqtSslR/APkLsuaRe+doNV67+gh80Qo=
-=+BPL
------END PGP SIGNATURE-----
-
---XUkczMemohhoLdLL--
+The patches are in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.

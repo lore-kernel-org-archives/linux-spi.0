@@ -1,57 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642858;
-	b=YHAgZ94g/tthHf2KRZ6W14z76sZyGi68u/Z81/T4wJBY/64mlpvd2ZHa4gJx6cZZo+Vf
-	 Lufpr67gxWnSmV65s2uhCTEy8bxfDlO45c8HoH3lFkzxUOL8DZ3cN/XDohmnIzHbNXRHd
-	 Ze4FqjtiMFu3iFusNqrtl1A8hVZpXiOxYv0IGQApXZs23TKXXtZsiE7hRg3qQP1D0Pqrx
-	 SbXW3CXQrnjDACVjsfpzQLGswWradpNZfQMrq5iwG9E4JLFiGFuw1O+rx6+qTtMiIDJ9n
-	 Xuk2tDTa/c+yDNRc+cjFa5FBZIGjuH6Usz52TN/Vkz17+AeQYXrWY6ESwSAcPjWoDwA==
+	t=1796647209;
+	b=NHP/ioGbu5EOQ1w+n6GYo4yco/1FVXtDY45t+Goc2zliyr3RunEeT+uDvgpl2h7Rv42J
+	 gSbW36clqS4jwAJue27ZlAx9ZRsm0Ddor6fFqBtagyH0Jfxxf+hris1smPPnLLvaFI0Oa
+	 BEC9aB8r6sdyfhuBsZ0H5Yv4ANJJbfiKJ05kzcs8mSRm6QSh8BV9eN1lNxteKqMgtz5N6
+	 LmDlF2w6HrmgDu/aQxjpcF7sfY/S+JW83yXliCDFJeXAWFxWN/m4xShl8D40ciFISTwbA
+	 q4VX9rME76Oi8ZUEDlK0A7+HOWJX0vwDrwtkxVlPCrQaZW6p9Kja7wk/BNzg0LvRbOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642858;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=FtaR6H06DI5g4XM9uAcUZ/pnKf9S+9nuF49YeX007K0=;
-	b=glSoWuDx1ugWVVJc4hej4ICrTKv4OY3jDInjApghfLlaC4bKNZu6LY5s1gf1jpwBx4ug
-	 IOO7YS7/ZdSUWsYEpTr5HGyZOL/lEH9qpMVEKyHHd2pzgdt/cJjI16NyAYcVewdJZB1uG
-	 1biFb3mfiOPCt4iVKvEAH3qU6LH3ENWY2/AknqYS8V8NwFQb3HjL6kq7muE+TG42m8eST
-	 o3peTyiNcusAFaCcGoQCV4B8uk2Q59ZBe/btDHwvkzEXtVCU0jcWlNXjDI4np3gMeIRpr
-	 N1IB1UJefDX1t6KPkDjO8HlAo6+uUCJbZ8FJL+okahhdbPMVEFyyOPXhgHhgkUzUrKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
+	bh=FljVNf8s/LPY6h2RC2Y08iTp9QhHzHmT2Vlq7T4ajOQ=;
+	b=sKgenytvy/7zdsS4xWoibfolX/LDv6CUGacCvqZ7+U8ckWKj2cqc2QlVzd3AXH+ktyUL
+	 OZmUneOX1HW4aF2ea0hjSrnbuDUQkEUl4YO7gdvqLqiCU1Ma0dZKtUuyCqA1oNt61Sswp
+	 p/37HwLK7jIYB6Nrli3tGei41kS8xSZjUBU39MzE/KyiSxU98Ud1qrW5lfMjIGxs9PH+E
+	 wRFynfwxH5tCEYDp4xhh5du4cqRO2DEByjhi5VFV3K6myxNB4EhZxggUwqKQDOT9pinsZ
+	 Pd8+lBG6wc43BAQdm1RwOnbWvAO3P6HHHfyW+JGgsAWfpuiY/X7I3YJYhNLREeHlQcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+dbp6Ts;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+iOGIku;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD94606A31D
-	for <linux-spi@vger.kernel.org>; Mon,  7 Dec 2026 11:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E9D606A31D
+	for <linux-spi@vger.kernel.org>; Mon,  7 Dec 2026 12:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+dbp6Ts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8F91F00A12;
-	Mon,  7 Dec 2026 11:27:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+iOGIku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18DB1F00936;
+	Mon,  7 Dec 2026 12:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642858;
-	bh=FtaR6H06DI5g4XM9uAcUZ/pnKf9S+9nuF49YeX007K0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=K+dbp6Ts8zagN/t7jlZsp0zb3qPXSi7kr0/L0gf9CIPaiQugP4cBnotEa9QCiJHtD
-	 iz7bij5svvSEyL9AY/L92VPLx4N+/9Z4fxsSB85DXCn9pt424icT9OHtHSkyfVgsXN
-	 JQZqbW10v4pWaTPMKilHEiuJPuazwYVwWfRm6MYnY8c3LcpK95fZDAVoXQFagu6/Iv
-	 lMSFCX/NC7NPvrS0XOdiBzUiiWENQJq5hdkR1gHw9jMGh8ZkEVFCoJQAPcSaR8Yh+n
-	 Ib/isQ+DvLq7vY8IXUPUu18vxpBC1OhFX5BSXKw/SyU2fFU1ApC9ugJiRUKqF/r7tU
-	 GFIsmZef9+51g==
-From: Mark Brown <broonie@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Igor Velkov <iav@iav.lv>
-Cc: linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org
-In-Reply-To: <20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv>
-References: <20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv>
-Subject: Re: [PATCH] spi: meson-spifc: round the clock divider up
-Message-Id: <179639399161.164407.342091453224860828.b4-ty@b4>
-Date: Fri, 04 Dec 2026 14:19:51 +0000
+	s=k20260515; t=1796647208;
+	bh=FljVNf8s/LPY6h2RC2Y08iTp9QhHzHmT2Vlq7T4ajOQ=;
+	h=Subject:From:Date:To;
+	b=n+iOGIkuRenvyo60QPtoxDpB0DD6yx5FUTdkv1ay+VvspUPUQLsROoc+6n0jx0zX5
+	 7lYBWahGNoqytwdCpNmCTet0sw/JXCzM/181i0Ji8975XiY31fuilZ2DlXt636WK34
+	 G13WJLWkFdox+OtWt1NEcUmmc1OywCdWVAvUhcXF6ytnrO4c89nmuj+lR2FJnb4cvt
+	 of6idUpzlrtClnccxm1YygRLhAwvk15tKbeQq0XxWUlkSknzcr/Yp8oiSuVl1Labty
+	 FDZ3LFeeIQOOhrKdrI1gXLENv6CTSxoXD6IQdj0R9rzuuE/3yPdYavUkVDdOZ4DUUM
+	 uSh7i7NftNBqw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 992493808236;
+	Mon,  7 Dec 2026 12:40:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -61,38 +52,48 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Subject: Patchwork summary for: spi-devel-general
+From: patchwork-bot+spi-devel-general@kernel.org
+Message-Id: 
+ <179664720723.3636363.5041689339584239968.git-patchwork-summary@kernel.org>
+Date: Mon, 07 Dec 2026 12:40:07 +0000
+To: linux-spi@vger.kernel.org, broonie@kernel.org
 
-On Fri, 27 Nov 2026 04:55:38 +0200, Igor Velkov wrote:
-> spi: meson-spifc: round the clock divider up
+Hello:
 
-Applied to
+The following patches were marked "accepted", because they were applied to
+broonie/spi.git (for-next):
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+Series: spi: Misc fixes around the dummy buswidth handling
+  Submitter: Miquel Raynal <miquel.raynal@bootlin.com>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1223645/
+  Lore link: https://lore.kernel.org/r/20261126-macronix-upstreaming-spi-driver-fixes-v1-0-ca8e924cca1b@bootlin.com
+    Patches: [01/12] spi: amd: Validate the dummy buswidth
+             [02/12] spi: amlogic-spifc-a1: Fix a typo in a macro
+             [03/12] spi: atcspi200: Validate the dummy buswidth
+             [04/12] spi: ath79: Validate the dummy buswidth
+             [05/12] spi: atmel-quadspi: Drop redundant address buswidth check
+             [06/12] spi: atmel-quadspi: Reject SDR address with DDR data
+             [07/12] spi: atmel-quadspi: Advertise DTR for the octal controller
+             [08/12] spi: hisi-sfc-v3xx: Validate the dummy buswidth
+             [09/12] spi: mtk-nor: Validate the dummy buswidth
+             [10/12] spi: sg2044-nor: Validate the dummy buswidth
+             [11/12] spi: ti-qspi: Validate the dummy buswidth
+             [12/12] spi: zynq-qspi: Validate the dummy buswidth
 
-Thanks!
+Patch: spi: meson-spifc: round the clock divider up
+  Submitter: Igor Velkov <iav@iav.lv>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1223859/
+  Lore link: https://lore.kernel.org/r/20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv
 
-[1/1] spi: meson-spifc: round the clock divider up
-      https://git.kernel.org/broonie/spi/c/e547ac8cabe6
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Total patches: 13
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 

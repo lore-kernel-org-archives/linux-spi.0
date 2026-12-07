@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633921;
-	b=BOj2qYwtfU8XAkXCWx/BBS/14n9b85y7nvSCld85TMyfAmX4dOcO3v1VcrcYqLyPNHOh
-	 HOo8mt+OsQh5qeem1NhAfAVKB2Fo1t1X1V7mKgPPzb2uglgl1G0Kxoa0ZeEL2AJUf4nFV
-	 4C1moCRZDzYdD/SaCWR7ZpkdoIH2ilWWzh9vDfrUNfNUBC0Wy9WVMk0fpQgshZArPYH47
-	 dZxCjb2OcuBVUfu3xcPZVgJ16Vb54oLSMz+ALbN5lYTi2bEVKibJFn2Xbc8VDEbScIFnM
-	 jIRcVIdZNhNpY8qYesIvP4jJhrGxqB/pXjNA9QWNnNXCm5ScDlzshn17Uqirg1vG/Yw==
+	t=1796633930;
+	b=SFlRzCCZwaGfbnTdXP9g0awI2fowjM/73Owk8wSY2x7K/OJDrkowMosYV+m4NXKgYG6f
+	 1KG/72wAIfs2XABcfQpiJ37DGO5xNV142ws7uZk4xR977eZ4WykEvIxrJXuoorA1v8JbZ
+	 3Pyypvdusf3I8NY99E/clhpLvRAFRE0gcKORIDFs7AklVnr2kHpFeKFPnc6OK4g+eoFA0
+	 dW3Fs3+CwaHQvsPCP3FNK8iLRbpDHyOBryw3AvklY/UKIIE7Yv5yFN8kVM+LAF2RioBMr
+	 pFY3g6OccYho9HP5WnK4E7MrKvrOA+1G5EYRK+xssyGPfLe0OG4e0h0RyvoVbnFfcNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633930;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=EXrhAnvZZuNtdN3/f+pUo7dC06WsMEE4MIvyb4ZLVio=;
-	b=v6DfJwGYSDXlqBNyiZEp13FGRZXMOMxTHTra5K/SPcrbzBa21KPMYga1gyv2stklGzVs
-	 NyzHilKQ1xaAxYu0bBNQelYWC2i2SgxB027FKgE6IYs3A2QGDZ8l5GdpOBmtAe0TncmLk
-	 F4ZzV6L2o0z8gXTMZsZSmZZ04GJcg4tOFBroUoDZnrTK5QwBJDYeZwjIufXhrykI+s5Q1
-	 +KB9Ass3x/NR4gjOSi9XZibXXToEK9lppgyq+GhL+jxJF9h2R5zV4+T3JXGqduGjgPoJk
-	 rPfV67ONdU1UOWWkfw5oMqdXt8EyjhWQyIjJ9JnoI3XDvv/RdciSzx5npkmSQh6jXHg==
+	bh=Ctf+1dO6ghm1ZzqllbfDg1qEbXNTANEtpk3Ttn8L3Y0=;
+	b=nfo9fwJx639Qf1FV4Ts/S641qMUHcu85qulwj2blI6bB/bcJGCcFHqnSUBLN4sCdOEvg
+	 X/Y62Qd39U0b93+NOn7fcqfiyAGA5hUNS7qggAe0Ugv/1mEhChB/Tzz9plHFWYzgJG/GO
+	 4zoPUUyDk1vVMUB43B9hDiH7P9+Zkcka6iLSUqSYHkgddW5vLjzHW18JXLd/4HP+9Nhmn
+	 RHhBuNs8uqc/+m9syG7mld4z3+NUEJbq7IkCChXUDovl/kO9yf7Zm9IOiFoakcf+Z3gtp
+	 fgBaZCEcghOYTyoMP1crgjGeNpTg7tZv4NfTSsE8IF9050N88MB0fuqY1eX6uAUMziQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=synopsys.com;
 	spf=pass smtp.mailfrom=synopsys.com;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=CbUbo9EM;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=koMHwrda;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=vsBhJQbl;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=FX4N6uLM;
 	arc=none smtp.remote-ip=148.163.158.9
 Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D07606A31D;
-	Mon,  7 Dec 2026 08:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D07606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00F0606A321;
+	Mon,  7 Dec 2026 08:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00F0606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=CbUbo9EM;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=koMHwrda
-Received: from pps.filterd (m0297265.ppops.net [127.0.0.1])
-	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iHaV2401051;
-	Mon, 7 Dec 2026 00:58:35 -0800
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=vsBhJQbl;
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=FX4N6uLM
+Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
+	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76it8S2540495;
+	Mon, 7 Dec 2026 00:58:43 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pfptdkimsnps; bh=EXrhAnvZ
-	ZuNtdN3/f+pUo7dC06WsMEE4MIvyb4ZLVio=; b=CbUbo9EMjS3rO2jEuFtFAqw8
-	QlJd078DVWyyCFCsGPKyuCLyw2PwBYmrnv5coAT1da9mddHoomoX5RBzZTjdGjNJ
-	ufTkYeZwhAZZSoXHUDqYkZyee/+7WqnFtc9MyaUla6mNcrUJ+7XADetGXl7X/Qv7
-	q+b8Y2zvNlCMLK4/31c7eNfiSIuWYkecdXp6tbsI/mgejtTK9UIw/P3HlTye9irK
-	JLkQ5cZhrMWj/AB+ystZwNu6eqG5SkURIbDOBqq8lOAhabvyO0yg6Emr0Vfpc5Qt
-	uL6jLLRhmnrHAGFXC+014KDh/iF51jehQMKj6+/hKOQRb4QlQws70Irqd4I9GQ==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
-	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jcjdyqx21-1
+	:mime-version:references:subject:to; s=pfptdkimsnps; bh=Ctf+1dO6
+	ghm1ZzqllbfDg1qEbXNTANEtpk3Ttn8L3Y0=; b=vsBhJQbljEssBa49fgRlS/MG
+	oC2RwVAXPpObVfZlRfcGl5UK367nZPlrF0IBFNqCptYq5ZooESl91c06dXwMn0KI
+	ldx11XVvqCkFj15zK9ksVzch0yzBqHAljaiOf6Bw8m/YRELkhRJvdDH7o0z1bwk9
+	ko4a9+3QpCgmMQcguvXgPIXD6pCFR2MPP5V2VsrrQtvh2QRZ1c2/kJCSuCN8ii8q
+	q4aolrIQ2JzrnwU/QvVpdPMHg4lCxXBFmEdasOJkeILcZcqbkV7IrWrrj8m2pcVL
+	EdQUIsezk887quI9ellgg14WQ39tgZnCh8RG1uKwmcSJIBB55lknrwLaVh37ZQ==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4jcj4jr0h5-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 00:58:34 -0800 (PST)
+	Mon, 07 Dec 2026 00:58:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1796633913; bh=uc3s2AZMq6I3r+Tkty0q+x2+2BBE5FXRtHc/6nOxEC4=;
+	t=1796633922; bh=9iHTlDVAiSlpFCfUDWP0vjiOlEBu84rgveg/N0xaKlE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=koMHwrdaGd9dRPsZW5O7/uc5wyu8I5gYsWBtLhlZ9SygzjQLzG91gxrABY7j1ZB7A
-	 CgQWZ/gMmXevm+k8OCVVjOdSB+PN2q+XRhGuhhZQQ+0klWkuCaBWklCyGdNglVCOfT
-	 jhX3uA9YAFRzSa5SenHgxDLhNSkycGoO3NYw19XdOQnnsScUax9l6Yqwf7iqcTn13o
-	 qn/wa61N6zpbrGG80an8HfE9tLNBqM4Gh7+wo1DaAeV9+IMTchUubgd5hnh3fDnfWI
-	 pLoI0F7DZjDUrAtyNaVjACqXWcKz21sL4tDxthqIzuLJUw6vB/xPae76ptOXQlHzP2
-	 zbTgGlY3UtmvQ==
+	b=FX4N6uLMEz7eQQan0p4k1S8UeFg2Y2+mN3GQwNsmtA/vu+o/YIWFf2eelGe+gyvUy
+	 fQrOegsxRXHjcA+tQyVaWmlYuGB57KJ6p9Amv3mUfuYVq8UlYql9IqCEXpelOwf8Ng
+	 W5KDaHS1MLlAtwMtXtJghteNEYw2vmJyzfI8bDR4Up3VvOdCwOzc3ru34qmK+4gRWe
+	 LiYYmDQZZPoQTe3PRwVyJnOP5Yx9eBsnCu+HxoqENiGGsNMDfBXQoGv5qa+lqwSX+8
+	 MzjxX5QbBU2LQtt/xDxm7Cu4SUY4Pej6greCJ9gTJIoF3k9zmjCz5ZVCSUFVXUE9Jg
+	 HyVgLE2pDhK+g==
 Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
 	 client-signature RSA-PSS (2048 bits))
 	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 3CA164015C;
-	Mon,  7 Dec 2026 08:58:33 +0000 (UTC)
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 2C5BE401AF;
+	Mon,  7 Dec 2026 08:58:42 +0000 (UTC)
 Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(Client did not present a certificate)
-	by mailhost.synopsys.com (Postfix) with ESMTPSA id C839AC16E3;
-	Mon,  7 Dec 2026 08:57:42 +0000 (UTC)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 3BE85C16DD;
+	Mon,  7 Dec 2026 08:58:37 +0000 (UTC)
 X-SNPS-Relay: synopsys.com
 From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 To: Mark Brown <broonie@kernel.org>
@@ -87,9 +87,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
         Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
         Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: [PATCH v3 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
-Date: Mon,  7 Dec 2026 14:27:24 +0530
-Message-Id: <20261207085728.190151-2-prakriti@synopsys.com>
+Subject: [PATCH v3 3/5] spi: dw-g2: Add support for indirect read and write for spi-mem transfers
+Date: Mon,  7 Dec 2026 14:27:26 +0530
+Message-Id: <20261207085728.190151-4-prakriti@synopsys.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207085728.190151-1-prakriti@synopsys.com>
 References: <20261207085728.190151-1-prakriti@synopsys.com>
@@ -103,215 +103,500 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: paspjz_3CCjnon5R1akbuf6vPAFGwJcv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXw6iu3FiX9Lwk
- Epj5+vFZGPS9GVkYTLXJQo218uSt4ojKJjez1sSB+qP8GdGRMPgP5CripBOxpoj1W1SZcTq6kuj
- BY2VAuM6iamKpOwxR9FC3bv6kcgpOj0=
-X-Authority-Analysis: v=2.4 cv=d7VgWhjE c=1 sm=1 tr=0 ts=6b16753a cx=c_pps
- a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
+X-Proofpoint-GUID: fxst4YVji6Ef6xWHUOOfrT4NsFjwNgMT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX7rLjmu7x/nPI
+ W1EJivkWIqov/fxveYfK1CAn4ta24MBV0yvBHuFGoz99IKCy0U9VlLxjiMk//mzFgQ2+NWMTM2u
+ 7jYI3Z9HhzfbKXSGtzyNsDh8OzIFkYI=
+X-Authority-Analysis: v=2.4 cv=ZZOIpcVA c=1 sm=1 tr=0 ts=6b167543 cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
  a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22 a=gEfo2CItAAAA:8
- a=jIQo8A4GAAAA:8 a=VwQbUJbxAAAA:8 a=lpjUae6zdquEEnu1D4EA:9
- a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX8blh83dZVAFV
- DHzQjWIgyVU9jJ+tweXuiDwpIdG6vy1pgfKfoLqsmAtBcLPPwuCKjPT2YL2fgfuqJOWpnhPYBti
- d3IOHG+I3tAnna+1XtFMs6knoYu46qlTi3NIgXHbOrpxLgBMUKTdwF0mbXj1tSiR9iSRrvFclDm
- y6uJjc9FhY2zd4Dkl+uZec2QLwnQ08M26Vll6e7zEzeln7Kb4JkxtrKOsNJde3b4r234ihqP4kg
- TyAewspGdhkegb2aKiUjxcHJKi1o3sPfnU3GcW7UkqMI6H+D6Lv/1zWfuNwMUNGuPG4RwZKyRMm
- Fn825j+g2ZKLELJCG68/BlD6lvyzr+mI+DXbxrhOXwnUwAwq3U4ZBWXsHEXQIkJNjBZY9CsqTKX
- N+d5eooIgNJV05JsHfPmu5bC8l4M9usubrgCNa+3SgrvJgUVD1O+pVPoIahfavatjNwmnHN8DVx
- 84zpcDVCeZwixilhUcg==
-X-Proofpoint-ORIG-GUID: paspjz_3CCjnon5R1akbuf6vPAFGwJcv
+ a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22 a=jIQo8A4GAAAA:8
+ a=M26AXtIDm9GuElmj-FYA:9
+X-Proofpoint-ORIG-GUID: fxst4YVji6Ef6xWHUOOfrT4NsFjwNgMT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX7omu/z4CFlZV
+ mSE7JpxEa9ypJIHLkbfHj0YAW6iVL+yI3WZ2x2JOeXg7tyZcvttalgQspnb4oypBGT3L4K/w40/
+ r+ekX/EZxh6GZN7W0AUd8sSpCBSwS/6V8F7IkCsFY1K5cCKVYSkY/xFQpKeh2RtiEKVE9+xfR8b
+ 5yRYIqE3wMik+/rDM2vFbeDO3IWOXt97KzrXwWiOWa63rLbG4ZML0wRAIv4yCunE27WN6TygL89
+ XCwRGH6Ye1IjqUVkbXUnbgpemkTizWyFRLVv0j5zOfsIdV0t27GWeW4PfyBxNTw4xJwpmV+1YUw
+ fb48bHtQgN6Xmio9IlTf1FX7h1ppnmaa5+lU8b9sSjPY3DdkRevD1v/r9bCZQw5OH/OhBZg8n+0
+ 0Ozm/UGC95X4Ujiv4AZU13GCP5Ke490eWrM3ZoMVpAyKxCeGp6vtWKE6gERKLGE3PPkAmj+SfYd
+ y24HWs2RX6BjYMsrGVQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 spamscore=0 phishscore=0
- impostorscore=0 clxscore=1015 malwarescore=0 suspectscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070025
+ policy=outbound_active_cloned score=0 bulkscore=0 priorityscore=1501
+ spamscore=0 phishscore=0 impostorscore=0 malwarescore=0 adultscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 classifier=typeunknown
+ authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612070025
 
-From: Siddhant Kumar <sidkumar@synopsys.com>
+Enable the FIFO indirect path to handle spi-mem data transfers for the
+DesignWare SPI G2 controller. This allows the driver to support bulk
+memory operations required by flash devices using the spi-mem interface.
 
-Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
-(DWC_ssi v2.02a) SPI controller.
-
-The schema covers the MMIO register region, an optional second region
-for memory-mapped flash access, interrupt topology, clocks, chip selects,
-and DMA hooks.
+Previously, only register-based operations were supported, which limited
+compatibility with spi-mem users that require direct data reads or writes.
+With this change, read and write operations using the controller's FIFO
+indirect path are properly handled, improving compatibility and performance
+for memory operations.
 
 Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
 Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
 ---
- .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 142 ++++++++++++++++++
- MAINTAINERS                                   |   7 +
- 2 files changed, 149 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+ drivers/spi/spi-dw-g2-core.c | 396 ++++++++++++++++++++++++++++++++++-
+ drivers/spi/spi-dw-g2.h      |   8 +
+ 2 files changed, 403 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-new file mode 100644
-index 000000000000..2cc7d9f4b104
---- /dev/null
-+++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-@@ -0,0 +1,142 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Synopsys DesignWare SSI Gen2 SPI Controller
-+
-+maintainers:
-+  - Siddhant Kumar <sidkumar@synopsys.com>
-+  - Prakriti Sharma <prakriti@synopsys.com>
-+
-+description:
-+  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
-+  controller featuring per-chip-select register banks, dedicated CS control,
-+  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - not: {}
-+            description: SoC-specific compatible
-+          - const: snps,dwc-ssi-2.02a
-+      - items:
-+          - const: snps,fpga-dwc-ssi-2.02a
-+          - const: snps,dwc-ssi-2.02a
-+
-+  reg:
-+    minItems: 1
-+    items:
-+      - description: SSI controller register space
-+      - description: XIP memory-mapped window for direct flash access
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: ssi_base
-+      - const: xip_mem
-+
-+  clocks:
-+    minItems: 1
-+    items:
-+      - description: SSI controller reference clock
-+      - description: APB interface clock
-+
-+  clock-names:
-+    minItems: 1
-+    items:
-+      - const: ssi_clk
-+      - const: pclk
-+
-+  interrupts:
-+    description:
-+      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside a
-+      combined ssi_intr. Provide either a single combined IRQ with no
-+      interrupt-names, or all four named lines in the order below.
-+    minItems: 1
-+    maxItems: 4
-+
-+  interrupt-names:
-+    items:
-+      - const: rxf
-+      - const: txe
-+      - const: txaf
-+      - const: wsf
-+
-+  resets:
-+    maxItems: 1
-+
-+  num-cs:
-+    minimum: 1
-+    maximum: 4
-+    description:
-+      Number of chip selects supported by the controller.
-+
-+  dmas:
-+    items:
-+      - description: TX DMA Channel
-+      - description: RX DMA Channel
-+
-+  dma-names:
-+    items:
-+      - const: tx
-+      - const: rx
-+
-+unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - interrupts
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+allOf:
-+  - $ref: spi-controller.yaml#
-+  - if:
-+      required:
-+        - interrupt-names
-+    then:
-+      properties:
-+        interrupts:
-+          minItems: 4
-+  - if:
-+      required:
-+        - reg-names
-+    then:
-+      properties:
-+        reg:
-+          minItems: 2
-+    else:
-+      properties:
-+        reg:
-+          maxItems: 1
-+
-+examples:
-+  - |
-+    spi@20100000 {
-+      compatible = "snps,fpga-dwc-ssi-2.02a", "snps,dwc-ssi-2.02a";
-+      reg = <0x20100000 0x1000>, <0x60000000 0x10000000>;
-+      reg-names = "ssi_base", "xip_mem";
-+      clocks = <&spi_clk>;
-+      clock-names = "ssi_clk";
-+      interrupts = <0 42 4>;
-+      #address-cells = <1>;
-+      #size-cells = <0>;
-+      num-cs = <2>;
-+      dmas = <&dma0 10>, <&dma0 11>;
-+      dma-names = "tx", "rx";
-+
-+      flash@0 {
-+        compatible = "jedec,spi-nor";
-+        reg = <0>;
-+        spi-max-frequency = <50000000>;
-+        spi-rx-bus-width = <4>;
-+        spi-tx-bus-width = <4>;
-+        rx-sample-delay-ns = <7>;
-+      };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ce1b9e514e08..e68a4337a651 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27304,6 +27304,13 @@ S:	Supported
- F:	Documentation/admin-guide/perf/dwc_pcie_pmu.rst
- F:	drivers/perf/dwc_pcie_pmu.c
+diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+index bda13e9c5e59..12fefdfa2929 100644
+--- a/drivers/spi/spi-dw-g2-core.c
++++ b/drivers/spi/spi-dw-g2-core.c
+@@ -117,6 +117,43 @@ int dw_spi_g2_setup(struct spi_device *spi)
+ 	return 0;
+ }
  
-+SYNOPSYS DESIGNWARE SSI GEN2 SPI DRIVER
-+M:	Prakriti Sharma <prakriti@synopsys.com>
-+M:	Siddhant Kumar <sidkumar@synopsys.com>
-+L:	linux-spi@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
++static void dw_spi_g2_apply_sampling_fields(u32 *ctrlr0, u32 *spictrlr0,
++					    enum dw_spi_g2_sampling_mode mode)
++{
++	switch (mode) {
++	case DW_SPI_G2_SAMPLING_RX_DELAY:
++		*ctrlr0 &= ~DW_SPI_G2_CTRLR0_CLK_LOOP_EN;
++		*spictrlr0 &= ~DW_SPI_G2_SPI_CTRLR0_INST_RXDS_EN_MASK;
++		break;
++	case DW_SPI_G2_SAMPLING_DATA_STROBE:
++		*ctrlr0 &= ~DW_SPI_G2_CTRLR0_CLK_LOOP_EN;
++		*spictrlr0 |= DW_SPI_G2_SPI_CTRLR0_INST_RXDS_EN_MASK;
++		break;
++	}
++}
 +
- SYNOPSYS HSDK RESET CONTROLLER DRIVER
- M:	Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
- S:	Supported
++/**
++ * dw_spi_g2_set_sampling_mode - Configure RX sampling mode
++ * @dws: Driver state
++ * @cs: Chip select
++ * @mode: Sampling mode to enable
++ *
++ * RX_DELAY uses RX_SAMPLE_DELAY. DATA_STROBE uses the flash DQS/RXDS
++ * input for DTR transfers. Must be called with SSI disabled.
++ */
++void dw_spi_g2_set_sampling_mode(struct dw_spi_g2 *dws, u8 cs,
++				 enum dw_spi_g2_sampling_mode mode)
++{
++	u32 ctrlr0, spictrlr0;
++
++	ctrlr0 = dw_spi_g2_readl(dws->regs, DW_SPI_G2_CTRLR0(cs));
++	spictrlr0 = dw_spi_g2_readl(dws->regs, DW_SPI_G2_SPI_CTRLR0(cs));
++	dw_spi_g2_apply_sampling_fields(&ctrlr0, &spictrlr0, mode);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(cs), spictrlr0);
++}
++
+ /**
+  * dw_spi_g2_build_ctrlr0 - Build CTRLR0 register value
+  * @dws: Driver state
+@@ -197,6 +234,63 @@ static void dw_spi_g2_controller_reset(struct dw_spi_g2 *dws)
+ 	}
+ }
+ 
++/**
++ * dw_spi_g2_get_frf - Determine frame format from operation bus widths
++ * @op: SPI memory operation
++ *
++ * Examines the command, address, and data bus widths to determine the
++ * widest mode in use, which defines the frame format.
++ *
++ * Return: Frame format
++ */
++static u32 dw_spi_g2_get_frf(const struct spi_mem_op *op)
++{
++	/* Use the widest bus mode across cmd/addr/data phases */
++	u32 width = max3(op->cmd.buswidth,
++			 op->addr.buswidth ? op->addr.buswidth : 1,
++			 op->data.buswidth ? op->data.buswidth : 1);
++
++	switch (width) {
++	case 2:
++		return DW_SPI_G2_FRF_DUAL;
++	case 4:
++		return DW_SPI_G2_FRF_QUAD;
++	case 8:
++		return DW_SPI_G2_FRF_OCTAL;
++	default:
++		return DW_SPI_G2_FRF_STANDARD;
++	}
++}
++
++/**
++ * dw_spi_g2_get_tt - Determine transfer type from operation bus widths
++ * @op: SPI memory operation
++ *
++ * TRANS_TYPE in SPI_CTRLR0 / XIP_CTRL controls only the instruction and
++ * address phases.  Data always uses the enhanced mode set by SPI_FRF in
++ * CTRLR0 (or FRF in XIP_CTRL).
++ *
++ *   TT0 (0x0): instruction standard, address standard  (1-1-x)
++ *   TT1 (0x1): instruction standard, address enhanced  (1-x-x)
++ *   TT2 (0x2): instruction enhanced, address enhanced  (x-x-x, x-0-x)
++ *
++ * Return: Transfer type value (0-2), or -EOPNOTSUPP for unsupported patterns
++ */
++static int dw_spi_g2_get_tt(const struct spi_mem_op *op)
++{
++	bool cmd_m = (op->cmd.buswidth > 1);
++	bool addr_m = (op->addr.nbytes && op->addr.buswidth > 1);
++
++	if (!cmd_m && !addr_m)
++		return DW_SPI_G2_TRANS_TYPE_TT0;	/* 1-1-x */
++	if (!cmd_m && addr_m)
++		return DW_SPI_G2_TRANS_TYPE_TT1;	/* 1-x-x */
++	if (cmd_m && (addr_m || !op->addr.nbytes))
++		return DW_SPI_G2_TRANS_TYPE_TT2;	/* x-x-x, x-0-x */
++
++	return -EOPNOTSUPP;
++}
++
+ /**
+  * dw_spi_g2_op_is_std_spi - True if @op is single-line SDR SPI
+  * @op: SPI memory operation
+@@ -653,6 +747,301 @@ void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws, u32 freq)
+ 			 dw_spi_g2_baudr(dws, freq));
+ }
+ 
++/**
++ * dw_spi_g2_update_ddr_drive_edge - Program per-CS DDR transmit drive edge
++ * @dws: Driver state
++ * @op: SPI memory operation (must have a DDR/DTR phase)
++ *
++ * At BAUDR 1 or 2 the drive edge is set for edge-aligned data so the TX
++ * delay line can centre the clock; at higher divisors the register returns
++ * to 0 (edge-aligned with sclk_out, default DDR behaviour).
++ */
++static void dw_spi_g2_update_ddr_drive_edge(struct dw_spi_g2 *dws,
++					    const struct spi_mem_op *op)
++{
++	u32 baud;
++
++	if (!op->cmd.dtr && !op->addr.dtr && !op->data.dtr)
++		return;
++
++	if (dws->cs >= DW_SPI_G2_MAX_CS)
++		return;
++
++	baud = dw_spi_g2_readl(dws->regs, DW_SPI_G2_BAUDR(dws->cs)) & 0xFFFF;
++	if (!baud)
++		baud = 1;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DDR_DRIVE_EDGE(dws->cs),
++			 (baud <= 2) ? 1 : 0);
++}
++
++/**
++ * dw_spi_g2_indirect_read_setup - Configure controller for indirect read
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Sets up TMOD=RO with enhanced SPI framing.
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++static int dw_spi_g2_indirect_read_setup(struct dw_spi_g2 *dws,
++					 const struct spi_mem_op *op)
++{
++	u32 ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_RO,
++					    dw_spi_g2_get_frf(op));
++	u32 spictrlr0 = 0;
++	u32 dummy_cycles = 0;
++	int tt;
++
++	if (op->dummy.nbytes) {
++		if (!op->dummy.buswidth || op->dummy.buswidth > 8) {
++			dev_err(dws->dev, "Invalid dummy buswidth %u\n",
++				op->dummy.buswidth);
++			return -EINVAL;
++		}
++		dummy_cycles = (op->dummy.nbytes * 8) / op->dummy.buswidth;
++		/*
++		 * In DTR mode two bits are clocked per cycle, so the dummy
++		 * phase needs half as many controller cycles as in SDR mode.
++		 */
++		if (op->data.dtr && dummy_cycles)
++			dummy_cycles /= 2;
++		if (dummy_cycles > DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX) {
++			dev_err(dws->dev, "Dummy cycles %u exceed maximum %u\n",
++				dummy_cycles, DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX);
++			return -EINVAL;
++		}
++	}
++
++	tt = dw_spi_g2_get_tt(op);
++	if (tt < 0) {
++		dev_err(dws->dev, "Unsupported transfer type: cmd=%u addr=%u data=%u\n",
++			op->cmd.buswidth,
++			op->addr.nbytes ? op->addr.buswidth : 0,
++			op->data.nbytes ? op->data.buswidth : 0);
++		return tt;
++	}
++
++	dw_spi_g2_controller_reset(dws);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	spictrlr0 |= FIELD_PREP(DW_SPI_G2_SPI_CTRLR0_TRANS_TYPE_MASK, tt);
++	spictrlr0 |= FIELD_PREP(DW_SPI_G2_SPI_CTRLR0_INST_L_MASK,
++				dw_spi_g2_inst_len(op->cmd.nbytes));
++	spictrlr0 |= FIELD_PREP(DW_SPI_G2_SPI_CTRLR0_ADDR_L_MASK,
++				dw_spi_g2_addr_len(op->addr.nbytes));
++	spictrlr0 |= FIELD_PREP(DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLE_MASK,
++				dummy_cycles);
++
++	if (op->cmd.dtr)
++		spictrlr0 |= DW_SPI_G2_SPI_CTRLR0_INST_DDR_EN_MASK;
++	if (op->addr.dtr || op->data.dtr)
++		spictrlr0 |= DW_SPI_G2_SPI_CTRLR0_DDR_EN_MASK;
++
++	/*
++	 * DTR mode with data strobe: set RXDS_EN and enforce mutual
++	 * exclusivity with the RX-delay sampling mode.
++	 */
++	if (op->data.dtr)
++		spictrlr0 |= DW_SPI_G2_SPI_CTRLR0_INST_RXDS_EN_MASK;
++
++	if (op->data.dtr)
++		dw_spi_g2_apply_sampling_fields(&ctrlr0, &spictrlr0,
++						DW_SPI_G2_SAMPLING_DATA_STROBE);
++	else
++		dw_spi_g2_apply_sampling_fields(&ctrlr0, &spictrlr0,
++						DW_SPI_G2_SAMPLING_RX_DELAY);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs),
++			 op->data.nbytes - 1);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), spictrlr0);
++
++	/* Per-op BAUDR: tuned ops use op->max_freq, others cap to safe rate */
++	dw_spi_g2_program_baudr(dws, dw_spi_g2_op_freq(dws, op));
++	dw_spi_g2_update_ddr_drive_edge(dws, op);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR,
++			 min_t(u32, (dws->fifo_len / 2) - 1,
++			       op->data.nbytes ? op->data.nbytes : 1));
++	return 0;
++}
++
++/**
++ * dw_spi_g2_indirect_read - Execute indirect read operation
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Reads data from flash using RO (receive-only) mode with enhanced SPI
++ * framing via SPI_CTRLR0.
++ * Return: 0 on success, negative error code on failure
++ */
++static int dw_spi_g2_indirect_read(struct dw_spi_g2 *dws,
++				   const struct spi_mem_op *op)
++{
++	u8 dummy_buf = 0;
++	int ret;
++
++	if (!op->data.nbytes) {
++		dev_err(dws->dev, "Zero-length read not allowed\n");
++		return -EINVAL;
++	}
++
++	if (!op->data.buf.in) {
++		dev_err(dws->dev, "RX buffer is NULL\n");
++		return -EINVAL;
++	}
++
++	/*
++	 * One CS assertion per op. Larger reads are clamped in
++	 * adjust_mem_op_size() to fifo_len so spi-mem / spinand advance
++	 * the address themselves (required for SPI-NAND continuous read).
++	 */
++	if (op->data.nbytes > dws->fifo_len) {
++		dev_err(dws->dev,
++			"indirect_read: len %u exceeds FIFO %u (adjust_op_size bug?)\n",
++			op->data.nbytes, dws->fifo_len);
++		return -EINVAL;
++	}
++
++	dev_dbg(dws->dev, "indirect_read: cmd=0x%02x addr=0x%llx len=%u\n",
++		op->cmd.opcode, op->addr.val, op->data.nbytes);
++
++	ret = dw_spi_g2_indirect_read_setup(dws, op);
++	if (ret)
++		return ret;
++
++	dw_spi_g2_target_enable(dws, dws->cs);
++	dw_spi_g2_enable(dws, true);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, op->cmd.opcode);
++	if (op->addr.nbytes)
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, (u32)op->addr.val);
++
++	dw_spi_g2_cs_assert(dws, dws->cs);
++
++	ret = dw_spi_g2_xfer_fifo(dws, &dummy_buf, 0,
++				  op->data.buf.in, op->data.nbytes);
++	dw_spi_g2_transfer_end(dws);
++	dw_spi_g2_controller_reset(dws);
++
++	return ret;
++}
++
++/**
++ * dw_spi_g2_indirect_write_setup - Configure controller for indirect write
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Sets up TMOD=TO (transmit-only)
++ */
++static void dw_spi_g2_indirect_write_setup(struct dw_spi_g2 *dws,
++					   const struct spi_mem_op *op)
++{
++	u32 ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TO,
++					    DW_SPI_G2_FRF_STANDARD);
++	u32 spictrlr0 = 0;
++
++	dw_spi_g2_controller_reset(dws);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	if (op->cmd.dtr)
++		spictrlr0 |= DW_SPI_G2_SPI_CTRLR0_INST_DDR_EN_MASK;
++	if (op->addr.dtr || op->data.dtr)
++		spictrlr0 |= DW_SPI_G2_SPI_CTRLR0_DDR_EN_MASK;
++
++	/*
++	 * For writes, sampling mode is less critical but enforce
++	 * mutual exclusivity for consistency with read path.
++	 */
++	if (op->data.dtr)
++		dw_spi_g2_apply_sampling_fields(&ctrlr0, &spictrlr0,
++						DW_SPI_G2_SAMPLING_DATA_STROBE);
++	else
++		dw_spi_g2_apply_sampling_fields(&ctrlr0, &spictrlr0,
++						DW_SPI_G2_SAMPLING_RX_DELAY);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), spictrlr0);
++
++	/* Per-op BAUDR: tuned ops use op->max_freq, others cap to safe rate */
++	dw_spi_g2_program_baudr(dws, dw_spi_g2_op_freq(dws, op));
++	dw_spi_g2_update_ddr_drive_edge(dws, op);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR, 0);
++}
++
++/**
++ * dw_spi_g2_indirect_write - Execute indirect write operation
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Writes data to flash using TMOD=TO (transmit-only).
++ * The FIFO is filled with SER cleared and CS is asserted last, as in
++ * reg_op(): enabling SSI with SER set and an empty FIFO can clock out a
++ * spurious 0x00, and CS de-asserts as soon as the TX FIFO drains.
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++static int dw_spi_g2_indirect_write(struct dw_spi_g2 *dws,
++				    const struct spi_mem_op *op)
++{
++	u32 tx_total = op->cmd.nbytes + op->addr.nbytes + op->data.nbytes;
++	u32 prefill, i;
++	u8 *tx_buf;
++	int ret = 0;
++
++	if (!op->data.nbytes) {
++		dev_err(dws->dev, "Zero-length write not allowed\n");
++		return -EINVAL;
++	}
++
++	if (!op->data.buf.out) {
++		dev_err(dws->dev, "TX buffer is NULL\n");
++		return -EINVAL;
++	}
++
++	dev_dbg(dws->dev, "indirect_write: cmd=0x%02x addr=0x%llx len=%u\n",
++		op->cmd.opcode, op->addr.val, op->data.nbytes);
++
++	dw_spi_g2_indirect_write_setup(dws, op);
++
++	tx_buf = kzalloc(tx_total, GFP_KERNEL);
++	if (!tx_buf)
++		return -ENOMEM;
++
++	dw_spi_g2_fill_tx_buf(tx_buf, op, true);
++
++	dw_spi_g2_target_enable(dws, dws->cs);
++	dw_spi_g2_enable(dws, true);
++
++	prefill = min(tx_total, dws->fifo_len);
++	for (i = 0; i < prefill; i++)
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, tx_buf[i]);
++
++	dw_spi_g2_cs_assert(dws, dws->cs);
++
++	ret = dw_spi_g2_xfer_fifo(dws, tx_buf + prefill, tx_total - prefill,
++				  NULL, 0);
++	if (ret) {
++		dev_err(dws->dev,
++			"indirect_write: xfer_fifo failed: %d\n", ret);
++		dw_spi_g2_transfer_end(dws);
++		dw_spi_g2_controller_reset(dws);
++		kfree(tx_buf);
++		return ret;
++	}
++
++	dw_spi_g2_transfer_end(dws);
++	dw_spi_g2_controller_reset(dws);
++
++	kfree(tx_buf);
++	return ret;
++}
++
+ static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
+ 				       const struct spi_mem_op *op)
+ {
+@@ -738,7 +1127,12 @@ static int dw_spi_g2_exec_mem_op(struct spi_mem *mem,
+ 	if (dw_spi_g2_is_reg_op(dws, op))
+ 		return dw_spi_g2_reg_op(dws, op);
+ 
+-	/* Bulk transfers arrive in the indirect-read/write patch. */
++	if (op->data.dir == SPI_MEM_DATA_IN)
++		return dw_spi_g2_indirect_read(dws, op);
++
++	if (op->data.dir == SPI_MEM_DATA_OUT)
++		return dw_spi_g2_indirect_write(dws, op);
++
+ 	return -EOPNOTSUPP;
+ }
+ 
+diff --git a/drivers/spi/spi-dw-g2.h b/drivers/spi/spi-dw-g2.h
+index 97ca19a42600..980fe7e4117e 100644
+--- a/drivers/spi/spi-dw-g2.h
++++ b/drivers/spi/spi-dw-g2.h
+@@ -98,6 +98,10 @@
+ #define DW_SPI_G2_CTRLR0_CLK_LOOP_EN    BIT(18)
+ 
+ /* RX sampling modes (mutually exclusive) */
++enum dw_spi_g2_sampling_mode {
++	DW_SPI_G2_SAMPLING_RX_DELAY,    /* RX_SAMPLE_DELAY register */
++	DW_SPI_G2_SAMPLING_DATA_STROBE, /* RXDS/DQS from flash (DTR mode) */
++};
+ 
+ /* CTRLR0 fields */
+ #define DW_SPI_G2_CTRLR0_DFS_MASK     GENMASK(4, 0)
+@@ -397,4 +401,8 @@ static inline void dw_spi_g2_transfer_end(struct dw_spi_g2 *dws)
+ 	dw_spi_g2_target_disable(dws, dws->cs);
+ }
+ 
++/* Sampling mode configuration */
++void dw_spi_g2_set_sampling_mode(struct dw_spi_g2 *dws, u8 cs,
++				 enum dw_spi_g2_sampling_mode mode);
++
+ #endif /* __SPI_DW_G2_H__ */

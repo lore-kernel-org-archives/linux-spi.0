@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674137;
-	b=U+6382IyZdYDDc+A3Dgg/NZXFzh32Ax3i1oAA4RvI0ZhVPA0ILCFpj0dRwT9N8UK+x8R
-	 QBVM7x5h8GE0FoXyLKf2Utb1AYILBFaIHaYeCG61EK8PkvCmgrxlJtIDSMPS3XIivyDBw
-	 mIt+jPedc5PU7Z5RAUY4vp2yk1JOxWrMUlUPcnpx2yH7LxpWlxs18mmvyPobftCtVwfDl
-	 EJM//89o2C8GnK2b1rPlRINA3vUcYOsZvllMVAaf4n2yxhxdYG6Bliqj9Jag5Ua4pjiMZ
-	 sxw07rpYHnjfCptn2qjkWgvNHHBzPz8TS+xJ23wDRI6rn5s2CWeUJJKU1yJXb58dxig==
+	t=1796674461;
+	b=2uw9KSRfyIEvhqJK+bn2XBOBhla8szEPt7lqLbnVZVAJNGM6zF2A7THnEGPgUhpYfzAt
+	 tIpMJbwi20+UuHphbmmP6vGw65k9NifGIkLOo86kfah373FECzcABLmOW1cMmxgPktutW
+	 0w92HLWpN7xRV3WlZ9u9ozsH4XeTjKSL3yqVM3S508Cy8GTQxGMgqPJsnEvCLu5+QnfVj
+	 bg81AMnMhjy2UpM+LdhLm2YqAAGM90CSUgMcFfdxpVOGr3UuFzf7uBhDOL79LxNksJIvu
+	 /vtg1zjMQLfg/Ohq2FAm217Ghars73Vvh/DxazjhaT4y4AuN6mSl4Y4Bl0QgC2lhZZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674461;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gTdK4RpnvCXb0MhEDaiFWJnzvqGiZeKPultkWe//toU=;
-	b=ITcsCVy1ItLkNOIgEcCrYqQ3kf9mrSsaUEt8JU5yifzjvlsYyaRs8oX8r/2wAlKT6830
-	 w2jMo9tZZLjtnYevDY3t5LdDHI8BHhMesDZfKoglQkQ/G1Zo9TwDM1SWtu+e3tt3l8Xpu
-	 8h4NytUop2pC57l89GJkQGLtao5hb6k8tD3bk9WxHmV2Go1nkSXIEM/BXrrtV7Z4kaEMD
-	 Li3fqHUTERYbpUVUtl5TbBx9ATJq4S4/PjYXzbgNHPdpUuB8VhnMz1+qrwobgCBMZjBMT
-	 DBDShRIcfxfZNHDie+5YRIRFMw/5ha6ItV7LeIfqFA23SjEjp0gdHHRZapxf4O6M7qA==
+	bh=6MEPCwICDh47b8BKIgp+8T84xWXC6AAGCrMS2liT244=;
+	b=j9qGIeFVz0GtGNwlHohGWzUHKGt00fJ/sa7i7irSrUpjM6yiwTY2cmYgR/DZujwOKJFM
+	 oPCOziv3Sf/JeU1rErxuP5eURbWlil4AZ8eEd3vKvT7Wrhj4cxlLgyP8+bJzbA0Vt32WU
+	 2XwBONcokjflJstJbrH07CquXtzaPqXRx/n2cSDxgkKAjgB30mGky0sq45pW2dA5CjcOD
+	 0LD5AhOGSvdxClGahwfhs4bQg9/AlTipWlkKOjvFVZi49W8cYhn2o+s3umaJyoHxAV9Hx
+	 pZnn8hdpNv6RrSm3tpo5VL8qOWaHPfXRRuPi60BCh2/4b4FyU3xPvH8P9Mk52J6iFIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTxm7xfV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mv+z6mef;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE983606A6A0;
-	Mon,  7 Dec 2026 20:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E2D606A31C;
+	Mon,  7 Dec 2026 20:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTxm7xfV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3471F00A15;
-	Mon,  7 Dec 2026 20:08:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mv+z6mef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D131F00A04;
+	Mon,  7 Dec 2026 20:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674136;
-	bh=gTdK4RpnvCXb0MhEDaiFWJnzvqGiZeKPultkWe//toU=;
+	s=k20260515; t=1796674461;
+	bh=6MEPCwICDh47b8BKIgp+8T84xWXC6AAGCrMS2liT244=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jTxm7xfVNyKQW5cPOQZd4mA49R9nFxDUb7CTkWC+/qcbOv+1hQZbDayVUJ4tbp+By
-	 7f8EJgfB1TdlRjFlIF0+U50R/wX4QbvVy9lfu+YaDT6POAD3wdQad5kk2GPt8HXfhO
-	 dlxXefD2CQlUUxhNmRzp6WW+ECr19DxpUqz1UCtKUi20su55Qiexsq0bkK2soMmPTX
-	 QXXg+nsDYTIIE/8rQH75RD9ifap/8cqsB7LmtktG3IMQmjxlq6fHhxSqandPfXom4l
-	 D38Sg7vs+5SGjJ7d72RjB7bBf05wX6yUvyD775T7FJoIN0swnWiSR6LO39+2nZGMAl
-	 Mah0Rjvp5EE3A==
-Date: Mon, 7 Dec 2026 14:08:54 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: Leilk Liu <leilk.liu@mediatek.com>, linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
+	b=Mv+z6mefCp+Iv2VqDrFtWsFm3LAW0V7y50pxgvbw9BGWgzzUx5voRHUGRmkO96qVT
+	 GIu/AOOFb5iOLuFeUZ/uKXji0FUQhR00Srkg2xs6qmPfFpv89YZo9TAsE8ccyYrg+n
+	 zEirtSyKPmViJzjFvlvNQtGz3jAsm0VQRO0QSZGqpiUcJX/rBU4xtEHTqSu/do97LZ
+	 b8pQ7joTrSSid8wNrnn2zmDeFe3CH5E4cCTaGswMXpYmjwxKcvGbL+a7k1LSCjU7kv
+	 nszEtUt3CjmHI/f9rEFiV7TVtIp8zS82LKI7SGjEfeTDnOLb2EmLyKI/qyEkogDOoD
+	 kri4NKP9EuUXQ==
+Date: Mon, 7 Dec 2026 20:14:17 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Binbin Zhou <zhoubb.aaron@gmail.com>,
+	Huacai Chen <chenhuacai@loongson.cn>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Mark Brown <broonie@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
-Message-ID: <179667413443.2993255.15486306089404847377.robh@kernel.org>
-References: <20261128151643.16934-1-sinha.aryan03@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
+	Bingxiong Li <libingxiong@loongson.cn>
+Subject: Re: [PATCH v3 1/5] spi: dt-bindings: loongson,ls2k-spi: Document
+ loongson,ls2k0300-spi compatible
+Message-ID: <20261207-lurch-wanting-e40b18234d67@spud>
+References: <cover.1796607746.git.zhoubinbin@loongson.cn>
+ <3e2a42f5b6c10dc9c7baa2e4742e323e3eae60e1.1796607746.git.zhoubinbin@loongson.cn>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -62,26 +65,27 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wNBYXqq4Hzcrlm10"
+Content-Disposition: inline
+In-Reply-To: <3e2a42f5b6c10dc9c7baa2e4742e323e3eae60e1.1796607746.git.zhoubinbin@loongson.cn>
+
+--wNBYXqq4Hzcrlm10
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128151643.16934-1-sinha.aryan03@gmail.com>
 
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-On Sat, 28 Nov 2026 20:46:41 +0530, Aryan Sinha wrote:
-> The SPI controllers on MT8189 use the same IPM design as MT6991. Add the
-> MT8189 compatible with mediatek,mt6991-spi as the fallback.
-> 
-> Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
-> ---
-> Changes in v2:
-> - Sent on its own so it applies to the SPI tree, the rest of the
->   series depends on unmerged MT8189 patches (Mark)
-> - Fixed the subject prefix (Mark)
-> - Link to v1: https://lore.kernel.org/r/20261128141443.13065-2-sinha.aryan03@gmail.com
-> 
->  Documentation/devicetree/bindings/spi/mediatek,spi-mt65xx.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+--wNBYXqq4Hzcrlm10
+Content-Type: application/pgp-signature; name=signature.asc
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcTmAAKCRB4tDGHoIJi
+0mb0AQDt+L1LmVjlseMKQAApoyB5Iy8HXowM7jJ/VSF8qaen7gEAwe6D2p9GfRMx
+NXeCC64yND5epA3x6bLPoBau6i6PiQE=
+=Bq6m
+-----END PGP SIGNATURE-----
+
+--wNBYXqq4Hzcrlm10--

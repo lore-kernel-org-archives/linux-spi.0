@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816579;
-	b=t/O3bES1nE77IzNXlSmbKUVWYN9bS5XBe55kIqK1j6/ek3+9oDY0bihnO2uskqjcspO/
-	 nMianoLv3vWooVJ+e+f7GYtwEJOCCLErTUB8TTDd74T75ox4SdsyT+F/tGrCrUgX9/JEJ
-	 Ju5llxkzuZ1tgpZTTHUHE4xqYZd96o9EgzHJ8vE4JM9Ps0V0Ls6PIUPCTU17FJ/JiKVNb
-	 KMDx57wCOSFfDuKJngGMyIVrX9EKYB+xvXo1OYbmZDe18Bq/DgeXn0MbnWADr4iK3vDiY
-	 ox2l+D0w/W7Xyt/3ygcTWdnr8nKxLO8uN9nYNpQ8ItzKGpvLK91VpRjW7qvM/rJLv9A==
+	t=1796816583;
+	b=pKu6fK+uaqMfttBb0yPpsGWhLqVhSH1wEMwSy6B4EHhC3qfQatgxJaz/S8aCrcApidfL
+	 WbjPzcISNxtKG9liX05s9CgsbwvOl9+2uizsik1yiihH1khJsXQfhcKZG1lPKWZw5dr4y
+	 6253SGIJbboH2N2maiOlXh9BvvVFFuoAUMeVCQRhHv+h9r2ZUKplcKhJLeWr+sKJKu85N
+	 tb2RIaZDrthKmu2hH2lyvm/KAQXzSTN/QUV+LEbHoZJqfyASUuakkEuJgZWjVI+xaruKn
+	 3EYV5FY47DIMmpNTi7Jm8TUz+trZ/fnmCdVtNtVDlFefa7OEUhou5+H+S7jdLxzbLGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816583;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2lEHK3SKFdODgy4ZzeXCDnsU3Hhm/1oR5rRzMr0tquU=;
-	b=wxmb5eAl37/0dritnDFlH0dOzHeTs5c8fooSCMNjtOmjwXlV8s9rOKnX/jXEDrmW56Vv
-	 yFrFniDUJWcKRUEXb/2Umk12wlkDOQu8DxfNisODuGf2+b+Rc5XevB3D1eNsNAzcFXDrG
-	 a/aXEx+Cz/SUSO1n5nA0bbhD8oEoJpE2J5jzBTvizNxmuE7ccplOK5w85CM0CSPrrEsdc
-	 cNZUamN0RINKy+BAu7K2bYEV4CmHizp+eMPs/i0rLFtPJaEimbX/3xro0p27LpnWP4PYf
-	 CTtRiPZ3ZjfJ431gMMFuqYz8+23hsRfuAblrdd8kki+YbHtronlBEmRyGZ4dijY8QrA==
+	bh=k9isTXL1gN8Ks7/z9D4iDvaCn9tfkvGJh59eoq6k+gE=;
+	b=pdnDJ2v5eqAhh6ffdaI/Pdu118xEE237hw5z4XnLMAfMYsgkot9wv4aVsg1Xvw3eB9vB
+	 35/+4tMt+yCciyCAWNIfG4QC1FAEhz5WHdtpnN8Aj94FdizjW6wAiy9CtiFk1l4aB8hQm
+	 q9R+gKnOyeALfcr7nhqpI4Sk9HxnLfs/Pwe1MtKIKEJw3rb8Dwg8rqLZND4+2+O/Q3pKt
+	 x3OR7NHHxRxI0GmJSascuxegwE8Krg/xmkWTEvFRCliI+J0AdYE7BzxEJ7x0PSXa7wJBm
+	 L6Q9/uTg51Gxn49QSjeNz9KjH5UzHJXfIwmXSxVU1Zz2ZXglGfkd6KNUNrzq1ysDRMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G24bn//P";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aRJ/0PZK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A564606A31D;
-	Wed,  9 Dec 2026 11:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5C8606A334;
+	Wed,  9 Dec 2026 11:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G24bn//P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EBB41F0092B;
-	Wed,  9 Dec 2026 11:42:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRJ/0PZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB971F0092B;
+	Wed,  9 Dec 2026 11:43:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816579;
-	bh=2lEHK3SKFdODgy4ZzeXCDnsU3Hhm/1oR5rRzMr0tquU=;
+	s=k20260515; t=1796816583;
+	bh=k9isTXL1gN8Ks7/z9D4iDvaCn9tfkvGJh59eoq6k+gE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=G24bn//PgLi4JiZpbUHuLGItl/83UrVV1gs/89cX3EdfwhmAMNceP9exjpiEsGpZj
-	 CSEmgjng6G3XclYdVW1t0jHZl+Lk0vmXVoF2Q+TDUbhUo76uKcaSCbOmdM/IfVg4ki
-	 gMA2vRqxxzmVASktEptMR1777qcMWzjfUbqISGAZnzd7a56Oi3FZnuKlvJBlfwv/bz
-	 Zq4IFhhA0TcUTYpXuYA2GbX2E6kc0nnACuwVY4D9hvjQTrPRgwEYoNgWaltEOEFh/p
-	 ocVDNFBApia4yPn4OZnRtqOymFEcA0sw52tuxCEjoEIezIbYFCWhuk3pYXpmp3YM7k
-	 +tKs1cCYbIhUg==
+	b=aRJ/0PZKNERh6OFTLOf1GtABpKcC9ZwtXXVxj1SXnbA1Y9nTMxMHMerfLA4vSiIAa
+	 cCMnxohjE3xCVJ5vnxA5rtc/SXhBI9uYrxPHlAuylrFevEW9jojYvmf45Bztc5AP1w
+	 hrz2fV+yPk7Kd/xZoYvy5osumeYCAEA24OudgPomaK8T2lJjaK0nEPKODA+CgN3hIy
+	 NiaVZyvySW50e9pzLsAkA9KKO7AJn+DJmjmVUkJYA7SovpuyiYej1pF9ZbcBc2upUv
+	 GQ63tqrgGQc5hxqZ3RQ9afVrNeeigdVg9malsFlWrlaXJ2YZuQwSR69hCGEjswtnm8
+	 cABSbsr6fgH7A==
 From: Mark Brown <broonie@kernel.org>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261126062728.82734-1-zhiqizhangg@gmail.com>
-References: <20261126062728.82734-1-zhiqizhangg@gmail.com>
-Subject: Re: [PATCH] spi: dln2: validate frame sizes reported by device
-Message-Id: <179675234370.6344.17253929668337495008.b4-ty@b4>
-Date: Tue, 08 Dec 2026 17:52:23 +0000
+To: Fabricio Akio <fabricioakio@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org
+In-Reply-To: <20261203-spi-qup-hs-rate-v1-1-7beeb89dbcfd@gmail.com>
+References: <20261203-spi-qup-hs-rate-v1-1-7beeb89dbcfd@gmail.com>
+Subject: Re: [PATCH] spi: qup: Decide HS mode from the rate set
+Message-Id: <179674970225.6344.10745883073759767226.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:08:22 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -60,17 +60,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1113; i=broonie@kernel.org;
- h=from:subject:message-id; bh=sblke9yOvsa+62g5HLPKIIXnV7fdg4gAOVFRWhL96PQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl7Q44F077nutV9UBb7ZDbg6+GbltkDx1+oPRccN2u6
- UsD3wat7ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBE+p0Y/sp4fgmNOnUr9dmd
- NBGdO7laOfMeC7/b0W28nznpQueqR3MZGWZdOH/9nM2VOfUvT6xxs79wu8hHV8PQtmFaOdulibO
- 2SnECAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1099; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=rxbHCzHIryS5ykPxNzh/fWxXajNBB6V3JnQ2ltM+AEo=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl7Y7eUqr+u52J0Xr2i94agSTzhnNfPyj6R7i9+ptlc
+ kvFpN61o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABNp72X473PRjC/bc/m9z/Mr
+ M63+htn1um9cv/Gm4b2oiTNL1n7yqmVkeHHGcBnzYo8pUfoFMx+kfwmbrfhnQpHVbYZsPgHJrMp
+ 8dgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 26 Nov 2026 14:27:28 +0800, Zhiqi Zhang wrote:
-> spi: dln2: validate frame sizes reported by device
+On Thu, 03 Dec 2026 23:25:59 -0300, Fabricio Akio wrote:
+> spi: qup: Decide HS mode from the rate set
 
 Applied to
 
@@ -78,8 +78,8 @@ Applied to
 
 Thanks!
 
-[1/1] spi: dln2: validate frame sizes reported by device
-      https://git.kernel.org/broonie/spi/c/178b5bb51324
+[1/1] spi: qup: Decide HS mode from the rate set
+      https://git.kernel.org/broonie/spi/c/df70b9fc6000
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

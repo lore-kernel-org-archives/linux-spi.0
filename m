@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740975;
-	b=bt1lCEe9KDa3TZ6Nx7M0ODFpmIIBp4Xr7IRAVaxOp4wl8cd8eqNe+knBZPhfpYEzpPpA
-	 ukXO7qEx8KiZRlmV4/Lo4PmPw6ods56Plegrn57iIS6e3MojIzoaBmhFfQv9ZrwAx3IyX
-	 tTPwKJlMk8KSZZ39SW5UV9ni8+MNSq8GZManQeA52RT2eD0Dh0gESHC5cQT2GNbhRYcGm
-	 zVDjJmrGcB2Wljto5OAyz23aJ++MjYR4jPx3cw1Wi0oOOO8P94/Qgqj8iogOTQKaf+bc9
-	 eoip6X8Z86G1iQM9vrDRXOKEnfGS5Ifc3thrmHAlbQ4t+cgkgWttphPhBwEZubrt5VQ==
+	t=1796745912;
+	b=na9SEezw+P9+LpSZ4tPriwbZoAfym3Lhb/LQc3zCHTk8aUQOumVMmOf/A8qgcEdraCIS
+	 vByjI4krcCEKbUR1gO6vDyBuXrn2h9F9K1GYZG2Bmi+bwoPLJCDBj3IapItZO2Kdj84LI
+	 eSdE4dTrf3uPZu9pfRcL2EQd1sw/Qr1kHPafEVRAQGX0CDTa7Fmjwu9JAzlpvzEtAFzPs
+	 +FJcQEflST0hnOKcUi8+J3NI5cEllZJLLGiSwF8yFyVStooVLAj94hrgG70bzmIMTkA7Y
+	 haqYLddT8ugJ+LN4uqriPSycnLeUW/yKSYq99RFCoDTRrBcymVq5wE7YA6WbNXcTLkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740975;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2qEoD9G2RrrQ4+FAt2hdXwB15psdnOfOJM9g0c2mMXs=;
-	b=N/pJwRs8A22ec2JiJqQgsIau8jC618I567T1MaXiX+o4jgOa/7k2whpykis2AvIKOT09
-	 P01U5k5u8op/TfBi+9NVjR4RTCyi27XKwIg9BOVwyqcdAnwEgeFv5xgnlmqqTUJI33+4Y
-	 SSUGRtSBJDZbWuWaUOPJOpTm4O9WIBZy4vZTgusoEvmq/WuKkCIs4VyJKc1G0FowUWDmq
-	 SJv9skrdvRmuI1kVSNYxXLVdYjCvgfNVuWvJflwNmAkBUdqY3yxeVz/yV4SFyKlMCH/6l
-	 Ed5BrhpsqGW+SxapWXA/Y+xxgJyTnbkQfgUVMMmzjFwZBAqtcZo4X5ERGGaRwsYVWHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745912;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
+	b=WPvw+dW5JE0I31RlhOemJ9G7BqSW0vqpXD4zte/e+hoc49u9zxp5yYS86oUO59g2ww7d
+	 b658FlqCGfrFCBenuXB5MKsyDrsMj3UxfcKNwvS/1m7w53HtBxYJwf/7KmYb7iRnzwzpO
+	 0pZWx8HWHB2sUzXi166EWHTbnmL8gD4tMOagX0nOKgE/LJdUmehtoR3LPZ+SLHhAkgV5O
+	 RzUqU32TAXuFkV0qmhXZo3zcsufjd184Z/EEU5WIH5ZuCBxz7RJVh9TdCxBMvybVPPNL9
+	 /1vc0GAifXONx68ABzHPhPzWXeogR7Xl4dF2416V51j7pzV9kLCqCzFQ5POS2yMLvIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SFVgCR+v;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA080606A31D
-	for <linux-spi@vger.kernel.org>; Tue,  8 Dec 2026 14:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA080606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85678606A686;
+	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SFVgCR+v
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso4014865e9.3
-        for <linux-spi@vger.kernel.org>; Tue, 08 Dec 2026 06:42:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796740973; x=1797345773; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2qEoD9G2RrrQ4+FAt2hdXwB15psdnOfOJM9g0c2mMXs=;
-        b=SFVgCR+vS6QAuG3runcU6fvLZYTbtMrqgnZ/iCrJsYCvquHTh+6NNZYXKFJw2mNAPk
-         PbBCRJX4Sn/I1McfoGbVLyHSVDzOnT+FKLVoxhWPh3Qx1VWP+Pabw5Pt2rcjUVfGkKHN
-         iruALJkr5QBPfHtS8DRXpeURComVOLmXXc0lVKjul7U1yohai6qEpiHaJAzlcSG9HkUm
-         L5KcEHUWJg6wCUeQS7lBNNnbOrMiyC1sjI3HPHErNujOKm+iC9Kx0pC+rUV5iwYH0lxw
-         tgXfwF2Wyku85VtsjTce8uQ76BE/xpDtdndtyj1fw3rpson3OdUTNQHnqCzcR2IhSzG7
-         MCig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740973; x=1797345773;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2qEoD9G2RrrQ4+FAt2hdXwB15psdnOfOJM9g0c2mMXs=;
-        b=thkfdWIdi0jnjr3cq0vAP/hZLKL2VnEV5kCeZG2X81ehZqCzI/NLSvya4WwE94PITc
-         oPAZZsYxyBnyHl0Xz8fK3JB5mB1ik2CXRdkAfpDy8tRvLS065i3koG3ldo2kOtFrFWmw
-         bcRgP3OH40uvIBqd1mVml1E7MXTNuUvUEihBE8xPQ9lKfbG5epkWQW5C50dxEsgPepJ6
-         wPqBkHMSFAD8xoO9WGLc+YnYNRcnb5VKdmUM9KD3f4/91qX+10ucMBcLk4UKKHYoICZV
-         fjw06uQkljlvQjzQrVj+AUbDw6O9gBjv7xWv9vZYhs8sYDM+kiGXza7ngUF90QP9SiFm
-         3qlg==
-X-Forwarded-Encrypted: i=1; AL+hErG6bqAmUMp9n1zkotwnz1zGKGAmpCF4QfwGKAdfyQzltMsj7pi/O9aiV5Y4GmVXc5bz5hXDW7Z/aUA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fV4TKeQCZ8/TsBfBZYGF//anb5/E7Re9It8vIShp7trBbEBIA
-	U7lUvbKnCdJk4P8M5BVtXtKg6DghJN/VidNR3uFbXxGsXjmYcvHv9QtG
-X-Gm-Gg: AZFdTZfWsxbD0AcOhx5u3QQzHYkUVYC+lGAdKqVHBGggvSpngGVpJohIYsZBXP6JE2P
-	2FD5/xZO+yvyg2RSIAbztpNcgKM1PKkvUN/33yu4yul5sBDoHOizBIG8W9OKYp131DbcZ2DJHMw
-	WhrifY70HpHh62IXU8OwUfza2rxRMHdve8KcZSl53fr5xOh2hgVmmAGsi45A+vqYc5rELy+fxbb
-	Uty9p3l8CTTi5XqoZmDJKK1400r/x2CAaXMUxMqhsuyb2LBlLLPCiCKBwNX1t8AfDRUqXfFhhHL
-	ie6FbqfiFQWSf9UGiA0oxteWNGmMEZw9CfBAgHnCGJ8Ip/HSfgjtn/qjXSb9MA7TCFFPQa9fq0Z
-	XCnSDGMEoWhPZ7NSkYI6z6yOreHfaScfmQwLmZ7MIyF/jG7TzUfUhohtcYc+TgfU3TOwSlPLLMz
-	MLAKsNVT9CDkEpmLqwKmz2Tvkg6nlgkYtpMMF9ZquOCtEcPbzBT++EJAEjy0P2xrKcU/R02qXYR
-	SoTwIq6vytkFGlVmCXUvwjmQalRB6AKpJxVbVpGggjT3tDA8/HBBP+P1QRnk4MRq26U1UEG2CVX
-	MNRKIUFUQRMUwHMOjAQCXHGccrD2pCPLLcas1d8k/ABuvESyHIM=
-X-Received: by 2002:a05:600c:8b46:b0:4b0:a307:46f8 with SMTP id 5b1f17b1804b1-4bbeb8bdaa7mr295332635e9.10.1796740972371;
-        Tue, 08 Dec 2026 06:42:52 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm134635775e9.12.2026.12.08.06.42.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:42:52 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	linux-spi@vger.kernel.org
-Cc: Ryan Wanner <ryan.wanner@microchip.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275081F00936;
+	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745912;
+	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZmH4N53D+jd+xSUSImn72v6cYv/kh2Ft0TZR8OpUjbitciNoky8exhtEEjtdwBLPr
+	 1Gq+vora0z10VWi/gA3gjrbi/ypulUIt+Z33YCTwwlVadWjuQUT6aX56o9oFn+AnlT
+	 +2OFEmkPYCM+Y6eVBxAGx7MnqTi4vYSUuyRA9LH89Y37vn/wgq0C4/pvSAZ5cm3Uob
+	 Jjf+3QlXVGUPh1OiQ5/VqZG677niD0mtjjsgiebT+Y5GPtjwJWIjD/+x4giyCMhZs8
+	 MGbjJmE22yxmM7T45KBAROFXI6gIDqzUjLR2Zzr6q9M/E0LyfeQj+TmR8L7ctDmKTa
+	 47NRiS2UhF/Sw==
+Date: Tue, 8 Dec 2026 10:05:10 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: =?utf-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>
+Cc: linux-stm32@st-md-mailman.stormreply.com,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Le Ray <erwan.leray@foss.st.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Fugang Duan <fugang.duan@nxp.com>, linux-serial@vger.kernel.org,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Matous Hybl <hyblmatous@gmail.com>,
+	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
 	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Miroslav Ondra <ondra@faster.cz>,
+	Markus Probst <markus.probst@posteo.de>,
+	Frank Li <Frank.Li@nxp.com>, linux-arm-kernel@lists.infradead.org,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Radu Pirea <radu_nicolae.pirea@upb.ro>,
+	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Radu Pirea <radu.pirea@microchip.com>,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 3/3] spi: atmel: allow changing bits_per_word between transfers
-Date: Tue,  8 Dec 2026 15:42:46 +0100
-Message-ID: <20261208144246.2309050-4-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208144246.2309050-1-angelo.compagnucci@gmail.com>
-References: <20261208144246.2309050-1-angelo.compagnucci@gmail.com>
+	Richard Genoud <richard.genoud@bootlin.com>, imx@lists.linux.dev,
+	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	linux-spi@vger.kernel.org,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>
+Subject: Re: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
+ serial.yaml
+Message-ID: <179674590976.432675.18425873207809287611.robh@kernel.org>
+References: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -102,60 +82,58 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
 
-The controller supports 8 to 16 bits per word, as its bits_per_word_mask
-says, but the word size is written in the chip select register only by
-setup(): a transfer with another word size fails with -ENOPROTOOPT
-("you can't yet change bits_per_word in transfers").
 
-The MIPI DBI panel drivers send commands in 8 bit words and pixels in 16
-bit words when the controller supports them, so no frame reaches an
-ILI9341 panel on an Arietta G25 (SAM9G25):
+On Tue, 01 Dec 2026 08:32:29 +0100, Kryštof Černý wrote:
+> RS-485 support is not specific to a particular UART. The rs485.yaml
+> properties describe the transceiver attached to the UART and how it is
+> wired, so a UART binding should not need to opt in to them, whether its
+> driver supports RS-485 or not.
+> 
+> Reference rs485.yaml from serial.yaml and drop the now redundant
+> references from the bindings that included it next to serial.yaml.
+> UART bindings that reference only serial.yaml, such as arm,pl011, now
+> accept the RS-485 properties; dtbs_check rejected
+> linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
+> used for RS-485.
+> 
+> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+> ---
+> dtbs_check rejects RS-485 properties such as
+> linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
+> supports RS-485. As Rob suggested on v1, the properties are not specific
+> to a UART, so reference rs485.yaml from serial.yaml instead of from the
+> individual bindings. Thanks for the suggestion.
+> 
+> An AI assistant (Claude) helped write the commit message and this
+> cover letter, following the commit-message, find-fixes and stable-tag
+> skills from Sasha Levin's agents branch
+> (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
+> d8d07dd58c62).
+> ---
+> Changes in v2:
+> - Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
+>   the now redundant references from the other serial bindings (Rob)
+> - v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
+> - Drop the Fixes tag
+> - Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
+> ---
+>  Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
+>  Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
+>  Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
+>  Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
+>  Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
+>  Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
+>  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
+>  Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
+>  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
+>  Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
+>  10 files changed, 2 insertions(+), 10 deletions(-)
+> 
 
-  ili9341 spi0.0: SPI transfer failed: -92
-
-The DMA and PIO paths already follow the word size of each transfer:
-when it differs from the configured one, update the BITS field of the
-chip select register instead of failing.
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
-Changes v2 -> v3:
-  - No change
-
-Changes v1 -> v2:
-  - Rebased on spi/for-next
-
- drivers/spi/spi-atmel.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/spi/spi-atmel.c b/drivers/spi/spi-atmel.c
-index 93d5971ac57bd..cfac334b99cad 100644
---- a/drivers/spi/spi-atmel.c
-+++ b/drivers/spi/spi-atmel.c
-@@ -1464,9 +1464,18 @@ static int atmel_spi_one_transfer(struct spi_controller *host,
- 	asd = spi->controller_state;
- 	bits = (asd->csr >> 4) & 0xf;
- 	if (bits != xfer->bits_per_word - 8) {
--		dev_dbg(&spi->dev,
--			"you can't yet change bits_per_word in transfers\n");
--		return -ENOPROTOOPT;
-+		int chip_select;
-+
-+		if (spi_get_csgpiod(spi, 0))
-+			chip_select = as->native_cs_for_gpio;
-+		else
-+			chip_select = spi_get_chipselect(spi, 0);
-+
-+		/* The chip select is active: only the word size changes */
-+		asd->csr = SPI_BFINS(BITS, xfer->bits_per_word - 8, asd->csr);
-+		spi_writel(as, CSR0 + 4 * chip_select, asd->csr);
-+		if (atmel_spi_is_v2(as))
-+			spi_writel(as, CSR0, asd->csr);
- 	}
- 
- 	/*
--- 
-2.53.0
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 

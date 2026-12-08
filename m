@@ -1,78 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745912;
-	b=na9SEezw+P9+LpSZ4tPriwbZoAfym3Lhb/LQc3zCHTk8aUQOumVMmOf/A8qgcEdraCIS
-	 vByjI4krcCEKbUR1gO6vDyBuXrn2h9F9K1GYZG2Bmi+bwoPLJCDBj3IapItZO2Kdj84LI
-	 eSdE4dTrf3uPZu9pfRcL2EQd1sw/Qr1kHPafEVRAQGX0CDTa7Fmjwu9JAzlpvzEtAFzPs
-	 +FJcQEflST0hnOKcUi8+J3NI5cEllZJLLGiSwF8yFyVStooVLAj94hrgG70bzmIMTkA7Y
-	 haqYLddT8ugJ+LN4uqriPSycnLeUW/yKSYq99RFCoDTRrBcymVq5wE7YA6WbNXcTLkQ==
+	t=1796748446;
+	b=zAAuZJaEA7WNdqmF3HILKJ5P1++X3X4IbKEniCSMHweIL6wBRAuUesLC0TyEqljlnmZA
+	 eEj+CeQYk6LmfNrnz7RgDkxyssX/3WPJHkUUz8OF/XKnRccEKAY00AtjhFQt5Qhad++BP
+	 ZBWMYZjKKwFg5l/wcnOiV+WdKEdJyeYE9RQxgqGoWm2EUsjrvmTA/0cA56OidvA4DdC7g
+	 baVy0rmk70xUZbaeSFs72oWgW0vjT27ld3EzOLTHG0qAJF0PYvPC3xlg66+qZmSts68DT
+	 OIwHupkLPNuDRPY1uA5qNslcGF1HtDGdULaJauDY0sBayLzoc0PeGrDJtLrHGhSfJFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745912;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
-	b=WPvw+dW5JE0I31RlhOemJ9G7BqSW0vqpXD4zte/e+hoc49u9zxp5yYS86oUO59g2ww7d
-	 b658FlqCGfrFCBenuXB5MKsyDrsMj3UxfcKNwvS/1m7w53HtBxYJwf/7KmYb7iRnzwzpO
-	 0pZWx8HWHB2sUzXi166EWHTbnmL8gD4tMOagX0nOKgE/LJdUmehtoR3LPZ+SLHhAkgV5O
-	 RzUqU32TAXuFkV0qmhXZo3zcsufjd184Z/EEU5WIH5ZuCBxz7RJVh9TdCxBMvybVPPNL9
-	 /1vc0GAifXONx68ABzHPhPzWXeogR7Xl4dF2416V51j7pzV9kLCqCzFQ5POS2yMLvIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748446;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=CtJsU+tZrsvrM/49/SyUckTjj+xFQxGgceIqspDkv4A=;
+	b=S9GHihMrFd5MEkJ3tqGVWfBPsHcQ1rD5LrCARpDdNYCiRcvNGWU393huoPMeXzGyhlPL
+	 JFwW2H8oKUPCz/RwUCGfNaRL750GBJy4YSbHxvEPC+nNetAf0/+FrzfuaoxnJAOSX9HtZ
+	 37CqQUXfT+2Q7YCrMmx9UFw8RSReZgBjpH2NPNnWqHSYlj3Cn8T7YQUmsxMSlYx6qFhvT
+	 sRc/kIY0ecra7XHbqBzs2XweKzCuaoqUOISCXmEwpaiM483nApuH937lEEDe030IjRyea
+	 s6ZtniRDGujek/Jo4zT97ULiEavyAdyo9XvYIaVEWaaP6Oz3OqgXBjng4UbpYoznOlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSfyof56;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85678606A686;
-	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6598D606A31D;
+	Tue,  8 Dec 2026 16:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275081F00936;
-	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSfyof56
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303FB1F00A07;
+	Tue,  8 Dec 2026 16:47:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745912;
-	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmH4N53D+jd+xSUSImn72v6cYv/kh2Ft0TZR8OpUjbitciNoky8exhtEEjtdwBLPr
-	 1Gq+vora0z10VWi/gA3gjrbi/ypulUIt+Z33YCTwwlVadWjuQUT6aX56o9oFn+AnlT
-	 +2OFEmkPYCM+Y6eVBxAGx7MnqTi4vYSUuyRA9LH89Y37vn/wgq0C4/pvSAZ5cm3Uob
-	 Jjf+3QlXVGUPh1OiQ5/VqZG677niD0mtjjsgiebT+Y5GPtjwJWIjD/+x4giyCMhZs8
-	 MGbjJmE22yxmM7T45KBAROFXI6gIDqzUjLR2Zzr6q9M/E0LyfeQj+TmR8L7ctDmKTa
-	 47NRiS2UhF/Sw==
-Date: Tue, 8 Dec 2026 10:05:10 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: =?utf-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>
-Cc: linux-stm32@st-md-mailman.stormreply.com,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Le Ray <erwan.leray@foss.st.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Fugang Duan <fugang.duan@nxp.com>, linux-serial@vger.kernel.org,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Matous Hybl <hyblmatous@gmail.com>,
-	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Miroslav Ondra <ondra@faster.cz>,
-	Markus Probst <markus.probst@posteo.de>,
-	Frank Li <Frank.Li@nxp.com>, linux-arm-kernel@lists.infradead.org,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Radu Pirea <radu_nicolae.pirea@upb.ro>,
-	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Richard Genoud <richard.genoud@bootlin.com>, imx@lists.linux.dev,
-	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	linux-spi@vger.kernel.org,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>
-Subject: Re: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
- serial.yaml
-Message-ID: <179674590976.432675.18425873207809287611.robh@kernel.org>
-References: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+	s=k20260515; t=1796748446;
+	bh=CtJsU+tZrsvrM/49/SyUckTjj+xFQxGgceIqspDkv4A=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=QSfyof56bcxdF5amVLfM3p0q2xM04DcUwNRQ7vlGRWQLaQ25Ql6mb8KSnf8Sw+/23
+	 85bwrUpzJVQchXkdsF6JHmLbk8MYYN4dV75NBljB9V75p6hcAljz8uSU1kt79j9b3V
+	 xd6iVHNSLT0glvwvMJeZB0cRWDCw8e2S3EF3ND+gEaVQwhtw96ThxVdnGOm4DoZ+tl
+	 WQwwJtOGtpoBy3BVJ+ogrLWpi2KlXc1JS17vOGQzvPrBs9cxkRYhW/IsgTHJkSk27G
+	 GmYMtk28V7vsz608jbyx5KO85NyVH5cMhC3FAjeTSex/Vzhz8khn69fvKZSPYUlA1z
+	 mEm++zvIkuKtw==
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -82,58 +49,49 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3] spi: pic32-sqi: guard against empty BD list in
+ pic32_sqi_one_message()
+From: Mark Brown <broonie@kernel.org>
+To: Wang Haoran <haoranwangsec@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <179663738118.15136.12114142617536965279@gmail.com>
+References: <179663738118.15136.12114142617536965279@gmail.com>
+Date: Tue, 08 Dec 2026 16:47:22 +0000
+Message-Id: <179674844284.6344.2645644805688353504.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1029; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=HhtTwqCE6GqFpRVziy3Ye79kSNDKuHOX4oEJuOf2mhA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlTGY/45kWbXD+cZSybHb/o2mzyy5pRxW48tle7PHs7
+ MhdK3O0o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO5eJ2RYQaX2+5bHg9YFOIO
+ LNrfnLexg+Ga2SSXfJfiR1smdP17ycnwP9dkRq7SFH3ulI3Ctz/dzHlQeVkzteBie+6W6ee0Y6s
+ XsAIA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-
-On Tue, 01 Dec 2026 08:32:29 +0100, Kryštof Černý wrote:
-> RS-485 support is not specific to a particular UART. The rs485.yaml
-> properties describe the transceiver attached to the UART and how it is
-> wired, so a UART binding should not need to opt in to them, whether its
-> driver supports RS-485 or not.
+> pic32_sqi_one_message() calls list_last_entry() and list_first_entry()
+> on sqi->bd_list_used. These return a wild pointer instead of NULL when
+> the list is empty.
 > 
-> Reference rs485.yaml from serial.yaml and drop the now redundant
-> references from the bindings that included it next to serial.yaml.
-> UART bindings that reference only serial.yaml, such as arm,pl011, now
-> accept the RS-485 properties; dtbs_check rejected
-> linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
-> used for RS-485.
+> The SPI core accepts a transfer that has neither tx_buf nor rx_buf.
+> Such transfers queue no buffer descriptor, leaving the BD list empty,
+> so the wild pointer is dereferenced. Bail out with -EINVAL when the
+> list is empty, setting msg->status like the timeout path below does.
 > 
-> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+> This issue was found by static analysis. It has not been triggered at
+> runtime.
+> 
+> Fixes: 3270ac230f660 ("spi: pic32-sqi: add SPI driver for PIC32 SQI controller.")
+> Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+> Signed-off-by: Li Ximo <lixicaicai@gmail.com>
 > ---
-> dtbs_check rejects RS-485 properties such as
-> linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
-> supports RS-485. As Rob suggested on v1, the properties are not specific
-> to a UART, so reference rs485.yaml from serial.yaml instead of from the
-> individual bindings. Thanks for the suggestion.
-> 
-> An AI assistant (Claude) helped write the commit message and this
-> cover letter, following the commit-message, find-fixes and stable-tag
-> skills from Sasha Levin's agents branch
-> (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
-> d8d07dd58c62).
-> ---
-> Changes in v2:
-> - Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
->   the now redundant references from the other serial bindings (Rob)
-> - v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
-> - Drop the Fixes tag
-> - Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
-> ---
->  Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
->  Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
->  Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
->  Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
->  Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
->  Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
->  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
->  Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
->  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
->  Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
->  10 files changed, 2 insertions(+), 10 deletions(-)
-> 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+You're sending this but your signoff comes before that of Li Ximo -
+usually the signoff of the persosn sending the mail should be the last
+one, see submitting-patches.rst for details on what signoffs mean and
+why this is important.
 
+-- 
+Mark Brown <broonie@kernel.org>

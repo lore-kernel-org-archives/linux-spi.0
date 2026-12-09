@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837092;
-	b=IqKvu/6RbsfqfBuarYEegZ9ytgd2TgMpcoVzjRrpBTSp4if8OFY9Sg2n0oDKGDNsvU8W
-	 tjKxV75rZQeAValA497z1kQdCFwS3LTPj+0pXFprYLslm2X7nl7K7r9mhmQyzv4kOHejA
-	 7vpClpUFKBOFcfRiz9WplmDb+Po8NVaNpijuGQY0TS5/phF16U0UQ/pb3PFdj0sYhOKfs
-	 N+aiH1whEKYelHWn9mXkbWsaq5XS+O3YBUv5HZ2NFhtBlIpQjSGYoA+UE090uB1jes/ds
-	 y2UJnRtTw3zhvp3VHzZMyg796xa7r3KVv5gx2D+C7jkVPp2M9n/ke4UDl0v4LvxktsQ==
+	t=1796837098;
+	b=lRSk/wvvsF/1krQFILYoqS1ZDbjO415l1oqgyw/wpM3DNua/uCxZkMzY4jrtHXMtXYQF
+	 o6BeXpmn7RoDrHJhznj1epZfFiE2QtnpJnvtIelG5vpRZJQcxNffiAyLWWZqgA6jeMP46
+	 1Tguq16MNrqBgbLNrJsVkUsUhkXwGLgYR+pxIQSruYk891EQXTJqnxask9M14iP7jw/ca
+	 l2F+ZWr5dIiv7FvwaBLX81L5/B2toK0jaSagmGo7TRmzxTFzkU3NnMACF3MwaxLOuo6Kj
+	 1Wagxmxfd2vfZPWwCqWcbJvv36MPhCC2TSmpQkt03vePQAeZuyFloY0dn5354yGxL+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837098;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=SSxr8p8oCCuD11oWXLQw/5DkTawulRDbVsLcne2qcFo=;
-	b=iQkVUfK9SUzzvDUh5DR15ByM1bdFkpPwih72zWp1CzG1G2h61/KuWdxFOZSnMf9FWnyZ
-	 +dCnqXMXRR9fQcRNg45FAHsufM0LzevBdVEAWX2QaE44+EcXc/Efig/4zFQThEIcxeY+Y
-	 MIbbA7o2IT+ybXmdUxAqv5Hl4O6CpM6hD2CNRasop0/+953/nYYtaOGfin3/cor1COoC6
-	 sT6ZAp+HNs2olPq+rq2b5fZllY35PO5YgQICQO7zOHKjZyBKMbdcJvMA0b7WzYhfTQviS
-	 D7QGXPgWL2t7+5cvZna2ST6/qVPXehFVsLqUgeIvY3xdamnRJykv+CL21A19Pb9L82g==
+	bh=IDSd0ptz+XsMErsZxPEYzQdOH8P3JwDQrKnnGfxpKcg=;
+	b=SgnjgUPRpr6v3XUJqRF3i5o2WGt+WyFVxuunjc/yFMS1k2gL+JuLMT/mq4YRNVrrgLVc
+	 T962+AzWq2HSX/tLuzz4RINppR/++BLbyUxnGgk4bWCWuFPSMSlvfuNwKiYz73wqZCF3i
+	 W7mGTsIegUH0hKh43U+uxmmVmpZrGHnZI77HwhiGScWFRnVIjkahg+rvHYiEnFoYym/U4
+	 xOO2zaMD0LyJH5JnMweGULICMkVhze+NfIDzdPw9mMqHfIbf0BOiL4ZWcS5MlEHzhtrFw
+	 JNomeHxPU8Ph8tKTbq9/Z8RXbppz2fokR3w+GHgTKqi1u98DZ88kTikDk2Dx9zRhhsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZDEzpLGA;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BLj5T5ud;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15453606A334;
-	Wed,  9 Dec 2026 17:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15453606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE84606A335
+	for <linux-spi@vger.kernel.org>; Wed,  9 Dec 2026 17:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE84606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZDEzpLGA
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BLj5T5ud
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 58CB5C08CA7;
-	Wed,  9 Dec 2026 17:25:04 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 86C6B4E4191F;
+	Wed,  9 Dec 2026 17:24:56 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 20A00601DE;
-	Wed,  9 Dec 2026 17:24:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1B78C11ED1FEE;
-	Wed, 09 Dec 2026 18:24:43 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5B352601DE;
+	Wed,  9 Dec 2026 17:24:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9542A11ED1FF0;
+	Wed, 09 Dec 2026 18:24:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796837085; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796837091; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=SSxr8p8oCCuD11oWXLQw/5DkTawulRDbVsLcne2qcFo=;
-	b=ZDEzpLGAAqbtAA4NmZj7NCRblkYUjrU7EbC3TGHAkS6ZW5TTgoGVjGTe9VjHcsH5SljnZd
-	+t14+f2eKOqeSeGWoCDKU+POCaczHThXrwCdZ2gLXjwD8ioQmdzhP3/DOjcGAwAaPsuNdr
-	E8D2HGDX1lLURHDjeCicondaVhhLJLcf+dR9MPssKzvYx9PcOM1NPyXffP2iobDtt2j4hZ
-	4u8InesBItTL4u+dou65xaEAhqS6cM7IKitmpOtajOi5z9FXQpaPFCEt410i03FGzg3KhH
-	SnBykxzIRDmXmkci855Cm8Px+FWJNeb0GFVhYK9n+5B3upSgauqjptIoyjr3bg==
+	bh=IDSd0ptz+XsMErsZxPEYzQdOH8P3JwDQrKnnGfxpKcg=;
+	b=BLj5T5udzYPrLxBNZFEQZTeCitQsRw+Moqz1+QZ2vYvVllEmXbqclyUaLJEAmpLPVZRsNI
+	oSmFD01R9rOZmzXhH75+O9Qt7dR70j2lChszc9VF267WJWDcjUZ8ovOxJhxlgNuae2Z5xB
+	Gub87Jb9BjWynelwy1PEBjIEjdwjX8SA06fXlIj515lIVHgxYSK1dHpFKy8zOtBKUZx/8A
+	v6A008K9VTaajLsD62ywdN8HF1mFnbUqT9NpSgaceyuWhRtaWdE4NPjFkLjaMDNZZeygG7
+	gnTzZmzoaV5xK3JOfsncAU8Sg6dsrRIHtnMLj5TmKb6i50fyfZsdeVKYQ/sL8A==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: Mark Brown <broonie@kernel.org>,
 	Kees Cook <kees@kernel.org>,
@@ -65,9 +65,9 @@ Cc: Witold Sadowski <wsadowski@marvell.com>,
 	Tanmay Jagdale <tanmay@marvell.com>,
 	stable@vger.kernel.org,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v7 1/6] spi: cadence-xspi: Clear IRQ status flags before each transfer
-Date: Wed,  9 Dec 2026 18:24:21 +0100
-Message-ID: <20261209172426.209444-2-paul.cercueil@bootlin.com>
+Subject: [PATCH v7 2/6] spi: cadence-xspi: Switch back to cdns_xspi_set_interrupts()
+Date: Wed,  9 Dec 2026 18:24:22 +0100
+Message-ID: <20261209172426.209444-3-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209172426.209444-1-paul.cercueil@bootlin.com>
 References: <20261209172426.209444-1-paul.cercueil@bootlin.com>
@@ -85,11 +85,14 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 From: Tanmay Jagdale <tanmay@marvell.com>
 
-If a previous transfer did not complete properly (e.g. after a timeout),
-chances are that at least some of the IRQ status flags are non-zero.
+This reverts commit fa7279acef67 ("spi: cadence: Add Marvell xSPI
+interrupt changes").
 
-Reset those status flags so that they won't mess with any subsequent
-transfer.
+The driver was fixed to always reset the IRQ status bits before any
+transfer. This means that the only code path that enables interrupts was
+already clearing the IRQ status bits, and the function
+marvell_xspi_set_interrupts() has now no value vs. the regular
+cdns_xspi_set_interrupts().
 
 Fixes: 931e389ded0f ("spi: cadence: Add Marvell xfer operation support")
 Cc: stable@vger.kernel.org
@@ -100,59 +103,112 @@ Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 
 Changelog:
 
-v7: New patch
+v7: New patch. The Fixes tag may look a bit weird (as it does not point
+    to the same commit that's reverted) but that's because we can now
+    revert because of patch [1/6].
 ---
- drivers/spi/spi-cadence-xspi.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/spi/spi-cadence-xspi.c | 32 ++++++--------------------------
+ 1 file changed, 6 insertions(+), 26 deletions(-)
 
 diff --git a/drivers/spi/spi-cadence-xspi.c b/drivers/spi/spi-cadence-xspi.c
-index fdc498471def..81fd9d550ef4 100644
+index 81fd9d550ef4..8f03e104980f 100644
 --- a/drivers/spi/spi-cadence-xspi.c
 +++ b/drivers/spi/spi-cadence-xspi.c
-@@ -493,6 +493,16 @@ static int cdns_xspi_wait_for_controller_idle(struct cdns_xspi_dev *cdns_xspi)
- 					  100, 1000);
+@@ -359,7 +359,6 @@ struct cdns_xspi_dev {
+ 
+ 	const struct cdns_xspi_driver_data *driver_data;
+ 	int (*sdma_handler)(struct cdns_xspi_dev *cdns_xspi);
+-	void (*set_interrupts_handler)(struct cdns_xspi_dev *cdns_xspi, bool enabled);
+ 
+ 	bool xfer_in_progress;
+ 	int current_xfer_qword;
+@@ -595,7 +594,7 @@ static int cdns_xspi_controller_init(struct cdns_xspi_dev *cdns_xspi)
+ 	ctrl_features = readl(cdns_xspi->iobase + CDNS_XSPI_CTRL_FEATURES_REG);
+ 	cdns_xspi->hw_num_banks = FIELD_GET(CDNS_XSPI_NUM_BANKS, ctrl_features);
+ 	cdns_xspi->dma_data_width = (ctrl_features & CDNS_XSPI_DMA_DATA_WIDTH) ? 8 : 4;
+-	cdns_xspi->set_interrupts_handler(cdns_xspi, false);
++	cdns_xspi_set_interrupts(cdns_xspi, false);
+ 
+ 	return 0;
  }
+@@ -699,7 +698,7 @@ static int cdns_xspi_send_stig_command(struct cdns_xspi_dev *cdns_xspi,
  
-+static u32 cdns_xspi_clear_irq_status(struct cdns_xspi_dev *cdns_xspi)
-+{
-+	u32 irq_status;
-+
-+	irq_status = readl(cdns_xspi->iobase + CDNS_XSPI_INTR_STATUS_REG);
-+	writel(irq_status, cdns_xspi->iobase + CDNS_XSPI_INTR_STATUS_REG);
-+
-+	return irq_status;
-+}
-+
- static int cdns_xspi_set_stig_mode(struct cdns_xspi_dev *cdns_xspi)
- {
- 	int ret;
-@@ -685,6 +695,8 @@ static int cdns_xspi_send_stig_command(struct cdns_xspi_dev *cdns_xspi,
- 	if (ret)
- 		return ret;
- 
-+	cdns_xspi_clear_irq_status(cdns_xspi);
-+
  	reinit_completion(&cdns_xspi->cmd_complete);
  	reinit_completion(&cdns_xspi->sdma_complete);
- 	cdns_xspi->set_interrupts_handler(cdns_xspi, true);
-@@ -834,8 +846,7 @@ static irqreturn_t cdns_xspi_irq_handler(int this_irq, void *dev)
- 	u32 irq_status;
- 	irqreturn_t result = IRQ_NONE;
+-	cdns_xspi->set_interrupts_handler(cdns_xspi, true);
++	cdns_xspi_set_interrupts(cdns_xspi, true);
+ 	cdns_xspi->sdma_error = false;
  
+ 	memset(cmd_regs, 0, sizeof(cmd_regs));
+@@ -730,18 +729,18 @@ static int cdns_xspi_send_stig_command(struct cdns_xspi_dev *cdns_xspi,
+ 
+ 		wait_for_completion(&cdns_xspi->sdma_complete);
+ 		if (cdns_xspi->sdma_error) {
+-			cdns_xspi->set_interrupts_handler(cdns_xspi, false);
++			cdns_xspi_set_interrupts(cdns_xspi, false);
+ 			return -EIO;
+ 		}
+ 		ret = cdns_xspi->sdma_handler(cdns_xspi);
+ 		if (ret || cdns_xspi->sdma_error) {
+-			cdns_xspi->set_interrupts_handler(cdns_xspi, false);
++			cdns_xspi_set_interrupts(cdns_xspi, false);
+ 			return ret ?: -EIO;
+ 		}
+ 	}
+ 
+ 	wait_for_completion(&cdns_xspi->cmd_complete);
+-	cdns_xspi->set_interrupts_handler(cdns_xspi, false);
++	cdns_xspi_set_interrupts(cdns_xspi, false);
+ 
+ 	cmd_status = cdns_xspi_check_command_status(cdns_xspi);
+ 	if (cmd_status)
+@@ -1036,23 +1035,6 @@ static bool cdns_mrvl_xspi_setup_clock(struct cdns_xspi_dev *cdns_xspi,
+ 	return update_clk;
+ }
+ 
+-static void marvell_xspi_set_interrupts(struct cdns_xspi_dev *cdns_xspi,
+-				     bool enabled)
+-{
+-	u32 intr_enable;
+-	u32 irq_status;
+-
 -	irq_status = readl(cdns_xspi->iobase + CDNS_XSPI_INTR_STATUS_REG);
 -	writel(irq_status, cdns_xspi->iobase + CDNS_XSPI_INTR_STATUS_REG);
-+	irq_status = cdns_xspi_clear_irq_status(cdns_xspi);
+-
+-	intr_enable = readl(cdns_xspi->iobase + CDNS_XSPI_INTR_ENABLE_REG);
+-	if (enabled)
+-		intr_enable |= CDNS_XSPI_INTR_MASK;
+-	else
+-		intr_enable &= ~CDNS_XSPI_INTR_MASK;
+-	writel(intr_enable, cdns_xspi->iobase + CDNS_XSPI_INTR_ENABLE_REG);
+-}
+-
+ static int marvell_xspi_mem_op_execute(struct spi_mem *mem,
+ 				    const struct spi_mem_op *op)
+ {
+@@ -1445,13 +1427,11 @@ static int cdns_xspi_probe(struct platform_device *pdev)
  
- 	if (irq_status &
- 	    (CDNS_XSPI_SDMA_ERROR | CDNS_XSPI_SDMA_TRIGGER |
-@@ -1309,6 +1320,7 @@ static int cdns_xspi_transfer_one_message_b0(struct spi_controller *controller,
- 				if (!cdns_xspi_is_stig_ready(cdns_xspi, true))
- 					goto out;
- 			} else {
-+				cdns_xspi_clear_irq_status(cdns_xspi);
- 				cdns_xspi_prepare_generic(cs, txd, 1, true, cmd_regs);
- 				cdns_xspi_trigger_command(cdns_xspi, cmd_regs);
- 				cdns_xspi_prepare_transfer(cs, 1, current_transfer_len - 1,
+ 	host->mem_ops = &cadence_xspi_mem_ops;
+ 	cdns_xspi->sdma_handler = &cdns_xspi_sdma_handle;
+-	cdns_xspi->set_interrupts_handler = &cdns_xspi_set_interrupts;
+ #ifdef CONFIG_64BIT
+ 	if (cdns_xspi->driver_data->mrvl_hw_overlay) {
+ 		host->mem_ops = &marvell_xspi_mem_ops;
+ 		host->transfer_one_message = cdns_xspi_transfer_one_message_b0;
+ 		cdns_xspi->sdma_handler = &marvell_xspi_sdma_handle;
+-		cdns_xspi->set_interrupts_handler = &marvell_xspi_set_interrupts;
+ 	}
+ #endif
+ 	host->bus_num = -1;
+@@ -1574,7 +1554,7 @@ static int cdns_xspi_resume(struct device *dev)
+ 	}
+ #endif
+ 
+-	cdns_xspi->set_interrupts_handler(cdns_xspi, false);
++	cdns_xspi_set_interrupts(cdns_xspi, false);
+ 
+ 	return spi_controller_resume(cdns_xspi->host);
+ }
 -- 
 2.47.3
 

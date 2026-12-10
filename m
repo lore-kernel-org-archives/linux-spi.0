@@ -1,76 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917739;
-	b=hqUZy5qnr7VTnz/pLKFu6p4n9w3Ty9M6RWW1lwpKNHKvIPmQLxgW67GECzL8vflrKKhB
-	 dn12SUo0g0jouOd7IMveCYNcLBlFgaJsGw2jAIBl7iuI9fi8TonCNysjHDL8/UBAYG1uk
-	 zyPDBfgDqHtSUtRvsi/bIm7wLUwvgqNc0/Z0WzKBFeHinHoV0tDfzZnrFti47dVTYH7ql
-	 SvtQPrJaklNk/pQ4/VmlDuJa37k8/9prTuJ4T7DaPOM+hK3P7ia4YXWtKgMGpQPfJYHpM
-	 RcrK8NlS1Uyr5izJzpiwTTWrQAyhHborqTgQ4km4J1U7tSAsa6cVfPSfXocId/uWonw==
+	t=1796918069;
+	b=TOwHI+s+rBlbpFUVcwWEbdtdOlsQOwpwkQcOi+aSg0xzjVNB/bcKJZnfBkjcjnuvJmDw
+	 fo0dE1XNd8yWKu/amSarQ6uqcvuCA+45dS4KkfwWVRmMT3GyhZMKmsNjyCt5EjGwAZJz7
+	 MZtnlHLGgQyjJFicwVDAJ9BY+k7lIw2GdjJnEOFN68FExHA61WCtyhGGnVgmB2rUJBW7W
+	 yLdN5Yr81Z/ELT3oHBMmz54FM/HcntPCQDPuLpoBZ56jLRiv0inybR0P5cCniGa/MtFZ0
+	 ikzFGu1zeaFXoLle4FwpSydjMgGOBBIQty7xgbwtEZ4FppAXe/n/PfewDTUynwUOuxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918069;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=N2WU+Eu4TkiFT8QPOEE/GBOa+1BD9OxcSKUuJvpvF5s=;
-	b=cSCpYZ/uQxYM3AuufkYeaxmcXRjpkX7slSgFgzBK8b6Q2hKDSGLV3FVc5dwSIpx9YKcK
-	 ToloVhtzzYn7rpN3obi/NV7YLgcWdLK35cov9MUIlIwVrDu/0bKw7oJHkLYKlJtaMCYdL
-	 /+2RWfCFCev8hOEJ4h4yk3IOj0WQYkVVPKxW03UgLuhw4//KygIbEgBW9xolJd0DS+RTL
-	 1EG+DesLfz1ae3lpHyCQm8rnCJmaikEfTj4wtU56Yt5p0hpzVV8OQy15s3Os8D3Vy2xzl
-	 aranZokOx2MDZdKW1w5bQ/XS5G9dPGwqqeYbPLNiCZiJQI8Qrf/qahDgffKhXklc3Pg==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=CJr1ORsfmMeE0oS6yab8qyOAjSj6h0eE/UIw5+XTspU=;
+	b=WACrBHsL7kmqraXU4MMVnG55T1cZrOz8lwv0JrZZ1XyQfvWvwbk1rETGPxVrMkSah9lg
+	 Q1IGj4ndPVcReNrer4mj3XRwdA7zd93147V7s7BRDLO0r/17Hfv5lfgRyx5A9BQrmTnDn
+	 zRhefyxhCMPWvK+0KfX9LafsFpbo1rvxSRbdDdCppdikf3yZ9/t9UNvLZ8N+WhGnk6yHO
+	 79q2LyVbteRbY8eEV+c6TF3FOmX0BeGYVHUq/u6v3bXikHYMTnNUZguXubzHgk5dV4tga
+	 tomrYAB0N/exFhz5MBai/4mLUHYbSfHuMrD/3RduCvg8a1kiaCxxGBsQ6nNrV0cpzrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JsaaGTsg;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S20X4Jbx;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABC2606A31A;
-	Thu, 10 Dec 2026 15:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABC2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998C5606A31A;
+	Thu, 10 Dec 2026 15:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998C5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JsaaGTsg
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S20X4Jbx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796917739; x=1828453739;
+  t=1796918069; x=1828454069;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=N2WU+Eu4TkiFT8QPOEE/GBOa+1BD9OxcSKUuJvpvF5s=;
-  b=JsaaGTsgfwnkNoDePHcbKG6H2ndbNxUOn8qXW5U5EDfzG1bieVgXEMAo
-   Ox9iMe96+bxMwgP5h25Bw0inhaIHcsJ6M17xXcntMUCZBFvbo9NVCNXda
-   Z0lkAojKxjDFXPM9SZso1b5nPhzyYb2T+gaRrueL0kJEiMdhPbi7uRllT
-   3wXIj7QI6WxlrBqknymzzEVHVI9OJ9yeiBt3J7oWDVLFWBlPJE8CytAAv
-   RnErQIP9+wBsEP2+Nr6BMAbuinL4SLTRLo//zvoVIbMMnUhKs5bjGUWhe
-   EaghHxfynBKaZqFA1wZ3TqO14CnfMGVi91xdbvxjc4ySV9jpq3UJyXIub
-   w==;
-X-CSE-ConnectionGUID: kpDkg4qnQ+mMQeZN4AHJhQ==
-X-CSE-MsgGUID: MUTcVoggQJOiLXzWTDzVFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5917992"
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=CJr1ORsfmMeE0oS6yab8qyOAjSj6h0eE/UIw5+XTspU=;
+  b=S20X4JbxSllssbg91uyQ1Xz/ulMdcKxc9R9eWEcG4kCOEw/boCvfmGLx
+   OkJ0vlzofhiSXOUlS/XQVSObedUap6w1jRakj6lIO3lXPz8FkKMWcSns8
+   pGZNIyadwOE+4yNFkwJIAspCOw9uuBax4pyIIXdcGyZpV6WHE6rPTIoyX
+   15UN6sadjxvGV/wG11ia4cCjpBUHHgBnxg/Znv1eqWJsIWIV77sAQEHhA
+   oQR6e2R7EnlQbc2Ww/T4ykfswl0LNcdVyii4vWv3cmNvN73ER/7KYCqCZ
+   XK20KcNtnto3U0jYOrEzBkBGBMidzRXk60B5kMRvp3V8nLu+KtSZt8tex
+   Q==;
+X-CSE-ConnectionGUID: WyZ38/SfRbauPbu31CgaGg==
+X-CSE-MsgGUID: 79BZ8O5tRO2akfduKW86JA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5843676"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5917992"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:48:58 -0800
-X-CSE-ConnectionGUID: mIeoa5Z/Rne5cCLDJG4hhQ==
-X-CSE-MsgGUID: GTb8a34ZTFuCILJH7uAMZw==
+   d="scan'208";a="5843676"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:54:28 -0800
+X-CSE-ConnectionGUID: +4pNS61ASGafdhZjVEX/1w==
+X-CSE-MsgGUID: UxrrNbIUTvKJPdF7B//krg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="17263861"
+   d="scan'208";a="15721942"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:48:55 -0800
-Date: Thu, 10 Dec 2026 17:48:53 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:54:25 -0800
+Date: Thu, 10 Dec 2026 17:54:22 +0200
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Shih-Yuan Lee <fourdollars@debian.org>
-Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>,
+Cc: Mark Brown <broonie@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Daniel Mack <daniel@zonque.org>,
 	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	Lukas Wunner <lukas@wunner.de>, linux-spi@vger.kernel.org,
+	linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] spi: pxa2xx: rename local status variable to ret
-Message-ID: <axrJ5V4zJWyArDjZ@ashevche-desk.local>
-References: <20261210153108.27122-1-fourdollars@debian.org>
+Subject: Re: [PATCH v18 2/6] spi: pxa2xx: acquire active PM runtime reference
+ in interrupt handler
+Message-ID: <axrLLqlKL-j7HeS-@ashevche-desk.local>
+References: <20261210001155.12001-1-fourdollars@debian.org>
+ <20261210001155.12001-3-fourdollars@debian.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -80,30 +90,55 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210153108.27122-1-fourdollars@debian.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210001155.12001-3-fourdollars@debian.org>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 10, 2026 at 11:31:08PM +0800, Shih-Yuan Lee wrote:
-> Rename the return value variable from 'status' to 'ret' in
-> pxa2xx_spi_probe(), pxa2xx_spi_suspend(), and pxa2xx_spi_resume() to
-> conform to standard Linux kernel coding conventions. While touching
-> those lines, join the wrapped request_irq() call onto a single line and
-> simplify the gpiod_ready error check with PTR_ERR_OR_ZERO().
+On Thu, Dec 10, 2026 at 08:11:51AM +0800, Shih-Yuan Lee wrote:
+> On a shared interrupt line, ssp_int() can be invoked while the SPI
+> controller is suspended or transitioning power states. Checking
+> pm_runtime_suspended() without acquiring a reference before accessing
+> MMIO registers is not atomic: another thread executing runtime suspend
+> can drop the last reference and gate the clock immediately after the
+> check passes. Accessing unclocked registers then leads to PCIe
+> Completion Timeouts and system hangs.
 > 
-> Signed-off-by: Shih-Yuan Lee <fourdollars@debian.org>
-> ---
-> Split out from [PATCH v18 1/6] ("spi: pxa2xx: PM fixes, teardown
-> overhaul, and LPSS restore for MacBook8,1") and rebased onto
-> spi/for-next so this standalone cleanup can be applied independently.
+> In addition, request_irq() is called in pxa2xx_spi_probe() before the
+> clock is enabled, controller registers are initialized, and driver data
+> is attached, allowing shared interrupts to fire against partially
+> configured hardware.
+> 
+> Ensure the interrupt handler runs only when the hardware is clocked and
+> active:
+> 1. Call pm_runtime_get_if_active(dev) in ssp_int() to atomically check
+>    that the device is active and acquire a PM runtime reference. When
+>    CONFIG_PM is enabled and the device is not active (return value 0) or
+>    runtime PM is disabled (return value -EINVAL, e.g. during system
+>    sleep), return IRQ_NONE immediately without touching MMIO registers.
+>    When CONFIG_PM is disabled, proceed with servicing the interrupt.
+> 2. On exit, if an active PM reference was acquired (> 0), release it
+>    via pm_runtime_put_autosuspend() when an interrupt was handled
+>    (IRQ_HANDLED) to preserve the autosuspend delay, or via
+>    pm_runtime_put() on IRQ_NONE to avoid refreshing the autosuspend
+>    timer on foreign interrupts.
+> 3. In pxa2xx_spi_probe(), attach driver data with dev_set_drvdata() and
+>    move request_irq() after the clock is enabled and hardware registers
+>    are initialized, right before spi_register_controller(), ensuring
+>    driver data is available to runtime PM callbacks and no interrupt can
+>    run against unconfigured hardware. Update error unwinding to match
+>    the strict LIFO order.
 
-This confuses me. Mark can apply the first patch in that series
-separately. Do you have any changelog from that and this one?
+It looks ugly. Just split the current IRQ handler to a body of it and wrap in
+the new function (with old name) the PM handling. Actually, you can split the
+helper first as we have already PM handling, but that handling is not fully
+correct. That's what this patch tries to achieve — to fix it.
 
-Note, it's assumed that your series (or individual patch) are made against
-spi/for-next to begin with.
+TL;DR: Split this to two:
+- split out body of the handler to a new function
+- amend PM handling
 
 -- 
 With Best Regards,

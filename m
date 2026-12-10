@@ -1,68 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916700;
-	b=jKe/0MfgoCVZOuqxPXKbkdOaM+q8hxFzZLEdwmLMr05UgnqZSIet8O4PLlwbGJcGR4eu
-	 lBCfa6McDxIF5++2dH4jQ4Eafvf4IBLk/XLiPfoogmzaoh3avigbQrVXcAEevFAoJYSew
-	 xXJANE5uRFmbp+qeZvKQ+0uTDwIslx+ru8Oplqrr/bWlgp7F5Y5HztDJXhlFROxOJWuAR
-	 NctSb6yflXgWuNRziy/WiGQkvc085O7q/EvGaFlzs/Qb7vUei3yx+upOxAMcK2yFyh8PI
-	 G2HsP5qcQsNMH+8tpnFPe0lKbme6bg6qk6JzRG6ydDAfYBqfBWF/pAXVPXQFu8TAFSA==
+	t=1796917739;
+	b=hqUZy5qnr7VTnz/pLKFu6p4n9w3Ty9M6RWW1lwpKNHKvIPmQLxgW67GECzL8vflrKKhB
+	 dn12SUo0g0jouOd7IMveCYNcLBlFgaJsGw2jAIBl7iuI9fi8TonCNysjHDL8/UBAYG1uk
+	 zyPDBfgDqHtSUtRvsi/bIm7wLUwvgqNc0/Z0WzKBFeHinHoV0tDfzZnrFti47dVTYH7ql
+	 SvtQPrJaklNk/pQ4/VmlDuJa37k8/9prTuJ4T7DaPOM+hK3P7ia4YXWtKgMGpQPfJYHpM
+	 RcrK8NlS1Uyr5izJzpiwTTWrQAyhHborqTgQ4km4J1U7tSAsa6cVfPSfXocId/uWonw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916700;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=QxCsEu2OdYvLhot/I9TQaECTtmpmeUuXPJKEUuQ0tr4=;
-	b=x4Uxkn9C6TEvQFSHSBZb/0QAjX3YbRPKzg5ZUdkuLSCpsjh2QAUJlmReyqxZz0r3Sq5E
-	 4hCRBqFO+yD5R4kbqCGhrj+XNnQpoGQJNasU9xyFkzb4IqheZ2QiZvgek3b3Xf8hQMzM2
-	 zpydCp9DWOB8VHd4aO01Dt2tNBsn27R6LdrLjQx8hc6L92jzA4JN3JE5g8+ZMCBO923Hl
-	 O0/1FDi/YENEjQWJOASPOa5vizNt9+1aKjNSdSPTZhqpN/f78d0OVfY9aYB1mkxxD8xfd
-	 UnCSlspfUCB2UC04UoWhgTnQ3zrHEbl8hgnJCgAhzzhn1NeabOQmTBhv6H0mQ4eg6Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917739;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=N2WU+Eu4TkiFT8QPOEE/GBOa+1BD9OxcSKUuJvpvF5s=;
+	b=cSCpYZ/uQxYM3AuufkYeaxmcXRjpkX7slSgFgzBK8b6Q2hKDSGLV3FVc5dwSIpx9YKcK
+	 ToloVhtzzYn7rpN3obi/NV7YLgcWdLK35cov9MUIlIwVrDu/0bKw7oJHkLYKlJtaMCYdL
+	 /+2RWfCFCev8hOEJ4h4yk3IOj0WQYkVVPKxW03UgLuhw4//KygIbEgBW9xolJd0DS+RTL
+	 1EG+DesLfz1ae3lpHyCQm8rnCJmaikEfTj4wtU56Yt5p0hpzVV8OQy15s3Os8D3Vy2xzl
+	 aranZokOx2MDZdKW1w5bQ/XS5G9dPGwqqeYbPLNiCZiJQI8Qrf/qahDgffKhXklc3Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Onf6tAgO;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JsaaGTsg;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F75F606A31A;
-	Thu, 10 Dec 2026 15:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F75F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABC2606A31A;
+	Thu, 10 Dec 2026 15:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABC2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Onf6tAgO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=QxCsEu2OdYvLhot/I9TQaECTtmpmeUuXPJKEUuQ0tr4=; b=Onf6tAgOAzcGrnO5GZMBzSjNq6
-	PuY6ddQxSzZC+A4Jw3uFlpUjIprxVDwYMM0hN78VQP9bS4IZhkRw1nl3ViED/C36aJExx+JsN3V1c
-	k+VoJTmgKi6oDMD2erEnlDlPWEHw+UQ5BPH6tT+WzeLi3kV8CS2xov5FcfXgo1lZWHbjWpTHgf0ai
-	14kGeJS5BxT7hmczzDm/yX/oYoFPtbg9yVBfm1l2QKh26HNWA1FckssryTU63qj6fDv5xqbxNTlLL
-	hVwP+FsSd/EPKBiUcc624mkBvp57ypTQ3ITnLIO0lKvSrztq2ptPkz8AdpsAhRVgQHBzx+XOf6HxQ
-	yNFoxfPA==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <fourdollars@debian.org>)
-	id 1xbg73-000cyI-0b;
-	Thu, 10 Dec 2026 15:31:17 +0000
-From: Shih-Yuan Lee <fourdollars@debian.org>
-To: Mark Brown <broonie@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Daniel Mack <daniel@zonque.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JsaaGTsg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796917739; x=1828453739;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=N2WU+Eu4TkiFT8QPOEE/GBOa+1BD9OxcSKUuJvpvF5s=;
+  b=JsaaGTsgfwnkNoDePHcbKG6H2ndbNxUOn8qXW5U5EDfzG1bieVgXEMAo
+   Ox9iMe96+bxMwgP5h25Bw0inhaIHcsJ6M17xXcntMUCZBFvbo9NVCNXda
+   Z0lkAojKxjDFXPM9SZso1b5nPhzyYb2T+gaRrueL0kJEiMdhPbi7uRllT
+   3wXIj7QI6WxlrBqknymzzEVHVI9OJ9yeiBt3J7oWDVLFWBlPJE8CytAAv
+   RnErQIP9+wBsEP2+Nr6BMAbuinL4SLTRLo//zvoVIbMMnUhKs5bjGUWhe
+   EaghHxfynBKaZqFA1wZ3TqO14CnfMGVi91xdbvxjc4ySV9jpq3UJyXIub
+   w==;
+X-CSE-ConnectionGUID: kpDkg4qnQ+mMQeZN4AHJhQ==
+X-CSE-MsgGUID: MUTcVoggQJOiLXzWTDzVFA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5917992"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5917992"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:48:58 -0800
+X-CSE-ConnectionGUID: mIeoa5Z/Rne5cCLDJG4hhQ==
+X-CSE-MsgGUID: GTb8a34ZTFuCILJH7uAMZw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="17263861"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:48:55 -0800
+Date: Thu, 10 Dec 2026 17:48:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Shih-Yuan Lee <fourdollars@debian.org>
+Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>,
 	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Shih-Yuan Lee <fourdollars@debian.org>
-Subject: [PATCH] spi: pxa2xx: rename local status variable to ret
-Date: Thu, 10 Dec 2026 23:31:08 +0800
-Message-Id: <20261210153108.27122-1-fourdollars@debian.org>
-X-Mailer: git-send-email 2.39.5
+	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] spi: pxa2xx: rename local status variable to ret
+Message-ID: <axrJ5V4zJWyArDjZ@ashevche-desk.local>
+References: <20261210153108.27122-1-fourdollars@debian.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -72,142 +80,33 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: fourdollars
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210153108.27122-1-fourdollars@debian.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Rename the return value variable from 'status' to 'ret' in
-pxa2xx_spi_probe(), pxa2xx_spi_suspend(), and pxa2xx_spi_resume() to
-conform to standard Linux kernel coding conventions. While touching
-those lines, join the wrapped request_irq() call onto a single line and
-simplify the gpiod_ready error check with PTR_ERR_OR_ZERO().
+On Thu, Dec 10, 2026 at 11:31:08PM +0800, Shih-Yuan Lee wrote:
+> Rename the return value variable from 'status' to 'ret' in
+> pxa2xx_spi_probe(), pxa2xx_spi_suspend(), and pxa2xx_spi_resume() to
+> conform to standard Linux kernel coding conventions. While touching
+> those lines, join the wrapped request_irq() call onto a single line and
+> simplify the gpiod_ready error check with PTR_ERR_OR_ZERO().
+> 
+> Signed-off-by: Shih-Yuan Lee <fourdollars@debian.org>
+> ---
+> Split out from [PATCH v18 1/6] ("spi: pxa2xx: PM fixes, teardown
+> overhaul, and LPSS restore for MacBook8,1") and rebased onto
+> spi/for-next so this standalone cleanup can be applied independently.
 
-Signed-off-by: Shih-Yuan Lee <fourdollars@debian.org>
----
-Split out from [PATCH v18 1/6] ("spi: pxa2xx: PM fixes, teardown
-overhaul, and LPSS restore for MacBook8,1") and rebased onto
-spi/for-next so this standalone cleanup can be applied independently.
+This confuses me. Mark can apply the first patch in that series
+separately. Do you have any changelog from that and this one?
 
- drivers/spi/spi-pxa2xx.c | 48 +++++++++++++++++++---------------------
- 1 file changed, 23 insertions(+), 25 deletions(-)
+Note, it's assumed that your series (or individual patch) are made against
+spi/for-next to begin with.
 
-diff --git a/drivers/spi/spi-pxa2xx.c b/drivers/spi/spi-pxa2xx.c
-index 6291d7c2e06f..a7c16587f112 100644
---- a/drivers/spi/spi-pxa2xx.c
-+++ b/drivers/spi/spi-pxa2xx.c
-@@ -1274,7 +1274,7 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	struct spi_controller *controller;
- 	struct driver_data *drv_data;
- 	const struct lpss_config *config;
--	int status;
-+	int ret;
- 	u32 tmp;
- 
- 	if (platform_info->is_target)
-@@ -1330,15 +1330,14 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 						| SSSR_ROR | SSSR_TUR;
- 	}
- 
--	status = request_irq(ssp->irq, ssp_int, IRQF_SHARED, dev_name(dev),
--			drv_data);
--	if (status < 0)
--		return dev_err_probe(dev, status, "cannot get IRQ %d\n", ssp->irq);
-+	ret = request_irq(ssp->irq, ssp_int, IRQF_SHARED, dev_name(dev), drv_data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "cannot get IRQ %d\n", ssp->irq);
- 
- 	/* Setup DMA if requested */
- 	if (platform_info->enable_dma) {
--		status = pxa2xx_spi_dma_setup(drv_data);
--		if (status) {
-+		ret = pxa2xx_spi_dma_setup(drv_data);
-+		if (ret) {
- 			dev_warn(dev, "no DMA channels available, using PIO\n");
- 			platform_info->enable_dma = false;
- 		} else {
-@@ -1352,8 +1351,8 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	}
- 
- 	/* Enable SOC clock */
--	status = clk_prepare_enable(ssp->clk);
--	if (status)
-+	ret = clk_prepare_enable(ssp->clk);
-+	if (ret)
- 		goto out_error_dma_irq_alloc;
- 
- 	controller->max_speed_hz = clk_get_rate(ssp->clk);
-@@ -1432,21 +1431,20 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	if (platform_info->is_target) {
- 		drv_data->gpiod_ready = devm_gpiod_get_optional(dev,
- 						"ready", GPIOD_OUT_LOW);
--		if (IS_ERR(drv_data->gpiod_ready)) {
--			status = PTR_ERR(drv_data->gpiod_ready);
-+		ret = PTR_ERR_OR_ZERO(drv_data->gpiod_ready);
-+		if (ret)
- 			goto out_error_clock_enabled;
--		}
- 	}
- 
- 	/* Register with the SPI framework */
- 	dev_set_drvdata(dev, drv_data);
--	status = spi_register_controller(controller);
--	if (status) {
--		dev_err_probe(dev, status, "problem registering SPI controller\n");
-+	ret = spi_register_controller(controller);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "problem registering SPI controller\n");
- 		goto out_error_clock_enabled;
- 	}
- 
--	return status;
-+	return ret;
- 
- out_error_clock_enabled:
- 	clk_disable_unprepare(ssp->clk);
-@@ -1455,7 +1453,7 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	pxa2xx_spi_dma_release(drv_data);
- 	free_irq(ssp->irq, drv_data);
- 
--	return status;
-+	return ret;
- }
- EXPORT_SYMBOL_NS_GPL(pxa2xx_spi_probe, "SPI_PXA2xx");
- 
-@@ -1483,11 +1481,11 @@ static int pxa2xx_spi_suspend(struct device *dev)
- {
- 	struct driver_data *drv_data = dev_get_drvdata(dev);
- 	struct ssp_device *ssp = drv_data->ssp;
--	int status;
-+	int ret;
- 
--	status = spi_controller_suspend(drv_data->controller);
--	if (status)
--		return status;
-+	ret = spi_controller_suspend(drv_data->controller);
-+	if (ret)
-+		return ret;
- 
- 	pxa_ssp_disable(ssp);
- 
-@@ -1501,13 +1499,13 @@ static int pxa2xx_spi_resume(struct device *dev)
- {
- 	struct driver_data *drv_data = dev_get_drvdata(dev);
- 	struct ssp_device *ssp = drv_data->ssp;
--	int status;
-+	int ret;
- 
- 	/* Enable the SSP clock */
- 	if (!pm_runtime_suspended(dev)) {
--		status = clk_prepare_enable(ssp->clk);
--		if (status)
--			return status;
-+		ret = clk_prepare_enable(ssp->clk);
-+		if (ret)
-+			return ret;
- 	}
- 
- 	/* Start the queue running */
-
-base-commit: 28245317915fca6083f029aa48891b4bf586fc2f
 -- 
-2.39.5
+With Best Regards,
+Andy Shevchenko
+
 

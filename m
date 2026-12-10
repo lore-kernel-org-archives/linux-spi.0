@@ -1,85 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918265;
-	b=LEfJH9ANDgbBoyytCDFL7PfMDPfMaGkcRlRwsNqNJlME6TorYYQr7+4dOlfyj2sBMZ3o
-	 /rd7fdF7eZLyr1vPTkRF1Ervn4xUWvlbr9TL3XQWaHGUg92/NK2B64kv1fd2DKHULsDuO
-	 gAah8206MlU0DscQmaqNxJzo18Tio+JOeqLY+iKtKAuo8FTg3fFANORiYrGrNOS2Tu1GH
-	 aYAsoDbHFGeDl99VA9NCBhS5YKcCUd3ewYPILZ6ZIBK+98iujdvM96uHt30cnx74zKSIH
-	 m08BUtHlHWdzPXwigWcB/+hRhNeVEuoucPrY9blFMpI9jXdbqKvyTZubAVJdj3gcU3A==
+	t=1796921429;
+	b=SGxqiL73F4m6PS5ZLdVg3ynRwU668FO5NwgqMNQU/NqwybdzKz/kNdEpv6MjTQs8rD5W
+	 f/fz7NucBKbQuuLYo1ecD8NItkSA36woluExkRu5D3ILMhSc0fDVCj+EU7fNDqR9prggf
+	 tGsDDlzeUxZG3AOvFvkLa9Pj3bEpWclSaI2zyIwYqpL6bXynR+8tDbScquQTVq8i4H0rj
+	 DQKJTgZ6UG7e4pgCDj7Vt5WmpgbyqLGySIM7TEv+/1kJrGA8X+22L70OPzi1RAYMrT19f
+	 fQT9tohWP/8l5F4kAKMUmiRt865THrJdltwHF6r9XOkz5S3O+H3kUd3fwuFz0V2NkJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918265;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=BvcV0LOBk0FXChT4EY77SBHpDUO7iG2xS5/Xu0yE6/o=;
-	b=ymIyyeXUB9zDFpxnt2AQt3zDjoxL8VTlpx+L/zJ3RFbSti+6rlSUnkHseDetE4Z/Gw93
-	 UhUD33AWEyXo+/jOhEZKGqcGCWd0VpYoLI797mktN9waOVVmoqTGAZ2dwtOAlmRoUFiNX
-	 JcfRXq60ws9tRPCjzUMg9Q8TLKzGNgc2QpTiN1nH7JjhA5g3lIrFmQy9mnwJaINWiVLaU
-	 8UBr8lDS9m8Di9nPMdPNtMUDOSGuWzk6/t58MZnsCnbjDd8rgDKaasah/teUYHeMz6EGG
-	 yKeM7wwbIjqYq4FXRfmCacwWb7lesAEKJRp1rGfSjaQRh+yI8dVqDG+qQLNCuZxI10A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921429;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dN3vliOQiRV+X0uSP1qsFQCFzrEY1Xc0aM0dz6xP11o=;
+	b=KGYQVaa5WDgUpQFRhCAomBHbsQCpYohVa97bmMrxwIimISeA5hzpfZhgocBPbhe3a4wG
+	 mLHc32jib4LV4mtD5jdBbUho3mzqkCQR7NmR+4dcby4UDikjvdsfJc4sYNt7yLVxbgk5K
+	 z4GWoVommNEjZCrnS1WeAJvDukA35A6Y4MlrMSC6T5tAeWHyouzp9kG/oVEhXaS7Xg1nV
+	 leCXaS6NpSgtnkQEI2ROIwulMtL+4Cl9QrLY/KLPssqiwn0F148LtQDh5jLwoC6rY9kX/
+	 RjfnCIntUXwsEuGiu2GbxjMJvzL6CzPeEnEHbZSUJarXA8la3giasS5ZCYK7CQ6NwWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBvFvUpE;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NB0VzFBu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16ECB606A31D;
-	Thu, 10 Dec 2026 15:57:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16ECB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE5F606A329;
+	Thu, 10 Dec 2026 16:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBvFvUpE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796918266; x=1828454266;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BvcV0LOBk0FXChT4EY77SBHpDUO7iG2xS5/Xu0yE6/o=;
-  b=BBvFvUpE8R8+IMsZHozFIvYNFit7IMjH3CzheH7Jl/108tqi8xsrVsbP
-   voToI8kxZHN2Owly705jRCvOFFuDRyUTcsbmqvhfLUGrgUryms7SReLtc
-   FLtEGVYOWrFc8r0xVJiH1Av3AZFfniPa3vUayNGjHau95xK4PY1yFo/9Q
-   qPDIzeoO2tToVCbzuLRwwLnomfLxcQ99Rr2i5WvDRetam7JL2UuAGj3C6
-   ZcP5eFHz17l7Ch9MxraLHgYXgDT4RJa1enX1EUzwK4GnxpGs023IxeSZF
-   menr43jKOOGoDoZaYr2i0li/rfUEw6RR9q+AJEJqntbbVTZCZcs5LMK7U
-   g==;
-X-CSE-ConnectionGUID: dRV0Bd/MR96/foBHknoq8w==
-X-CSE-MsgGUID: 3PW9wq95Rmq8KQAxU5fkPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5844166"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5844166"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:57:45 -0800
-X-CSE-ConnectionGUID: P6VGI+VSRG2UpB39s8ctiw==
-X-CSE-MsgGUID: qyDDrEFmTpykDdk1M7/m0A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="17340147"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:57:41 -0800
-Date: Thu, 10 Dec 2026 17:57:38 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Shih-Yuan Lee <fourdollars@debian.org>
-Cc: Mark Brown <broonie@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Lukas Wunner <lukas@wunner.de>, linux-spi@vger.kernel.org,
-	linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v18 4/6] ACPI: LPSS: extract shared LPSS private register
- context helpers
-Message-ID: <axrL8hzGvc-15t3v@ashevche-desk.local>
-References: <20261210001155.12001-1-fourdollars@debian.org>
- <20261210001155.12001-5-fourdollars@debian.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NB0VzFBu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6591F0092B;
+	Thu, 10 Dec 2026 16:50:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921429;
+	bh=dN3vliOQiRV+X0uSP1qsFQCFzrEY1Xc0aM0dz6xP11o=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=NB0VzFBuVNEH2pgORTAr8XxSu82+wNdT/sxhPrm4277tWYi8Me0Gmbpg6lSCALa1W
+	 T27k+ONFjDgcx7Xd6/aPT9Lgk4YVmCLBCoAZUwb4uEi3w2KEJOrb9c776iOxsZQS0D
+	 rSC6E0Wa3q2utVgnQEjh4/1fGrotXWtyHcl1pfTr1UfEO89Fh6RP3RnxjuKFmro3cB
+	 zginMToi0g2bCVRj2lbNJ3863QMScclsI/ffviSlAbFQ+ZJQkD0yeOtVK+ttgGb5YW
+	 9QnXzijVdeuW84IYqGSreOmqJczofyRzAgzwlksksOEgX2moThXS+YfIxpsRNLZuus
+	 A7/yLIkOYD8BA==
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -89,28 +49,64 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210001155.12001-5-fourdollars@debian.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO
+ transfers
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Mark Brown <broonie@kernel.org>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
+References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
+ <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
+Date: Thu, 10 Dec 2026 16:50:24 +0000
+Message-Id: <179692142444.176092.15328537165369399840.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1540; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=KLofQRgOw1XT27QCzdGU2d8pA7WckjutvzWa5T+zHTU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlbgTmiW2ezKk644eB8bYnPVsVojZt/9vpvdd/c1ibX
+ KiVfsWejlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkxlyG/7lLXt36o7BZ4f2e
+ gp9y6hWTZBx3V5xZ/rvDZKbUcuVnejsZGf43O6aezlxw4kHLziXGxT+W/1O+19jUXTD/7Qmnpt9
+ pumwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, Dec 10, 2026 at 08:11:53AM +0800, Shih-Yuan Lee wrote:
-> Move the Intel Lynxpoint / Wildcat Point / Baytrail / Braswell LPSS
-> private register reset definitions, register count, and save/restore
-> helpers out of drivers/acpi/x86/lpss.c into a shared header
-> include/linux/platform_data/x86/lpss.h.
+> The driver performs every transfer byte by byte in PIO mode, polling the
+> FIFO status between each byte. Since spi-mem operations can span over an
+> entire block (128 or 256 kiB), the CPU may be kept in this loop for a
+> long time.
 > 
-> This allows PCI-mode LPSS drivers such as spi-pxa2xx-pci to reuse the
-> same reset deassertion and private register context save/restore logic
-> across system sleep without duplicating the definitions or loops.
+> The spi-mem ->exec_op() path does not go through __spi_pump_messages(),
+> which is where the SPI core adds a cond_resched() after a transfer. On
+> kernels without involuntary preemption (unlikely on embedded systems
+> with this controller, but still), nothing would yield in between. To
+> avoid keeping the CPU for ourselves for too long in these cases, add a
+> cond_resched() point every 4 KiB in the data loop.
+> 
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> ---
+>  drivers/spi/spi-ma35d1-qspi.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/drivers/spi/spi-ma35d1-qspi.c b/drivers/spi/spi-ma35d1-qspi.c
+> index 1ec631afa403..65dbad6f63c7 100644
+> --- a/drivers/spi/spi-ma35d1-qspi.c
+> +++ b/drivers/spi/spi-ma35d1-qspi.c
+> @@ -328,6 +328,9 @@ static int nuvoton_qspi_txrx(struct nuvoton_qspi *qspi, const void *txbuf,
+>  		val = nuvoton_qspi_read(qspi, NUVOTON_QSPI_RX_OFFSET);
+>  		if (rxbuf)
+>  			nuvoton_qspi_rx_byte(rxbuf, i, val);
+> +
+> +		if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
+> +			cond_resched();
 
-Why are the new helpers in the header? Use namespaced exports and keep those
-functions hidden. What you will need is stubs for then the LPSS is not
-compiled (in).
+This won't trigger for NUVOTON_QSPI_MAX_TRANSFER_SIZE or smaller
+transfers but the driver asks the core to split the message into chunks
+of that size so it should never trigger.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Mark Brown <broonie@kernel.org>

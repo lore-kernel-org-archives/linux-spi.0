@@ -1,55 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997307;
-	b=HBpe22sfT5qLLWqADsS9+Ru+T7Vc735lcEkeErqdyIm/hc3pjQTAyUEm23HCmoySEeVb
-	 0qe8MZKdq9TOPvunoTlEtaTOHeBFCuXDwUkqGNkY4MvsUbe3a/XBpy9sAA+ywHYohGAJy
-	 qzB9ZtQbutD7dy8KmDiavNuE2tQfKxEw9kFyZj8F2YhR5O+hNHAt0Pl67/GZv04hb9OBf
-	 YZi6qlQJqKX8HsJD7eqp76LzCVhS80R1lQ8IL3mlIb2Qf2SSKN7afNBGPltcb7YRjBYEo
-	 MA0Sl5Fd+T0C76Z4b93+4Nekee3pvhTmKuqojHLn38BbVvYuPoqbQHRUVyp78Wf3QkQ==
+	t=1797010739;
+	b=PA6s2LZzFyOqIVsbNaDtsS6kvjns523VJqpU59zdEKaeaZoQVzPHxxhNqynUinowMmJw
+	 BJHxibJdHfzNF8ONEwGDPnxfkqqYfL84J0hbfq0HR/6lF2cETWbDBrxu3uTQ89dHLXEw2
+	 vMVxpDVbeiLEP0Nrcbq1PnQcj0CGM8XjzBXSA2LdRq433cPnGiDyklL9Cb/bcrgGXTAFl
+	 9ThupO/VhqRKWKDwalObNFXGR8OV/ervMVLNSDoF4btYvzQatKcJNvyBdVSXyUpvqb6Gx
+	 OGNdUOFdt2JawM/ssQODlkyXK5mwag3b2HpcXZtRrTwKnW/skQNuFFwCwxFXlvNoHog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997307;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UmxIX2W91dNn/nML9bJAALzCRQbMz6NooOk/qzY8LUY=;
-	b=ey9XveJDG3Cuyr86APE5JKVPwexTUbnJc32FBqJx1edKg5LJZtbzVTn36RpjDfBxZu4G
-	 GjA+HGhXpvVoqRXzcC4vq5K9rXyRShdAHWpPmTF8h5NKZOj/kFB6JiJuEv0fsO9Utyugr
-	 AI3OfQQm5mHhEY3moZHVmmkM9FqxTGmTLr1R9YLBRRk+RdwxSBcHQCuC2xi/cv3h6D66O
-	 QMRIgmlJ8wx9pBKpx7yNS5vo+7PwE4oJhXyFyQM31vhTXwyA5bVDIFZe26ubWQw5UWcFR
-	 HnlOelnz3BAmfFI0+1q1c60+jgjA5lmXvMB2F0IrdB7oaHSFPnJeLdQScAMWCr+Iqtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010739;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=g/Uwitbc4zjSolajAZ/O0Csg+4dqw7yrkLeBNcQcfLs=;
+	b=yaL+DbNAbkaYQmEZ2LhXr0ExIu4o2cWyIvOk7VlijKgfGThf0z9pNG40wRYPMQAfWY3R
+	 P7ffnmkD0w1VcUhcfOncacKnLTr/6hUXj1vXg36tR3JkFaVz6C1f8o2Vl95KS+1H4Expp
+	 +4D9+yGwEovOjhZ99PsFo6uF1M12632lI4mzJ7f7p93AJhg7DAs79AFDvZUAYG2TXvoxH
+	 A0yslKj7qZa1TQ4lMVrep71ftPfY0ZNdyVq7WP53/ojl0Iht7QP5N6ZlNLwkqVDq+v23J
+	 STh/F/bj4PEajWReKfRnNZzlohFOdnBcpjby2+5zpxVQyOyfWdU4p9gVvN2qIZPWpPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhaSVxSQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8OVlxuZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6A646606A31A;
-	Fri, 11 Dec 2026 13:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43042606A31A;
+	Fri, 11 Dec 2026 17:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhaSVxSQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B48EC1F0092B;
-	Fri, 11 Dec 2026 13:55:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8OVlxuZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1831F01565;
+	Fri, 11 Dec 2026 17:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997307;
-	bh=UmxIX2W91dNn/nML9bJAALzCRQbMz6NooOk/qzY8LUY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fhaSVxSQwv7u8mc5De8Z8PcbAXHbRdOtLZmhbLBKEO1LR2Z122UXO/OUfwHAcG1Hy
-	 5Pt0nmo1nV6uizKSxUM+wiyOQfmoyvb8Y9YYSkwggAoUk60M59JYj+tpKd7Mdw68jt
-	 J1EfWzyFZYyP2fnCdp/Tw/GtdZisoVJVEcJJPhLSTQ/smWpEIeCTSZz6O40h3+SY4i
-	 pInLqgDJxxoORi0Uzi8FqYhvTG0H7BThd91HQcQnRsN716robveB8WJX6Q67teaE/x
-	 rc2oFZf/ry4sVOUYguuY4VgLcDwEWQc6/xScY1vPZ/UN7e61aLkekPH3AphHyegmUs
-	 /Jw3fAdhGAytw==
-Date: Fri, 11 Dec 2026 14:55:04 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Praveen Talari <praveen.talari@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] spi: dt-bindings: qcom,sa8255p-geni-spi: Rename Seca
- compatible to SA8787P
-Message-ID: <tncuac4udi5hqwitwyemsxoqqvttmjtx6kymbbu37oynif4b3c@ldk727ubunzj>
-References: <73c143e6ad6c724d1a7a27c7a40cba5f89cc9e0a.1796993518.git.yadu.mg@oss.qualcomm.com>
+	s=k20260515; t=1797010738;
+	bh=g/Uwitbc4zjSolajAZ/O0Csg+4dqw7yrkLeBNcQcfLs=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=W8OVlxuZ1jLcpxCL8mNz1simkscmh3kUJ6g4XYAjas9i1P26c1WUcP4sUK5Qwc9bi
+	 WhuUYsnCGKPwdT1GIDSzj6JpFJAT21dUNH6Vu2ZwRaEXrTMoUz3ZgTLVcouBEq0GW5
+	 ak9fQmhBKSzUM7QxJRzctTzONquQJZfSAynbJkDKo7WkQezictxy3YwLBuVJDmR3K7
+	 txOCs2s9nQqHYE/HowBlUtBpMYRcqF6UblUctHIzTdaJdz5Om1IAcJVNnoHVkpmjrp
+	 1YVJneh9/MjFfA7EIL59FdChNl2XaNwJcezjS8xDNMpLMp9hvEwBSa2frH/a3Irv2E
+	 //pLjEILTPfnQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id CDE9635FC5B9;
+	Fri, 11 Dec 2026 17:38:54 +0000 (GMT)
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -59,22 +52,47 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <73c143e6ad6c724d1a7a27c7a40cba5f89cc9e0a.1796993518.git.yadu.mg@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] spi: pci1xxxx: initialize the controller before
+ requesting the IRQ
+From: Mark Brown <broonie@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-spi@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261211093129.586601-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211093129.586601-1-yuanfuxie@stu.pku.edu.cn>
+Date: Fri, 11 Dec 2026 17:38:50 +0000
+Message-Id: <179701073003.1909172.3494633851570764271.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1039; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=TEGSAU1yrTP09ZnLUzxSl05KnBqtCIZXTj9ZB1NvywQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJlTLWqw/e2Fa3o6b/1o6un4+hM2Qmml7e6nDt5IPvR6
+ zuC07maO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjAR132MDBe1++JdNjVvX/7h
+ CNtd9sZ160w7rZWLDgbL9882yHyXP4/hv/tFBr606WxbVfm2pMu1MPM+at60RJTpgOvGpQ9XS92
+ tZAQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, Dec 11, 2026 at 06:21:58PM +0530, Yadu M G wrote:
-> Commit bd27156d0b85 ("spi: dt-bindings: Add compatible for Qualcomm Seca
-> SoC") added the "qcom,secaau-geni-spi" compatible. However, the
-> automotive (GearVM), firmware-managed variant uses
-> "qcom,sa8787p-geni-spi" as compatible with a fallback to
-> "qcom,sa8255p-geni-spi". Replace it and fold it into the enum with
-> "qcom,sa8797p-geni-spi".
+> pci1xxxx_spi_probe() calls devm_request_irq(pci1xxxx_spi_isr) while
+> spi_host->can_dma is still NULL and spi_controller_set_devdata() has
+> not run.  The handler calls p->spi_host->can_dma(...) unconditionally,
+> so an interrupt that arrives in that window jumps through a NULL
+> function pointer; if can_dma is set but the devdata is not,
+> pci1xxxx_spi_can_dma() dereferences the zeroed controller devdata and
+> p->parent is NULL.
 > 
-> No devicetree or driver uses the old compatible.
+> The driver unmasks SPI_INTR in SPI_MST_EVENT_MASK_REG just before
+> requesting the IRQ, so a pending event from firmware or a rebind is
+> delivered immediately.
 > 
-> Fixes: bd27156d0b85 ("spi: dt-bindings: Add compatible for Qualcomm Seca SoC")
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
+> Move the spi_host setup and spi_controller_set_devdata() before the
+> request_irq() calls.  devm_spi_register_controller() stays after the
+> per-instance hardware setup so the controller is not published early.
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
+This should really account for there being two instances, only one of
+which might be enabled, and for the possibility that the two instances
+share an interrupt.
+
+-- 
+Mark Brown <broonie@kernel.org>

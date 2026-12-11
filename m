@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796989541;
-	b=seoxHD97NSF/F1HD0V5p4FPuEw7ro/dsjLfZusOaAEJ00wUfgriTp4kRvLmrUteKvwIc
-	 o8NGkGqRks+vINh93Qo6faycU/VizJv8MGL+4OR7a+q2rcBpjOCtqFM2oAc8vax9TE+T1
-	 ZIqxs2Dqec6G/OyXvSBf89xj/r4XX7nMHOk/n7urJSfCEetH3vH1lMB4SOF9cypx7Ad8b
-	 UywVYNju0R0leTQGqER4N6mBuoO8ria4UyqgteS09HsctjAZypr0f0Vb+hrroqD7FogC5
-	 kqJBLG0mk+4El9022C6DPQmVFHo4OGQIJukTY25I92SizZwxiRoltWtczmRMwafCsXA==
+	b=R5y0+iI1RB66md/QcH8YMa39YZxGx1EUIGA7lDBG+rBrBoWPOAZtH/HcZXMFOq5R+fJ1
+	 ZEkkr9W4xfbvdPGTe0YJkttWPccmrWas11+Y4QsjtumkvHNOxcNtUiN1WfJaNYtyLlVbV
+	 urG6K9WoFUCTPQ4jqUtQP/6DP8XHA/aI4phqSkuYhDfTCribex0Umsx9xnZBI+6H2EGRB
+	 f5lzb8oqyeCMffcjF0JqAV9XWTlcdOVkY1ZsSynYqvotsqLkuRfrNeSecTenficvvxhTY
+	 aFE62luesC4byxKKicpB/LPzJ7zKoLPKzmrMpvffT1cXryh5iSyALKKOrxS9Oaq71Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796989541;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pNer0BaNsCYZtYfzNynFV74sIQvLnGQJjR7apzPaXfY=;
-	b=SP4pdI6B8iQok723C17P12YcJNoms5zRB9Pz8Ua5ZTaOuuVL8eTvqm1r0JTGbIF+wMmQ
-	 NrZHpQDZIfPiqc9r6p85E7Pk4OYh/VMcFtzPt5NLz6T0Jq/gsvtziRaI+fCrNqU2Q0ahK
-	 FWAPl6YSwk1LSoCXQORpKRf091EPDLNfotaaWOGJzgSCMoVM632LmL0bSXe2QDq5oYa3k
-	 9FuE4fSQ/z65gu4Bv+6Ce8t/hIlJxs+rY/EccZVdSS9HH4J2Jxq34VquV2h3fTyP+v8Ox
-	 tpt9Tsed+0AjKhF1Ope1BAgYxJ2yPaVpA0oJIS2ZrgsHZTQzkFapg2p4CETwaA/tyZg==
+	bh=Rz2OGU84g8KnyZr+OlbQF3iDyenmHfseAWOOgIxKYkg=;
+	b=I6bBygls6EWhwdP1tq3mu9gVIGfrh3XlOZiD1GX4+AJSKm/2jhJROQl6me7qqm4cZ0ld
+	 51qYfzLOpjxtMu6UFNktXaKbWSdRwdBLYYSHJPOA0LFRhT3bFjC8Be2tW+wrePRVl5Xvw
+	 UOcTBQCUkHqF4QUqCAyT6Z2NQqt7D/lFXRmIT1ddolhCyQaQo4HTkC3WevtjhypRGOnkn
+	 9dWcs/1DqPz81TyMM6nkOpv2uK0Jp1C5t6TvI9gvm/XnLYyGLf9CXuxoW3QF5/g9goIxd
+	 IDlXTTefcLch1/2y3NhjzZ3EJKjcIxm/YmjtB43sloP7BeNHhDW19fPREvHwyinvEzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KZ0Da9q1;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=S0Mk+0sg;
+	arc=none smtp.remote-ip=43.163.128.47
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DB1606A325;
-	Fri, 11 Dec 2026 11:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2DB1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073B1606A31D;
+	Fri, 11 Dec 2026 11:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073B1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KZ0Da9q1
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=S0Mk+0sg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796989530; bh=pNer0BaNsCYZtYfzNynFV74sIQvLnGQJjR7apzPaXfY=;
+	t=1796989531; bh=Rz2OGU84g8KnyZr+OlbQF3iDyenmHfseAWOOgIxKYkg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KZ0Da9q1t4qk4rtG8f8QIY4iuFiiy8me3Oz6X1TZeTBDeHcZt1UwWJ8774RLR+hYd
-	 932ixjefwN6XgLXFrZUjn4TI0Hh54OyKidWedUsI9OEUF7k75IwMJVm9xMA4uEhNmL
-	 LxC6vRhk9KOitg9ys6xppVjwTm2nESfTPfMt3iKg=
+	b=S0Mk+0sgqBp0roQ3NemabTEk+AmlGLHVhSRhcMKyXdTLnA0XaM/uxEZ4aqOKBbBbO
+	 yzESzaL7Q79KbvbOJ1aV6Hg9AzQxbEUNd7Sg4hrVa0TYp1azhCvB/18ErBidVNSlF7
+	 6rT+04WJhvgdGbG8wvprThKbQGak2dKmqWFXM5zc=
 Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
 	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
 	id B5B17E0B; Fri, 11 Dec 2026 19:45:27 +0800
-X-QQ-mid: xmsmtpt1796989528tubogsnrw
-Message-ID: <tencent_1030DC00B1CB096577236928963179A1A607@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3JuukwPJ5ia46rPCBQgm1uqLwA9juPPN1jcK56BXdjrtyofD8Fc5S
-	 Ya6c/3pD1tXlDEHRPU74Fn056tLtAsuGe2iBg7rWz+ZMyVGFD/nwk6/1XGzBz65LEzgc5sKLz5Cb
-	 wpyoc6/cOAeB5xdN18S4H+J1xkJ1qSaEA+dl64hsl7i4XwhmCvMfHP4DeM6wMJOqFSH4DLFF2PhS
-	 WmY6nz9AA/5Cc324VlBnEq+c2IcEiuNRQL1tYjcajqK+sncaAmbm+JgoLvM54QJVANhLpEaROasq
-	 yrXeysY83+nwrX6JYBwqST1vnKPCGu92+ylswRnAXs/KdDpvYx/1xNjeKQ1o7n6iZXkj97CAtDlG
-	 ZpA09Lno4WPxNu6m25R4lccTpXCYdc3T7MTE5d6BNwz+oR65eE9y7BmSOfFYi7UUhmN0TmvstKDZ
-	 uObJfsBLdEN7cKexv5W6FR0RMUH16iALdNMgSN8vVxI66W+0+O5yRdp0H7vwufMO4O58G5RcJ+hQ
-	 QAZRv8ajggMpNvoEUmO7c0psDq4al3MDjukypdNZzJDPHZJEl/FGMs7iujMG7gjI8bi6Dt1i5dJg
-	 6Ym1JyiUBYYsSugaWlSaUJx6li3v++6RQpjekVCezPZ7Qw1WP50YUS9IcqDlH7Fdh7IYKNxIOH8f
-	 WHLMlyxczkCdis495B4OZmqLY9A+DZEbwreJvfZT/HgXXlb4VsgTichT9Mske1Nnmr7LeMzs7Wzw
-	 TZ6OAvSToVJeI1eixuWi7K5Zb7rHCJQZ7xuYuW/kewqXsyiv9IeOkCyNMVLZ81b57SMBGTDzdhg7
-	 2Jikk+Lk0zawcMjS/ZLdengmjWYK2qqUAS30iD8AxIqsDFMFCcZOCj8FqkaAPPQCdupH181q23NS
-	 p1YsWJVWoexZSrx+7muoZOCDvNe+Iu+3Lz8ua754HbhxNJ/KAmdcjZq0ytfKh6JeytpDOSqpQ4X5
-	 VJpN4K0jVH06FTsMP1EZyDx6CcRo+LvJjlUJN9wffbbAf0+gw7ZN3koJcDYxVa6SI46LM7DDxTim
-	 3etsKXF1mULYWILPBl2CCOg4kyVSvOa0unmzZxQhIIlJeEqQa1m3DaLe59W3xEgmmq5SrFctnL0s
-	 jyXXpfHec14cZVTVwGFbXJ+wr9tw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1796989529tnk04dkdl
+Message-ID: <tencent_BB1D9615F9FA260D5C1FB1A5093B77056907@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5ZwrB3Umpz2HI6SmM9UK4wFfbfS6xqBLH++ge8SR5wHy7juzPL0
+	 yMfs/riUziI5qbMjSGyE/VEj3E8RdH4cINb0kBMUJef43vRhtVGLdCIB+X6FNWYXcfWfCw77mhKN
+	 705dEpxskCIpwWRo0oJcAocROwO/Xme8r3X7chop3Y68ZVXn0ZAclMRF016t7OUHNzCu38FC0bbx
+	 8/0D4LXrk4m2d+sBT27jZ+1v0ZdzHdI1n6AsLXTE2pmJwf/T3oJJHF7QWHobTtRn8t6r4+Agn98F
+	 0SYtkOmXRw80htCR557iSJIfWnWpOuFlHsJXpsdpNqZlUR5sRUBdQGcwLzZEjKSwWQG+Z+DEJPh9
+	 RfeQdWWKihi2hbx/5hF186k5Ht1/ud9rzfkc+dcghWvMEa5/i9pZxpfc2NRPXNm52JMyoTZajl+4
+	 WGaaNW7rAMJmFXO1g3Fgqc4qhSWzue0LpmEkdiD0N7XPX3HW+rI9lfw5PBKDd24Mbcn3PNjQozeO
+	 6QH6Q1FOOIm0Depo5Gk/oNeWKKdU23ZrMEcW2qeIr0DiiPxDssK465vfZREz2VEkDzTBhIYdu93Y
+	 13dQaQ5YXYwli74jG937mObTKgHFBQfBDhPKWuABRKYz17JlyGWKXu74qIdVbiXEEi0aVBrUbH14
+	 xJkl1oZuTMY25Ny0t64yqutZe2qN73G5AncDyqIV8MDJWfskAKdNUQCZT5etyYfpuOIE34GdJoAd
+	 CdrZERN0QP97eo4TAlA6i9mSsd8Ktk1Nqgmx+lDxSjmrQMw9VV9s5ZlKKycnLXFGcnxpdTLNt8U0
+	 WTIcoc+piThURcHt7mU0VBSq9UDd52DZJXOmahkPA76l1hTyB7DfTQTO2pI+Dw5+JcRaAaeUc7vF
+	 ahELVyJuahXStVe4E1804G1Hvar6NSL7KUzaPqY/pjBHsJhBi7EXIh9TxPrS7SU8bGSWHEHxHBYX
+	 o7buzFDH6+LpvGWziLhpw+9euC0H+C9fAzBaPBDUDDmUtU2qA+ccufGLpEAYFDHKZBPGA463M2wT
+	 GSML1rtZsXB95bgcctdIOjTy027WqVNNtSBGzirWGRDQGtVaR7w3jVp9/jXm0=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
 From: Shuai Liu <847807867@qq.com>
 To: linux-spi@vger.kernel.org,
 	rust-for-linux@vger.kernel.org
@@ -68,9 +67,9 @@ Cc: broonie@kernel.org,
 	ojeda@kernel.org,
 	dakr@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 2/4] rust: spi: add SPI driver abstractions
-Date: Fri, 11 Dec 2026 19:45:24 +0800
-X-OQ-MSGID: <20261211114526.3767810-2-847807867@qq.com>
+Subject: [PATCH v9 3/4] rust: spi: add device I/O primitives
+Date: Fri, 11 Dec 2026 19:45:25 +0800
+X-OQ-MSGID: <20261211114526.3767810-3-847807867@qq.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211114526.3767810-1-847807867@qq.com>
 References: <tencent_2480D8EDC49EBB843429CBBD3C58D309AE06@qq.com>
@@ -86,529 +85,262 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the Rust abstractions for the SPI driver subsystem, allowing SPI
-drivers to be written in Rust.
+Add `spi::Transfer`, a single SPI transfer that transmits, receives, or
+does both simultaneously (full duplex), and the `spi::Device::transfer()`
+primitive that submits a sequence of `Transfer`s to the device as one
+`spi_message`, executed in order with the chip select asserted for the
+whole message. It maps to the C `spi_sync()` API; the convenience
+methods `write()`, `read()` and `write_then_read()` are thin wrappers on
+top of it.
 
-This adds the following abstractions:
-- `spi::DeviceId`: a driver-side device id.
-- `spi::Adapter`: the registration of SPI drivers, implementing
-  `driver::DriverLayout` and `driver::RegistrationOps`.
-- `spi::Driver`: the trait that SPI drivers implement, with `probe()`
-  and `shutdown()` callbacks.
-- `spi::Device`: a representation of `struct spi_device`.
-- `module_spi_driver!` and `spi_device_table!` macros.
+The device configuration accessors (`max_speed_hz()`, `bits_per_word()`,
+`mode()`) and the I/O operations are only available on `Device<Bound>`:
+an `ARef<Device>` may outlive the driver's unbind and the device's or
+controller's unregistration, and the SPI core's transfer path does not
+check the registration state, so performing I/O on an unbound device is
+not sound. Moreover, once the device is unbound, another driver may bind
+to the same `struct spi_device` and mutate the device configuration with
+plain, non-atomic writes (e.g. via `spi_setup()`), so reading the
+configuration would be a data race. Driver callbacks receive a
+`Device<Core>`, which dereferences to `Device<Bound>`.
 
-The module is only built when CONFIG_SPI is enabled, since the SPI core
-functions it uses are not available otherwise.
-
-Drivers hold their per-device data in the type implementing
-`spi::Driver`; its `Data<'bound>` associated type is created by
-`probe()` and registered with the device. Device teardown should be
-performed in `Drop` or `PinnedDrop` for that type: the `'bound`
-lifetime allows the data to retain device resources and a
-`Device<device::Bound>` reference for use during teardown. The driver
-data is dropped by the generic driver registration when the driver is
-unbound, so no explicit `unbind()` callback is needed.
-
-Match data lookup follows the same order as the C core's
-spi_get_device_match_data(): first the OF/ACPI match data, then the SPI
-id table. Entries without driver data (e.g. `@none` id tables) are
-handled gracefully.
+`spi_sync()` requires transfer buffers to be DMA-safe, and Rust slices
+may be located anywhere (e.g. on the stack), so `transfer()` copies all
+data into DMA-safe bounce buffers before submitting the message and
+copies received data back afterwards. This maps directly onto the
+lower-level C APIs and also supports full-duplex transfers, which the C
+convenience wrappers do not offer.
 
 Signed-off-by: Shuai Liu <847807867@qq.com>
-
-Link: https://lore.kernel.org/rust-for-linux/179451185979.339049.12323339081307899766.b4-review@b4/
 ---
- rust/kernel/Kconfig.test |  11 +
- rust/kernel/lib.rs       |   2 +
- rust/kernel/spi.rs       | 443 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 456 insertions(+)
- create mode 100644 rust/kernel/spi.rs
+ rust/kernel/spi.rs | 214 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 214 insertions(+)
 
-diff --git a/rust/kernel/Kconfig.test b/rust/kernel/Kconfig.test
-index 3bf4194f28c7..bda70dcc7793 100644
---- a/rust/kernel/Kconfig.test
-+++ b/rust/kernel/Kconfig.test
-@@ -94,6 +94,17 @@ config RUST_BUG_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config RUST_SPI_KUNIT_TEST
-+	bool "KUnit tests for the Rust SPI driver abstractions" if !KUNIT_ALL_TESTS
-+	depends on SPI=y
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This option enables KUnit tests for the Rust SPI driver
-+	  abstractions. These are only for development and testing, not
-+	  for regular kernel use cases.
-+
-+	  If unsure, say N.
-+
- config RUST_TIME_KUNIT_TEST
- 	bool "KUnit tests for the Rust time API" if !KUNIT_ALL_TESTS
- 	default KUNIT_ALL_TESTS
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 1ab41129d557..63c2c1d5fee7 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -135,6 +135,8 @@
- pub mod sizes;
- #[cfg(CONFIG_SOC_BUS)]
- pub mod soc;
-+#[cfg(CONFIG_SPI)]
-+pub mod spi;
- #[doc(hidden)]
- pub mod std_vendor;
- pub mod str;
 diff --git a/rust/kernel/spi.rs b/rust/kernel/spi.rs
-new file mode 100644
-index 000000000000..a806dd525c8d
---- /dev/null
+index a806dd525c8d..7460f4408cfd 100644
+--- a/rust/kernel/spi.rs
 +++ b/rust/kernel/spi.rs
-@@ -0,0 +1,443 @@
-+// SPDX-License-Identifier: GPL-2.0
+@@ -356,6 +356,220 @@ fn as_raw(&self) -> *mut bindings::spi_device {
+     }
+ }
+ 
++/// A single SPI transfer.
++///
++/// A transfer transmits, receives, or transmits and receives simultaneously (full duplex).
++/// A sequence of transfers is submitted to the device as a single message with
++/// [`Device::transfer`].
++///
++/// The buffers don't need to be DMA-safe: the data is copied into DMA-safe bounce buffers
++/// internally, since Rust slices may be located anywhere (e.g. on the stack).
++pub struct Transfer<'buf> {
++    tx: Option<&'buf [u8]>,
++    rx: Option<&'buf mut [u8]>,
++}
 +
-+//! SPI Driver subsystem
-+//!
-+//! This module adds abstractions for the SPI driver subsystem, allowing drivers to be
-+//! written in Rust for SPI devices.
-+
-+// SPI Driver abstractions.
-+use crate::{
-+    acpi,
-+    device,
-+    device_id::{
-+        RawDeviceId,
-+        RawDeviceIdIndex, //
-+    },
-+    driver,
-+    error::*,
-+    of,
-+    prelude::*,
-+    sync::aref::AlwaysRefCounted,
-+    types::Opaque, //
-+};
-+
-+use core::{
-+    marker::PhantomData,
-+    mem::offset_of,
-+    ptr::NonNull, //
-+};
-+
-+/// An SPI device id table.
-+#[repr(transparent)]
-+#[derive(Clone, Copy)]
-+pub struct DeviceId(bindings::spi_device_id);
-+
-+impl DeviceId {
-+    const SPI_NAME_SIZE: usize = 32;
-+
-+    /// Create a new device id from an SPI 'id' string.
-+    #[inline(always)]
-+    pub const fn new(id: &'static CStr) -> Self {
-+        let src = id.to_bytes_with_nul();
-+        build_assert!(src.len() <= Self::SPI_NAME_SIZE, "ID exceeds 32 bytes");
-+        let mut spi: bindings::spi_device_id = pin_init::zeroed();
-+        let mut i = 0;
-+        while i < src.len() {
-+            spi.name[i] = src[i];
-+            i += 1;
++impl<'buf> Transfer<'buf> {
++    /// Creates a transfer that transmits the data in `tx`.
++    pub fn write(tx: &'buf [u8]) -> Self {
++        Self {
++            tx: Some(tx),
++            rx: None,
 +        }
-+
-+        Self(spi)
 +    }
-+}
 +
-+// SAFETY: `DeviceId` is a `#[repr(transparent)]` wrapper of `spi_device_id` and does not add
-+// additional invariants, so it's safe to transmute to `RawType`.
-+unsafe impl RawDeviceId for DeviceId {
-+    type RawType = bindings::spi_device_id;
-+}
-+
-+// SAFETY: `DRIVER_DATA_OFFSET` is the offset to the `driver_data` field.
-+unsafe impl RawDeviceIdIndex for DeviceId {
-+    const DRIVER_DATA_OFFSET: usize = core::mem::offset_of!(bindings::spi_device_id, driver_data);
-+}
-+
-+/// IdTable type for SPI
-+pub type IdTable<T> = &'static dyn kernel::device_id::IdTable<DeviceId, T>;
-+
-+/// Create a SPI `IdTable` with its alias for modpost.
-+#[macro_export]
-+macro_rules! spi_device_table {
-+    ($($tt:tt)*) => {
-+        $crate::module_device_table!("spi", $crate::spi::DeviceId, $($tt)*);
-+    };
-+}
-+
-+/// An adapter for the registration of SPI drivers.
-+pub struct Adapter<T: Driver>(T);
-+
-+// SAFETY:
-+// - `bindings::spi_driver` is a C type declared as `repr(C)`.
-+// - `T::Data` is the type of the driver's device private data.
-+// - `struct spi_driver` embeds a `struct device_driver`.
-+// - `DEVICE_DRIVER_OFFSET` is the correct byte offset to the embedded `struct device_driver`.
-+unsafe impl<T: Driver> driver::DriverLayout for Adapter<T> {
-+    type DriverType = bindings::spi_driver;
-+    type DriverData<'bound> = T::Data<'bound>;
-+    const DEVICE_DRIVER_OFFSET: usize = core::mem::offset_of!(Self::DriverType, driver);
-+}
-+
-+// SAFETY: A call to `unregister` for a given instance of `DriverType` is guaranteed to be valid if
-+// a preceding call to `register` has been successful.
-+unsafe impl<T: Driver> driver::RegistrationOps for Adapter<T> {
-+    unsafe fn register(
-+        sdrv: &Opaque<Self::DriverType>,
-+        name: &'static CStr,
-+        module: &'static ThisModule,
-+    ) -> Result {
-+        build_assert!(
-+            T::ACPI_ID_TABLE.is_some() || T::OF_ID_TABLE.is_some() || T::SPI_ID_TABLE.is_some(),
-+            "At least one of ACPI/OF/Legacy tables must be present when registering an spi driver"
-+        );
-+
-+        let spi_table = match T::SPI_ID_TABLE {
-+            Some(table) => table.as_ptr(),
-+            None => core::ptr::null(),
-+        };
-+
-+        let of_table = match T::OF_ID_TABLE {
-+            Some(table) => table.as_ptr(),
-+            None => core::ptr::null(),
-+        };
-+
-+        let acpi_table = match T::ACPI_ID_TABLE {
-+            Some(table) => table.as_ptr(),
-+            None => core::ptr::null(),
-+        };
-+
-+        // SAFETY: It's safe to set the fields of `struct spi_driver` on initialization.
-+        unsafe {
-+            (*sdrv.get()).driver.name = name.as_char_ptr();
-+            (*sdrv.get()).probe = Some(Self::probe_callback);
-+            (*sdrv.get()).shutdown = Some(Self::shutdown_callback);
-+            (*sdrv.get()).id_table = spi_table;
-+            (*sdrv.get()).driver.of_match_table = of_table;
-+            (*sdrv.get()).driver.acpi_match_table = acpi_table;
++    /// Creates a transfer that receives data into `rx`.
++    pub fn read(rx: &'buf mut [u8]) -> Self {
++        Self {
++            tx: None,
++            rx: Some(rx),
 +        }
-+
-+        // SAFETY: `sdrv` is guaranteed to be a valid `DriverType`.
-+        to_result(unsafe { bindings::__spi_register_driver(module.as_ptr(), sdrv.get()) })
 +    }
 +
-+    unsafe fn unregister(sdrv: &Opaque<Self::DriverType>) {
-+        // SAFETY: `sdrv` is guaranteed to be a valid `DriverType`.
-+        unsafe { bindings::spi_unregister_driver(sdrv.get()) }
++    /// Creates a full-duplex transfer: `tx` is transmitted while `rx` is received
++    /// simultaneously.
++    ///
++    /// The two buffers must have the same length. Controllers with the
++    /// `SPI_CONTROLLER_HALF_DUPLEX` flag (or devices in 3-wire mode) reject full-duplex
++    /// transfers with [`EINVAL`].
++    pub fn full_duplex(tx: &'buf [u8], rx: &'buf mut [u8]) -> Self {
++        Self {
++            tx: Some(tx),
++            rx: Some(rx),
++        }
 +    }
 +}
 +
-+impl<T: Driver> Adapter<T> {
-+    extern "C" fn probe_callback(sdev: *mut bindings::spi_device) -> kernel::ffi::c_int {
-+        // SAFETY: The SPI bus only ever calls the probe callback with a valid pointer to a
++/// Device configuration accessors and I/O operations, restricted to bound devices.
++///
++/// An `ARef<Device>` (i.e. a `Device<Normal>`) may outlive the driver's unbind and the
++/// device's or controller's unregistration. The SPI core's transfer path does not check the
++/// registration state, and the controller driver's resources (e.g. `spi->controller_state` or
++/// MMIO mappings) may already have been released, so performing I/O on an unbound device is not
++/// sound. Likewise, once the device is unbound, another driver may bind to the same
++/// `struct spi_device` and mutate the device configuration with plain, non-atomic writes (e.g.
++/// via `spi_setup()`), so reading the configuration accessors on an unbound device would be a
++/// data race. Restricting these operations to [`Device<Bound>`] guarantees that the device is
++/// still bound to a driver; driver callbacks receive a `Device<Core>`, which dereferences to
++/// `Device<Bound>`.
++impl Device<device::Bound> {
++    /// Returns the maximum speed of the SPI device.
++    #[inline]
++    pub fn max_speed_hz(&self) -> u32 {
++        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a valid pointer to a
 +        // `struct spi_device`.
-+        //
-+        // INVARIANT: `sdev` is valid for the duration of `probe_callback()`.
-+        let sdev = unsafe { &*sdev.cast::<Device<device::CoreInternal<'_>>>() };
-+
-+        // Match the lookup order of the C core's `spi_get_device_match_data()`: first the
-+        // OF/ACPI match data, then the SPI id table.
-+        //
-+        // SAFETY: `sdev` matched data is of type `Self::IdInfo`.
-+        let info = unsafe { <Self as driver::Adapter>::id_info(sdev.as_ref()) }
-+            .or_else(|| Self::spi_id_info(sdev));
-+
-+        from_result(|| {
-+            let data = T::probe(sdev, info);
-+
-+            sdev.as_ref().set_drvdata(data)?;
-+            Ok(0)
-+        })
++        unsafe { (*self.as_raw()).max_speed_hz }
 +    }
 +
-+    extern "C" fn shutdown_callback(sdev: *mut bindings::spi_device) {
-+        // SAFETY: `shutdown_callback` is only ever called for a valid `sdev`
-+        let sdev = unsafe { &*sdev.cast::<Device<device::CoreInternal<'_>>>() };
-+
-+        // SAFETY: `shutdown_callback` is only ever called after a successful call to
-+        // `probe_callback`, hence it's guaranteed that `Device::set_drvdata()` has been called
-+        // and stored a `Pin<KBox<T::Data<'_>>>`.
-+        let data = unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>>() };
-+
-+        T::shutdown(sdev, data);
++    /// Returns the number of bits per word of the SPI device.
++    #[inline]
++    pub fn bits_per_word(&self) -> u8 {
++        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a valid pointer to a
++        // `struct spi_device`.
++        unsafe { (*self.as_raw()).bits_per_word }
 +    }
 +
-+    /// Returns the driver's [`IdInfo`](driver::Adapter::IdInfo) from the matching entry in the
-+    /// [`spi::IdTable`], if any.
++    /// Returns the mode flags of the SPI device.
++    #[inline]
++    pub fn mode(&self) -> u32 {
++        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a valid pointer to a
++        // `struct spi_device`.
++        unsafe { (*self.as_raw()).mode }
++    }
++
++    /// Executes a sequence of [`Transfer`]s as a single SPI message.
 +    ///
-+    /// If this returns `None`, it means there is no match with an entry in the [`spi::IdTable`].
-+    fn spi_id_info(
-+        dev: &Device<device::Bound>,
-+    ) -> Option<&'static <Self as driver::Adapter>::IdInfo> {
-+        // Ensure the driver has an SPI id table: the entries matched by `spi_get_device_id()`
-+        // below come from the table registered in `register()`, i.e. `T::SPI_ID_TABLE`, which
-+        // guarantees that every `driver_data` field is a valid `T::IdInfo`.
-+        T::SPI_ID_TABLE.as_ref()?;
-+
-+        // SAFETY:
-+        // - `dev` is guaranteed to be valid while it's alive, and so is `dev.as_raw()`.
-+        //
-+        // `spi_get_device_id()` looks up the registered driver id table using the device's
-+        // modalias and returns either a pointer to a matching entry or `NULL`.
-+        let raw_id = unsafe { bindings::spi_get_device_id(dev.as_raw()) };
-+
-+        if raw_id.is_null() {
-+            return None;
++    /// This is the primitive that all I/O methods are built on; it maps to the C `spi_sync()`
++    /// API. The transfers are executed in order with the chip select asserted for the whole
++    /// message.
++    ///
++    /// # Examples
++    ///
++    /// ```ignore
++    /// use kernel::spi::{self, Transfer};
++    ///
++    /// fn read_register(dev: &spi::Device<kernel::device::Bound>, reg: u8) -> Result<u8> {
++    ///     let cmd = [reg];
++    ///     let mut val = [0u8; 1];
++    ///     dev.transfer(&mut [Transfer::write(&cmd), Transfer::read(&mut val)])?;
++    ///     Ok(val[0])
++    /// }
++    /// ```
++    pub fn transfer(&self, transfers: &mut [Transfer<'_>]) -> Result {
++        if transfers.is_empty() {
++            return Err(EINVAL);
 +        }
 +
-+        // SAFETY: `DeviceId` is a `#[repr(transparent)` wrapper of `struct spi_device_id` and
-+        // does not add additional invariants, so it's safe to transmute.
-+        let id = unsafe { &*raw_id.cast::<DeviceId>() };
++        struct Bounce {
++            /// Only kept alive so that the `tx_buf` pointer stored in the `spi_transfer` below
++            /// stays valid until `spi_sync()` has completed; the transmitted data itself is
++            /// never read back.
++            #[expect(dead_code)]
++            tx: KVec<u8>,
++            rx: KVec<u8>,
++        }
 +
-+        // SAFETY: `id` comes from the driver's id table (as established by the `T::SPI_ID_TABLE`
-+        // check above). By the safety requirements of `info_unchecked_opt()`, this is either a
-+        // valid `T::IdInfo` or `NULL` (e.g. for a `@none` table), which `info_unchecked_opt()`
-+        // handles by returning `None`.
-+        unsafe { id.info_unchecked_opt::<T::IdInfo>() }
++        // `spi_sync()` requires transfer buffers to be DMA-safe, but Rust slices may be
++        // located anywhere (e.g. on the stack), so the data is copied into DMA-safe bounce
++        // buffers.
++        let mut bounces: KVec<Bounce> = KVec::with_capacity(transfers.len(), GFP_KERNEL)?;
++        let mut xfers: KVec<bindings::spi_transfer> =
++            KVec::with_capacity(transfers.len(), GFP_KERNEL)?;
++
++        for t in transfers.iter() {
++            if let (Some(tx), Some(rx)) = (&t.tx, &t.rx) {
++                if tx.len() != rx.len() {
++                    return Err(EINVAL);
++                }
++            }
++
++            let tx_len = t.tx.map_or(0, |buf| buf.len());
++            let rx_len = t.rx.as_deref().map_or(0, |buf| buf.len());
++            let len = tx_len.max(rx_len);
++            if len == 0 || len > u32::MAX as usize {
++                return Err(EINVAL);
++            }
++
++            let tx = t.tx.unwrap_or(&[]);
++            let mut tx_bounce = KVec::with_capacity(tx.len(), GFP_KERNEL)?;
++            tx_bounce.extend_from_slice(tx, GFP_KERNEL)?;
++
++            let mut rx_bounce = KVec::with_capacity(rx_len, GFP_KERNEL)?;
++            rx_bounce.resize(rx_len, 0, GFP_KERNEL)?;
++
++            let xfer = bindings::spi_transfer {
++                tx_buf: if tx_bounce.is_empty() {
++                    core::ptr::null()
++                } else {
++                    tx_bounce.as_ptr().cast()
++                },
++                rx_buf: if rx_bounce.is_empty() {
++                    core::ptr::null_mut()
++                } else {
++                    rx_bounce.as_mut_ptr().cast()
++                },
++                len: len as u32,
++                ..pin_init::zeroed()
++            };
++            xfers.push(xfer, GFP_KERNEL)?;
++            bounces.push(
++                Bounce {
++                    tx: tx_bounce,
++                    rx: rx_bounce,
++                },
++                GFP_KERNEL,
++            )?;
++        }
++
++        let mut msg: bindings::spi_message = pin_init::zeroed();
++
++        // SAFETY: `msg` is a valid `struct spi_message`.
++        unsafe { bindings::spi_message_init(&mut msg) };
++
++        for xfer in xfers.iter_mut() {
++            // SAFETY: `xfer` is a valid `struct spi_transfer` and `msg` has been initialized
++            // by `spi_message_init()` above.
++            unsafe { bindings::spi_message_add_tail(xfer, &mut msg) };
++        }
++
++        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a valid pointer to a
++        // `struct spi_device`. `msg` and the `struct spi_transfer`s linked into it are valid
++        // for the duration of the call, and `spi_sync()` is synchronous, so they are not
++        // accessed by the C core after it returns.
++        to_result(unsafe { bindings::spi_sync(self.as_raw(), &mut msg) })?;
++
++        for (t, bounce) in transfers.iter_mut().zip(bounces.iter_mut()) {
++            if let Some(rx) = t.rx.as_deref_mut() {
++                rx.copy_from_slice(&bounce.rx);
++            }
++        }
++
++        Ok(())
 +    }
-+}
 +
-+impl<T: Driver> driver::Adapter for Adapter<T> {
-+    type IdInfo = T::IdInfo;
-+
-+    fn of_id_table() -> Option<of::IdTable<Self::IdInfo>> {
-+        T::OF_ID_TABLE
++    /// Writes the data from `buf` to the SPI device.
++    #[inline]
++    pub fn write(&self, buf: &[u8]) -> Result {
++        self.transfer(&mut [Transfer::write(buf)])
 +    }
 +
-+    fn acpi_id_table() -> Option<acpi::IdTable<Self::IdInfo>> {
-+        T::ACPI_ID_TABLE
++    /// Reads data from the SPI device into `buf`.
++    #[inline]
++    pub fn read(&self, buf: &mut [u8]) -> Result {
++        self.transfer(&mut [Transfer::read(buf)])
 +    }
-+}
 +
-+/// Declares a kernel module that exposes a single spi driver.
-+///
-+/// # Examples
-+///
-+/// ```ignore
-+/// kernel::module_spi_driver! {
-+///     type: MyDriver,
-+///     name: "Module name",
-+///     authors: ["Author name"],
-+///     description: "Description",
-+///     license: "GPL v2",
-+/// }
-+/// ```
-+#[macro_export]
-+macro_rules! module_spi_driver {
-+    ($($f:tt)*) => {
-+        $crate::module_driver!(<T>, $crate::spi::Adapter<T>, { $($f)* });
-+    };
-+}
-+
-+/// The spi driver trait.
-+///
-+/// Drivers must implement this trait in order to get a spi driver registered.
-+///
-+/// # Example
-+///
-+///```
-+/// # use kernel::{device::Core, spi, of};
-+///
-+/// struct MyDriver;
-+///
-+/// kernel::spi_device_table!(
-+///     SPI_TABLE,
-+///     <MyDriver as spi::Driver>::IdInfo,
-+///     [
-+///          (spi::DeviceId::new(c"rust_driver_spi"), ())
-+///     ]
-+/// );
-+///
-+/// kernel::of_device_table!(
-+///     OF_TABLE,
-+///     <MyDriver as spi::Driver>::IdInfo,
-+///     [
-+///         (of::DeviceId::new(c"test,device"), ())
-+///     ]
-+/// );
-+///
-+/// impl spi::Driver for MyDriver {
-+///     type IdInfo = ();
-+///     type Data<'bound> = Self;
-+///     const SPI_ID_TABLE: Option<spi::IdTable<Self::IdInfo>> = Some(&SPI_TABLE);
-+///     const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+///
-+///     fn probe<'bound>(
-+///         _sdev: &'bound spi::Device<Core<'_>>,
-+///         _id_info: Option<&'bound Self::IdInfo>,
-+///     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+///         Err(ENODEV)
-+///     }
-+///
-+///     fn shutdown<'bound>(
-+///         _sdev: &'bound spi::Device<Core<'_>>,
-+///         this: Pin<&Self::Data<'bound>>,
-+///     ) {
-+///     }
-+/// }
-+///```
-+pub trait Driver {
-+    /// The type holding information about each device id supported by the driver.
-+    // TODO: Use `associated_type_defaults` once stabilized:
-+    //
-+    // ```
-+    // type IdInfo: 'static = ();
-+    // ```
-+    type IdInfo: 'static;
-+
-+    /// The type of the driver's bus device private data.
++    /// Writes the data from `write_buf` to the SPI device, then reads data from the SPI device
++    /// into `read_buf`, with the chip select asserted for the whole operation.
 +    ///
-+    /// Device teardown should be performed in [`Drop`] or [`PinnedDrop`](pin_init::PinnedDrop)
-+    /// for this type. The `'bound` lifetime allows the data to retain device resources and a
-+    /// [`Device<device::Bound>`] reference for use during teardown.
-+    type Data<'bound>: Send + 'bound;
-+
-+    /// The table of device ids supported by the driver.
-+    const SPI_ID_TABLE: Option<IdTable<Self::IdInfo>> = None;
-+
-+    /// The table of OF device ids supported by the driver.
-+    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = None;
-+
-+    /// The table of ACPI device ids supported by the driver.
-+    const ACPI_ID_TABLE: Option<acpi::IdTable<Self::IdInfo>> = None;
-+
-+    /// SPI driver probe.
-+    ///
-+    /// Called when a new spi device is added or discovered.
-+    /// Implementers should attempt to initialize the device here.
-+    fn probe<'bound>(
-+        dev: &'bound Device<device::Core<'_>>,
-+        id_info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound;
-+
-+    /// SPI driver shutdown.
-+    ///
-+    /// Called by the kernel during system reboot or power-off to allow the [`Driver`] to bring the
-+    /// [`Device`] into a safe state. Implementing this callback is optional.
-+    ///
-+    /// Typical actions include stopping transfers, disabling interrupts, or resetting the hardware
-+    /// to prevent undesired behavior during shutdown.
-+    ///
-+    /// This callback is distinct from final resource cleanup, as the driver instance remains valid
-+    /// after it returns. Any deallocation or teardown of driver-owned resources should instead be
-+    /// handled in `Drop`.
-+    fn shutdown<'bound>(dev: &'bound Device<device::Core<'_>>, this: Pin<&Self::Data<'bound>>) {
-+        let _ = (dev, this);
++    /// This performs the two phases sequentially; to transmit and receive simultaneously, use
++    /// [`Transfer::full_duplex`] with [`Device::transfer`].
++    #[inline]
++    pub fn write_then_read(&self, write_buf: &[u8], read_buf: &mut [u8]) -> Result {
++        self.transfer(&mut [Transfer::write(write_buf), Transfer::read(read_buf)])
 +    }
 +}
 +
-+/// The spi device representation.
-+///
-+/// This structure represents the Rust abstraction for a C `struct spi_device`. The
-+/// implementation abstracts the usage of an existing C `struct spi_device` that
-+/// gets passed from the C side.
-+///
-+/// # Invariants
-+///
-+/// A [`Device`] instance represents a valid `struct spi_device` created by the C portion of
-+/// the kernel.
-+#[repr(transparent)]
-+pub struct Device<Ctx: device::DeviceContext = device::Normal>(
-+    Opaque<bindings::spi_device>,
-+    PhantomData<Ctx>,
-+);
-+
-+impl<Ctx: device::DeviceContext> Device<Ctx> {
-+    fn as_raw(&self) -> *mut bindings::spi_device {
-+        self.0.get()
-+    }
-+}
-+
-+// SAFETY: `Device` is a transparent wrapper of `struct spi_device`.
-+// The offset is guaranteed to point to a valid device field inside `Device`.
-+unsafe impl<Ctx: device::DeviceContext> device::AsBusDevice<Ctx> for Device<Ctx> {
-+    const OFFSET: usize = offset_of!(bindings::spi_device, dev);
-+}
-+
-+// SAFETY: `Device` is a transparent wrapper of a type that doesn't depend on
-+// `Device`'s generic argument.
-+kernel::impl_device_context_deref!(unsafe { Device });
-+kernel::impl_device_context_into_aref!(Device);
-+
-+// SAFETY: Instances of `Device` are always reference-counted.
-+unsafe impl AlwaysRefCounted for Device {
-+    fn inc_ref(&self) {
-+        // SAFETY: The existence of a shared reference guarantees that the refcount is non-zero.
-+        unsafe { bindings::get_device(self.as_ref().as_raw()) };
-+    }
-+
-+    unsafe fn dec_ref(obj: NonNull<Self>) {
-+        // SAFETY: The safety requirements guarantee that the refcount is non-zero.
-+        unsafe { bindings::put_device(&raw mut (*obj.as_ref().as_raw()).dev) }
-+    }
-+}
-+
-+impl<Ctx: device::DeviceContext> AsRef<device::Device<Ctx>> for Device<Ctx> {
-+    fn as_ref(&self) -> &device::Device<Ctx> {
-+        let raw = self.as_raw();
-+        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a pointer to a valid
-+        // `struct spi_device`.
-+        let dev = unsafe { &raw mut (*raw).dev };
-+
-+        // SAFETY: `dev` points to a valid `struct device`.
-+        unsafe { device::Device::from_raw(dev) }
-+    }
-+}
-+
-+// SAFETY: A `Device` is always reference-counted and can be released from any thread.
-+unsafe impl Send for Device {}
-+
-+// SAFETY: `Device` can be shared among threads because `Device<Normal>` has no methods
-+// that could mutate the device state or race with the C core (the configuration accessors and
-+// I/O operations are restricted to `Device<Bound>`).
-+unsafe impl Sync for Device {}
-+
-+// SAFETY: Same as `Device<Normal>` -- the underlying `struct spi_device` is the same;
-+// `Bound` is a zero-sized type-state marker that does not affect thread safety.
-+unsafe impl Sync for Device<device::Bound> {}
-+
-+#[cfg(CONFIG_RUST_SPI_KUNIT_TEST)]
-+#[kunit_tests(rust_kernel_spi)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn device_id_name_size() {
-+        assert_eq!(DeviceId::SPI_NAME_SIZE, bindings::SPI_NAME_SIZE as usize);
-+    }
-+
-+    #[test]
-+    fn device_id_new_short_name() {
-+        let id = DeviceId::new(c"rust_driver_spi");
-+
-+        let expected: &[u8] = b"rust_driver_spi\0";
-+        assert_eq!(&id.0.name[..expected.len()], expected);
-+
-+        // The remaining bytes must be zeroed.
-+        assert!(id.0.name[expected.len()..].iter().all(|&byte| byte == 0));
-+    }
-+
-+    #[test]
-+    fn device_id_new_empty_name() {
-+        let id = DeviceId::new(c"");
-+
-+        assert!(id.0.name.iter().all(|&byte| byte == 0));
-+    }
-+
-+    #[test]
-+    fn device_id_new_max_length_name() {
-+        // 31 bytes plus the NUL terminator is the maximum accepted name length.
-+        let id = DeviceId::new(c"abcdefghijklmnopqrstuvwxyz01234");
-+
-+        let expected: &[u8] = b"abcdefghijklmnopqrstuvwxyz01234\0";
-+        assert_eq!(&id.0.name[..], expected);
-+    }
-+}
+ // SAFETY: `Device` is a transparent wrapper of `struct spi_device`.
+ // The offset is guaranteed to point to a valid device field inside `Device`.
+ unsafe impl<Ctx: device::DeviceContext> device::AsBusDevice<Ctx> for Device<Ctx> {
 -- 
 2.43.0
 

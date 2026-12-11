@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797022147;
-	b=dyVLZ5zBlEyqSUaUXHmXcfVeRQlqbjsZDBvKkEgYBlmAzfszOsPBx6DgGJTtqQwr/TA+
-	 r/6HtMhgRpda0w/ZpB4okkTa2UnXQdJbdvAoetBPX8aHM92gJT7m3byChV4r+jVwyGG+M
-	 FGlt5G8TMnpuFd45l7Gh4bc6Wk9Utx3kxRVfZKV4FNFmLj0x0SKhwPEdpTVU0biioJhaX
-	 pqeJlecr7SdEE5zeo5dyjcNzhhiGM4s6EGTiUnquXFXLPj741syJhSrS6E/N1qJq4+/qw
-	 37A+05SXvLFZpNmtScgMS2ljz5Bdmo2WVxhWEOpAdrXxyX15D+RrqKatyjnzNv8Vgjg==
+	b=TzOWvTrfllB+18PMBPEGLHIyUqzK2RKEG+aWP5CUx0UiaDrzFJNQgMqO1h8nKcWhI9r7
+	 6x8fDW7HvPqlwlHV2jq3/QbRGYupFKWSWnWZo1EameXxFI31y3F+6QD2MudPdSm9xo9X8
+	 FlwVAswo7fuHt3NJyHO3nVDBa7LnxYbLZlf7vdIuVXfc5bcHm3EslUQ5VeGHVXBdUfjs3
+	 cZD11hpOOGQg09zfLysrxsK9XTC/FKX9j1JhiWm8OHZroAcSLftJN+sGqhBu5P5A454E7
+	 4L3pHx6JFtoYXVnFjbOVgJin6xIBqgWKDVsXPLtulxGheOhX1JsgLG5sDcJu8tChNoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797022147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YsuZp7u9AnYG/8askYsxv54R5n8vbjaTDLNb5ASvVfA=;
-	b=B1jwdOu9pxO/PUaE+7V0qe5kXUbVM20beQjM5T1VibvvnQVSZBAOlohuqIDulaGygnT4
-	 7NMo+wB9ArIT96DhIDGqDYrvuZ29nLxAp5OTf3Ahai0mDeXaJmPgqoyx7ri9A6HSMnIsq
-	 gsFTyVfeqjsMTLHmooCpakE983S78K8eIgseXNC7kRZK5J+61jhsS6x6bsJqJJosgBvil
-	 TYzZFx0UNduFTP3HrRunbKUX7vyRWEtiY0dCtfOtoHPVH0xU1/ByWiLmVv23KeGBSBGid
-	 Gm/260KBgCn8p7bRJX0f8GWovYPPSrNjJ3U1jB4GsInEnVKLIO57idme0HPM0G29wHA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7vikGlwmFFEH+xRs6S+V4adAHTrP/DV4XyGO94qFubM=;
+	b=UKRwGO078wfbGS86Z9KY+f2NPUOClXrFsVmF8FhpZy5k+/EYUU6u7EFUNEbAokhtiruy
+	 87wINZvZ/cWAntDlWyjrVTMJZ0QW7s7pCD3r5IZGI+jcy2+H/hQSlF0YgSZpqWcRr9tFx
+	 kQrC9sx61Q/MakhtjxxAF+MMGlkNVAXltxhp6fE2GXkPm3RiBBugaGfvsiqqdY8zEPup7
+	 8SG/BQuA+/ZshgchTIZWy//59etX0bRWKomqdeBUasWfoLfDUaskOzIFC+os9Wpw+fSyq
+	 eViKr0KJjf9bctdW+W+5OeerTDOKuii5j8bahzT80DWU11odEiWkNDAB4UtWEJFiupA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jBDh8Wla;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUxNExhh;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38964606A31A
-	for <linux-spi@vger.kernel.org>; Fri, 11 Dec 2026 20:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38964606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56365606A33A
+	for <linux-spi@vger.kernel.org>; Fri, 11 Dec 2026 20:49:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56365606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jBDh8Wla
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc20334795so13209015e9.3
-        for <linux-spi@vger.kernel.org>; Fri, 11 Dec 2026 12:49:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUxNExhh
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc2bef5e0bso7287935e9.0
+        for <linux-spi@vger.kernel.org>; Fri, 11 Dec 2026 12:49:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797022144; x=1797626944; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YsuZp7u9AnYG/8askYsxv54R5n8vbjaTDLNb5ASvVfA=;
-        b=jBDh8WlaYPOyo/DRtpEaUY8c5fETbGSBdMWCfFeySZcvDOz2h4RdNCl8hbjM55DaLr
-         cZEMP15SHOFSUrWbsuvMcvWEhiSNosShJoYvD/QX16UA+V9TfUxD3SWTCRyRKKCm7fg3
-         Vshm+x7mk3ck7un2nqruTbWv4frP9EaDApI8yrmlKex49LzPS90FakYLuY45GVxFHJXy
-         xHED8SFLbl+aTPzueCrFqNKpgKCwRxSQGsPWtgCKnFo3JoiugL2RdM7Fey5dL0Hbi8MS
-         VtEHL4tlnkNfhu3mh8L1FuyxSe9t29rQH9kb1c4gQ682RoEhgzMWjP+sksFIyDgTAvVK
-         t3xg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797022144; x=1797626944;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797022146; x=1797626946; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YsuZp7u9AnYG/8askYsxv54R5n8vbjaTDLNb5ASvVfA=;
-        b=IbLVpc3ameO/SBuuHGEz4RaviPzmAqiptcHlGGq/MijcRn1MMahsGSOiyyj3fhiuyp
-         g+OUt8axeN6HccKafPXHclJ1YKFqK3uXmp1qGtIzJmfYCyKg4cov5JK0Nu2tEIV82+d1
-         hp/vwCXCCr0Tg6viy3Awfk2e4fK409nFaJm/clPfN/+SXtESJxYfFBYgTQyFaaAKjDeG
-         atCn2kEbpEJi4u7bvL4rT8Z4cpvDFptHh1TITr2KgwM6DwfgA04jIR+IB5+tBgaxxd/N
-         hFMZJLBvRnGZJTCVgHYda5TUyCMdWOJiXeBk4wt7a/NCimZ66aT1xVlVQGtUPkX8vbL9
-         Qsiw==
-X-Forwarded-Encrypted: i=1; AL+hErEwdTpilsUmL5vl4LAYzdAZYpEjjs2GMUFK12ZzCZ5wa0HvSjrwXyxdQbpQzzi3ohzNhFHWcStBD04=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KzYwgqji8V8pVxQoliSWNVT7cXijZ6xoMSuNoOMW2vwG4JUjd
-	R/cABK+ObuY+fhXvOQMPARebj7kISiQLaERhU7ZmdkBKKFfX8I01ampN
-X-Gm-Gg: AZFdTZdl+demu89wjZKlil46Iebxx4SEcG8b9J/SJzjV8vllVVyhh6qrpsTYLyrPdmx
-	pBJErVzGdt6xSJemdU3nhzlMP5AosSBwoN9QwyjEe4xhgjuPlp8H6Cye6xG5CftWWnx7jSRMV/W
-	w7U9WoqNUnBP60gkMHyqDcttdiZsMY/JI08itdrCVnCI3M3V3T724UhZOl2ShfD51jyfYKZxpXi
-	0UCfUx+zCz8Qu9n/8fGcWBeECL8pouQhdb0VPpz4idtjicdijy5lVLuTTh0FxWVWG/JgPiwj752
-	1mTRmB8pvYE3v34n4MQYJJUWPH1Tt9w5IZv9b1qQ4ZeAsrS+RWoKAC6ajGXWyFAJovo23NYHDIh
-	yZfg8K3Q2l9MN1HUfloRN905YWIzo8NXQkrEzeAJJxO3lk8Dc3Tw5woDs5E492pf3bZcTrbdWSx
-	EcAD9tbaI/4ljmcCVqSYq0AkdSC6dNdC7+wcs1dVpvUj6ip/TovmWco0Fd3gffOyd0cIhefaK5n
-	5ucWKfUp+sGtm+Qi7H16JwHYQTOFyCsX05IsPZ8oQgDbeJ1PcsCYkvY12VmV4zgvlkHE4+wRt/E
-	5PwQVTFlNN9ywwJ0pP1+b9p7sXv1MkkVLz2w2M4F7/MVrcUUi98=
-X-Received: by 2002:a05:600c:a00b:b0:4bb:d924:fc00 with SMTP id 5b1f17b1804b1-4bc27babde4mr76802355e9.33.1797022144406;
-        Fri, 11 Dec 2026 12:49:04 -0800 (PST)
+        bh=7vikGlwmFFEH+xRs6S+V4adAHTrP/DV4XyGO94qFubM=;
+        b=dUxNExhh9em5/nUAXwa9GYffqDEA/yrpmgnCKqebDiEDZIzFKA6+WFzkLBbLBo9HFn
+         pXyUd6LN7BMsWZxrofexPgOM0YxyUc5OWiEpBz/l6cUWN1Y/SCxBwv/ombXEpaCt/LG3
+         utdysrMBG2YlLJDd6Ua/QLt3YF6sFZRQJI4JbbHFcHaW7Vciyv8cEc6ls8P36P/LEdRx
+         YcT+jJeVHG1vf6XsKlScQRhhiATXq+lOpwWF5LQr/x9SzhYE1Rn59HejXFjfDjrqOURZ
+         qIGI+aZGF/h49ni/ueNwlihTXHdcQT2IUtHaMTNZZDtSn2IQbNw2rbBtXt/Trhk0Of0E
+         ZjqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797022146; x=1797626946;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7vikGlwmFFEH+xRs6S+V4adAHTrP/DV4XyGO94qFubM=;
+        b=do/93JwQDGXIxwxiO4MQWZOPbEtIy6cKCLjaZzZLXAexCA61OKASUhN8/riivp9DgX
+         dCkAB7owXNK90Ua7hg3HVNwXm+1kiYxTc+THfX3GffslyvV9jj34fD6TMFYlri1fIpKi
+         kBXJ4t8j20uNT4hUykQpbkwOzfoXVgoY6lzuWxuf3IDFAX4KUKShQ6wW8yvg/PXuH/Z1
+         f3lf+j4ymWff7bEqYiM1sE0iqLl5GTq42DStZErVRlnCXbBQEN1r94LDCpkqP/JptvJw
+         5Y2TUaQapFAXGrhUfJ5gFNFCDhYERxyG8klu9zPjO6av4kxX/AflsdEyTqj9vEh3Bc88
+         8OJw==
+X-Forwarded-Encrypted: i=1; AL+hErEaz6t6ZwoA0axeOzh27TWa5JDFQq8nhDSUWYEFIRvg5EiHZ9AgTiAv+oRNFFyKSy0YWPsFvwqZK5w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9wfSW5oSpQzA9UnLwHzrzX3BkZ46OE/NezYjhfCT1bXVlWfwj/
+	9L0MevR4l8tMC9ahhQCftuNSHSavZ8e39hZXHi8d0731Ruyu2doU4Jj9
+X-Gm-Gg: AZFdTZfU1NSBNGjpGwke5YHKJWgiwXjIHAxsaIgQzwH6J9i+oAYG3VQM9flQ5ml3dUe
+	ov8nuVTnXu4t3t3nuFtnPSS+R2yWYSoWBJoB5lRPma3TMciXpp+SMH8XULHIBiFSAYldlx1NCUG
+	zn/8InXjOwTcaH3NaSbsoumfmH4+2AbpVys1zSk40OUP5e5M5zbuTtPy1CmFcJfUyuwArpJipzO
+	DnQhMIAKUH8CgNkypawW1osg9UDmjjUA6iQ2CQZMxwzhqnAMkEv+bTzP4hPFbFkwA25xs/DykUV
+	e87ejLHvv9V0QuQjbl//Vr8S+hwj/IEO5lSg3VLl7Y1Z5Hb+rdF8JP7MteXEzr4jwMUrYg8kgsg
+	FLPTlb1E3tUgzBbrDsYAV8vxokYjemqYed8pna3UvuYGvJPGEdUSWfE6Ns/9ypa4EAznlm7p+cp
+	CsKQXkMR8UzlCJL4+NW0iIhP0hErM6AgyW7pBAEsrjmIaN6/to5oa66BOa8IzfivCetGvx9CSpx
+	NIAolvkeb8vpTde6tP06pkiH0uP2UB1k2CW+WWL0d5IMQJzVH85PM8zdezOyypZn2ir+aI7kPdX
+	BLyzzJzpwmpcxCQ+wRpSLs9IwCi9s1sxBX9nyhCJvHvF7CKykUI=
+X-Received: by 2002:a05:600c:34c8:b0:4bc:587:fd64 with SMTP id 5b1f17b1804b1-4bc27b89375mr85589495e9.24.1797022145754;
+        Fri, 11 Dec 2026 12:49:05 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm71566955e9.0.2026.12.11.12.49.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm71566955e9.0.2026.12.11.12.49.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 12:49:04 -0800 (PST)
+        Fri, 11 Dec 2026 12:49:05 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -88,10 +89,12 @@ Cc: Daniel Palmer <daniel@thingy.jp>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] spi: Add MStar/SigmaStar SPI flash controller
-Date: Fri, 11 Dec 2026 21:49:00 +0100
-Message-ID: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: spi: Add SigmaStar SSD20xD QSPI
+Date: Fri, 11 Dec 2026 21:49:01 +0100
+Message-ID: <20261211204902.2497797-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
+References: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -103,75 +106,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a spi-mem driver for the controller of the boot SPI
-flash of the SigmaStar SSD201 and SSD202D. No driver for this
-controller is in mainline or was posted before.
+Add the binding of the controller of the boot SPI flash of the
+SigmaStar SSD201 and SSD202D.
 
-The controller has two parts that the driver uses:
-- FSP, a command engine: up to 15 bytes out, then up to 10 bytes in,
-  per command. The driver uses it on one line.
-- A memory-mapped window for reads. The read opcode, the address length
-  and the data bus width (1, 2 or 4 lines) are set in the QSPI
-  registers.
+The controller has one register range, with the FSP command engine and
+the QSPI read settings, and a memory-mapped window for reads.
 
-Commands and writes go through FSP, split to the buffer sizes. The SPI
-NAND core already splits page writes into random program loads (84h),
-so the small buffer is enough. Reads that fit the window go through it.
+It has one interrupt, raised when an FSP command ends.
 
-The older ISP block of these SoCs, which sends one byte at a time, is
-not used. The vendor kernel does not use it either.
+It has two clock inputs:
+- The SPI clock, from the PM domain. It is the flash clock (SCK).
+- The clock of the read window, from CLKGEN. With this clock off, FSP
+  commands still work, but a read from the window hangs the bus.
 
-Sources:
-- The datasheet [1], table "QSPI Register (Bank = 17)", documents the
-  read opcodes, the modes and the function settings.
-- The FSP registers are not in the datasheet. Their layout comes from
-  the SPI NAND driver of the vendor kernel [2].
+Add the binding to the MStar/SigmaStar platform entry of MAINTAINERS.
 
-Tested on the Industio Purple Pi R1 (SSD202D, Foresee FS35ND02G-S3Y2
-SPI NAND; the chip entry is in a series sent to linux-mtd [3]):
-- The vendor UBI root filesystem attaches read-only (0 corrupted PEBs)
-  and mounts read-only. The md5 of several files matches the running
-  vendor system.
-- Every partition gives the same md5 with spi-rx-bus-width 1, 2 and 4.
-  Reading 235 MiB takes 68, 49 and 40 s.
-- Erase, write and read back of 13 MiB of free blocks, two passes,
-  pseudo-random data: no errors. Write about 1.3 MiB/s, read about
-  6.6 MiB/s.
-- A warm reboot after quad reads boots normally.
-
-Only SPI NAND was tested. I have no board with SPI NOR on this
-controller.
-
-The controller has two clock inputs. I checked each one on the board by
-turning it off and by halving its rate:
-- The SPI clock, from the PM domain, is the flash clock (SCK). With it
-  off, FSP commands time out. At half rate, reads take 44% longer.
-- The clock of the read window, from CLKGEN. With it off, FSP commands
-  still work, but a read from the window hangs the bus. At half rate,
-  reads take 8% longer.
-
-Neither clock has a provider in mainline yet. The DT node will go to the
-soc tree together with them.
-
-[1] https://eaw.app/Downloads/SSD202D_Reference_v04.pdf
-[2] https://github.com/OpenIPC/linux/tree/sigmastar-infinity2m
-[3] https://lore.kernel.org/linux-mtd/20261211103629.353092-1-angelo.compagnucci@gmail.com/
-
-Angelo Compagnucci (2):
-  dt-bindings: spi: Add SigmaStar SSD20xD QSPI
-  spi: Add MStar/SigmaStar SPI flash controller driver
-
- .../bindings/spi/sstar,ssd20xd-qspi.yaml      |  70 ++++
- MAINTAINERS                                   |   2 +
- drivers/spi/Kconfig                           |  11 +
- drivers/spi/Makefile                          |   1 +
- drivers/spi/spi-msc313-qspi.c                 | 391 ++++++++++++++++++
- 5 files changed, 475 insertions(+)
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ .../bindings/spi/sstar,ssd20xd-qspi.yaml      | 70 +++++++++++++++++++
+ MAINTAINERS                                   |  1 +
+ 2 files changed, 71 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/spi/sstar,ssd20xd-qspi.yaml
- create mode 100644 drivers/spi/spi-msc313-qspi.c
 
-
-base-commit: 10eb184050eeae1661a69eb59b8094633d1a9e94
+diff --git a/Documentation/devicetree/bindings/spi/sstar,ssd20xd-qspi.yaml b/Documentation/devicetree/bindings/spi/sstar,ssd20xd-qspi.yaml
+new file mode 100644
+index 0000000000000..fd33dee946023
+--- /dev/null
++++ b/Documentation/devicetree/bindings/spi/sstar,ssd20xd-qspi.yaml
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/spi/sstar,ssd20xd-qspi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SigmaStar SSD20xD SPI flash controller
++
++maintainers:
++  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
++
++description:
++  The controller of the boot SPI flash. Commands go through a small
++  command engine (FSP). Reads can also go through a memory-mapped window,
++  with data on 1, 2 or 4 lines.
++
++allOf:
++  - $ref: /schemas/spi/spi-controller.yaml#
++
++properties:
++  compatible:
++    const: sstar,ssd20xd-qspi
++
++  reg:
++    items:
++      - description: FSP and QSPI registers
++      - description: Memory-mapped flash window
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: SPI clock, the clock of the flash (SCK)
++      - description: Clock of the memory-mapped read window
++
++  clock-names:
++    items:
++      - const: spi
++      - const: mmap
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - clock-names
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    spi@1f002c00 {
++        compatible = "sstar,ssd20xd-qspi";
++        reg = <0x1f002c00 0x400>, <0x14000000 0x1000000>;
++        interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&pm_spi_clk>, <&spi_clk>;
++        clock-names = "spi", "mmap";
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        flash@0 {
++            compatible = "spi-nand";
++            reg = <0>;
++            spi-max-frequency = <54000000>;
++            spi-rx-bus-width = <4>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ac2d63d9a085e..609b3f96bb69a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3326,6 +3326,7 @@ T:	git https://github.com/linux-chenxing/linux.git
+ F:	Documentation/devicetree/bindings/arm/mstar/*
+ F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
+ F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
++F:	Documentation/devicetree/bindings/spi/sstar,ssd20xd-qspi.yaml
+ F:	arch/arm/boot/dts/sigmastar/
+ F:	arch/arm/mach-mstar/
+ F:	drivers/clk/mstar/
 -- 
 2.53.0
 

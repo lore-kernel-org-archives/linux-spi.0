@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.4
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797032067;
-	b=TBgo9VwyONnPPYVDAJsvIMKGuxy6li9ZNgXiYnBjXBacxxF9IFofKdcuPeQ9RJ4wJHxC
-	 U+SO0Nfl4A97n586pZRcWJQLfEsbrkjROQOw8tnXXW4z8JyZzss1XjVkK9XOwxqrRmMK6
-	 fh0S+Wu3INZ9ZUhjE7dictspNPJL/TG+7ojcXYUsCaOqK2QPq2/wBincHTHVK/lnigOOT
-	 VDosnGNQ5K42DCWcM912nT83iq8t4cGmlBh17UjtEmAaq+q6KLiQf6qIMnziyvyLpR265
-	 vVy0PKMmJWOl64x8kmy2O8EF7gPTQGes3p1IOgzgJ6X0fBh3HvkUprykDQbEDp6t29Q==
+	t=1797032069;
+	b=ekF+m43M77xlKYdWjO+nTmvFwCUMAp3PnayRtE3Eh0E/US90Ajl43/hLEOJ4LMYOOtJy
+	 bbTgMNBqtFJrwC8c3T80WfA/wdwCdDJOez9yWJxPHy1+cTYt0fLJPqrv5SWluyAtQpPoQ
+	 BcM9PzPD06KERfJy5KJqucGno5czH1U3grZIV4PI/Krko6mSGf6nQn/u/S8KC3JFLQ67p
+	 T9FADZxME2SfzjbYfeyhEcCEa+jE2UrWadni/vtmJf+3sYa2HuMOZRusSeb8XelcCT9Y7
+	 Xy9/PyW7IDuB0XC11TOz91ItoNQEdUVx7O8B2OUZHFhwQDkbTsUr227+pHziXO1kGqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032069;
 	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:
 	 Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
@@ -15,79 +15,79 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
 	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
 	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=UUwcdYV8NXbAtts2d8AvYDR0gQKj/9vN/NPXfEw7MWo=;
-	b=GspgTganzbnC1B/oAV53RoiYpSVNxsfCs+RF6oK8Ql9Goer8eUPFzlqscfU29+TKUGdE
-	 R6Ip7ur8w0vVfkE9rO+FSHVL28jHUROjgKHhhZQ2UlfVUcreI0bN0ur6Uo2C1ILc0eMYQ
-	 wKMnn+7vrB9uPsKKNgAR8eGRF8KDSD0wzsUShQGGndDzmdjkxeFTarBaDL6NPtgHy90jX
-	 bKtJ0LEVp9L1MM1clMKvs9PPvP7863IPPWXejGGtgL/PKzZV77jTz06B4ukUlPEWRZLCd
-	 p/uIftBddVq8HAnWjQhbgFP66odsOlkCHrtcr2QSMFwg/chIKVDe1rkdm5IBCJN465Q==
+	bh=7AbzrZVrOWqmLohq9RjoVn18NZCOGg9maQ3AzT2NkQY=;
+	b=D+rfvuFZ609QGgI0+qfhEWAJmhRUVzAAKvzdasyxaRRPR9QFzLld90pURfUBjkGGz6m7
+	 2Hz1CHpHEq600YVu6YsZyRAEBvHP/MU8qszQuTdKZrUw0p8F7y6yiGBNvTYZxo2p0SNZO
+	 Deen5Q2Tdu7JfKaUr3kW5/NzJ34jtujFvFeXfw1cs2LbesBkjLIAbhgJKol37kh25VbOx
+	 rdPrSHesrrMLc9e7MFCXgXeRwNcW/4KCgzeOUgR0KYajiMBP7nKSv/zEIrklzP7M0k+7N
+	 UDtxkNDCa0GzQU6LtZSLdn6WOfrwBeJRmGR9K2VNlgHX/1lkviPnCrqdCTLDMg1Qieg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valla.it;
 	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b="KK7/ZfYN";
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=bkdrYVDA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.4
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.4])
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=vH8inuF9;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=X8TRzFwU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.11
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ED9606A31D
-	for <linux-spi@vger.kernel.org>; Fri, 11 Dec 2026 23:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21ED9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7CF606A327
+	for <linux-spi@vger.kernel.org>; Fri, 11 Dec 2026 23:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7CF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=KK7/ZfYN;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=bkdrYVDA
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797032067;
-	 b=T7c4C+0/nQPVhT5ZYLyx0Q83IPXcAQ4e/S0vPvQJVIjAhT5u1pzWE8Q6do2RpYs56QBWtBvfck
-	  PTUgPKDRiv1Ci3ipejDdjL7PG7AKWgxXaSwBMvQXo+0zOxETxZdxfZU6tDNh066dOoI9iMyDpb
-	  5b/3P75cc7Q+p5h8wdxsglVJl2NNUxt2Jk04MgonQu5H0qBAaqpjSf9Zwuc+wIXo77tVib4566
-	  V241+ynkVdK7X8R+PRCia2t9KlrgrLm2Z5PdK6l+hRfzR9sLQp6xduELQK10QxxmW6+IuUh1k8
-	  61KkHDf3LlBzT4C6d71Sl2lXrMWc04rIGcV++vRGwb5BUQ==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=vH8inuF9;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=X8TRzFwU
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; s=arckey; t=1797032068;
+	 b=bEXSwABkprebJGSP6tvhnZU7HlJd4uK5iXgCp5gD1l6Aow1b8sCKZpEjAKLa0YsGCdhvh0HEwt
+	  w2G8nNg3KgxcyWypqM9/50CS3ogYCk+hzkmHb0oEhEJNoge7AhD8Ir+RDGmMRrEx9zfUVOwtX4
+	  bEQ7wJuUSfG5RaK4/WcRf79gsDWKSnQxMkseWkyEHl62g+DwEuypDrWdHQhNGB8F+zb8HFD7f+
+	  aE29M47xX/WxC2VSBYF/Uyfdi1TKSofjUsnDfwmS9Gr/m+RsWcuz+XH+5MRTCyJaa1Jd/ndVZm
+	  XguR4yKGFLWpStkX7ymuy/TrDAHUX2f5d8caeUYty+kqvg==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797032067;
-	bh=l49quS6VWglkra0Dza9LrwIfPTq+FkYpuH8zT7mQWe0=;
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; s=arckey; t=1797032068;
+	bh=+4rQ4/Zwq4C8NUsz4bq3ZmI6OV53fwM4dw+ER7fXkRs=;
 	h=Cc:To:In-Reply-To:References:Message-ID:Content-Transfer-Encoding:
 	  Content-Type:MIME-Version:Subject:Date:From:DKIM-Signature:DKIM-Signature;
-	b=Kx+9mc4kGUddRJlEDP2cYWkxtN1EuyPT4TZ4ACKrlFjkoVAL5P+bJqBdPe0yfhXrqqUjiKgZct
-	  D012+l7ik1clShL3ZZeQ1WMiGD0xFuQdD2FjNEd9ZZ1toRc2KEVcojxurao2WXBklUmYlqYRV5
-	  IUhW73lHAhrgwS0I6Roq0ia7mYShIxWaXnKmYf3FGFxaq7vh02MDCjd+ESGqZe6zeWDdLBsyT4
-	  M+IFsdBKYBuNT6g6TQJqqGtJue681OOnwgVf99HKyNbefxsWw/FJCtdAC8zrp0LhovHI25YX6l
-	  sKOaHnuKf51rC19nQyiV6r1b8m94L6BxTbJJGUjRk5JJHA==;
+	b=gCmSI7sYskv+o1UNHRO3WbMT3plscqtz803wrM+qoH07E67iS/KaGvyGTTH32d2ykOBkkoZ7W4
+	  WI6uObQ7n6MjT3wOi9/9ZN5Hn1QDt9kiog1LtpyHmaXiXYJBtYdmthXbwq65wj5KP3FjXtPaEh
+	  4dVISFHKjvuEsPnsIr/QCpIJ/gJ9317ookopG4oIPQ2YuJvbi5/kY0mJDhbk5m+ImoDvlcaeSu
+	  0cyfhmavW0i9aFpUYJKMbP+hgMCwB2qpBryrMs32i35phvNfxJMhlquNMfn2GY+pzgAIG3/OSx
+	  CAIOREQ9rAZPLL87hrSEx4+MxiRSqeV18/OyFxV2pPiq1Q==;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
 	:Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject
 	:Date:From:Reply-To:List-Unsubscribe;
-	bh=UUwcdYV8NXbAtts2d8AvYDR0gQKj/9vN/NPXfEw7MWo=; b=KK7/ZfYNNRUu7gYWk3eHDaR8Y0
-	4R0eTl0YewE847aLShsaSikMThyd6jKoxt25qoXV5QFlYD0rdla7+Ycd2TEV+X2qHOnpDOW87V3Q6
-	csRwyCsrgpiiTeu/nHc+Y/hl0xYihXFAQMhim7ElXnlFg/9Lcbp34QJi0R26vXBKIUbs=;
+	bh=7AbzrZVrOWqmLohq9RjoVn18NZCOGg9maQ3AzT2NkQY=; b=vH8inuF9dTa7DGoYvKRYS9dN66
+	QdiGX6pKb38DpEwixfsboiw7S2sknosvphmqc2MBwBc+GENGJOgFtJjgFycDcYF1E0x1LD7OROYNA
+	AMSGeB4GFHQxLBziQxei/CTVmRhRDbnP7lk6IzGPNq33K02yBPNyYSp64yjaljBmKhM8=;
 Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	by instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xcA89-00000007Hze-02MB
+	id 1xcA8A-00000008A9b-3TtS
 	for linux-spi@vger.kernel.org;
-	Fri, 11 Dec 2026 23:34:25 +0000
+	Fri, 11 Dec 2026 23:34:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
 	s=default; h=Cc:To:Subject:Date:From:list-help:list-unsubscribe:
 	list-subscribe:list-post:list-owner:list-archive;
-	bh=UUwcdYV8NXbAtts2d8AvYDR0gQKj/9vN/NPXfEw7MWo=; b=bkdrYVDAUhjNHw7gHQvpim2z46
-	CgAzwNzJZkRapw+p7AqrGQZIdcDZY710ovMaAYI1Ov0BeIqZ2+Cg6shcL6GmnQYKWVDlfQbIsqGdu
-	iOrvJN2rTIffSENehP86Wf4ykYMx3lwc+lkkIlUItlLk2mqHvAOdZTCXU6cjFFrfVMuw=;
+	bh=7AbzrZVrOWqmLohq9RjoVn18NZCOGg9maQ3AzT2NkQY=; b=X8TRzFwUU9TTSP4PJ1x1dx9xS6
+	U/jyZRQw8ROGAkIMq9bcz0geTOLdov69IGnZphAeOxjh6hZFHKctJNOQxDsDqPeTX9ju3Q0bGh7GN
+	/m8f3W4EIY4KlJjRkeQI2cablPk7KgNUSqLWDy6R0ysQIHKzflx4s/V4XOKM7ehe7yIU=;
 Received: from [79.28.115.6] (port=65129 helo=[192.168.178.175])
 	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xcA84-000000001nt-47gF;
-	Fri, 11 Dec 2026 23:34:21 +0000
+	id 1xcA86-000000001nt-2mva;
+	Fri, 11 Dec 2026 23:34:22 +0000
 From: Francesco Valla <francesco@valla.it>
-Date: Sat, 12 Dec 2026 00:33:59 +0100
-Subject: [PATCH v2 1/9] spi: virtio: rework transfer setup
+Date: Sat, 12 Dec 2026 00:34:01 +0100
+Subject: [PATCH v2 3/9] spi: virtio: cleanup includes
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -99,19 +99,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-b4-spi-virtio-cleanup-v2-1-4c0cf8ad5a94@valla.it>
+Message-Id: <20261212-b4-spi-virtio-cleanup-v2-3-4c0cf8ad5a94@valla.it>
 References: <20261212-b4-spi-virtio-cleanup-v2-0-4c0cf8ad5a94@valla.it>
 In-Reply-To: <20261212-b4-spi-virtio-cleanup-v2-0-4c0cf8ad5a94@valla.it>
 To: Mark Brown <broonie@kernel.org>
 Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org, 
  "Michael S. Tsirkin" <mst@redhat.com>, Francesco Valla <francesco@valla.it>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3519; i=francesco@valla.it;
- h=from:subject:message-id; bh=l49quS6VWglkra0Dza9LrwIfPTq+FkYpuH8zT7mQWe0=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkyHZXLnr6ZVjthxkH/19eXi2l/qtaY4u0bbbRkbesho
- ckexxbM6yhlYRDjYpAVU2QJWXfj3p655t/SNjA+gpnDygQyhIGLUwAmsimR4X+Ql7b0AzMmZ4FT
- VUzSa2fON/bqfcX5T4PvwHkR84fr34Yx/OH0kmSc8s177s/Q7fmv9y5cIp34fN229RFBLVUK9gm
- PdVgB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1303; i=francesco@valla.it;
+ h=from:subject:message-id; bh=+4rQ4/Zwq4C8NUsz4bq3ZmI6OV53fwM4dw+ER7fXkRs=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkyHVW1qYePXFzqE7it9txUBtcckZz7q+5EmATpNihbN
+ ui3yDV0lLIwiHExyIopsoSsu3Fvz1zzb2kbGB/BzGFlAhnCwMUpABNZ4sfI8P7q8RbrTY3CqubL
+ YkPPKcgfeDvR4JzOjK7z9j93ps2Pb2FkOOz8NePxP53vJ5/OWrnm5/PaPdZGHY8P2yW+rGZljHZ
+ 2YAEA
 X-Developer-Key: i=francesco@valla.it; a=openpgp;
  fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -122,123 +122,64 @@ X-AntiAbuse: Sender Address Domain - valla.it
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-SGantispam-id: add0bcea54dd80883fa924e39d669b8d
-X-AntiAbuse: ID - add0bcea54dd80883fa924e39d669b8d
+X-SGantispam-id: 0f4cb8112ebd9aa21e9e7652de865cf0
+X-AntiAbuse: ID - 0f4cb8112ebd9aa21e9e7652de865cf0
 AntiSpam-DLS: false
 AntiSpam-DLSP: 
 AntiSpam-DLSRS: 
 AntiSpam-TS: 1.0
 CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xcA89-00000007Hze-02MB-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
+CFBL-Feedback-ID: 1xcA8A-00000008A9b-3TtS-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
 
-The driver assumes that certain parameters coming from the SPI subsystem
-match the ones from the virtio specification; while that is currently
-the case, there is no hard requirement on it in the specification.
-Moreover, not all parameters fall under this assumption, leading to a
-mixture of direct assignments and translations.
-
-Rework the transfer setup function by:
-  - translating the mode bits one-by-one, dropping the (now useless)
-    static asserts;
-  - adding a simple helper function for nbits conversion.
-
-This leads to a much more readable implementation, with a clear
-separation between the spi and virtio sides.
-
-No functional change intended.
+Remove unused headers and add the ones that were previously included
+indirectly.
 
 Signed-off-by: Francesco Valla <francesco@valla.it>
 ---
- drivers/spi/spi-virtio.c | 45 +++++++++++++++++++++++++++++----------------
- 1 file changed, 29 insertions(+), 16 deletions(-)
+ drivers/spi/spi-virtio.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
-index f6be97f62eff..f70b59add224 100644
+index 00862ba3b447..360ec67a5c55 100644
 --- a/drivers/spi/spi-virtio.c
 +++ b/drivers/spi/spi-virtio.c
-@@ -16,9 +16,6 @@
- #include <linux/virtio_ring.h>
+@@ -5,17 +5,28 @@
+  * Copyright (C) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/completion.h>
++#include <linux/device-id/virtio.h>
++#include <linux/device.h>
+ #include <linux/dma-mapping.h>
+-#include <linux/interrupt.h>
+-#include <linux/io.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
++#include <linux/scatterlist.h>
++#include <linux/slab.h>
+ #include <linux/spi/spi.h>
+ #include <linux/stddef.h>
++#include <linux/types.h>
+ #include <linux/virtio.h>
+-#include <linux/virtio_ring.h>
++#include <linux/virtio_config.h>
++#include <linux/virtio_ids.h>
  #include <linux/virtio_spi.h>
  
--#define VIRTIO_SPI_MODE_MASK \
--	(SPI_MODE_X_MASK | SPI_CS_HIGH | SPI_LSB_FIRST)
--
++#include <asm/byteorder.h>
++
  struct virtio_spi_req {
  	struct completion completion;
  	const u8 *tx_buf;
-@@ -145,6 +142,22 @@ static int virtio_spi_set_delays(struct spi_transfer_head *th,
- 	return 0;
- }
- 
-+static u8 virtio_spi_translate_nbits(u8 spi_nbits)
-+{
-+	switch (spi_nbits) {
-+	case SPI_NBITS_SINGLE:
-+		return 1;
-+	case SPI_NBITS_DUAL:
-+		return 2;
-+	case SPI_NBITS_QUAD:
-+		return 4;
-+	case SPI_NBITS_OCTAL:
-+		return 8;
-+	default:
-+		return 0;
-+	}
-+}
-+
- static int virtio_spi_transfer_one(struct spi_controller *ctrl,
- 				   struct spi_device *spi,
- 				   struct spi_transfer *xfer)
-@@ -156,6 +169,7 @@ static int virtio_spi_transfer_one(struct spi_controller *ctrl,
- 	struct scatterlist *sgs[4];
- 	unsigned int outcnt = 0;
- 	unsigned int incnt = 0;
-+	u32 mode = 0;
- 	int ret;
- 
- 	struct virtio_spi_req *spi_req __free(kfree) = kzalloc_obj(*spi_req);
-@@ -168,24 +182,23 @@ static int virtio_spi_transfer_one(struct spi_controller *ctrl,
- 	th->chip_select_id = spi_get_chipselect(spi, 0);
- 	th->bits_per_word = xfer->bits_per_word;
- 	th->cs_change = xfer->cs_change;
--	th->tx_nbits = xfer->tx_nbits;
--	th->rx_nbits = xfer->rx_nbits;
-+	th->tx_nbits = virtio_spi_translate_nbits(xfer->tx_nbits);
-+	th->rx_nbits = virtio_spi_translate_nbits(xfer->rx_nbits);
- 	th->reserved[0] = 0;
- 	th->reserved[1] = 0;
- 	th->reserved[2] = 0;
- 
--	static_assert(VIRTIO_SPI_CPHA == SPI_CPHA,
--		      "VIRTIO_SPI_CPHA must match SPI_CPHA");
--	static_assert(VIRTIO_SPI_CPOL == SPI_CPOL,
--		      "VIRTIO_SPI_CPOL must match SPI_CPOL");
--	static_assert(VIRTIO_SPI_CS_HIGH == SPI_CS_HIGH,
--		      "VIRTIO_SPI_CS_HIGH must match SPI_CS_HIGH");
--	static_assert(VIRTIO_SPI_MODE_LSB_FIRST == SPI_LSB_FIRST,
--		      "VIRTIO_SPI_MODE_LSB_FIRST must match SPI_LSB_FIRST");
--
--	th->mode = cpu_to_le32(spi->mode & VIRTIO_SPI_MODE_MASK);
-+	if (spi->mode & SPI_CPHA)
-+		mode |= VIRTIO_SPI_CPHA;
-+	if (spi->mode & SPI_CPOL)
-+		mode |= VIRTIO_SPI_CPOL;
-+	if (spi->mode & SPI_CS_HIGH)
-+		mode |= VIRTIO_SPI_CS_HIGH;
-+	if (spi->mode & SPI_LSB_FIRST)
-+		mode |= VIRTIO_SPI_MODE_LSB_FIRST;
- 	if (spi->mode & SPI_LOOP)
--		th->mode |= cpu_to_le32(VIRTIO_SPI_MODE_LOOP);
-+		mode |= VIRTIO_SPI_MODE_LOOP;
-+	th->mode = cpu_to_le32(mode);
- 
- 	th->freq = cpu_to_le32(xfer->speed_hz);
- 
 
 -- 
 2.56.1

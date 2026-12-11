@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992478;
-	b=YrtM4to3Z+uIqBfzR1sz719mOtF2J2xHE0BeYP2o3oaY3EGJXTgIzmj5USxYcMVs+qRV
-	 rUi7vxQ2R9BjZ/1ZoZWKw8gjLBLuSFzaZousiwWL+OizNYpQOq0QZblqeHvdn5v/ouVZt
-	 BrMhczXmV/Ll8iyZFhnRDUSyGIQP6yd7JxUartVC6InAd2M6G4itLY4hMbplzaEKR+Wd5
-	 AEaaYH3Mb3R7k2dEdLqImN4byHy9A01o7HWxjurfe76tktN6rDEEXvaOsnDY0PDp2J5Ke
-	 cp5Esw0RW4uUqdZ9toqZRl+o9JfqvsBJHjMfX6GK0rTAv4sUnRXZLvI4cHJ0Wy/1i2Q==
+	t=1796992583;
+	b=Yc1nUrEdz7d6arLvZFlNEMK2VMLeDtwoqezutlGVKM2HidscC7n2iavgIYjaduljZyRf
+	 eeZRn7Dv1qVD7eTsFNQZrWT6lgpLhNA3q+ImcKMH81wQHqKAoELGHh8dCZ46/tqllszRp
+	 MsYTfDc4w6xc1lqRDh9GNNaQqioAlpU4N48t91HvW3BZdqMlbLPPrMnsC4m4FxNueH9a5
+	 ex5JqIFsWoEEQjUr/LtGrjkDsufPDllusLL8ntUOoR/rW2uxclaVVuRxohcqoDRwFO8H3
+	 VRarIaAk0zj3z8Z2NhtMFgOmUIf5vDkj+oSkyHAxQ6MxADSiFdwyjnakLtSkkIONm+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992583;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=1/ibxU31bLpan63yYX23iozs6planua2QWh/Ybt4ABg=;
-	b=yKlSFV18XJKidvLwSRGaN8A6WW89BVJ6HIYjV+QyCV0l7t+ym85YjZFq7qzRFGG3GMa0
-	 Zhr9tPaIA/acKGTPCeFxri46KC9RA/Aq0SZ1arLS67pNIVsu9JvN17vwj68rSf62aQgot
-	 vNhVoieptSXM6eoiBwEy0Y/3ur5Sxw4kvGHHSxvjGJZ2NaoPyV+k1qLwrZVfZ3gvNcEXp
-	 /6EUgXrIzpc6b2fgaenWdB4lmi7EJk6EhYdQ//nLlKzpUFDAPA9jZIO04tCtlFaDsx50u
-	 unVR43v+CYnPo1J4lCiV2NNuHS9T8d640UjIFFiVD51ddlEW8ZtXvZIxGqYpGPRJhRw==
+	bh=N0lVp+ll8kwKyVHZPwlMiHlzHahlW9jn/SyHMnerQb4=;
+	b=KnZHGaQ6e4Ar0ae6Hve1DnbVIcIx079ixg6ybV6B9kJ1MJ2YNC2Ciy4ZWd5Jhfm6TX3n
+	 Jgviw3M+qd4YTWkJwv9WWCyXOtIpnjvrK0G6ldbmJZ0IRRQsEhfrD0nGyGgyv3zmn3+S4
+	 ruk3ZRHDxFI54VxaYlCPjdLJF0G/mcug2PtCK53j8xFMCuRBeqMj1mkMAy+Xs1HK4U8oc
+	 SPIBd4JDmt9F445oCTARVtvOi+e3cnnx9JhdtmAbJG9cuGYl/OTD/BqpRBQdMkvaKpL5l
+	 3WLJMRzLxlUT3uZXPmjicnB+KAhL0eH3sNHvWCYZ1gEjm+5tsoTFZwrhx7Ke+N6boQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFjtVN96;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQKKhhdB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA8D606A325;
-	Fri, 11 Dec 2026 12:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADCC606A69F;
+	Fri, 11 Dec 2026 12:36:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFjtVN96
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8ED81F0092B;
-	Fri, 11 Dec 2026 12:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQKKhhdB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84791F0092B;
+	Fri, 11 Dec 2026 12:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992478;
-	bh=1/ibxU31bLpan63yYX23iozs6planua2QWh/Ybt4ABg=;
+	s=k20260515; t=1796992582;
+	bh=N0lVp+ll8kwKyVHZPwlMiHlzHahlW9jn/SyHMnerQb4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CFjtVN96JP4R9sCJYR/NqXy9/BaCTYb9V8q6iSXzn0j5n/7nOk7AAjkJlaM0CI2Py
-	 KOkXIxtN959nykhlCbPrAOFVDodAo1pJmD3dmln0Hks8u0Bki//y2QAfujL8xFkVV2
-	 0KjR125y6CS8PUYQgWTbKVuZDV6yDT4pE6C4bBpb6r3fAp++XKpLHDKSHh5I6ExnH0
-	 LhgblrzVGMbRqcMwPtfkuD2sBsO4eEA9mkeSCvkQN23+s5LxZE8xwfjXqZEEojbymI
-	 6lOBvD4i1kULU5Gq5DTJkp2kU3REWb14EidaljKAi5IwcMqywy1U8Ec+/26bl3+V+b
-	 YhW4EYhfAJaNg==
-Date: Fri, 11 Dec 2026 12:34:34 +0000
+	b=FQKKhhdBu6BVxbMmYRQucdWpj1eZaEbrb13GfE5rDw66yg53PEvwH6GcgicpcJz6N
+	 3HbJYAivk7wbGEOGpHa5kfzubNB+3QU0KO7SYx9txAQOnDIaWLaKCHk0hZ0Zlq2gPA
+	 QSjkxYF+gwp66mzoMQKSgAPNXS1/GEPxLtVYPJwP6cGCfo23btB/1CQgA4ozSv20ii
+	 LXrTlddg4vJsFhFQV57QKz1391YdW2s1mh183/xXB1t1eOT9o/lXNKuG4n4Ipnt8CO
+	 ZvpDYbFGHgHMqSUtV1mY1YvSkLSQEZnubIZ+cQaDpSeR8G6hYbjxsU9mnm3vCvx489
+	 D5fJsns8qr+nQ==
+Date: Fri, 11 Dec 2026 12:36:18 +0000
 From: Mark Brown <broonie@kernel.org>
-To: zl020895 <zl020895@163.com>
-Cc: Long Zhao <longzhao@ambarella.com>, linux-spi@vger.kernel.org,
-	Serge Semin <fancer.lancer@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH v2 2/2] spi: dw: add Ambarella CV75 quirks
-Message-ID: <03c4985a-c9d8-49b4-939c-a5e216782895@sirena.org.uk>
-References: <20261210-cv75-spi-v2-0-8a2d99a83213@ambarella.com>
- <20261210-cv75-spi-v2-2-8a2d99a83213@ambarella.com>
- <179690973719.176092.1864193727101773475.b4-review@b4>
- <2b42e92c.3c89.1a2635d7b4c.Coremail.zl020895@163.com>
+To: Jacky Huang <ychuang570808@gmail.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO
+ transfers
+Message-ID: <8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk>
+References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
+ <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
+ <179692142444.176092.15328537165369399840.b4-review@b4>
+ <e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -61,40 +65,54 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="8HvfzmQ9UPbyOTzW"
+	protocol="application/pgp-signature"; boundary="tjqUm7CertCjl9j8"
 Content-Disposition: inline
-In-Reply-To: <2b42e92c.3c89.1a2635d7b4c.Coremail.zl020895@163.com>
+In-Reply-To: <e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
 X-Cookie: Never trust an operating system.
 
 
---8HvfzmQ9UPbyOTzW
+--tjqUm7CertCjl9j8
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Fri, Dec 11, 2026 at 12:30:00PM +0800, zl020895 wrote:
+On Fri, Dec 11, 2026 at 01:19:51PM +0800, Jacky Huang wrote:
 
-> I have not found an in-tree user that relies on an IMR bit above bit 7
-> staying enabled after reset, but I also cannot claim knowledge of every
-> IMR variant. If you are fine with an absolute write of IMR to 0 in
-> dw_spi_reset_chip(), v3 will do it and the Ambarella platform_resume hook
-> goes away; otherwise I will keep the Ambarella-only clear.
+> > > +             if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
+> > > +                     cond_resched();
 
-I'm fine doing it for everything, like I say I would expect that it's
-more likely other devices will need it than that it would cause problems.
+> > This won't trigger for NUVOTON_QSPI_MAX_TRANSFER_SIZE or smaller
+> > transfers but the driver asks the core to split the message into chunks
+> > of that size so it should never trigger.
 
---8HvfzmQ9UPbyOTzW
+> Thanks for taking a look. I agree that the condition won't be reached on the
+> regular SPI message path, where the core splits transfers into chunks of
+> at most 4 KiB.
+
+> For supported SPI-mem operations with native CS, spi_mem_exec_op()
+> calls the controller's ->exec_op() directly, bypassing that splitting.
+> With patch 1/3 applied, the driver passes the entire data phase to
+> nuvoton_qspi_txrx(),
+> so a data phase larger than 4 KiB can reach i == 4096 and call
+> cond_resched().
+
+> Since that's the path this patch is meant to cover, I think the code can
+> stay as is.
+
+You just need to pick a slightly different number (say subtract 1) here.
+
+--tjqUm7CertCjl9j8
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb7dkACgkQJNaLcl1U
-h9A96wf/UWVnZ1OSnU43RoA2J3H9JQkaLgAAGLdwROTK+vOrNdY62ODMaIgr4FEL
-FSxRm7AUX6qNX9BjAOVuGGhueI2WNZiX+fLthM7jOQ0msFuN6C9Bw8tLCN1ICZSH
-9FvZK42uDEV43OYmbmFSeeFGN9nWvhbgAfdxVN73izd3+N8xnsXjJ34Zr6UD2Nql
-Pf7gAWvxIHeDI+dlY7UV+FfyibQXf0LpVkEj/LE951MLN/SwVKlub1momCDo9/JG
-/nvBLUsgVAyXZ+C13k9BG+b8yOkijmM5O/Xk5erQd8pTiJNCOzHNLBZHiwBAPOTH
-pSQW1POo36eDqcYVd00CNxvO6N6/YQ==
-=BDJC
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb7kEACgkQJNaLcl1U
+h9Da4gf/eGSnkQhFWCeH8UgiqUznSvAXzgNLmVapqNiESOpjnn98AY2qRsM5KfxQ
+C1+LplP2wXeC0eOEDFOR1pU7wVj4P3+IixNJI7ScAv5r7EV7JshlCDjNT34Yi4ew
+ksSTNoPV9BdB+4Djpd4Do/uDr4qwOlm+5xFLAlUNtgA6ylLaoVdOaF+eQyw2jDil
+8XM4NvD+ENXTQv3FiUPWg7+PtgXsjaVGRf/4pnga+Sm0Ms3CqYgJbdj5ec5mvDqp
+D9jNmsiherljox2rjn4tl9FoN7npeodJIk5VcAztrbuVkqbSgioz+vUpVV8zw206
+D2YSyNASJzi0QmrY0aUDrB+WmWF0+g==
+=O012
 -----END PGP SIGNATURE-----
 
---8HvfzmQ9UPbyOTzW--
+--tjqUm7CertCjl9j8--

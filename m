@@ -1,48 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268210;
-	b=hyTvQnumo7gfAon0LohdYqPL6F/7MW5zDBQz3Jbe5zEWRTbgik5xY2R8CANCBjdDY/an
-	 9hyhvFvB0ooyITxWEuTdsY32RYQntdtikSSWD9n4faZekGTKbZphIjgn+LDKeruotx16x
-	 uRbNlmyBbLThUfbFzKqK44zc5HIW8Cv4Ly5MDRtSZLrBaXp7RSKSgR0vrJtInClYB8/FY
-	 xYqppglJCV0h649lDTdGVoE5dxCgCxGFS8le/weOM42dIOq3OXZWHggDtokmBecZlCWzY
-	 /g2U8Z5ajr+Vn3SFqiOVvmKTIdbWt592dPdecEMIyopWb3WdGZbM4nhqNw8Z8tt59ig==
+	t=1797270251;
+	b=pq0ccFGFQxMiy7/MwpAXjTq5kEOl+lqw8pTLj2HqY/Pl+xQ0WZIiA5sxmbh6IN82hfVS
+	 VNfAUlJauzvNK921lJi9uUfe1mrWKYJegDaL9DHvd4HhAEERk6Xe3DLrZ0v7hJDjHrElo
+	 25Rqb0e98LZsZpxQuWR3/IZs8OmJVNkODkeTwuQWNZ+GHjn09ayBq0gZhF9D4zpofAx/m
+	 0/AuQw/VrbOEo5OOoBGva0SbNK3Zg8jewrO8eKJbP+Bv4lUhZvCTEwjnNJmc8sNBG7xxs
+	 Gnm9h7rd4czG3BcVQyiFFne2Qbk1oHY8cHEGgJ0yulIUer8TUotTsur2cyAoN9NpOUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268210;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=zei7IBpc5HUH7dar6ILqHJb73IbbuU/2cFTCWxyEYzg=;
-	b=Cy3EyRgyfDjVFw9oCeX9dD1goOALrrOWbRyVnQimYGuNV7sKfV0+Q2kZ5LqHcdvmdZDF
-	 V800UFIMpJfoe1qkrunBmHQ/+tfEJLW84+oaJ/q2asa3psEpl50odcA0YkjruSW75Anza
-	 h/vtW0NXuIkXvJoB4V24Zsf0MpanDws7Ld5U6TfZYLv/VsGolMjyfYtLWt+wxkzHNCY/p
-	 Z5FMpnFkp0GpRJsNu+2JCqSjHUTvkxDQJcmVl8QZtEW5kBQCNVW4pMb/lSwlQsAWfFREY
-	 Zp6GqqZeN6mzgSiP6hRvvFqA4lh3fXuEGfJJ/yOoLrsVx3U5dN1MCP+mlrvMQNMOE1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270251;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
+	b=IC5J/SG6UdA7k9PymkXuw5YkgshSvth+ioEFECfP63YUptFEjvYgaWuTPbqkXmzP0jtZ
+	 ypwZEo8WldQtLUqta2B6g1YZ3/ZvyxE+1GEIe8cbgtqPAZzsPT/RhK95XdWrP1l0aIBPe
+	 1fNm8Fxy6adfKjvOwPBG5sxpdqvgaMDsjFIo7XiX9k84dIIW194INXFUTxt2pCcJkpbvx
+	 Kb1o8NPb9wH4ZTJ5yxOQtcwfb8J/QMY8h41pC6r4rqztdehBfvF422PRgWjmDk/tcjeZl
+	 tkqfiZjWuxZ1S+kWqG7AvXsXWtekBypoX6yDpeUy+3rIWGIr/FSplaO/Cl/CAa0esaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LR8N9jKO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7080606A31D
-	for <linux-spi@vger.kernel.org>; Mon, 14 Dec 2026 17:10:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2588B606A31D;
+	Mon, 14 Dec 2026 17:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LR8N9jKO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475C81F00936;
-	Mon, 14 Dec 2026 17:10:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E9E1F00936;
+	Mon, 14 Dec 2026 17:44:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797268210;
-	bh=zei7IBpc5HUH7dar6ILqHJb73IbbuU/2cFTCWxyEYzg=;
-	h=Subject:From:Date:To;
-	b=LR8N9jKOepm8c7yYAP9Pt6ksJaPxxz3+3NQ3nhq2AMamx+fG5lrbN6gNCmb47NV6b
-	 5umX1fMI5uDbb8C/Jcq/78HLkoFffKHwlSFtVJzf3PajW9pFx4zGFtTVbehzNyd7/4
-	 SQGW6p2uDYWKbgH9UAzMbqLCgnzqlbauFGSUyPdupohWPyCz6++AzpJstMeaO8acil
-	 TSnkIhGqMEaWRXI5MN6BiOqUTyo0h+5jSvQot7dPHhxCdW+BR3pjkFsFa3Ypqm7KDE
-	 953sLBS5LlRfwdPuawR3RTM3LgVEtt+/JZeeLcIi2il1nZviAvcL15xfH4xygOGxGc
-	 4MeFKVmswSzRQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 394B138068C5;
-	Mon, 14 Dec 2026 17:10:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797270250;
+	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=burc3K9waBDd4lAUasJde+JO4Xf2a1t1365YHeTUTJvpRbhUM4pcgFSjO/JGVl+bY
+	 NDRVqYtH2HDJsuh1OKqLCvzZuZCfmr3jzABLXnGf8BHA5D5AylPd+8iNe26bee4BeP
+	 nGc0WhkkNsIXPwLWlezTb3qu97DgCLTt6SkwRZQmwut+JpT46+D4A3Hn6ikOt7zsWC
+	 MZp+kg7L0ZbfdsvDS8AFuIntahDFsYnusXXCcVgYszpaUhRTDv1N/RCNF3giPxXbOR
+	 1ZV8LDK+pGQRrj5c4h47DIaw1K4hS3ugdpml034mrNwQlivioyi1OTIzZoZBxRVAZK
+	 UodQB5lO38UkQ==
+From: Mark Brown <broonie@kernel.org>
+To: linux-spi@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the
+ IRQ
+Message-Id: <179726526041.34690.10147070517602062900.b4-ty@b4>
+Date: Mon, 14 Dec 2026 16:21:00 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,36 +58,46 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179726820897.3059706.17562054669276890956.git-patchwork-summary@kernel.org>
-Date: Mon, 14 Dec 2026 17:10:08 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1126; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=z0LS6I6k3jndUOoJCnWNvgtr7mtzEnK6ayPW1jlZ/T8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtF7M0mUSYNY99lQyt+qA14pmjZAv+y3OidX62ArFJ
+ Gp91djSUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIksOcDIsLxO87izzDvRyYkh
+ vuwncjeIPuSZcceouvv1ldSP0vIicxgZbl+c7G1puuVAyKuZuxqYk4+ov/ypeGSHZlrIjLu/5lr
+ O4QIA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hello:
+On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
+> spi: mpc52xx-psc: configure PSC before requesting the IRQ
 
-The following patches were marked "accepted", because they were applied to
-broonie/spi.git (for-next):
+Applied to
 
-Series: spi: cadence-xspi: Add support for panic mem writes
-  Submitter: Paul Cercueil <paul.cercueil@bootlin.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1237328/
-  Lore link: https://lore.kernel.org/r/20261209172426.209444-1-paul.cercueil@bootlin.com
-    Patches: [v7,1/6] spi: cadence-xspi: Clear IRQ status flags before each transfer
-             [v7,2/6] spi: cadence-xspi: Switch back to cdns_xspi_set_interrupts()
-             [v7,3/6] spi: cadence-xspi: Handle SDMA errors in cdns_xspi_is_sdma_ready()
-             [v7,4/6] spi: cadence-xspi: Set bus width flags on device setup
-             [v7,5/6] spi: cadence-xspi: Add irq-less support
-             [v7,6/6] spi: cadence-xspi: Add support for panic writes
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
+Thanks!
 
-Total patches: 6
+[1/1] spi: mpc52xx-psc: configure PSC before requesting the IRQ
+      https://git.kernel.org/broonie/spi/c/963e3eb6b78a
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 

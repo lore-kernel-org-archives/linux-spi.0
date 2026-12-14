@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270251;
-	b=pq0ccFGFQxMiy7/MwpAXjTq5kEOl+lqw8pTLj2HqY/Pl+xQ0WZIiA5sxmbh6IN82hfVS
-	 VNfAUlJauzvNK921lJi9uUfe1mrWKYJegDaL9DHvd4HhAEERk6Xe3DLrZ0v7hJDjHrElo
-	 25Rqb0e98LZsZpxQuWR3/IZs8OmJVNkODkeTwuQWNZ+GHjn09ayBq0gZhF9D4zpofAx/m
-	 0/AuQw/VrbOEo5OOoBGva0SbNK3Zg8jewrO8eKJbP+Bv4lUhZvCTEwjnNJmc8sNBG7xxs
-	 Gnm9h7rd4czG3BcVQyiFFne2Qbk1oHY8cHEGgJ0yulIUer8TUotTsur2cyAoN9NpOUg==
+	t=1797270346;
+	b=Rgr2CN2Kbizf/YRELOFpNdF/FHv1R4gxaeJHmFz42SlyjM7R6uk8KCVLrKi1ZVMJCSOZ
+	 Uqxm5fjJfNlSCHXKcrQ/1HNH9gPnewouOTkhnMfZW+3tZUaaGmizVKqQn6r9LQEXEiXWK
+	 RMn5a1ltxfKcSBGPde1FbEQB/wA7LeKH/jRt9Bf0YlUq/mcyVyK3ihSy7lrrpHQnle8jb
+	 s1f5fIXkhsVRtibLOzs6fEfMCa1ov3zhCnPGEd0bSWSVu3fRxmAz6ARdgBye5S4ctN4gA
+	 h1i/iIPk892XlHc9TMaNEeEVcDS5c+liREJ8q7acg5jkx4pDYlYoNlU/lqGU/Gs+5sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270346;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
-	b=IC5J/SG6UdA7k9PymkXuw5YkgshSvth+ioEFECfP63YUptFEjvYgaWuTPbqkXmzP0jtZ
-	 ypwZEo8WldQtLUqta2B6g1YZ3/ZvyxE+1GEIe8cbgtqPAZzsPT/RhK95XdWrP1l0aIBPe
-	 1fNm8Fxy6adfKjvOwPBG5sxpdqvgaMDsjFIo7XiX9k84dIIW194INXFUTxt2pCcJkpbvx
-	 Kb1o8NPb9wH4ZTJ5yxOQtcwfb8J/QMY8h41pC6r4rqztdehBfvF422PRgWjmDk/tcjeZl
-	 tkqfiZjWuxZ1S+kWqG7AvXsXWtekBypoX6yDpeUy+3rIWGIr/FSplaO/Cl/CAa0esaA==
+	bh=/PAM7+uXr813Fly4PGzd4XEI+7L7JXSNamKMS0jP9CI=;
+	b=T+FLuXzyZNimsbgh1tFHY5n2K8DAuFubKLKjLp456WSrZxyqzdxyq9FxNecQAvEOS+kW
+	 DwtHIOE2MsXEGygalHPdMm9RNMA24VIyqmQ+tS1lJBJzEl424pMkW9XxJ2839ytBSNFte
+	 AGg/MI+1MG0mCbgw/kAM8eEAC1UaGA7LhqpyKjb24ONfzh2JSgL5hh6FKJPjFuaM3R5ME
+	 xbtu/i3bHULB0mFL6jTdCotG5Iy4/b7JDYS+kcwhTdQpppJVHQ4xiCQSDNE4prV5PrVZP
+	 M/IIMivfGinKB9lU1nsiZ7S5XvnLf+5IiMuGqyIBrFh33ioGG0Mh8RXQzzszW8zu0tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxzBTkg3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2588B606A31D;
-	Mon, 14 Dec 2026 17:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FB5606A326;
+	Mon, 14 Dec 2026 17:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E9E1F00936;
-	Mon, 14 Dec 2026 17:44:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxzBTkg3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C48B1F01566;
+	Mon, 14 Dec 2026 17:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270250;
-	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
+	s=k20260515; t=1797270346;
+	bh=/PAM7+uXr813Fly4PGzd4XEI+7L7JXSNamKMS0jP9CI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=burc3K9waBDd4lAUasJde+JO4Xf2a1t1365YHeTUTJvpRbhUM4pcgFSjO/JGVl+bY
-	 NDRVqYtH2HDJsuh1OKqLCvzZuZCfmr3jzABLXnGf8BHA5D5AylPd+8iNe26bee4BeP
-	 nGc0WhkkNsIXPwLWlezTb3qu97DgCLTt6SkwRZQmwut+JpT46+D4A3Hn6ikOt7zsWC
-	 MZp+kg7L0ZbfdsvDS8AFuIntahDFsYnusXXCcVgYszpaUhRTDv1N/RCNF3giPxXbOR
-	 1ZV8LDK+pGQRrj5c4h47DIaw1K4hS3ugdpml034mrNwQlivioyi1OTIzZoZBxRVAZK
-	 UodQB5lO38UkQ==
+	b=kxzBTkg3Y5miVrdDaOC34Dn7Y+B99B1zJvyXMRH3jVcn+QPQ7f1EWFLKIwWTTHZon
+	 0ZLLwn1JJvedmZlmwlr+gkYFHv7KJ0XWkZ4bzN/09/bg1FC+gC0UMNFjb82UcA0Ju7
+	 1K3k+zubZn+nfPX4R64YJHcH5C2GUiO32AB/WSldUpF8Ygi/n+IEBqTdYWt948d1lW
+	 C8poOCRJ0eAYP7ABiDtA+GQ6OUzVAevoOOvI2YCyA/kGiQr/KKIXH1pQ3zv9gj0aj/
+	 9sgX7PpRpkAbUsqTKB+TpcwaoRDwN3WKhG6E5AxJtcS25tFNFPk9miq9055fX8HmiH
+	 c3qq2qS3pVcbQ==
 From: Mark Brown <broonie@kernel.org>
-To: linux-spi@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the
- IRQ
-Message-Id: <179726526041.34690.10147070517602062900.b4-ty@b4>
-Date: Mon, 14 Dec 2026 16:21:00 +0000
+To: Markus Klotzbuecher <mk@mkio.de>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Vignesh Raghavendra <vigneshr@ti.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261214114728.1410496-1-mk@mkio.de>
+References: <20261214114728.1410496-1-mk@mkio.de>
+Subject: Re: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
+Message-Id: <179726510250.34690.4066426528432145968.b4-ty@b4>
+Date: Mon, 14 Dec 2026 16:18:22 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -61,26 +62,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1126; i=broonie@kernel.org;
- h=from:subject:message-id; bh=z0LS6I6k3jndUOoJCnWNvgtr7mtzEnK6ayPW1jlZ/T8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtF7M0mUSYNY99lQyt+qA14pmjZAv+y3OidX62ArFJ
- Gp91djSUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIksOcDIsLxO87izzDvRyYkh
- vuwncjeIPuSZcceouvv1ldSP0vIicxgZbl+c7G1puuVAyKuZuxqYk4+ov/ypeGSHZlrIjLu/5lr
- O4QIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1119; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=29vojL1eQPwPwy6/gvBHGKdB5Jz3TKGpR3oi+kg1GWU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtN1fCn9VELHcubhEeMHKK6+9d5QrZn+4t1rmoMWh7
+ Zv1kzUTOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReB1Ghh3at2/Lf92ypbzK
+ ctOEeWZVwm53L3K9M/qoOCt/BlfcCx9Ghv9CrRbnd2R4tf/ZNO1YQWnAZempi6KfM5xuqDh/7vi
+ JGh4A
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
-> spi: mpc52xx-psc: configure PSC before requesting the IRQ
+On Mon, 14 Dec 2026 12:47:28 +0100, Markus Klotzbuecher wrote:
+> spi: omap2-mcspi: align the K3 DMA transfer limit
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.4
 
 Thanks!
 
-[1/1] spi: mpc52xx-psc: configure PSC before requesting the IRQ
-      https://git.kernel.org/broonie/spi/c/963e3eb6b78a
+[1/1] spi: omap2-mcspi: align the K3 DMA transfer limit
+      https://git.kernel.org/broonie/spi/c/2b28314c89e8
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

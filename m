@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239273;
-	b=e5jRuyfDgxG2Z+/JqLORBUzL2gLi0Rlj82XazJSaajVIOYvYm1YI01ZD0FIWjLT9iGHA
-	 UmJaYj2I6y9qHGeH0k1ZOqvwff/rK0ksuZOCIxajtOJDOXVJ8kdkR/gSfjpNC1hPLUmZO
-	 UbSV6CcYi9+BF/0Y+Kr59T01hjKrsESxQLPjcFEeT98b+7NtDQ5IsC+vgNGqlvDO2cHuh
-	 j0w6QPSw/jHcnvdtdLodqhj95x9/cHYhZS3OzP1xKwOnJKCMwCfEOZ4F1HasLrPMjAdmI
-	 zjDhqeuCasQsisp7UFcm/yVK8wTRgOFTFv/RVEVGbKDildxiPZu04dmyFWqVhT5g+MA==
+	t=1797239277;
+	b=DMUlGp4HfIKedfprTVzoLiBHGPS5o+MapPg51sIV5B4bYQ3GxJe7nsjTzvPERqo3D4o+
+	 VBBUkOT72nyF4sov7KfgQIsqp0G9P8EXOPB1RGUXOlGc3letCzJ7CoglLkrX8++7oDC2g
+	 klCjX/Ifq9e0Ri6ofkmjkAFTHw6dZqoxYXwBj+Xel9cNBGNg9Rl48/QjQirHN2TxXh6lV
+	 m8D7CUi8rvIMHDCImKfaGyU8rT5gMlncBozsUoedvqJlo+a68ksKuBzOEHMHZBNoIOpoY
+	 uZzWSWnXIOXJ0m1ZNV3OUlW32i4G3NjxLcWOmZxEu74dBaPPyK15E3V9aI69r+Ts+DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SSoEgTa9kNy8NqbLczEC98wTiH+9qncBxGiHDCbQUvE=;
-	b=LfDGS9p1NwA5XZhz1Xg2iN3OkIecjZRhVlnJ70NQbqLjfrMttg6VMpN2Ez8DDze1xVyC
-	 yQYJeRk2uGHxlC5vHzLh+MoD3ULYRlOV4sxw1y3sWZtvSK47yJ3rWOel23fY052+rXYJw
-	 Q9NgMwTHPLWnFMOMULacQZAbjdHSzm1GI+Soh8Nqd6xKPhNUXon/omwkuGzSBVRaKKD0B
-	 qOwOQ0E62h6RNh/2ZHEr1PI0qonONLk42iuscBgio0ljgDOGzRUb0doURqMMK0UlPJhpV
-	 rTY6SSmJGzTV8MQzTgIy4LrMbhauRosWhgEG9+1ECFKKYQup/fheCuz3g2p73jKLTcQ==
+	bh=544xOURzHwfezfukHq1l0HQxDw1F/rVlGyZaZymu7fA=;
+	b=ImshXogND4NZqLDyn/lrTQ1POGff8nZGBAtkE/5nAA/qoLvqaxLKjre5F6xsS46ZweoX
+	 GiAd44unqxsTwdo5cZcOUGc4ojZedI19PAdVFK4G7kfup5C2GbqRgbqbIsSUd4yfG3GDM
+	 z+/o1JkCXYBMxQO5b5b9Qy8ZIB9EU0j4PusxXEpWg2KNSnWfN++IOYM+dPfuFrvP19qu3
+	 KmKTQMY/prDpRi4JtnK8ESR+qkCwWnZWYIa73dgSvgrkko0cjJEk/ZSClq/CCDpglvuef
+	 xSRgihVMPi+FCNPFoOYAhVzW7mfs8/SwNMeTeB9Z39P6DQqTng1XlaalUcLCmI23NAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNFGPeH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU5cLs5J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB3060A2616;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E18606BF75;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNFGPeH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4E71F0157A;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU5cLs5J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AF31F01825;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239273;
-	bh=SSoEgTa9kNy8NqbLczEC98wTiH+9qncBxGiHDCbQUvE=;
+	s=k20260515; t=1797239276;
+	bh=544xOURzHwfezfukHq1l0HQxDw1F/rVlGyZaZymu7fA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lxNFGPeHAmbrFMpEG49kVTMbOUxegHuzriaxEGqmW0OkC6AjwWwKE9ZaCUKEpezQg
-	 RcLaM8oGYGMR3ajduuzsaOTVzFGIs9b2oeW57FohxSWntGNT3ZfgyJ6E3J2edYDv+C
-	 vBQ/tJH2zL7PP36z5HewEN+c4FdlNeCcd3c6rmyFKoM0/4tjgo4A7QYp1zEKkEz20m
-	 IM/o29qQ+cPXdSmGBoxGk1EUPW9Pad7rt+XA3EkElQFhVG2oqSE8SGXzOsrrasTPwF
-	 XLnCsR81tCrjoezoEh2qr5cxyBM4RH6niefwu85XOXt/3A3tLmW55u15vMVpC/UrAe
-	 Xsmj3qiXBOM+A==
-Date: Mon, 14 Dec 2026 10:07:50 +0100
+	b=nU5cLs5JyEpnbcnLPyQVYlLjG6ii+lPAlhfI2UnNaHYYtSke+BOFE04YBWRBhH1aO
+	 QunK6kob4+4kk3uMdeXS+qVWLph+gWqI95nx0FMhpbBhEUZ8lFFRLbF3kg6KigBRBw
+	 P6DevAshKVKI52MsSDKWduRfB5zXItUPo3aZLPLNSLTySUU4hmp83xwR21Ri0Iz0fE
+	 YYxiUXWCbm7IIhkRI1HaPHTecj/8eNJHlMi3HnD19hWuFGGO6NNBUVQNbQBdyBvZYH
+	 rObsLWkfw3ThQad1SuiGYduDSnI1wZ+LxfldDYW/f1lwcwELkBfA8nOuQ1B2W51kjG
+	 +/WZTGg8klzPw==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: linux-spi@vger.kernel.org, stable@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the IRQ
-Message-ID: <20261214-nostalgic-outgoing-tarsier-c0ffc4@quoll>
-References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+	bcm-kernel-feedback-list@broadcom.com, Kamal Dasu <kamal.dasu@broadcom.com>, 
+	Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] spi: bcm-qspi: initialize completions and dev_ids before
+ requesting IRQs
+Message-ID: <20261214-manipulative-armadillo-of-skill-7b21a9@quoll>
+References: <20261211091746.554464-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -58,33 +60,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211091746.554464-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
-> mpc52xx_psc_spi_of_probe() installs mpc52xx_psc_spi_isr() with
-> devm_request_irq() before mpc52xx_psc_spi_port_config() masks the PSC
-> interrupt and before init_completion() initializes mps->done, so a
-> pending RXRDY interrupt left by the bootloader or a kexec boot reaches
-> the handler with a zeroed completion.  complete() then walks a zeroed
-> wait list and dereferences a bogus pointer in hard IRQ context.
+On Fri, 11 Dec 2026 17:17:45 +0800, Yuanfu Xie wrote:
+> bcm_qspi_probe() requests the BSPI and MSPI interrupt handlers with
+> devm_request_irq() and only afterwards fills qspi->dev_ids[val].dev and
+> .irqp and initializes qspi->mspi_done and qspi->bspi_done.  qspi is
+> allocated zeroed, so between the request_irq() calls and those stores
+> the handlers run with a NULL dev_id dev/irqp pointer:
+> bcm_qspi_bspi_lr_l2_isr() reads qspi_dev_id->irqp->mask, and
+> bcm_qspi_bspi_lr_err_l2_isr() calls complete() on an all-zero
+> completion, which faults in __wake_up_common.
 > 
-> Move init_completion() and the PSC configuration ahead of the IRQ
-> request.
+> A BSPI session left pending by the bootloader, a kexec or a warm reboot
+> makes the interrupt arrive as soon as the L2 handler is enabled, so the
+> window is reachable without any driver interaction.
 > 
-> Fixes: 00b8fd236764 ("MPC52xx PSC SPI master driver")
+> Move the two init_completion() calls and the dev_ids population before
+> devm_request_irq().  The values only depend on qspi and the static IRQ
+> table, so nothing else needs to move and the failure paths are
+> unchanged.
+> 
+> The crash seen when a pending interrupt is delivered during the window:
+> 
+>  BUG: KASAN: null-ptr-deref in bcm_qspi_bspi_lr_l2_isr+0x38/0x330 [spi_bcm_qspi]
+>  Read of size 8 at addr 0000000000000038 by task insmod/78
+>  Call Trace:
+>   <IRQ>
+>   bcm_qspi_bspi_lr_l2_isr+0x38/0x330 [spi_bcm_qspi]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   resend_irqs+0xac/0xe0
+>   tasklet_action_common+0x187/0x200
+>   </IRQ>
+> 
+> Fixes: 4e3b2d236fe0 ("spi: bcm-qspi: Add BSPI spi-nor flash controller driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/spi/spi-bcm-qspi.c | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
 > 
-> Compile-tested with the powerpc cross toolchain (gcc 11.4,
-> mpc5200_defconfig) in default and W=1 configurations; the patched
-> object builds without warnings, and the patch applies cleanly to
-> v7.4-rc6 (292ac9b693fa).  Runtime testing on MPC5200 hardware was not
-> possible.  checkpatch --strict is clean.
-> 
->  drivers/spi/spi-mpc52xx-psc.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+> Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP) with an out-of-tree
+> platform stub that maps a fake MSPI window and six virtual L2
+> interrupts, and kprobe_widen on devm_request_threaded_irq.  Before the
+> patch three runs crashed in bcm_qspi_bspi_lr_l2_isr (KASAN
+> null-ptr-deref followed by a NULL pointer oops); with the patch the
+> same run delivered 144 interrupts inside the widened window and the
+> probe completed with no splat.  Compile-tested before and after with
+> W=1 and default options, no new warnings; checkpatch --strict clean.
 > 
 
 You sent multiple independent patches, to multiple independent

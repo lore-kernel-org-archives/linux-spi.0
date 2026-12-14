@@ -1,59 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.180.195.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248441;
-	b=Y3/6hFAk0EER0vIrd4rvy6pZ4Cww2UjzQvwX8A2ewhmjcp8JjP/s9dX29OAEefUPnfE1
-	 NXJYIJwdF+9r8q9RosW5149r7DKhrqQ7Ot/FKBh2XgKb2I8qvZu6Bdym9vn4tm/I+3SUj
-	 p71tDnLdCHd6sHuxE3LjQA/0+OtxcuCpVrp+hYlKsbCaBAUh1q5LiLxa395Wx5As22M7u
-	 6980t3mGuzAAYKlfQX1TheoqvEAtT1St3VnQn+Xmoa01aTkMzFagMjU6djXLEcWvMgLtk
-	 zCxK6aDvYlyWxz5zFA6MlCppokuhOlP1DOok327HMw1OWpVSSa2Q93jkPYyVb6lC9Qg==
+	t=1797248860;
+	b=fnnY8mva807XR+dVFN/k0UHRkvvhH9FtEgsaJKvsxJEbM3dx/ixH93Av2EH04auKEAEU
+	 Q+3WMBp4BawGmaLlsEH3fJjAjHG/q6L0Kqoj/LYM3mWbQnTWM5XQuQIeavOu3WSlMSniV
+	 6fu5zn3etGB49O70zEkXc+Lza/HKxGzCDCEwZEvgOC2BDbYpqoMobA6G1cAxDL+wZoMFL
+	 Wc4GpXsJX6vCB431UYrOSSATwR/8s2g/h3LftvF0A44yMclFN/w0m3dLNBoXxsgtkm6e9
+	 xK5N9ywUic16h7ElTpKnHgUYb9HAPM0q5M7Q1n8rdRqHLiNaCrePIzP0G6SLgx08+5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248441;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=flG5Ucwp0ASoqzwXQbezZBtWlnOa76XtZG6VfWMSia8=;
-	b=shDyYLXyjaH9FXSXuoZw+t2BnWImZpUpC1JNBc5mwF1tyKOuSJXscDwPptLnnCW5Rzlr
-	 6qlByRtyvR/9x7OmqJ4IgsW1KR+aTnuiueuIKxg0gZxWx4wSOAO2Tl+Lwe8pzvle0w8bV
-	 IMLo2EqhhFCNxAi8SqHnvS5oKjNUdStQZaKVcD05u2uzCUVJ9DeN5gdlpOg/FtETM3zBF
-	 179pL0BuaUIi8zbO9bOqHEsfdvGoRJkt4PhFOjeqzoJXfHvk3n8rH4ek4EXaa5c0Qdd1j
-	 auaKURF86lTtKeh+Vh7t6MFtQUuT2Z18ZjL1e4NzQPDz02Rd86KjWLulUxP6+yw0uSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248860;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=;
+	b=b8Z100gra1YMOixtvR1c6HGlwsZyPnYqv4f45vqub/WUXSiJKYhUMQuGLtTleGGRCvWm
+	 YX7NpBwVidAhf9uV3S2645RPX7FnJTwEzKAqzK+iAUSc/a7B1hsUyA14b7LN/BZRU9cDl
+	 Qh8AMZRayTb1yBPwct2KdEfTrmaP/8rKSFxO32l2UOCh+LilcCUvms1mPQQ9Hu3H2J92B
+	 Rb+L/gSId8ViNDamVp9IxKVVnb8Oh31irAI7e3DFB8hBudc0InkWDI09ftH66+Q37mZlL
+	 pAb4TA4jR5aauZsuTzU/VdQXJgv1dciEFJAvC41xrMBb80YcX9eGXgFG5fHFRlvmPqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lz97Rc7W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mkio.de;
+	spf=pass smtp.mailfrom=mkio.de;
+	dkim=pass header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx;
+	arc=none smtp.remote-ip=207.180.195.6
+Received: from mail-relay.contabo.net (mail-relay.contabo.net [207.180.195.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8669B606A31D;
-	Mon, 14 Dec 2026 11:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB57F606A31D;
+	Mon, 14 Dec 2026 11:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB57F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mkio.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mkio.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lz97Rc7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA95D1F00936;
-	Mon, 14 Dec 2026 11:40:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248441;
-	bh=flG5Ucwp0ASoqzwXQbezZBtWlnOa76XtZG6VfWMSia8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lz97Rc7WRu2/7N+9lyiT9aq8uyJIjZ60U9gQpetaOvvBwzr37lAVaV+GGukU8ohSm
-	 XGAYDeCXIRnl+dXjtTbnjuvoPNDfBxqoZlC/Au2Wh7IjHHm4j0VQlV4w/GBD+OCWu/
-	 9YxmUb8ZD7l59I4xWlGYpKecuvInawC2da9vzQSb2Q2j0mbOZy8IkOBE1fd1y/QilK
-	 lPJlF3CRWMZK1zM5RSQ/xRHDuI839e5L1q5ueTc1w47eqyimRRgcKQoSJ9SEBEmOii
-	 iPZ8vOB+6k0DPuOrcdHegz+bEpbOOmct/EdTUN4/9X2PJI5q05silQJvZOquuLu6se
-	 QeMPVXffg61vw==
-Date: Mon, 14 Dec 2026 11:40:36 +0000
-From: Mark Brown <broonie@kernel.org>
-To: venkat.yadlapati@yahoo.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
-Message-ID: <d895f500-4b27-408d-b5d2-1c34361f4858@sirena.org.uk>
-References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx
+Received: from pxmg2.contabo.net (localhost.localdomain [127.0.0.1])
+	by mail-relay.contabo.net (Proxmox) with ESMTP id 007917C302C;
+	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
+Received: from m2731.contabo.net (m2731.contabo.net [193.34.145.203])
+	by mail-relay.contabo.net (Proxmox) with ESMTPS id C97B07C2F27;
+	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mkio.de;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=; b=ROn1qOHxUcLZB8/i6axoJs556g
+	17BQ6MDqHPbaLn/Fk5K0HiYuZxIWmT4J7ufcZR99CXMa6ti91db3BamxXNorx/kE1mn/MY1hn2W7S
+	1bR2FeVURVsyASZQFgBalkyhg9VGwmBtfpjH4JEn9vfmIs8g4FjtBNnFILzrW1KlHInyteM0VLb29
+	NRzfGaD/qF2cedNNGAUHrOsJ5qN5mVIBpay611xYxaBKl9IWE2Lf2ezlHpPzeN0ak2cACCU0cLEYy
+	KFDB85Z+wL2C8mujySBUTaxW93Q7DJV4fQgZkcCdLrT3KMDSvdo9ed+cb9OdZWjPTYxg9LqlHMZqr
+	UjUXixrA==;
+Received: from ip-078-042-120-089.um17.pools.vodafone-ip.de ([78.42.120.89]:64172 helo=p14s.int.kistler.com)
+	by m2731.contabo.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <mk@mkio.de>)
+	id 1xd4Wf-0000000Aav2-1hKj;
+	Mon, 14 Dec 2026 12:47:30 +0100
+From: Markus Klotzbuecher <mk@mkio.de>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-spi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
+Date: Mon, 14 Dec 2026 12:47:28 +0100
+Message-ID: <20261214114728.1410496-1-mk@mkio.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -63,44 +79,61 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nli8nXWcwl3jfg5Z"
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
-X-Cookie: You buttered your bread, now lie in it.
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - m2731.contabo.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - mkio.de
+X-Get-Message-Sender-Via: m2731.contabo.net: authenticated_id: mk@mkio.de
+X-Authenticated-Sender: m2731.contabo.net: mk@mkio.de
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+
+On K3 parts the driver limits transfers to SZ_4K - 1 bytes when DMA is
+available. Since commit 8d699ff95534 ("spi: Split transfers larger than
+max size") the SPI core splits longer transfers at that size, and it
+does not round the limit to the word size: with 16 or 32 bit words the
+split falls inside a word, so neither part is a whole number of words.
+
+On an AM625, McSPI2 with DMA, a 4096 byte transfer with 16 bit words
+is split into 4095 + 1 bytes and fails with -EIO after one second:
+
+  spidev spi2.1: DMA RX last word empty
+  spidev spi2.1: SPI transfer failed: -5
+
+Round the limit down to a multiple of 4 bytes, a whole number of words
+for every supported word size. With that, the same transfer is split
+into 4092 + 4 bytes and passes, with 16 and with 32 bit words.
+
+Fixes: e4e8276a4f65 ("spi: spi-omap2-mcspi: Handle DMA size restriction on AM65x")
+Cc: stable@vger.kernel.org
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
+---
+Tested on that board (6.18.62, spidev, 10 MHz), before and after:
+16 bit 4096 bytes fails before and passes after, 32 bit 4096 bytes
+passes after, 8 bit 4096 bytes and 16 bit 4094/4092 bytes pass in
+both.
+
+ drivers/spi/spi-omap2-mcspi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
+index 916394cd3908..ab392f4125a0 100644
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -1555,7 +1555,8 @@ static struct omap2_mcspi_platform_config omap4_pdata = {
+ 
+ static struct omap2_mcspi_platform_config am654_pdata = {
+ 	.regs_offset = OMAP4_MCSPI_REG_OFFSET,
+-	.max_xfer_len = SZ_4K - 1,
++	/* AM65x PDMA RX takes at most 4K - 1 words; keep whole words of any size */
++	.max_xfer_len = SZ_4K - 4,
+ };
+ 
+ static const struct of_device_id omap_mcspi_of_match[] = {
+-- 
+2.53.0
 
 
---nli8nXWcwl3jfg5Z
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Dec 13, 2026 at 02:03:24PM +0530, Venkat Yadlapati via B4 Relay wro=
-te:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> The MT6983 (Dimensity 9000) SPI controllers are compatible with the
-> MT6991 ones.
-
-Please submit patches using subject lines reflecting the style for the
-subsystem, this makes it easier for people to identify relevant patches.
-Look at what existing commits in the area you're changing are doing and
-make sure your subject lines visually resemble what they're doing.
-There's no need to resubmit to fix this alone.
-
---nli8nXWcwl3jfg5Z
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf1bMACgkQJNaLcl1U
-h9CwfQf/TMNxyTv0CXSOJJWm8nIAQU2ASt/cviPxyKZgYLbGKwIk/6rDQ3SKXomq
-KiHCsj/u1Ay1cenHAEOX+lFiOyUUsp39FnLImlBbcK5A8zS2cSu21O40bYcDKFYm
-NrdRxphhW7ThNwK/MSoulZUgyJ2RNPsTAY6gLP+gq66MPN1NDpyAQHgIPXuVtOtU
-5k4Baai1OZi1ZBFFfEYgyxs8al4+RXvJXbc3/AzTjxowYhFtG/bLmiSE+ibvxWKv
-iX6lLHXetfJbW3Wv+2Xvoa2HlmLq84KsT/aLGeQHJCzL9DBs6jhGiGTkQYMSgxJE
-RL0EpM3c93KUvrmTsVJlxGA/ys49Xg==
-=k8Uk
------END PGP SIGNATURE-----
-
---nli8nXWcwl3jfg5Z--

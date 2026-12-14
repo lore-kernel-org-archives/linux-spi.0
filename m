@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797235888;
-	b=PBmnBGJPDKNBAbORsBG0FZ77nse6Pnz/W17TPIXb7hYs+cKgKpFiATjmVWDlBJ0IeG7t
-	 DHxXOIRlmJdTHuvpZWViY1MP/aEAjZZ8p3y3Os+b5jGZS3Q445sNF0Cr3WkMxgPbYyZpJ
-	 cfpKEXU7JipL8vGAoPeb+8y9DMsCIIhUmQsjyxBSLM1cWfQDkC7G35BKwUvMYZGHAwWd5
-	 1Yr9HxQP5fS8J32vgVvfUg0Swd1WkBpfKvEHBOshku12GrE+LlplyLqnOE2kquvkMJK15
-	 ywGhGCkdDldiCPncrGeoWgUJrg55WaR5kMeUGfd9CAj6kkh3hEjyKj+pHgvHP0kOR4w==
+	b=ZuPEJC6X7sZklnUbE9WLQHMNe9s3Hj7rOa/F2q9WtBHqq7CBKG+In0qeSU75qkeY7N1n
+	 zCcihdOicX+W71SIWRGJGIVldj9UcsJ8OJjPSpZHXb2FqGMXzROZQXeec170vKFitpj6V
+	 XOaqT9g3yUTzEq4SV0vyHRDzPejuzXBqEAeNuIW0WXIlH86bIqfMKSsAcPT+LdzRD00xJ
+	 DTQR2HFDQ+IcbBk88l7FTy1vc2xR/6NbXCWOXHJZhNpdrAhSx9DVtDojb3b2aMMrvOGRS
+	 54xZYRoqhgLA6p+xH05ggmyJ4Xe6JT0tNqUbtM6OMMtRB9DdywbiXgVmtaB5kIWcmnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797235888;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=tYWLZNn8P81FNEQNnp7IyQe80L1DbqkcK5F786IGN0I=;
-	b=aeOrN+DP+1PHpRMeyCXz1ucf27QOpeITF7HYepX4VexT4N9GWDlWOaYIuc7lpxovdn/1
-	 Eyo8TX87ceVrkTiCuBUGe/Enph5Pzu10o8zBN2GVHY/CRpCo7htm7+5U+J85DmeAPO3Ke
-	 +Trt5p69IRXyKCgv4asqI15xmYLnuAoj5uBZdsEtrFBO4oDu+pwqiE/xuq+JBPKHS7BTr
-	 7U+/yQw9XUGiEB1mtlA9fd0fnQYBIlCku3Z2iGrf22bcTs0yHKqZCDWgYR83mAaFIDfWr
-	 CQJ3/psJGz6DFDwpXjkAbEbEZCxY5oXLIheelXG8khpf4JjEkY+jwegVQJ4TUurvf+g==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oBym5Tvjw+NlvY46+OL5DknsgiB7fc5fB+6ScLWq+sM=;
+	b=3lwG7sgh6Cfg4wACBKvfT6oMe0t2983VgTiX9Sftd2TdwvJcUns6lQK4MYYojoy/jtnx
+	 zBj1ySF6yBot0BtUI90phSIKOLqq/4jmlMQbfJK2QuW8P5yXEQKpkCEuzAQE+CASXf48b
+	 e4URzZZHFtqIkhAXQwbzOviPj5ciMxzIa1yp8iWK6GmPkbH9HYitOHFb2ujK86OgdzZLO
+	 obACxFrlJ4AGPNAOu5Hh9Di6ptNQmBlKlhtFIDXELmnm3Zl317tgtA2bmleQlYCfkKdqL
+	 AdR3RxPGIMdU/rww6vMPwbfv8V+8gTL08ZYL3yHd4O0N1Js5X/utYIKYEMl+oC2rtzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f6/Bi9oU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aX901umV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7364D606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A557606A329;
 	Mon, 14 Dec 2026 08:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6/Bi9oU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aX901umV
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797235888;
-	b=f/LveLnv53+qx0l/3US3QMKG7HuAu6CFQ3fn86lQ3HZBCWiF8TMNBeN9KgKWRMvTPfga
-	 7TEx7OHoZm13BP5vgYb0CKVSIBaj52AwNhyiOeuZ8dr1et/fPLcsgbp/5y+M+hNXOwvVb
-	 ZM4SyIIgB6mOKEuGQUxWDCCSpo/IoGSKNyprYrxPPV3jqfVCPw4X8Et6JgwxRT3B6dOgF
-	 Etb6GvGfEutEXAOmQeQeIeT4IRBGmlQvo2kOuuqegGOipKUd+/3P6hO1r5qPGYkBQK7aB
-	 us3fEnNGj10ef2/2+TsvueaQ2thzW3XztRcezGZ3lyAFAhB+vMb4M23GXjbCeDM5ryA==
+	b=NqkMSpzP361l/Fvhap3o3NkXlBP4/pwUyPDLbmc5el/Wy3SX0Rng5ljKdPSen8hmRZvZ
+	 WqkeioQ4vhypHaVGdqWFeZI8SRFLYdEjik2uQ1HNPEl40qg1X67DzeLfh0sfTcTMj7x9S
+	 MWaUqkKv0HVeEPYsOfNtOKSX+R7sIilNrO0BrXqMaY3A2RuXRLTXkURzhGJF7kcLGayM1
+	 T+PSjqxAiuUSsxn2qdMfOE3Eg4unGeUNpjRR/iLVjG/cGD6HfyWS1KR6QYvbFD6NH6CZp
+	 A6xCrtEv9k4Rkh7dP4Cl+oTuSeLnD9/2jer4n0otgWTUA5pVuDMKqljjMcFaVbh/b6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797235888;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=tYWLZNn8P81FNEQNnp7IyQe80L1DbqkcK5F786IGN0I=;
-	b=KzAyzBL969DifURiC75mFoZt5TXXDnmZWjG6lLEKmh7hMIxRWbkFA9Is52q8jGrTunhq
-	 8x7fTglHeqDZohkP8XdC6/DrAmwfedFRkjT2XI4HeKW4MxwY4xLO1bUuxg2jry3g1L0Oy
-	 m4CwbYsjFN64lVAsZ4Mpf/WyLTxfdXdbpEsCiP+47Q9OZXZJsMujndWP5i2fglE4vqirp
-	 kYiBkca0rQjZADZQJIK7MbqdVqNDzVtpvACjuVyi+12mTgPwmp3/fGVK9nYgIDPUU1jra
-	 hTsRK+OfRdgakYicF1ebM6WQXQodJYQat/gRkdhi1bM5H0QKkDrYZdPuiW/cIYS5vpw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oBym5Tvjw+NlvY46+OL5DknsgiB7fc5fB+6ScLWq+sM=;
+	b=DJtKx+jRfW+oucynxmNYt0nNvGkL0LljvZcDOvp5O+jU5TP+M3Vit1WaVLOdaA2Pegpc
+	 vt3jsNOTMzNWAbTTsi8DPCtnrShJgXeII5GAmCNRcHl7cD1TmPN50WYk25uj1BefJ9y/W
+	 11ZcWfJUb05Apu1xCCB9lFNS6K7NSXpelEFYObw6rKZ1ZVh17ljJyWDjDS5wCmR8ZAzp0
+	 dUBtdW45P071alCJjnDTx0Q7o9cuNyoOZ45S3gGbGBLs+yEApYykoNZbSy9bbVlwmqTSE
+	 P5QOi05rNG6GSAD+mU1wRZcgGEkfvVdcLanGN+Aj9j/oSdnpEyhdEuigdxzmPsgkh9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8CD841F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id C73C71F01567;
 	Mon, 14 Dec 2026 08:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797235888;
-	bh=tYWLZNn8P81FNEQNnp7IyQe80L1DbqkcK5F786IGN0I=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=f6/Bi9oUv+z9o+X8Op3OQdfaMl1SUu2iEac2bcay4J9URYVEmObwekgE7fRm23Z/k
-	 ny4yGMPD3Y0guMSxGwOJVJvBB745PUZ0QaHbwMJ5JWbtqoSk09jd1F5Dsq+r+NvgYU
-	 6W+mtcRA9MMb3YncE4vyLwOs++PIPp9fz84B9JfaQ0vPz9C+hDYce4lVZPsJ9fg6uK
-	 uTsXhiy01YUUCiJYa+cxmDPauXwpLyWL+1hmUCdobSfaObK7HELkWPn3ZPG4Lx0VPW
-	 rnd+p409V8Wctfl30vCHju/I0tW9OXmcuQNk07gPdnF/iqJmN0egNhAOXbegu/FqTm
-	 rwutxGj4iLUcQ==
+	bh=oBym5Tvjw+NlvY46+OL5DknsgiB7fc5fB+6ScLWq+sM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aX901umVSB6tzbVPLtvmc2utJIEVVD2PXkxLWA00KnHV+++/XcJ6ipGth68Bzs5ur
+	 /gweHKNrh9lq7vlwffz0jQJbdsGJ/B85X2BQhCcgQt8AQ7+OUNxmmHmel5jdJrlNtg
+	 18k0xspyBWBfVpB8LOnye5y/8UY3KmRw+ThBYgf/AdE4lwQlvYaTrY0sZNfs34HYXx
+	 FTabUY++K+lvrdyFJGQPXlkV9CPmgl2CSEfA6lgXTg2Y6iuqQuvVTdBk2taxQ5jGmm
+	 U6GFlitQaQcVggRc0zf8h4JRXDF+v6oplnYNWzV45p+IfHpyOwPrijztpuN55P3Tog
+	 U962EFmhrJJqA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA11653A68;
-	Mon, 14 Dec 2026 08:11:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 52AC953A61;
+	Mon, 14 Dec 2026 08:11:27 +0000 (UTC)
 From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Subject: [PATCH v3 0/3] spi: dw: add Ambarella CV75 quirks
-Date: Mon, 14 Dec 2026 16:11:23 +0800
-Message-Id: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+Date: Mon, 14 Dec 2026 16:11:24 +0800
+Subject: [PATCH v3 1/3] dt-bindings: spi: add ambarella,cv75-spi
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -84,12 +83,9 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKukH2sC/12NTQ7CIBgFr2JYi4EPqNSV9zAuKAWL6V+gEk3Tu
- wvtwsblJG/mzSgY70xAl8OMvIkuuKFPwI4HpBvVPwx2dWIEBApKgWMdzwKH0WFbGFFzzSpQFKX
- 56I117zV1u28cXtXT6Cn7edG4MA3+s35FmndbFoj8ZSPFBFvOhZWkJLoQV9VVypu2VSc9dCinI
- +xkSnYyJFkqqMtSSQaU/cvLsnwBCR7WO/MAAAA=
-X-Change-ID: 20261124-cv75-spi-f6e5d4c3b2a1
+Message-Id: <20261214-cv75-spi-v3-1-388f32ffb61e@ambarella.com>
+References: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+In-Reply-To: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
 To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
 Cc: Serge Semin <fancer.lancer@gmail.com>, 
  Conor Dooley <conor+dt@kernel.org>, Long Zhao <zl020895@163.com>, 
@@ -97,85 +93,54 @@ Cc: Serge Semin <fancer.lancer@gmail.com>,
  Conor Dooley <conor.dooley@microchip.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235885; l=2851;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235885; l=1347;
  i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=gkZdUVjExzB4Q5y8jpLzD0sfry8WdLNG2TOK5xfSxEE=;
- b=hnwG0I4pqqSSA8WpjjGfWyWy3z2rnMBBq6o9ddfFhmA6XFOz4OzfCTKFxxs1Q7vYlWNV84Unb
- oHkskRt5jbsB095y/BIpBW+wQfEWtwe3bwdsLLuipPqQHiFcSV5AdDM
+ bh=2yY9StPDehfODXNbPmLY3h2WxpT0ewWGzdDXW8wczDU=;
+ b=ExtoVHNfO7o4v1wzNU1518hP/jGyjmhipfkRlkOQ1kbwE6forrrrGjj5u+Xqpl3Nki66XW+FE
+ vJeQW+aL7S3AdutKCHmtk3mvrKQuCCOKCCa4seuAnaUrOmHFcY0kjFi
 X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
  pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
 X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
  auth_id=903
 X-Original-From: Long Zhao <longzhao@ambarella.com>
 Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-The Ambarella CV75 SPI controller is Ambarella IP, not a Synopsys
-DesignWare licensed block, but close enough at the register level to
-reuse spi-dw with a small platform hook in spi-dw-mmio.c.
+From: Long Zhao <longzhao@ambarella.com>
 
-Where it differs from DW APB SSI:
+Add the Ambarella CV75 compatible string to the Synopsys DW APB SSI
+binding, next to the other vendor variants.
 
-- IMR[10:8] are Ambarella-only and reset unmasked. Bit 9
-  (transfer_done) is master only and has no handler in spi-dw; if
-  left at its reset value the IRQ line stays asserted.
-- TXFTLR does not support the generic FIFO-depth probe; the FIFO is
-  32 entries.
-- 0x50/0x54 are not DMATDLR/DMARDLR.
-- CTRLR0[17] is a residue-flush bit: it asserts the RX DMA request
-  when a transfer ends below the RX threshold, and is inert without
-  DMA.
-
-This series handles PIO only: write IMR to 0 in dw_spi_reset_chip()
-so those bits cannot assert the IRQ line, and set fifo_len=32 in
-->init(). DMA, and with it CTRLR0[17], is left for a later change
-once an Ambarella DMA engine is available.
-
-The spi0 DT node and CV75_GCLK_SSI clock stay out of this series.
-
-Tested on the CV75 EVK with CONFIG_SPI_DESIGNWARE=y,
-CONFIG_SPI_DW_MMIO=y and spidev, MOSI shorted to MISO
-(linux-next 20261204).
-
-Changes in v3:
-- write IMR to 0 in dw_spi_reset_chip() instead of a CV75 hook. (Mark)
-- drop the Ambarella resume hook; the quirk only sets fifo_len.
-- drop Conor's Acked-by: it was for the v1 fallback binding, and v2
-  made the compatible standalone. Please re-ack if it looks right.
-- Link to v2: https://lore.kernel.org/all/20261210-cv75-spi-v2-0-8a2d99a83213@ambarella.com/
-
-Changes in v2:
-- binding: make ambarella,cv75-spi a standalone compatible; the
-  generic snps,dw-apb-ssi path cannot operate CV75. (Sashiko)
-- rebase onto current linux-next (20261204); v1 did not apply. (Mark)
-- mask IMR[10:8] from ->init() and on resume instead of touching
-  the shared IRQ paths.
-- drop the CTRLR0[17] residue-flush bit; DMA is not in this series.
-- Link to v1: https://lore.kernel.org/r/20261208-cv75-spi-v1-0-f445f8090c65@ambarella.com
-
-To: Mark Brown <broonie@kernel.org>
-To: linux-spi@vger.kernel.org
-Cc: Serge Semin <fancer.lancer@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Long Zhao <zl020895@163.com>
-Cc: linux-kernel@vger.kernel.org
+ambarella,cv75-spi is standalone on purpose: a DT that binds only to
+snps,dw-apb-ssi would run the generic dw_spi_pssi_init() path, which
+cannot operate this IP. writing-bindings.rst forbids such a fallback.
 
 Signed-off-by: Long Zhao <longzhao@ambarella.com>
----
-Long Zhao (3):
-      dt-bindings: spi: add ambarella,cv75-spi
-      spi: dw: mask the whole IMR on reset
-      spi: dw: add Ambarella CV75 quirks
 
- Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml |  2 ++
- drivers/spi/spi-dw-mmio.c                                  | 13 +++++++++++++
- drivers/spi/spi-dw.h                                       |  2 +-
- 3 files changed, 16 insertions(+), 1 deletion(-)
 ---
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261124-cv75-spi-f6e5d4c3b2a1
+Cc: Conor Dooley <conor.dooley@microchip.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: devicetree@vger.kernel.org
+---
+ Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Best regards,
---  
-Long Zhao <longzhao@ambarella.com>
+diff --git a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+index 41ec69f5dceb..005bc2f7d0e7 100644
+--- a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
++++ b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+@@ -71,6 +71,8 @@ properties:
+         const: microchip,sparx5-spi
+       - description: Amazon Alpine SPI Controller
+         const: amazon,alpine-dw-apb-ssi
++      - description: Ambarella CV75 SPI Controller
++        const: ambarella,cv75-spi
+       - description: Vendor controllers which use snps,dw-apb-ssi as fallback
+         items:
+           - enum:
+
+-- 
+2.34.1
 
 

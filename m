@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=DMUlGp4HfIKedfprTVzoLiBHGPS5o+MapPg51sIV5B4bYQ3GxJe7nsjTzvPERqo3D4o+
-	 VBBUkOT72nyF4sov7KfgQIsqp0G9P8EXOPB1RGUXOlGc3letCzJ7CoglLkrX8++7oDC2g
-	 klCjX/Ifq9e0Ri6ofkmjkAFTHw6dZqoxYXwBj+Xel9cNBGNg9Rl48/QjQirHN2TxXh6lV
-	 m8D7CUi8rvIMHDCImKfaGyU8rT5gMlncBozsUoedvqJlo+a68ksKuBzOEHMHZBNoIOpoY
-	 uZzWSWnXIOXJ0m1ZNV3OUlW32i4G3NjxLcWOmZxEu74dBaPPyK15E3V9aI69r+Ts+DQ==
+	t=1797239281;
+	b=W3PjqPr3o1S33CQM80t1900VLAXzrnZuUZxmVEGajn+kuZ9dMeCC+qDuVs7Xgt4rVzxM
+	 OsltNDS/cGETLWwzmA5tPVDb+HmWryfuthh4RY863tOcbXzH467q3BqIXng5pV+quZ9Pa
+	 r502+y8xUKBg/z0/gXqPQ62WFppzMeKXuEwLip/yJHa9bmls1J+welWhVWWVlFaWr/npU
+	 IHDTwK0nJamR991b4UNgY/HOTir78YIeJbLlMzRkA48r6cnVtn9CKhzz3f9sZfDdIkQfW
+	 sOS4sLKB7SOGVjTM855zqfKmixBMvPG05I6cInk3TCsFaojn8FNKZPt9tdf0vmgOnrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=544xOURzHwfezfukHq1l0HQxDw1F/rVlGyZaZymu7fA=;
-	b=ImshXogND4NZqLDyn/lrTQ1POGff8nZGBAtkE/5nAA/qoLvqaxLKjre5F6xsS46ZweoX
-	 GiAd44unqxsTwdo5cZcOUGc4ojZedI19PAdVFK4G7kfup5C2GbqRgbqbIsSUd4yfG3GDM
-	 z+/o1JkCXYBMxQO5b5b9Qy8ZIB9EU0j4PusxXEpWg2KNSnWfN++IOYM+dPfuFrvP19qu3
-	 KmKTQMY/prDpRi4JtnK8ESR+qkCwWnZWYIa73dgSvgrkko0cjJEk/ZSClq/CCDpglvuef
-	 xSRgihVMPi+FCNPFoOYAhVzW7mfs8/SwNMeTeB9Z39P6DQqTng1XlaalUcLCmI23NAg==
+	bh=SkCdbeAMRFpS7r252pHrj7w33lyUrnePdOvRJEtljPQ=;
+	b=ZJ3S6C9bRUsAdgtcnh6v4+6AQWCZPUK2Igo4bpw0NUitDVxmqirHSjpR/uYQMMr5F1S6
+	 j47aXdcReCb/L/8BRYL2xTi+KrtijvKSjMbQQBYlCSrfiO0Odaqqp8Pavz8qwhh9AB4+O
+	 HpCJ0MQcYFAHf8Gf0jD0LZ92V7kbrt2lbw7ObBn08ObyxH2JB0j7cVYtVgtfFX5louEvi
+	 2RD0cfIy/rygGqNliKvSQv0ZuZiLPIrDZXotO9SSbz9962dtA02kVutMcG3V3Yurrjlys
+	 /vFg0A7EWUh06yTZ8ADysWsjpvR/HWFFNHIrTFALV6uiH3iOB93R3ghPJqW5pNhLm3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU5cLs5J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86KJo2s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E18606BF75;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5174E607042E;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU5cLs5J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AF31F01825;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86KJo2s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55971F02812;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=544xOURzHwfezfukHq1l0HQxDw1F/rVlGyZaZymu7fA=;
+	s=k20260515; t=1797239281;
+	bh=SkCdbeAMRFpS7r252pHrj7w33lyUrnePdOvRJEtljPQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nU5cLs5JyEpnbcnLPyQVYlLjG6ii+lPAlhfI2UnNaHYYtSke+BOFE04YBWRBhH1aO
-	 QunK6kob4+4kk3uMdeXS+qVWLph+gWqI95nx0FMhpbBhEUZ8lFFRLbF3kg6KigBRBw
-	 P6DevAshKVKI52MsSDKWduRfB5zXItUPo3aZLPLNSLTySUU4hmp83xwR21Ri0Iz0fE
-	 YYxiUXWCbm7IIhkRI1HaPHTecj/8eNJHlMi3HnD19hWuFGGO6NNBUVQNbQBdyBvZYH
-	 rObsLWkfw3ThQad1SuiGYduDSnI1wZ+LxfldDYW/f1lwcwELkBfA8nOuQ1B2W51kjG
-	 +/WZTGg8klzPw==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=H86KJo2sLe3pw/J37sNZ0hSyv+0V7glCz2H1pRpuNq+ljLB88sCVAAUDH0yxTq0VY
+	 HaA/k1tT/H+H8ypihPL2YUlpTsvA+IcYnWhPgNRdTbCzKFip5krfJzV/LH1UR0diwx
+	 6/BPDIH04cI029B0rlaA1wrMmQXRWc3s2EXZgY+3Tn+CXMTobEf994jS9JgFv2PykG
+	 2GEFmGkEs6/2/b6kWagpWLBduOK+X+Ya6KQWccRnWV5seV3Hdu3xeYYl9qeCn4t1+p
+	 e7+BHEZ4e38lZcR9V1ScUWblfEf4sWoZ0Bb/j9yUqfINuwggDo0tY+0kxndNIW0dg4
+	 I6GMUUzpVtdHw==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-spi@vger.kernel.org, stable@vger.kernel.org, 
-	bcm-kernel-feedback-list@broadcom.com, Kamal Dasu <kamal.dasu@broadcom.com>, 
-	Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] spi: bcm-qspi: initialize completions and dev_ids before
- requesting IRQs
-Message-ID: <20261214-manipulative-armadillo-of-skill-7b21a9@quoll>
-References: <20261211091746.554464-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Alain Volmat <alain.volmat@foss.st.com>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-spi@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Subject: Re: [PATCH] spi: stm32: disable the IRQ before releasing the DMA
+ channels
+Message-ID: <20261214-industrious-red-bear-9bbeef@quoll>
+References: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -60,57 +62,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211091746.554464-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 17:17:45 +0800, Yuanfu Xie wrote:
-> bcm_qspi_probe() requests the BSPI and MSPI interrupt handlers with
-> devm_request_irq() and only afterwards fills qspi->dev_ids[val].dev and
-> .irqp and initializes qspi->mspi_done and qspi->bspi_done.  qspi is
-> allocated zeroed, so between the request_irq() calls and those stores
-> the handlers run with a NULL dev_id dev/irqp pointer:
-> bcm_qspi_bspi_lr_l2_isr() reads qspi_dev_id->irqp->mask, and
-> bcm_qspi_bspi_lr_err_l2_isr() calls complete() on an all-zero
-> completion, which faults in __wake_up_common.
+On Sat, 12 Dec 2026 17:28:55 +0800, Hao Jiang wrote:
+> stm32_spi_remove() releases the DMA channels while the threaded interrupt
+> handler registered by probe is still active: devm_request_threaded_irq() is
+> only unwound by the devres release that runs after ->remove() returns. An
+> interrupt that arrives between dma_release_channel(ctrl->dma_tx) and that
+> release still reaches stm32h7_spi_irq_thread() -> stm32h7_spi_disable(), which
+> calls dmaengine_terminate_async(spi->dma_tx) and dereferences the released
+> struct dma_chan. On a provider that drops its per-channel resources or the
+> channel object in device_free_chan_resources(), this is a slab-use-after-free.
 > 
-> A BSPI session left pending by the bootloader, a kexec or a warm reboot
-> makes the interrupt arrive as soon as the L2 handler is enabled, so the
-> window is reachable without any driver interaction.
+> Reproduced on Linux 7.4-rc6 built with CONFIG_KASAN=y: the threaded handler
+> runs after dma_release_channel() has returned, with the IRQ still registered.
 > 
-> Move the two init_completion() calls and the dev_ids population before
-> devm_request_irq().  The values only depend on qspi and the static IRQ
-> table, so nothing else needs to move and the failure paths are
-> unchanged.
+> Stop the interrupt before the DMA channels are released: in
+> stm32_spi_remove(), after spi_unregister_controller() has returned, after
+> spi->cfg->disable() and the runtime PM calls, and immediately before the
+> dma_release_channel() calls, disable the IRQ on spi->irq.  The disable is
+> deliberately after spi_unregister_controller(): that call unregisters the
+> child SPI devices, and their ->remove() callbacks may still perform SPI
+> transfers which wait for completion from this threaded handler
+> (spi_transfer_wait() waits up to len * 8 / speed_hz * 2 + 200 ms);
+> disabling the IRQ earlier would make such transfers time out.  The DMA
+> channels are still valid between spi_unregister_controller() and the
+> first dma_release_channel(), so the handler can run safely there.  The
+> handler stays registered with devm_request_threaded_irq(), so
+> devres_release_all() still releases it after remove() returns;
+> disable_irq() keeps stm32h7_spi_irq_thread() from being invoked while the
+> DMA channels are going away and waits for a hardirq or threaded handler
+> that is already running.  No explicit free_irq() is needed.
 > 
-> The crash seen when a pending interrupt is delivered during the window:
 > 
->  BUG: KASAN: null-ptr-deref in bcm_qspi_bspi_lr_l2_isr+0x38/0x330 [spi_bcm_qspi]
->  Read of size 8 at addr 0000000000000038 by task insmod/78
->  Call Trace:
->   <IRQ>
->   bcm_qspi_bspi_lr_l2_isr+0x38/0x330 [spi_bcm_qspi]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   resend_irqs+0xac/0xe0
->   tasklet_action_common+0x187/0x200
->   </IRQ>
-> 
-> Fixes: 4e3b2d236fe0 ("spi: bcm-qspi: Add BSPI spi-nor flash controller driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 6f486556abe3 ("spi: stm32: renaming of spi_master into spi_controller")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/spi/spi-bcm-qspi.c | 10 ++++++----
->  1 file changed, 6 insertions(+), 4 deletions(-)
+> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_KASAN_INLINE unset,
+> CONFIG_DEBUG_SHIRQ=y, SMP). The DMA channel and its provider are modelled
+> by a test module because QEMU has no STM32 DMA controller; the spi-stm32
+> driver itself is unmodified. Without the patch the KASAN report appears in
+> 5/5 runs; with disable_irq() placed after spi_unregister_controller() and
+> before the first dma_release_channel() the same test shows no KASAN report
+> in 1/1 run and completes normally, while the remove() window is still
+> widened and the fake interrupt is still raised every 150 ms inside it (the
+> interrupts are discarded because the IRQ is disabled); the handler is still
+> entered during remove before the disable point. Builds with zero new
+> warnings and checkpatch.pl --no-tree --terse is clean. A reproducer is
+> available privately on request.
 > 
-> Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP) with an out-of-tree
-> platform stub that maps a fake MSPI window and six virtual L2
-> interrupts, and kprobe_widen on devm_request_threaded_irq.  Before the
-> patch three runs crashed in bcm_qspi_bspi_lr_l2_isr (KASAN
-> null-ptr-deref followed by a NULL pointer oops); with the patch the
-> same run delivered 144 interrupts inside the widened window and the
-> probe completed with no splat.  Compile-tested before and after with
-> W=1 and default options, no new warnings; checkpatch --strict clean.
+> 
+> Default model, the freed per-channel resource is touched from the driver's
+> threaded handler (the report function is the test DMA provider callback):
+> 
+> Frames marked [test_env] in the reports below are from the test helper
+> module that models the missing hardware; they are not part of the driver
+> under test.
+> 
+> [    9.920091] BUG: KASAN: slab-use-after-free in terminate_all+0x47/0x60 [test_env]
+> [    9.920114] Write of size 4 at addr ffff88800beaca00 by task irq/26-spi_stm3/81
+> [    9.920332]  stm32h7_spi_disable+0xc0/0x1a0 [spi_stm32]
+> [    9.920360]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
+> [    9.920909]  dma_chan_put+0x196/0x210
+> [    9.920924]  dma_release_channel+0x60/0x150
+> [    9.920940]  stm32_spi_remove+0xdf/0x180 [spi_stm32]
+> 
+> When the provider frees the struct dma_chan itself, the report is in the
+> driver:
+> [   10.279893] BUG: KASAN: slab-use-after-free in stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
+> [   10.279922] Read of size 8 at addr ffff888007d40840 by task irq/26-spi_stm3/81
+> [   10.280134]  stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
+> [   10.280161]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
+> 
+>  drivers/spi/spi-stm32.c |    3 +++
+>  1 file changed, 3 insertions(+)
 > 
 
 You sent multiple independent patches, to multiple independent

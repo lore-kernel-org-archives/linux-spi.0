@@ -1,48 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334205;
-	b=3T9DcEPhRUoesHOCk2gJgcC1NnpiA2w3t1AulUIxJJkP0SR7LjnWUCb+bygfAtUYwYHj
-	 GOVHLFvmyBEF02DwWJiTLX04JPc0+R0SSjIlzhz1wUlzNAJBsLhpAp7xhanXGX53rhzTE
-	 9XoO0nt8+Wb4vSYyU+w85Q7F6RAQOIw2Eu52lVDlP7Y/gbsIQETpEHQTXQJqcMK5XiNSz
-	 Ni+v3JNe+t+BU2CSxx3wfu+gU0wq3DGf1T2tsvQdqDofSUVBTdIG8A3CSdcjH5PheRgkt
-	 U1ne4a8ioi6gsp04LgUFBzbZZmzBuUDogTGIYrsgPF4yVDI+LlPdaXXRDqzn2evreFA==
+	t=1797336614;
+	b=qhzTXtkktys5/zTZ/R0fBwwnmmEv2fqIq/mVaAcyOhZqoxq5zt1dJUcezOe6GCdMyR6/
+	 fWXOUci2fBhT2K0cy/SxFNo6ej1mhIozw4UDSQtuA15U3mk/9T3D+d00G8AVe/tvdmaTm
+	 HBx+flPRsVh0yhm3rX31Lyb7Zy5N1rHIcr9hRhYE/wLXHDspbgOKsiJ3s1KyBksW03tOB
+	 mzs3b7pLMQ1F7zmtcAtVkj+uJf3xb9nfvJc1z6WYsdqFdpe9X8V7Y2uyPNN3yEcPpAvhq
+	 3sIyLS2xojnOhYz3bBioVh8Sy3dZN+kRxR5LjmSanaJET5gqP8V0OdSpLoWrj5/x5pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334205;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=+YNAMmAztPaMdIDDKRW3/ibyOgBGVPQDzxS6P7DcElM=;
-	b=e8zzZsW/vdqos3+Has8tJfyWaLXyC8zrMJMyJsxyf8oC2Qb23d9Eaynqi8h++oGiWDpu
-	 IQRXPq200lDWjvEQIOpVael+SG8E95jGsjRcgoM0JRZ3Gx9LnGHF9D0YfJEG1OkJWHxk6
-	 8iE/QiXv6BhRfXYasdpkLFKp2CXxQo9ANtw7qxgEvs4cdlDrhaPPEn8ELiDYFFR2BY90s
-	 jkJooWgkFdJllZGIA8015GoE1IItu5p+b8rwozUFOHFpela+VF74Kjy/VpG0LbqT+r9jF
-	 N9PQfnZpYpKxd5Kw/1oPwXFMWh3X/lFd/WSs3bLs2OCK1HhsKnKqMZ0qO0po2stTzsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336614;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GYJu8V5rwjC8umiZZ7HDlc5DM6FMzssLJKHCcA7MW/w=;
+	b=Tt6WFsYbFFTOibByCHxwwsmCR8eb8v3A5ODaOAsn5i3Z0Mj/QEy/7TqbC+YzXGMR356I
+	 +8Vjem6MSBhwiV8q8yTjhEJphNF4irIbK2/86GKXgRHvnq3/GAb3nlz3i4fI8TwRCw885
+	 8Bd8XitW/DgMg10fS8GnJjJeA085qU/C/6waAeIExAI+LfB2eneyo8+DdiUNs05cqxi+X
+	 JZwaYnT0+bTXchGQ7LPL2m8DhiK0wyyyzSq6KbjHA57aMHKoZGQ3KElmYji7/sijjQhrw
+	 DTLrbmiFjSCKW2TWR17RXzAlBoYS/jR+RFsQt3CwvYydE9Dt2WcBu6xPLT2Q+uXwNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B83FJeyl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCxCApL5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFB7606A324
-	for <linux-spi@vger.kernel.org>; Tue, 15 Dec 2026 11:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D9A606A32C;
+	Tue, 15 Dec 2026 12:10:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B83FJeyl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495981F01565;
-	Tue, 15 Dec 2026 11:30:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCxCApL5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72DF91F01564;
+	Tue, 15 Dec 2026 12:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797334205;
-	bh=+YNAMmAztPaMdIDDKRW3/ibyOgBGVPQDzxS6P7DcElM=;
-	h=Subject:From:Date:To;
-	b=B83FJeylcclSCqxPuEOriUTjTcvTa1InCtSabOBjicvtTNsptBUFkogaVL+5Qbnkq
-	 1KHQQ2oeKqpUZg65EINZPruO49F2pW9w+IayhHE0ayW6DKL33qCBr6RTWYzvR6zJVX
-	 C3k02zLUVMa3M1M5kcy3clX/3VDzUlJ8D891BDq4iOWpJY+MqmRVXWbx7gt1y4jVcC
-	 /CdtleekbhZ2ND8oBgqJEuXRiC5vMarhJ383GxBqekW2dUISa8btcyhZX1qP6Glqm2
-	 4OLZ8/8n8M5C94/Sc4M5O/sNP3y7wkfjxvN50BGOXK1Z0y/UASVwj+bcqv/1jLji9d
-	 L0t5+XmAyU0iQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1F0B9391B070;
-	Tue, 15 Dec 2026 11:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797336614;
+	bh=GYJu8V5rwjC8umiZZ7HDlc5DM6FMzssLJKHCcA7MW/w=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=LCxCApL5AdjhRxYyGBlIoiqUxs4+GOSEn7kTUEF5TMmX1S2NF4EaRtLeY2T5rMXVu
+	 oBdDyxxzsSNxfUs1/WaRVfjCeAoidqT0VmFL6xjvc2im6k3LoeQATLW/ncCW22qF3p
+	 Vi90/m0FIG899WSOvcgOLW4r3XkWUKg+v9nH5D4ne7J+pDjDhKjVGN7rZTaxsF/sK4
+	 YHWL2863kVLVEKchFdvXK7tLDWqze8ilxeQJWuyxpOqNTgmk6UwZn7uVS6zpuLokp2
+	 kEPGpII/e8t8fOy+3EhPIAy8eN/wCoGgsZHk8hfigAJuJfw3lXNtd9wgcRdsYSRUDi
+	 BHKkzBRimJDSA==
+From: Mark Brown <broonie@kernel.org>
+To: Alain Volmat <alain.volmat@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-spi@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
+References: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
+Subject: Re: [PATCH] spi: stm32: disable the IRQ before releasing the DMA
+ channels
+Message-Id: <179727957642.34690.17319849476441888552.b4-ty@b4>
+Date: Mon, 14 Dec 2026 20:19:36 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,37 +63,46 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179733420382.4058946.12200318167048446231.git-patchwork-summary@kernel.org>
-Date: Tue, 15 Dec 2026 11:30:03 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=4ZDAba/gjmqCNFa+U96hy0c4xIp/TvJqqKYuRTspZFg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV9ZSiTU7sfxhlt4IzXn4L46byX5Kz4lYHBB+x+qt6S
+ e9xDUtcRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYSHszIMF9G75vglEiR3yIr
+ HkdWt8b4nws9FTfzhICv38w1hfr8Ugz/KwMkUhQEK/+W/FXarmu99Id3d9qcSHmRmbvdJVfli7b
+ zAgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hello:
+On Sat, 12 Dec 2026 17:28:55 +0800, Hao Jiang wrote:
+> spi: stm32: disable the IRQ before releasing the DMA channels
 
-The following patches were marked "accepted", because they were applied to
-broonie/spi.git (for-next):
+Applied to
 
-Patch: spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
-  Submitter: Yiwei Lin <s921975628@gmail.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1234721/
-  Lore link: https://lore.kernel.org/r/20261207172003.59613-1-s921975628@gmail.com
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-Series: spi: Fix and simplify runtime PM resume error handling
-  Submitter: Yiwei Lin <s921975628@gmail.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1237065/
-  Lore link: https://lore.kernel.org/r/20261209134249.28957-1-s921975628@gmail.com
-    Patches: [1/3] spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+Thanks!
 
+[1/1] spi: stm32: disable the IRQ before releasing the DMA channels
+      https://git.kernel.org/broonie/spi/c/5331ab9119e3
 
-Total patches: 2
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 

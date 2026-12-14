@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315243;
-	b=JTSkejvuYgQMM0iNIqIWl8trlD9yJFzSxsZHI0AkAYNRuSnTriQhcPx9++NRVPlDzzPa
-	 CPLQvRheP5yr9Qq5hbmLQ/esYlxXo4eNvpPU7Wkp5MUAEhA+3WO0zUSPlweNK80JsJwtd
-	 ET3b4wTyGJ9TP7VudLkaxdeuL+2+r+lk9sotVZ9K3UpUnEoCPwricmw8693yCr8S4dgzV
-	 8wco21TO0Olg758eneKs5RmIp5kQqiuh9yQwk54rLa8S+/c66EECVmgDZRBqgHCVAz/GH
-	 zomKC6C4YK9ijHW4G28XGY1iSQG1K1JAK2pPKyIfdGQ1kEeKoVqRiQimill4kZ5G69g==
+	t=1797334069;
+	b=Yef5mUVYFRBb63IAxBSTS6v1MN15QJ2b14omw5WbBAM42h0LF4FlueAnZYnnbcceOgxn
+	 x8ekqCYeMputYpFBGZevXepazv8KmvXtfgCG2FQ46F4YY+mdz32Lg+z+udNmQ5Wrt0L3N
+	 TIKJXZhoMan58qokRfKczOEClJ89g7vbpMCOHrkTYXlJWi3xV1mGEE8FzyAxnrxGQmahF
+	 vz3fRVGUT8nEpsHl0EHX0WlesgCeNK9sq8lgJW0lrkYTh8ofio3hY9wK+U4TCRV2vCUmN
+	 ZyIH/TnR9zuxEVMY8CVCeIvJM8InZF2d928J3l1E9kVz9/7wDgRN885ScOrnxX+UWdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315243;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hZkPM1EQbyO2EfFHczozx37+18UPdDfByKwa/Q9I558=;
-	b=fAU6N7yKtsrJKZy8U+tu2m/pcOE6us3ffVXJ2EwmA9/FS7Md+ToAzMqyrVZvtX+KZTIX
-	 E/cOWPKrGHsQUH4m1MlIY2an78W0DaTBW3ogCe2ULta8WXTkI8O/TnkuQmulxQrshtW77
-	 RCQMoCK5c0sLCE0dvAYhbOUnQZNAi0CY5F+F/vbh1rzROa394LsEGdQxbeJ4u8W5mAQZ3
-	 TbYVy/2VMJxeuIovSbDMCZrsZFkIGBncg/3zHgAVJUYMhLWzzjJZ0PDoJss6wxVSfgqKE
-	 ZR2E9+qTTAEcccSvzHNmGcTWLt6RDHujQIGts7AMBtEC8VYJOcrGebqO64P/q/SbmSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334069;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=UQChGEI4pPMsq0c7nETqbqLkPmK07rb9NDGCMNC3KJc=;
+	b=wA5Ea8+buC9xXWFtKpop9cax4Mz1bG6+BUyyDr4EK5iiQFCbrjORF1hrEYxCbbhxJ+rx
+	 Gi0OcwzGOSBQV1BbBHST7NI31nNjbdGafVr3BLMUpXO2fVlphV0+YB2ZFjf6pJPGJFiyS
+	 /jjzG6R78QuetY746rob0haCCR5au+/fxiUeHEzl9MCmkwuoxJuY/exK5saDbcYoh9MTp
+	 vhidfGNZjE1zsUcO8u+b5SGE2LCzbErTiU92rL7n880zuRaYFlEp8zK1P/rS+l68mWeI+
+	 +XNCJUjGnG+KYTCWFclq3pDW7/QlUHl2LkZfvI9pwIGjgnW33foJ2uF5c/z7oOZOjZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yinhe.ht;
-	spf=pass smtp.mailfrom=yinhe.ht;
-	dkim=pass header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=P6s+0U+V;
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF7jpy8D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEFB606A31D;
-	Tue, 15 Dec 2026 06:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EEFB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yinhe.ht
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yinhe.ht
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB36606A31D;
+	Tue, 15 Dec 2026 11:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=P6s+0U+V
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=yinhe.ht; s=default;
-	t=1797315233; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=hZkPM1EQbyO2EfFHczozx37+18UPdDfByKwa/Q9I558=;
-	b=P6s+0U+V9WFQP2nufht2UdacOKLISCw4w7ce1LfYNWl+r1pw7OFeUSkI9Im4yJM2QHB+xv5FJqpU2Y6OnchU58UF49kYvkvZQvCfifdmtkXgMBcD1vsqbk32xZvDKdqAXiG7qZ50e2ak1g4yA6hrOlqEjSVRM6twGo1kBfGoyj7HmXyOX8iolDVe0DRbAfhhLQcuRe10cQk+lCMozcLZYhp8mSutA0L0Y9l0pOsDRk3UkaJRWF67/NE311FcD4zOZDC7JjcFZG+diO1l2Bljmna6sbmGoibOXQqXXJcC4zRSrjpBYTV0R15ROoTs6yJz/UWb9+tHFZZSDTTQPmx9PQ==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2650343|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0463044-0.00215219-0.951543;FP=13689709986718479551|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=chunyuzhiqiang@yinhe.ht;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kOJT5VO_1797315231;
-Received: from galx..(mailfrom:chunyuzhiqiang@yinhe.ht fp:SMTPD_---.kOJT5VO_1797315231 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 14:13:52 +0800
-From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
-To: Kees Cook <kees@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>
-Cc: Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	Mark Brown <broonie@kernel.org>,
-	linux-spi@vger.kernel.org,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 0/4] pstore: NVMEM backend with panic writes
-Date: Tue, 15 Dec 2026 14:13:50 +0800
-Message-ID: <20261215061351.398980-1-chunyuzhiqiang@yinhe.ht>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127073913.353407-1-chunyuzhiqiang@yinhe.ht>
-References: <20261127073913.353407-1-chunyuzhiqiang@yinhe.ht>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF7jpy8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0093B1F00936;
+	Tue, 15 Dec 2026 11:27:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797334069;
+	bh=UQChGEI4pPMsq0c7nETqbqLkPmK07rb9NDGCMNC3KJc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OF7jpy8DDHy0qvYkXhQCHX+XBEWWNWD36tbJn69O3nM/mTGlbfO+8MVwbE996Vr4Z
+	 zgV2QaEw1klwGVs7jB55fLIm5gxK5BGvofzfxgOMGX1+UJhjrLp022J70VtjHjjLLu
+	 lH2RnZehtt3e/hupQYjqYidZHklrf1VsmsGfCLC8EbdcInJb37azshw8ZnE4wg6GNe
+	 6HQrA4nLhfmNJq50hmD6OFfk6QDCaDiilaW9/MwEErGAejRi/0SxJpXDcs50qFo4aa
+	 nxXa6JTs6Mkd+4GpZAVXbsHDSZib2gTdHR27szeP8jzQDmEtJ92CHAdWfxK7yV3VM0
+	 4ZoQCmUbRh/0Q==
+From: Mark Brown <broonie@kernel.org>
+To: Han Xu <han.xu@nxp.com>, Haibo Chen <haibo.chen@nxp.com>, 
+ Yogesh Gaur <yogeshgaur.83@gmail.com>, Yiwei Lin <s921975628@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-spi@vger.kernel.org, 
+ imx@lists.linux.dev
+In-Reply-To: <20261207172003.59613-1-s921975628@gmail.com>
+References: <20261207172003.59613-1-s921975628@gmail.com>
+Subject: Re: [PATCH] spi: nxp-fspi: Fix runtime PM usage counter leak in
+ exec_op
+Message-Id: <179727562631.34690.10526555590884148993.b4-ty@b4>
+Date: Mon, 14 Dec 2026 19:13:46 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -66,17 +60,38 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-Hi Kees, Srinivas,
+On Tue, 08 Dec 2026 01:20:03 +0800, Yiwei Lin wrote:
+> spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
 
-A gentle ping on this RFC v2 series:
+Applied to
 
-https://patchwork.kernel.org/project/spi-devel-general/cover/20261127073913.353407-1-chunyuzhiqiang@yinhe.ht/
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-There has been no feedback since it was posted on Nov 27.  I would
-appreciate any direction on whether this approach makes sense and which
-subsystem should carry it, or if it should be split differently.
+Thanks!
+
+[1/1] spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+      https://git.kernel.org/broonie/spi/c/fea2c41e4504
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
 Thanks,
-ChunYuZhiQiang
+Mark
+

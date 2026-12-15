@@ -1,48 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415111;
-	b=T42C3y9w/vbM82256Aiq9tb6b4eohhQnPuyvcneb297VR9Od6xpmi1y4/lqrybw2ilsd
-	 JVUBEWZ6kzht3JDZmbHoqWEEQTcdPZJ5/BXxcbFQbu/02yga1gXFeqjWC1ADMkyWpDpqE
-	 t3rTag2MrFV1Er31Iak7EBXeJ8yS4Pkv/3/P2wqQ51O1e7FVV0o/b62iZiwoaKJPRPwwE
-	 bdpXAnMAFtGelyA9XgQS8Z6NOMN9xF7yyYAl/R8g1AmE7ViKfE3AAmEKXdO0qnqrcQrwJ
-	 z6WMzIp4XXGlc8k7lXuAyct17Fy5dwj2eFw3Fhg80f0wumnzbtLdVPrUsbXwBKepTgA==
+	t=1797417311;
+	b=ZHvyCR0ji7CX0RgGRqPw/nj0n8LDfmTeaxf2fMYso+NaIS/CDVkYNQ2eugG18DtgYjVi
+	 3EtGjJsbNh6bQEpLN3f+Hjkny2KfiyZU9YbAwPJpSd/SW0XzNKatXqJyrJ5UCIq+2wmGt
+	 /Qz/ZesNO6xwFH3XILP4ScOyUd6r1FEunHZVKRqjn4ixZEf+q4dfwdz8kEtQPNQ1QvSJz
+	 WRd2EIKnLT4fHwzz4yoRXvgEQ3QMl7laxMHqMzA1GkZe5JmzH1qZSvZGaznjt9VtryW8N
+	 niKvYesPNQPNcxYQ/SQbozA8r8HIOIDS2YPnubFbDFWtiKfSACGQ3Zpj5r9VX656xhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415111;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=4mgClHy2cPoU24gULwaUPkcVA7T1gzGHguQATlaFipc=;
-	b=y86Xt9En+Vh8ltZGqCIoRYwGVG3AHiLLxcvMmNHW8aZEPOnNq9OuUm0p9VJ/RDXGVXtB
-	 yu9UpC/Rn/LLdYDfPzXX7q2IxmcvdHmeYIHc3zoHLwxHc2tmFakK8op7dKJqDgHSGq7z1
-	 6OmdddWrLLlXThBnLqTK1eO+A+IEbhiKhTajfZpJk0ZU5VCE0jnHwaioEZTdfPsd/a6/K
-	 FInTUCw5jLSbuyJZltL+70yEF/3Rz0AlQDJTVqpdJtmYbW6Xes/y9krqIp+sxKqbhBL4V
-	 kTf62oHeG8LrFBWS/Wd0S476S7yw4HPTZqaR/53nfmXnLFEGREPoh923Af14x8FGLyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417311;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
+	b=dPUpw/+7QOOqfSnzzbOAOvHC/fuIwF6di8BtpECLupGr39npPaFXyHjVQFG1GH+A/j1S
+	 D1LIU8VyozC2MRAEktuVGeIlR1LwPSjiCBMzuDlHVpA5Tunhegh/oA1C/PktGeY7IbmSq
+	 3iBurTMO+DmtnlxGIQJd8zVb+hHGXkY/8E/38a1N4mmJnNVAPzEzYaF8JjvMGEvgf1wmt
+	 oABCq4I4zZRHHatApMfiqSRvonNahta+dKCrqdWWP7DPWykDSYVqZsd6CrhDfObudb2Y7
+	 plrovg/fplPWGSruvPXTtxTADrceATKTZTEgFkT/2S/j4vl0GnSftLjPzSYPqnDOC/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTl2jBxb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2E2606A329
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 09:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD173606A31F;
+	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTl2jBxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649901F01562;
-	Wed, 16 Dec 2026 09:58:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
+	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415111;
-	bh=4mgClHy2cPoU24gULwaUPkcVA7T1gzGHguQATlaFipc=;
-	h=Subject:From:Date:To;
-	b=eTl2jBxbU6BAtkfrlev+Nx3d57URx82Mc39a5oCLUFok4960blZrOogVS4CU3nPBp
-	 ujWBfeSYJrJRo2EbfSnuZtqDNXy5ZdnlAWR0p8IYpto22Ur6okUxDNX1Jc6D7WaqvE
-	 Z8XeEtD/wmlv11dpfCJ6MKv2Y0bXq2h/s6jSCqW95FCX4Wo+Ys6CqyNAS5DSOMon61
-	 AAGptjfqkwCJWnOAkaFhu0sq9q3yms6Rj4QabH3NJaK1Vd/RNE9DxyRvjyVAo4Yihf
-	 d44DgIXxq3L89ZEKclujkA/cWyKLEBQ8UpNVSMSkTWF5FdwoYQQw6KLA25e2B3xJNb
-	 vz3YPgGXjJN0Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B15391B079;
-	Wed, 16 Dec 2026 09:58:31 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797417311;
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
+	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
+	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
+	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
+	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
+	 aL4/D1DVfXGig==
+From: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Leilk Liu <leilk.liu@mediatek.com>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:27:25 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,23 +64,46 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Patchwork housekeeping for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179741510984.1018385.10911536372589780355.git-patchwork-housekeeping@kernel.org>
-Date: Wed, 16 Dec 2026 09:58:29 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
+ SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
+ 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
+ kAgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Latest series: [v3] spi: cadence-quadspi: Stop controller on shutdown (2026-12-16T09:13:05)
-  Superseding: [v2] spi: cadence-quadspi: Stop controller on shutdown (2026-12-09T12:51:55):
-    [v2] spi: cadence-quadspi: Stop controller on shutdown
+On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
+> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
 
-Checked 275 series in 2.83 seconds.
-This project currently has 17433 active patches.
+Applied to
 
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Thanks!
+
+[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+      https://git.kernel.org/broonie/spi/c/7abc43161585
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 

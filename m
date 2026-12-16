@@ -1,147 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797440115;
-	b=mINTKtm5eTBXOJgjShippwxzrZm+nCaaNRGJkGeE2cnxcRO2DTugiUxPPYTap+HTVD8v
-	 L3uUXl+34pF9t7jwf4Oks312Dstc41lXiQsxXMsli7aV4wmO7t1XrGxQym8q8q5Rz91Vt
-	 cqVkh0Ymd18T/is1VbObuKMP6WBoJdrlg3vAH+3o31ns/mpfUgnx02L9iv+fH7BSgm8w+
-	 vs+JoYu0/MtZ3i4jb+o9Z377gzSCJWHumDdHGIwnxWIzpO5S/kv/fXwgvYKEqECDfEi8D
-	 iLdB4H/uE7xyW4qntDMk+r+oBRcbWH75ORZ+DW3L8BIzF5V1GiKePY9DIX3s67fNzpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440115;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zHPt4Nz1mEg4juVXvM2cHHQbLp6JNdWwkmTo1VuLYAo=;
-	b=hMmRcYKs6cJmaIycT/mOfmJwaE4fw1LQJz3dwIaVB515aKfQyHQ+PMJnQTRtwBjvqqz9
-	 Ravy6/JDvZgU0JCuQv95SqHpl2x5Gv+ppUfDliDLGXXSlaUVKiFlpV4c25Uq/ubYs8eiJ
-	 28dRp/GL0QVVfn6SuffZtHXH7RwLLxXNtJmW078ZkO1XzQkBGk3luMq+zHNJfcI336EES
-	 HLEMiwBEbxfVgRLcuqvSUG79j5c9dsiOg+NZLmGKMa0sGaeXYmykqpgjpVUFS9R8BWb9K
-	 b9QNVVVINeAvNd++Hi8PW0eNjg3T7/60xN7PRmZzcyfsbuYdf6HKY8fzLWmSjicbR3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=g8MRXGDc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011052.outbound.protection.outlook.com [52.101.125.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.180.195.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797442467;
+	b=ECXCyA1jyIaweiWd/PiMw8yIzwSfbLwrjP9ZESrLCv6YV+m8nYo2BE6hei74dD91B+UU
+	 081lKE1elWZYI2eIqz9Pk3niIG6qGEQsC2ESHl4vFTo+zMitXat9h1b2rSRBnYsdNO81o
+	 e9GQBPCLU1+bH+0BPFvHwONWDQCQiKzpyL+tNHuK0wMpKSDKx3wyU6vTQiCEQ5w5k8t4E
+	 b7pKSaHm5JQU65UxLY9Jjnbd7RCYKYVvOgTe/UXziTSmeAH2w7bNX/CHIYgXvyGFZBqgv
+	 fiqYAezAwvZ2JrL1C55bAsnKtJE9G9Q1IYZGrYqrXkMi1CtaO62EP7hkM5D5OobrV4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442467;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=r9Kl9vvlqYw9kspXVHjtNicJD3CwrwGnxjzjeKPc0Jw=;
+	b=kcLL1tvCQ49g2B2PC633zXFuhmHP/HnGwL6b/HplZaD7Gbr5qUfvsx2yVXHQ1E4PNfOl
+	 E7MZeE73FiVF3u3fKFJZfxJJh2cRAzrPa8A3TRfCLjNeyVuKf9y/NUz5sv0t1FF8Kt0OR
+	 qRTCzCQfRbnXhnlnnCp6nW7aOh3QGMHg/ih0XYiyeIZgQ4EJ4HpbAdrjtvbxCcUwkjqR/
+	 4+nTow8Sbd2lk4m16WZfcju3mG1d1o/wT5epEOxI3rRIiJ8PYLIXajj4CqbOP+2YOwRv7
+	 38YpJiJlFFcAx9iSENuSFac0qwi8P0uAHvNqirux6y0C8AUMvIJkvVvAXAoEoTZ1MeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mkio.de;
+	spf=pass smtp.mailfrom=mkio.de;
+	dkim=pass header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b="h/SUyidH";
+	arc=none smtp.remote-ip=207.180.195.6
+Received: from mail-relay.contabo.net (mail-relay.contabo.net [207.180.195.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04615606A322;
-	Wed, 16 Dec 2026 16:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04615606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5954606A320;
+	Wed, 16 Dec 2026 17:34:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5954606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mkio.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mkio.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=g8MRXGDc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YxeIUq7fEGvK/ZRK/f8WwIvrO5spwVHPqJ4LFsjnTwmqJs+mXrJQ2E6N0PpVFoIInfXqyUlRtdA54BVruDAkAhkviOccDIFVl3ZKslCtH/bNSpHQi0dXVpRqt4TjQSGXQzNtVImiyBNJD31+w09IkHgc6tFA7knozel8IzrX6N8mR6eQ92UKo4UwNas8cPH7h5UZqmE7AyvZumuwnjRtvlyr7SHX/Ay9oVK+Z29oiqNAUJ4h9jtE3NRVjZPBX8XFPDEzoF3uklufbPT1JN8gH5+fUob1NVsLt2aoftRkfV3fKdpRvPyEd108gpEGi+fNNWTDFktd6kb8CAD6ei9ljg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zHPt4Nz1mEg4juVXvM2cHHQbLp6JNdWwkmTo1VuLYAo=;
- b=rXT1TjQ6/Kw4zIP35piVyl5Qzz58RfdiIY8Oei5vgVaSU/hiAnaZO+TtbeDC9jgX/C6hWfZqkltTTNa+ROSsemjJbEPpF9XlHXaksWTLXtExS57e+YsrsxRL09uZlF0UG0KoFyc+XpvA7HjJi8vGwEq0JuJCh1pTBbHct/mILxkmBaQQElI1FC3xd34bTZy4f5sRqX1tPvyFHPcInWBD5YrJp4fnz+FMFkLaMDxJKamrqOSpx6/BNBlKVUAHD07EC+YgF2SfFRLcwChyWtcZyzXyoJxhcbmbWs8og5/9+sIovl6wqREw/iOdxL/UN0HCVbRpwT1u1DF4zaucIzrxCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zHPt4Nz1mEg4juVXvM2cHHQbLp6JNdWwkmTo1VuLYAo=;
- b=g8MRXGDciBN8moOJDt88BNBzTG25RRIz8ntqKRCwhYDbgIyBz40OWm0G33JUWJzrj8m2ZL40ahAEeRNSeYoe3C74PPYAjwDbFi/lxeLx1jXuHvM50OnCZeifNLqCOKxqu1mWUioDZbEYb+hUy7S1ozAk2s66CJH2A/Xd07BiGnA=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TYYPR01MB16388.jpnprd01.prod.outlook.com (2603:1096:405:147::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Wed, 16 Dec
- 2026 16:55:12 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
- 16:55:12 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=h/SUyidH
+Received: from pxmg2.contabo.net (localhost.localdomain [127.0.0.1])
+	by mail-relay.contabo.net (Proxmox) with ESMTP id 6B5F87C232A;
+	Wed, 16 Dec 2026 18:34:16 +0100 (CET)
+Received: from m2731.contabo.net (m2731.contabo.net [193.34.145.203])
+	by mail-relay.contabo.net (Proxmox) with ESMTPS id 450717C2242;
+	Wed, 16 Dec 2026 18:34:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mkio.de;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=r9Kl9vvlqYw9kspXVHjtNicJD3CwrwGnxjzjeKPc0Jw=; b=h/SUyidHdygG0MhrKzLlDYjFAk
+	pNd3386uWn0aJJ7MSEyFx8+A0jGWQFvvb44HZhpOBY0YQIfTUKRjT92OayU7zTXwOb3EFwRBp6ryk
+	rixyPZBCsmrt1JE5SjvNMzQWagLlitVJgIUeGELuLh3ZENTzVgVxNZnMlu7hye+GhvZHjLW3qJNln
+	m4RI4wKtQ2UcjgsZMSJDmsUa/B7nCyybjShGAmbEO5j0HIuTvtcr9353k/PAWiHhVYs9g7L1clx89
+	hH7xy/Z+AVD82wIPQDQDnByg3UOs7V3a7tokP8Toj/zQz/pTy0iNJDNofPMREoCrr7DAJWXqVeHRg
+	WYc8KAuw==;
+Received: from ip-078-042-120-089.um17.pools.vodafone-ip.de ([78.42.120.89]:61854 helo=p14s.int.kistler.com)
+	by m2731.contabo.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <mk@mkio.de>)
+	id 1xdstI-0000000013B-0sMc;
+	Wed, 16 Dec 2026 18:34:16 +0100
+From: Markus Klotzbuecher <mk@mkio.de>
 To: Mark Brown <broonie@kernel.org>
-CC: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Fabrizio Castro
-	<fabrizio.castro.jz@renesas.com>, "linux-renesas-soc@vger.kernel.org"
-	<linux-renesas-soc@vger.kernel.org>, "linux-spi@vger.kernel.org"
-	<linux-spi@vger.kernel.org>, Tommaso Merciai <tomm.merciai@gmail.com>
-Subject: RE: [PATCH] spi: rzv2h-rspi: Add support for analog and digital delay
-Thread-Topic: [PATCH] spi: rzv2h-rspi: Add support for analog and digital
- delay
-Thread-Index: AQHdjXuqYlbBa7FclESIx4KYCHXNULdf3fwggAACiICAAACh4A==
-Date: Wed, 16 Dec 2026 16:55:12 +0000
-Message-ID:
- <TYYPR01MB66037002436D3B7EB77C9925865E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References:
- <20261216-tm-ssgrlpcsrc-3117-rspi-analog-digital-dly-v1-1-e8e374234214@bp.renesas.com>
- <TYYPR01MB660357E4702D7390255D6AD6865E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
- <1bd05750-d3ea-42be-9842-062f2fff6a2c@sirena.org.uk>
-In-Reply-To: <1bd05750-d3ea-42be-9842-062f2fff6a2c@sirena.org.uk>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYYPR01MB16388:EE_
-x-ms-office365-filtering-correlation-id: 933ac3e6-4115-4ff6-f243-08df5b95599b
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|38070700021|10067099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|11063799006|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- QklqYtCwpLXNJT8w+s9dncWOkSrKgHeEKtdE9Hydvs204DtEn58jdHrKHhK9t/w1v0286MZRXg+n5az5ldWxS6CIEWIFmKdjUlI2GgU+dOMfU9Cmk0KMhJ8Zb2BPHM5XyTLCaVDo/40ZBvxO9FkEivzUyPUJf0PERRM+41LEWI4j2jq2xOE5f0EbV1rMu2ZlcKozEjPBjq2nIHjvv9jz3zY/75hLPA6QtjDSTUA+w4USNfPApcJWnYqUv0uqyPj4Yg0ATjJWbY0Luv9at4I71WCWrERrejldJEllJDPhOZrjLWFsIcYH5CoX23/ioKQXLGuLVjboWb0O8XVKieAyXiGeSbgEDbfDgD2ho2yv/jTIw45Orr66aLR8WF87LpYOv40cGsD8qet1ZUzwLfkN186ch3Vi0u5/p3NFVhLhDLuqDA+4hz5ZHWqtJ56LYjag/ND6frlaV8FngN+ivWWHToKphZy7fJbzVPuLfW4sXbGda3XNhiqeb6u8IXkMHCL95cT/bjgpq+s3NdTUMJbCOWJheSLPyoyGx9WBOr4SQkQb/wn4AsZ9cG0PT4aKi0U9afVxhoTwWAZ1lJWAyXuLz/ZSnM2AZ3aHqsZkLQ/SnyWI9l6tZBqcK8y1lCp7rhCJ4xUcH4QzyBoD/aa0apGR3hFhMAZNwVx3mmc33//U5cP0+2xVmTJrgII5yLO/IXn77gM3drYyR4HHF4FxiGpLR0XMHQdOWF0rxFKFJE+bIsk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?N41XBddECO+QSpLzXur4r7euHn27yBo5z09WjJeL8Bj5Cj0b0Ur+nZ4LuhpT?=
- =?us-ascii?Q?2bvRrlxd4nlVKTXQLCc2ECoXGlDarXibWC4Ym2pXik6sxHnvzys1geb14SpO?=
- =?us-ascii?Q?wU7vuR3HxckPQNd4+TKeN0hziE0/vHr0SSs3JG1FvuP/2U12p/PdsDSFFPPB?=
- =?us-ascii?Q?l5TyLnDO9NKNSEUpbveaCo4O8fkyukC979w4tKx2pNF4bavzQXY6H5hCuuK/?=
- =?us-ascii?Q?OUPP2ikg+oXFP1wolJ36oOHNRXXUB0phQmnXtO+PJSbeNvvfw79mHg0ooQVf?=
- =?us-ascii?Q?wbS1G7MROxYOLrL9KAKjfly9EvI3dGK0Dp8IPn2MpnVSlEmo4RTvIeL8y0ug?=
- =?us-ascii?Q?m+p8vinFCRiN08UeSie0B38mg4kVVM1/exgJOF06qblC4sHNkso/ETuaaxjH?=
- =?us-ascii?Q?K0ZOxK9YZmAKHfaq7KkV1vFCTBQFQyhmKRXYoc1A4OipquruG9VcYXPsrLwc?=
- =?us-ascii?Q?B6NDRm4F8umof2i8JX6C0NOepv/iN/f00fHt2aEQY8mDAtdcvF+caLyyaw3h?=
- =?us-ascii?Q?5zr4ND0soWfsf2Y6oOzOkKElbK8xRaUrJuzRYH+CX2/l833cX+AmB/JQyiUY?=
- =?us-ascii?Q?qCG9gbydOIpAu/Wtos3lP1fpKm5avOvYB6DtnMYkDx4Y9dC75Pyx44wjLXFS?=
- =?us-ascii?Q?RJhYJ/+zpJpwtUP/anQ/0yikydMIMEvGhD1e8XmczwMliPUnKWIPHMyH00ml?=
- =?us-ascii?Q?1k4/hI1RdQs4UYgyP2DrLS8dm5CEulNWxonrs5Ml0j3OfpsuatK7N1oj+Q1j?=
- =?us-ascii?Q?P9LL/y/CjrWUwHoPY0mH0CJ1jIKNMnbv9OYOo288KFA0np/qnX9jxetb1COp?=
- =?us-ascii?Q?rG8nDZeCeYJdKne3ZLxlmrDL5OUkxula09YQ6Jzc7ngjm4kqywH7o3AE7SZy?=
- =?us-ascii?Q?qlBRACQguPldomyUQR+dkq1Mb0S6+kWBVjOcsGmVZoNSdmzou7pBmaQxsBqB?=
- =?us-ascii?Q?+ZuPwg7JuVyWsOaC4xmcfWM3czefvLQUchF3s6hJXYePy4pgkSaT0xOhmeme?=
- =?us-ascii?Q?JcUnsDmNl94SNm0n3CuafJOa3PTmRH+VOBdPuZUIhpel/PxlpWxs+TWDm1VW?=
- =?us-ascii?Q?YZ1NRaLckfUUfgZLghZYGe3uQu5lA620eABbA7JWmZFASiwSe/OJVOgQhyMy?=
- =?us-ascii?Q?m3+5gFXw2jZYYa1mB3q+D2a7gm3yoPJ1S9iv8lDo7DgGanwWrOJ8XBZbTfF2?=
- =?us-ascii?Q?ToSDVyhgzzgnnZ9vTqXRoFN5uglrC3ev71jmq+baY5xa/KH35Y/uLnV43WTL?=
- =?us-ascii?Q?X+q5wxj/6VnM87AlxvT6n+lV0wQynkt5lMjzWYoIlzseKSUQkA8LNDOl8iiE?=
- =?us-ascii?Q?W2kKdA7jc2fwN/EPqG24mHXWvJxscbQzQgKNf9m/IdiwsHY7OEVYRd9AZLyp?=
- =?us-ascii?Q?z6/yc4sMPRM3vBCLr4AGBfN4f40ofSRVeSaYuYUiddciEgjKiYFKkLXa4rvs?=
- =?us-ascii?Q?gikSmoOni36+Tl96xBAoeAppPgO6f71eFSawOrZWJf5ZsqsPM9E4nQt4nq6C?=
- =?us-ascii?Q?jRRe4t/SmIno/Rt+FUu20CN5dU4JOX9QFifQae8YAHcgjLbD2zr4NPCIcZTR?=
- =?us-ascii?Q?k3nU755cL9ozJKjI55oWP74xP4pnfg0S6T0pzhQOwNlFAWnqkwbUnUXplIpf?=
- =?us-ascii?Q?RcgJdblCj1ZkaIIJe7RwXe0j+XEQpam69EtIxiN8mvT+qOHTvEp8PC1UuCJw?=
- =?us-ascii?Q?rhVm+h1M+y7GDbjiiaD+qQfuLOBW5iwrShFV05/ktrBMYp4K3FiFAOpf8Ao2?=
- =?us-ascii?Q?N3OOWeOPyw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Cc: linux-spi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	Michael Welling <mwelling@ieee.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] spi: omap2-mcspi: fix DMA array size with cs-gpios
+Date: Wed, 16 Dec 2026 18:34:11 +0100
+Message-ID: <20261216173411.2793772-1-mk@mkio.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -151,37 +79,100 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 933ac3e6-4115-4ff6-f243-08df5b95599b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 16:55:12.1110
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: /VAYI814y6KGTN+X8/DrdFggdvD4anbH+HaaXcSbB/bBd00ekrJqTQIuZPMZ1RxDxviNHb87GX3imLQQnS/yFU+DpFRHvjF7s7qLdIaek/U=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB16388
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - m2731.contabo.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - mkio.de
+X-Get-Message-Sender-Via: m2731.contabo.net: authenticated_id: mk@mkio.de
+X-Authenticated-Sender: m2731.contabo.net: mk@mkio.de
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-Hi Mark,
+The per chip select DMA state is allocated for ti,spi-num-cs entries
+(default 1), but spi_register_controller() then raises num_chipselect
+to the number of cs-gpios entries. omap2_mcspi_transfer_one(),
+omap2_mcspi_can_dma() and omap2_mcspi_max_xfer_size() index the array
+by chip select and read past its end for every GPIO chip select above
+ti,spi-num-cs. On remove, omap2_mcspi_release_dma() also releases and
+clears whatever non-NULL pointers it finds there.
 
-> -----Original Message-----
-> From: Mark Brown <broonie@kernel.org>
-> Sent: 16 December 2026 16:52
-> Subject: Re: [PATCH] spi: rzv2h-rspi: Add support for analog and digital =
-delay
->=20
-> > > -----Original Message-----
-> > > From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> > > Sent: 16 December 2026 16:36
->=20
-> Please delete unneeded context from mails when replying.  Doing this make=
-s it much easier to find
-> your reply in the message, helping ensure it won't be missed by people sc=
-rolling through the
-> irrelevant quoted material.
+KASAN on AM625 with three cs-gpios, no ti,spi-num-cs and a transfer on
+chip select 2:
 
-Thanks for the feedback. Will take care next time.
+  BUG: KASAN: slab-out-of-bounds in omap2_mcspi_max_xfer_size+0x6c/0xa8
+  Read of size 8 at addr ffff3b874886a168 by task xfer/739
+  ...
+  The buggy address is located 104 bytes to the right of
+   allocated 256-byte region [ffff3b874886a000, ffff3b874886a100)
 
-Cheers,
-Biju
+k3-am62-verdin-ivy.dtsi has this setup on main_spi1, with a FRAM on
+chip select 2.
+
+Allocate the array for the larger of both counts. The added entries
+stay zeroed, so these chip selects keep using PIO.
+
+Fixes: bc7f9bbc80bc ("spi: omap2-mcspi: Add gpio_request and init CS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
+---
+Tested on a BeaglePlay (AM625) with KASAN, 6.12.57-ti plus the
+devm_kcalloc() variant of this change, main_spi2 with three cs-gpios
+and three spidev children: the report above without the fix; with it,
+transfers on all three chip selects and an unbind/bind cycle are
+KASAN clean.
+
+The hunk context differs in stable trees (devm_kcalloc() instead of
+devm_kzalloc_objs()); the change itself is the same.
+
+Not addressed here: omap2_mcspi_setup() still maps chip select N to the
+channel registers at N * 0x14, so a GPIO chip select at or above the
+number of hardware channels programs unrelated registers.
+
+ drivers/spi/spi-omap2-mcspi.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
+index e228323f80c6..ddcbe76cc763 100644
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -14,6 +14,7 @@
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/err.h>
+@@ -1606,7 +1607,7 @@ static int omap2_mcspi_probe(struct platform_device *pdev)
+ 	const struct omap2_mcspi_platform_config *pdata;
+ 	struct omap2_mcspi	*mcspi;
+ 	struct resource		*r;
+-	int			status = 0, i;
++	int			status = 0, i, num_dma;
+ 	u32			regs_offset = 0;
+ 	struct device_node	*node = pdev->dev.of_node;
+ 
+@@ -1667,9 +1668,15 @@ static int omap2_mcspi_probe(struct platform_device *pdev)
+ 
+ 	INIT_LIST_HEAD(&mcspi->ctx.cs);
+ 
++	/*
++	 * spi_register_controller() raises num_chipselect to the number of
++	 * cs-gpios entries, and the DMA state is indexed by chip select
++	 */
++	num_dma = max_t(int, ctlr->num_chipselect,
++			gpiod_count(&pdev->dev, "cs"));
+ 	mcspi->dma_channels = devm_kzalloc_objs(&pdev->dev,
+ 						struct omap2_mcspi_dma,
+-						ctlr->num_chipselect);
++						num_dma);
+ 	if (mcspi->dma_channels == NULL)
+ 		return -ENOMEM;
+ 
+-- 
+2.53.0
+
+

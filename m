@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411911;
-	b=M2uW1I7LFdT/ZtJZ0NWq6i+5Vked0kO7kA4/3Kfmrx0O8vdz497QDDmypKxN6d2r+nCf
-	 IvomqMJqJmcJ/fzRsbRs6MuysYjAWBRYb3uHijRRxuD7WrYVCyvN/L3MYwguPGRISwDdI
-	 CMHvWAWPufn/9C8+jeVi1TAOrqQFu0XlZLc3lX9xb4Yd86F2mR6suIwozVwPIrCtBSGcj
-	 kkehJpE+FJW4lv+FfxIClXBt1/ijIsZtUOb4kiLIB1ntAXs+H2HEJTUjzd1VgLXr4gKeM
-	 Wm8G2OV24z76K5u/FUXltoS3g8vE6tl3aaJqJoDhFCd57ebYjYMNdS6tWG8uEJwWZFQ==
+	t=1797411912;
+	b=UgmAsndYAaIvgwfQpj4HkZIG58wEJMDHnvLI8z9Cf/PPaC+JWko8En7qyyRz9Ccn/ApZ
+	 9KvVeCw3yAnFbWIc7VNTahkCiylaZnrwdyl20Etk+4LdZXx9PX3R2eX0PBB3+WYV9oECR
+	 rIgLgpXkxMXUGN6kEe2r0DREjAY3I/SRWdE2R4UK86J9TH4YGg1T/ANFB3/qXBqAEz60p
+	 o5nfznq7SmOY8JG4t4vm6/oVypAkS10Iodt7LcFRmIGN0mP7rUxefSvQuQH0XolFLYNkV
+	 lHIDS06Q+d5PpXDHAjiQ36tKIyVd0AzXzj7oX+CBKIhQi+QYrIBxpvJGLpdqNpdaOBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pThmefox150aAwFn0t79LutWxItq1jXtvOzsUPmXcd8=;
-	b=vwt3PMvLnDW6v3ZON6YJkq8ChjxqePXlk+Yp6NwlfovOV3CiAUZLdTGtqkfBoCl2emME
-	 B9d+Qv4NDAa+rwzBMdfRjfLO4kX9VVvR2YZohe7M6zbO2haVa6Twt2QBasSoDsLvDVeSj
-	 /xpUOQRPssdU5eonzHlR1fjyjYaecJMr9SEcEAWjLcOFAAQastEz6myYG9/MGHs0p8vji
-	 KB4HCpOU645JJ2Uu72jT6wsgkfd2HI7bBK00q45E62f+M958I9XktkhTAyMhL/YDcehD0
-	 l4DstM4HnRVfMHEVPKMDOMd4eHSSc2toRajGHH0FuvL/iIPTbshSb3RAiBqt0QsW2Ew==
+	bh=iH6XjuBJB2qbBQJq0wiFWHcSDbVPqq6y+9pDvbRb0CE=;
+	b=L9pHB5B5nXtHNivStlGBws8lMbcjE7Qp+7xv0ZUYTA/8+8icTPMCSMAMixcyjwnFq41z
+	 mJJ4kJze9OZ0GbxERTERTGmhKi0iv3q5zhaoGO7AXmuLtEi6U+YHJqkKgIF0zoohUzsFn
+	 6RdcM8/j15uQkf1Ih9j5pvBEa5e2gtKu+6SRwHHLYISPVYePyUEH6Cg4KXNC2pmdpt41U
+	 4uHNP/1NiEHmCVez9It3FXse12vXCRqvQyodWFtrhf386ld4W01Q9GFhhCc4EMpgNNrHt
+	 lHRXJBb0a14lC2X8EVvf0879GaIvJsRnpMubch4CSQOOMWmciENOkBmkO7oKuDS7Tjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEKLXEbW;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxIZmtbp;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7817606A331
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 09:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7817606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC5F606A681
+	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 09:05:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC5F606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEKLXEbW
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so9944935e9.3
-        for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 01:05:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxIZmtbp
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so17054555e9.1
+        for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 01:05:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411909; x=1798016709; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797411910; x=1798016710; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pThmefox150aAwFn0t79LutWxItq1jXtvOzsUPmXcd8=;
-        b=KEKLXEbWbR8vTU1bC6/ROE+gw0M7Rzo85XXIKNb1MOFqoN4XCWlYAxcf9o0CYoRPvn
-         88l7ebPUGO/gnO74VuL+JAYpJmVvmaKWx/bc6s5E3hQ6sOsfRFdSB+T+AgFOOeW9lnBJ
-         IawNQ0ZxzVeiUIvD4zLfdHg4qC+EDWI84X053jOUUGS5okykDxXBWwxOrXYh6SejhEx2
-         L5Ke2DCk4e0FFSGgdwBRyj25L/P+ZiclNt1nkhS713ypBmr09hn8b8q4vL7MGd0/fTQq
-         VtLMuOSylCMd8jz8kAfInAITgGzhCRBr2jMzWkUVUnoxZaQzgma42hndrgMaJL6icHuQ
-         ANAQ==
+        bh=iH6XjuBJB2qbBQJq0wiFWHcSDbVPqq6y+9pDvbRb0CE=;
+        b=bxIZmtbpU1IKEYTFe6Dy2apavLsJIJEbWc5wCV8fqHsaB2G3Fh6+JUzYZJzwipayte
+         gkAeMcNmoKcVuIZCttv35lPc+TrEqxtjOak3kp3FdBUAwl19P0T8VnBmlNPkY/rxFWej
+         JHQIxF6BPmzWv6PfJFdLT2bs+Dhl7JCQacuH8ItLBmR0YoDaTdGBS16GAZzYPLOWZIlY
+         2skWHBHgTEAJwYBx4bb+OMk23r3T0eguiebj2mUc09+4A/uMaTKsikIc4W2+uRfZb8Ue
+         ArhVN1hXkJMIzdB+NsOXxTh8ttrLqbEjF+eYZ/QiIBpu8jWA9tM7x6X50NRp3Zi7CtUz
+         B7TA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411909; x=1798016709;
+        d=1e100.net; s=20260707; t=1797411910; x=1798016710;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pThmefox150aAwFn0t79LutWxItq1jXtvOzsUPmXcd8=;
-        b=XsM08TF6diO0y5vzVvC9NjY68OsLieE0yF+S5K4qtJPuSWRhadgJqIkfUfVFmqdKyX
-         oLcNYmiywBTqArhlI6u4wsvTc5v441mxzls4nvNEbiwhREDJO4Mc4Uku+lb6CBDR5LC9
-         9dztZQNN2LWHosAoSjDtrWv9V3nQlV2gF+870IOoGLZaVgDNVcRgdfbV4ednmCP6uzGF
-         TgxnvmHG2sznjXw2dJJdDejWjGot+yDVnPagIVDqiJFIkFnrc10t/eJbm4c9v30SZDKm
-         di5jKHmFZuEtPrzXNtRoRSC4L7QlC52v4Hmg4xs/cQoTkXAwe0C8uVWVzEPiL5pb4Zq1
-         HkEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFExJO5yJrh6Ewc0XihMQf74z3qWQ+mFaCAKaIq8lb4YqVp3oYSf2b8q6e8w2Q6j8f9MtAg8C9FHVw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESUoji27XnLpTShNnhlimTX9NMgcTyJDRc3W5mtgSbZaYRED6p
-	Fv4LSY3sx0Ooi1bbs9jE3gmSRfqSaDOqEl5uakXOjgjmt4b+uK/cYx6o
-X-Gm-Gg: AZFdTZeRQPBaQWKiFAKPqLDX3U5QvdcUn4zTv1NA9VSALN1xXXHj3kfdqDThZl30X2t
-	MxhGwg0/iueDvE398OPKQDN3UwJU1G8pyVjkUTQyD/OHf4P6D5U3HDzY0dqGxdoprN+smPAhJrk
-	wfQ37iCNc8MdTkx9tQUVzPSw8Uj1w71HfwknvTERUPTgSx14zWESUq11qfHt4Af8Tj98nlnT7zQ
-	CaavznhA+c1ui22OWFEqE6r/JyuoM9sDkUia62EU2EvU2jO72rtlIXwpDSZ8aWrq6hIagrVb8Es
-	1LE2avz20ZFq1p0Y99S5E8GA7gtHquuomV7caj1RhBwGk49sQAhQfqeTK5IULeifzML3uYu7b+v
-	A7ZaQwlFc5ASwrirmOm+k3M0Rk6sLjZjMb5E5UGaS7DPHjSGzRmZ2kAq67yMluNWmDdFHh4D2Sq
-	+BQbPNnB0SRhZRZ9z8Tu8Khe2OxLSRwIgClssq9mLXdDgexBnUQ63VgL8phjNlteKzaIwBH26vC
-	lq5jNkEDyZr8o1XsPSxUxBu95LBR2tASIdFXkkKv0ly2jwzOEFwaYlmAIawKHfzqxC83+eZv7P5
-	wsGLBhv8F7XKByhR89PzBngMtFifuewnWBGyVB4ORt8Fm3r2rEgx3BGlShcpPRXIewg10+KVJGM
-	=
-X-Received: by 2002:a05:600d:b:b0:4bd:88c7:f604 with SMTP id 5b1f17b1804b1-4bd936cc60emr24615615e9.24.1797411908963;
-        Wed, 16 Dec 2026 01:05:08 -0800 (PST)
+        bh=iH6XjuBJB2qbBQJq0wiFWHcSDbVPqq6y+9pDvbRb0CE=;
+        b=tx2XTEt4qChuYoBFOzGAlhg/6QA4kaApDI/Y2TdCkhdLK31D5blxcDDg+c1HTdYgDF
+         +4ozY6kbFo3tn7Wmq6zY+JgeLM9+dwnbMo06qmsbxY9iNSckQ76ly/oSHGGLUJwT0mMB
+         LEBegmQYyDIRdvcH5VYVDQbx89tod/ld7OTvUympOQl8FOwMUWmZukMCVd/BB00TtiNx
+         stRMW7gYzeZ8OokNI7rFjHSrCZao29inJHBguiU1O0/r233tyCsrVTBEVJp0a6kUDW7H
+         mIpSt939lyVtm+Qe5blSnh5g1XIUj4MmjOcqV1YP9SOA9qfmkSTMCi7+HmsDicRVJ2Mu
+         lqAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtVfMwo4k3u45rqcgq6X9XIUpMRyDpk/IRLmmW5mSLF8/AKCitHTw9LfrCYh5On5AeXBCqfOinNPs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoKd28ujUAZhdk9xqba37AR6DxibApFhtO/1NAh5hLhSkOAgeN
+	zlUy/p5z+yDNj0bTtQQ4DXqkAR4JYT4NL4Pj1uCl7Nyx+b7KzYcINdgws7EXLA==
+X-Gm-Gg: AZFdTZcA1ZbzeYux6dbUh4s04EumquJeP4b/YCCdkdejkSLJp9roTBtgQT9VxHIfr7A
+	EjPyFgi66H+PRDBzaYHQ9AwynO1i6Q6NNkysCRM8h2eM8FExi8jXA798ZJRGzOevEAxCi2UePs0
+	wE253mVi1ylFCXHgycsRm3zEXFwQzmycfSA4WlKv7T3YxtTmHRoL9eSvGdSRZ8utDw04R1LsK8p
+	Ht5N3Dqn85kQ33mMOEmjgiEbCRXErXH06WMmA/ZpkcxD86YnDUeGAsOrS2FgsjK0uOIsbS4EE0m
+	2tZcEPzbXqcta1WhpQ5siX8xOKK+KOL2j6kYRnF8Ms06CkdAK4ihwMQYOikhBrnOSYGOVn68D56
+	YfHf7zPFzhkr4WFG4S7LVdbJekslnxRuWdTvDcmlE0+NLxw2xJSMS8KNcvz9O20NM/q9vnBU7BG
+	bal/9Sj63LthYxm6591+FpQ6mJZtz2JFBTXaVUtBBCMp1fmXUJIq2A87C7bcXRAERmvAHbR+Bt1
+	JdSTT1+rO3GdpjRZbbDjXTbbRoulp3bKU0DM84AnqIHE9bJjmISWUwhj0Y3tdA2/Uk91YSpWRN3
+	2zfQza/7o6Ffii1kbadSJ72L6RaBDiZxlSH820tLYAuS0ew39GSuFYhVtzFzoo5ITP/iNvha/NW
+	bjKPiBg==
+X-Received: by 2002:a05:600c:3e19:b0:4bd:813f:5583 with SMTP id 5b1f17b1804b1-4bd936c9750mr29083635e9.30.1797411910162;
+        Wed, 16 Dec 2026 01:05:10 -0800 (PST)
 Received: from angelo-Precision-7550 ([45.139.101.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm4013218f8f.48.2026.12.16.01.05.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm4013218f8f.48.2026.12.16.01.05.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:05:08 -0800 (PST)
+        Wed, 16 Dec 2026 01:05:09 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
@@ -88,9 +88,9 @@ Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 2/4] spi: msc313-qspi: Read back the window setup before using the window
-Date: Wed, 16 Dec 2026 10:05:01 +0100
-Message-ID: <20261216090503.1033030-3-angelo.compagnucci@gmail.com>
+Subject: [PATCH 3/4] spi: msc313-qspi: Refuse dual and quad reads the window cannot do
+Date: Wed, 16 Dec 2026 10:05:02 +0100
+Message-ID: <20261216090503.1033030-4-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216090503.1033030-1-angelo.compagnucci@gmail.com>
 References: <20261216090503.1033030-1-angelo.compagnucci@gmail.com>
@@ -105,32 +105,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A window read takes its opcode and bus width from the QSPI registers,
-which the driver writes just before. The writes can be posted, and the
-window is in another region, so nothing makes them land before the
-read: the read can go out with the setup of the previous op.
+Only the window reads on 2 or 4 lines: the FSP uses one line. But
+supports_op() accepts a dual or quad read op without data, which is how
+dirmap checks its template, whatever its address length and dummy
+bytes. It also accepts one from the address it is given, while the
+SPI NOR and SPI NAND cores check a read op at one address and then
+send it at any address. When the window is smaller than the address
+range, a read past its end then fails with -EOPNOTSUPP, instead of the
+core picking a single line read op at probe.
 
-Read the mode register back before reading the window.
+Accept a dual or quad read only when the window can send it, with or
+without data, and when the window covers the whole address range. Also
+refuse such an op in adjust_op_size() when it does not go through the
+window, rather than cutting it to the FSP buffer size.
 
 Fixes: 5e184658110a ("spi: Add MStar/SigmaStar SPI flash controller driver")
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- drivers/spi/spi-msc313-qspi.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/spi/spi-msc313-qspi.c | 40 ++++++++++++++++++++++++++---------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/spi/spi-msc313-qspi.c b/drivers/spi/spi-msc313-qspi.c
-index eec3a90b471d9..8dca04e84f582 100644
+index 8dca04e84f582..0c435f0a9dae2 100644
 --- a/drivers/spi/spi-msc313-qspi.c
 +++ b/drivers/spi/spi-msc313-qspi.c
-@@ -232,6 +232,8 @@ static void msc313_qspi_window_read(struct msc313_qspi *qspi,
+@@ -182,21 +182,34 @@ static u64 msc313_qspi_window_end(struct msc313_qspi *qspi,
+  * Each CPU access sends a new command, so a read cannot rely on the chip
+  * select staying asserted.
+  */
+-static bool msc313_qspi_is_window_op(struct msc313_qspi *qspi,
+-				     const struct spi_mem_op *op)
++static bool msc313_qspi_window_can_send(const struct spi_mem_op *op)
+ {
+-	if (op->data.dir != SPI_MEM_DATA_IN || !op->data.nbytes)
++	if (op->data.dir != SPI_MEM_DATA_IN)
+ 		return false;
  
- 	writew(func, qspi->base + QSPI_FUNC);
- 	writew(mode, qspi->base + QSPI_MODE_SEL);
-+	/* The window is another region: the setup must land first */
-+	readw(qspi->base + QSPI_MODE_SEL);
+ 	if (op->addr.nbytes != 2 && op->addr.nbytes != 3)
+ 		return false;
  
- 	memcpy_fromio(op->data.buf.in, qspi->window + op->addr.val,
- 		      op->data.nbytes);
+-	if (op->addr.val >= msc313_qspi_window_end(qspi, op))
+-		return false;
+-
+ 	return op->dummy.nbytes == 1;
+ }
+ 
++static bool msc313_qspi_is_window_op(struct msc313_qspi *qspi,
++				     const struct spi_mem_op *op)
++{
++	return op->data.nbytes && msc313_qspi_window_can_send(op) &&
++	       op->addr.val < msc313_qspi_window_end(qspi, op);
++}
++
++/*
++ * Only the window reads on 2 or 4 lines: it must then reach every
++ * address, as the FSP cannot take over past its end.
++ */
++static bool msc313_qspi_window_covers(struct msc313_qspi *qspi,
++				      const struct spi_mem_op *op)
++{
++	return qspi->window_size >= BIT_ULL(8 * op->addr.nbytes);
++}
++
+ static void msc313_qspi_update_bits(struct msc313_qspi *qspi,
+ 				    unsigned int reg, u16 mask, u16 val)
+ {
+@@ -249,12 +262,19 @@ static bool msc313_qspi_supports_op(struct spi_mem *mem,
+ 	if (!spi_mem_default_supports_op(mem, op))
+ 		return false;
+ 
+-	if (msc313_qspi_is_window_op(qspi, op))
++	/* Also for templates with no length, as dirmap checks them */
++	if (op->data.dir == SPI_MEM_DATA_IN && op->data.buswidth != 1) {
++		if (!msc313_qspi_window_can_send(op) ||
++		    !msc313_qspi_window_covers(qspi, op))
++			return false;
++
+ 		return op->addr.val + op->data.nbytes <=
+ 		       msc313_qspi_window_end(qspi, op);
++	}
+ 
+-	if (op->data.nbytes && op->data.buswidth != 1)
+-		return false;
++	if (msc313_qspi_is_window_op(qspi, op))
++		return op->addr.val + op->data.nbytes <=
++		       msc313_qspi_window_end(qspi, op);
+ 
+ 	if (op->data.dir == SPI_MEM_DATA_OUT)
+ 		return hdr + op->data.nbytes <= FSP_WRITE_MAX;
+@@ -278,7 +298,7 @@ static int msc313_qspi_adjust_op_size(struct spi_mem *mem,
+ 		return 0;
+ 	}
+ 
+-	if (hdr > FSP_WRITE_MAX ||
++	if (hdr > FSP_WRITE_MAX || op->data.buswidth > 1 ||
+ 	    (op->data.dir == SPI_MEM_DATA_OUT && hdr == FSP_WRITE_MAX))
+ 		return -EOPNOTSUPP;
+ 
 -- 
 2.53.0
 

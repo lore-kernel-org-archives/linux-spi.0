@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429777;
-	b=DXojMAEChkESMRShuuoQknv84+muEZlQiZFx4ZmtzYEfAcrYIE28jPgogvThj4gsS4WU
-	 gCLlSLYVWt6eJTA5jljb++SR9KYoOQO/rF2Nbi0MA4BLrx24DXBBU5ktnp5QiK/6TZirX
-	 9I0DbKBFGWm56vFcaRI7wiWxUhggT0FZjsRU7IVVhV1o5sC/KYG2S4Ar2DiVmxCdz3nA3
-	 qLewCbWIic70O2PqgXRDwZT8W06pHcqGd4QYNT5+0Q3hJohLkzyDzztdqEU+PtyOQywDF
-	 IExRcdpiTM8PlURprJ4SExgljuUHXKbgM1lfE80qKqA/lCyVwMaELUCoenIosIECw7w==
+	t=1797429783;
+	b=0rtLuW1elY7IQKaywDj7KuDfc/lkyrEFbsHACHJWvRQZkbJ26bPNOddRGiySMoOxj4Ts
+	 EpsNBzYekns1XTSkWG6ajJekJBnKUKOC7CvLN/5xaH6AsbUA1YBex2wvP9ED/B+VgOK50
+	 YgPxzD+sCsvw1qGwsBvgfy8LX+d2SPnDZfza+kcU+WHYBowFLnIQTxstrd+p9cB3RusBx
+	 JpoZAE7/5QLK88p9zq+4Ufb2Qgh5Z3+sqSlDlwE5XQTUPSI1+ZI1+25O2xMQTlaAYHsPM
+	 4MuG3o+cOROrZJDdmKGnEFl7UPySMbvASC7BPd7T1Gm4qjCDeWZDzLq75BU/wBdt8Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429783;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=pT5U5Nd93344Sgi0tpKxslFPGljui1CD6MjhaB6S2YY=;
-	b=3oO228g6uXZ2Xm95ppGki5CX0lYVmJ1El0lC1A/OU52DbhKiv+oDTI4EHGw/eYYs7IaD
-	 EfI8Q1FrXZBYKqdEEFNFsg0SsaEcaC74jBqNlTSGdAv7PaUMXb1EC27IehzyoYyHmJ69R
-	 13fS2U+5XsR2e5PU/aH0AHNKH/LhJfuWRul7mMNogLSYktJKPxcIp9Ja4pKDbcHXiQfxc
-	 emW9GQ+MP5iZctdeLOWsfaZNyAMhQZ0rKEriuRiXqWkg9SG1dcL3V712UwIEzK1A906l9
-	 gBSxw6K588EKOw2bpofix4l59Q26s+5MtqnhvqYfILmF5fcsj+5uykPgf4CMSvSxGqA==
+	bh=UY4lmuSmc0VXxU1+ndnkUtrqIRAm4wXfSUGUn1uOnjo=;
+	b=Z10JWFHMUX3QWif4Pwl+7g8aVYJdtIpcGZxI8+rlDF68rXJs3wf4KRwtKtEQPT4w0W2m
+	 XjNy7k3deyJN/sLC6wh+acDsRCCMwVOAGWVfXPjTRbvpEVaBS0vAxCjB/3JnfFWsZ2SRp
+	 Q17Hf6KGMOLi75SyxuQHMDiDjjFpIc9cE7nZKylCO2vxU69F96GGB0mdUyNzpeu7sP7BL
+	 kpJVB0oYGgEZpziZiOM5+MelsKiqz2qxSpYus20wUGpw22jCtFmowegO/Brrlaq+hCoTa
+	 AKDL6KV0AcvXrr9GGDf7wqJ4UiaZ0XRHfE4XzR46IaA0OgB7Ma3YWkc6Qzx9uf0BRaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=E8M9bjkK;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VBEEUpio;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B502606A324
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 14:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B502606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE330606A321
+	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 14:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE330606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=E8M9bjkK
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VBEEUpio
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3D2F3C07290;
-	Wed, 16 Dec 2026 14:03:12 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 96D151A1ADF;
+	Wed, 16 Dec 2026 14:03:01 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 18C7B60887;
-	Wed, 16 Dec 2026 14:02:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AA82C103C1D4A;
-	Wed, 16 Dec 2026 15:02:48 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 64D8060887;
+	Wed, 16 Dec 2026 14:03:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85F01103C144E;
+	Wed, 16 Dec 2026 15:02:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429769; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797429775; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=pT5U5Nd93344Sgi0tpKxslFPGljui1CD6MjhaB6S2YY=;
-	b=E8M9bjkKKDv8IDiRhP8XhNaJU/2HOYtv1JJeDaUIqXUmuiaEUkXoNkW6qJpdZJ/RO4Iq9f
-	nLU6iUdO1hiQmNnTMgNgdFdwhTdZu8kYebucfejyQzFjAt1yyLOOpwVKvXSSF5eZeyYHme
-	u8TIJnQx5aoZHqVSBTY7kE9dLuC9yowlDT04w4QTfUzjyZTVBplPe59WlPF7EnTlmAbFNA
-	iR5q5R2Q3opWOYMCbPTcemj+CAxcv2gkM6xDmnlMVKuGVujHxwrVqgO8YWbv+L21kV55o/
-	Rr3OTIGLHHs89i1ntjqXVD2VQKF25UcRYgnPRgW5lXxBsN1WKq8P4P3SpIjv7Q==
+	bh=UY4lmuSmc0VXxU1+ndnkUtrqIRAm4wXfSUGUn1uOnjo=;
+	b=VBEEUpionGP/hHtLFfd/f4L1AJv5UOh9tpioIMN3kUxvru9icx711y/YxVHW5rqSBw5TW5
+	HcYnaFwM83y1P+SVeBdUlTNeb+kpKKYcFsNFZVnQLl9knh2Fs80Rdz/MYFtkH96u28fZOl
+	11W0ZeCupnSFTeXPa3vRpz1IG9cYCPA40t91q/nkKMV4DrtsjIKTFij+Y7NIjtBaoricup
+	m9pe0I/2A+CtoknYZuDEcY3UgA6JwjB9A9m0aSgiH9m/+JOOyfERk/bFWNdY56Scj2D5tN
+	V3A8/PnGoGcAGpbTWXBmiZxcnV5zHelAJmbYDINlOWhQ7LDho6chOFW4p73ctw==
 From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Wed, 16 Dec 2026 15:02:21 +0100
-Subject: [PATCH 1/5] spi: dt-bindings: andestech,ae350-spi: add Metanoia
- MT2824
+Date: Wed, 16 Dec 2026 15:02:22 +0100
+Subject: [PATCH 2/5] spi: atcspi200: add missing REGMAP_MMIO dependency
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-mt2824-spi-v1-1-f588a5bd1082@bootlin.com>
+Message-Id: <20261216-mt2824-spi-v1-2-f588a5bd1082@bootlin.com>
 References: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
 In-Reply-To: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
 To: Jun Chang <jun.chang@metanoia-comm.com>, CL Wang <cl634@andestech.com>, 
@@ -81,104 +80,29 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The Metanoia MT2824 integrates the Andes ATCSPI200 controller, but its
-integration differs from the andestech,ae350-spi reference: the DMA
-channels are not wired on all instances and the controller registers
-sit behind an additional platform (bus) clock gate. Software matching
-the ae350 fallback would therefore not operate the MT2824 correctly,
-so it gets a dedicated compatible instead of the fallback.
+The atcspi200 driver uses regmap mmio functions, so it must select
+REGMAP_MMIO to avoid a build error:
 
-The controller interrupt is optional on the MT2824, and two clocks are
-required: the functional "spi_ref" and the platform "pclk", along with
-clock-names. DMA channels are optional, but when present they must be
-described as a pair.
+  drivers/spi/spi-atcspi200.c:490:23: error: implicit declaration of function 'devm_regmap_init_mmio'
 
-Restrict these changes to the metanoia,mt2824-spi compatible. The
-andestech,ae350-spi and andestech,qilai-spi compatibles keep requiring
-the DMA channels and a single clock, and still do not take an interrupt.
-
-Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+Fixes: 34e3815ea459 ("spi: atcspi200: Add ATCSPI200 SPI controller driver")
 Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
- .../bindings/spi/andestech,ae350-spi.yaml          | 40 ++++++++++++++++++++--
- 1 file changed, 38 insertions(+), 2 deletions(-)
+ drivers/spi/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml b/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
-index 381042e07fd0..3cb12daad480 100644
---- a/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
-+++ b/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
-@@ -17,11 +17,20 @@ properties:
-               - andestech,qilai-spi
-           - const: andestech,ae350-spi
-       - const: andestech,ae350-spi
-+      - const: metanoia,mt2824-spi
- 
-   reg:
-     maxItems: 1
- 
-   clocks:
-+    minItems: 1
-+    maxItems: 2
-+
-+  clock-names:
-+    minItems: 1
-+    maxItems: 2
-+
-+  interrupts:
-     maxItems: 1
- 
-   dmas:
-@@ -34,6 +43,9 @@ properties:
-       - const: tx
-       - const: rx
- 
-+dependencies:
-+  dmas: [ dma-names ]
-+
- patternProperties:
-   "@[0-9a-f]+$":
-     type: object
-@@ -50,13 +62,37 @@ patternProperties:
- 
- allOf:
-   - $ref: spi-controller.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: metanoia,mt2824-spi
-+
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 2
-+        clock-names:
-+          items:
-+            - const: spi_ref
-+            - const: pclk
-+      required:
-+        - clock-names
-+
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 1
-+        clock-names: false
-+        interrupts: false
-+      required:
-+        - dmas
-+        - dma-names
- 
- required:
-   - compatible
-   - reg
-   - clocks
--  - dmas
--  - dma-names
- 
- unevaluatedProperties: false
- 
+diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
+index 49088e5886d3..214850702a1e 100644
+--- a/drivers/spi/Kconfig
++++ b/drivers/spi/Kconfig
+@@ -153,6 +153,7 @@ config SPI_ARMADA_3700
+ config SPI_ATCSPI200
+ 	tristate "Andes ATCSPI200 SPI controller"
+ 	depends on ARCH_ANDES || COMPILE_TEST
++	select REGMAP_MMIO
+ 	help
+ 	  SPI driver for Andes ATCSPI200 SPI controller.
+ 	  ATCSPI200 controller supports DMA and PIO modes. When DMA
 
 -- 
 2.56.1

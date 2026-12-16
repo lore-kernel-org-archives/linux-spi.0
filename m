@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429788;
-	b=g36/YyynOyn5YMixk4/5mBFSwio16jSrMGIotZfmxFxJwQWtbDm5qylvnFf/EpIxT7um
-	 irS4SvZ6Zl6CHrxT8JdeMgRdUNth1/5dS12L1lf442yPNkgH48Y8Wyi6iKqHEqP3NbpdY
-	 DIL8oK1tUTe0hQw3q5VM1mJywh5KHwCWPFUirurxNGN2KSVmWZ69aa7/ea+pE4cGydFAF
-	 j5umNRNknOKlq0uYPvsvJ2CI70cN665Q0YmWD4XzqmZLPa4hcCN57xwEf28A016oeXUm+
-	 oOkLUAWcFy5/P0gytY3UOHMTYIju+2pNTtfLlLhIdsfCbsJdfg4Jx9xo2v/4sRUq60g==
+	t=1797433684;
+	b=CHtgK1WrAFQWhiF2SRiWYMcQOE2/2q6UmTLbDKXdmZEGbba5Mfc5dN67kEk+1osyZ3Q6
+	 k2k6yNSCUjmYJrecaXCnpIqPfoGacYEG8fGuFRfLz5WJ9VyWhRmeNdRQgvl0Qqcn++4oI
+	 nj6lIrGkO6+7LcHyb2O2IKCu/xMgMxcVXiF8qRB45XNsbbvLIf4H7/GDqg60KCmkTTvcm
+	 PutCOl0U3zlHXI3zVlj9bbNQOGmK3bsEh3i4LEjpHvyXYq+3g9/i3FMbw7Vut4HvVmd1q
+	 CBiWG+9WRn4h3mBf3fkUBBMqDPEad+NULcXUb4w6QXXwu171o+klV3PqNoayzEFMh3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429788;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=g9NiZBmUxrbq3k0h03WaziOykhFK31cZyeQSVEKwpyM=;
-	b=ajcFhhtykSmtsImoB5428mRANkl+lQYJripn8mWZNZMyAVXC7YdifHhtYSW39nV53r6S
-	 pYmV4n8RiWSIj5CK1/tEU9flvqxBKYPBACfopZlJ4FzYxy50N2TWyaLD0PUkCZt+thBov
-	 7OQFUKvlgJdUBLL3drvdX1YBKPEx07/25mtUoLbmUVNJNYkHSuHokeR3Iwqm/xGl8c7Oo
-	 PGyyoilk04SWmRH9a/C6zLUlXsp7a2WrQYFt4qzSfhCzVGE5wsx/upg0gX9dW6Hajt9Qh
-	 rGgSk+i70eWPmbhQbH0nKAtpl2y8MEAzVaW7OliSnKH0Sx4WGRgLPSP/rJfaK2VNiAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433684;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=E8iDr0FM79CpuO5kcFEpCGQD8P7K9clRMZIKjJi7ugQ=;
+	b=uoMt77yd3ENyde41pmJKDg6mdWRwnxqexN9j6COzdt1dt6dHvI0Nvb4zuQ8eu2rH9na+
+	 WO/9HUkBHwpOUO3fuF5BEl7AbEpXt8U01Uhpm9ikdV+TIRDNsvYU9HlSxvzMmxvPHQov2
+	 fT6OhSzyIJimjIf4dDP73fCFKsEB6/v8aZC86ViZ1oaybVYTi9TL9r9j8UM49a2snYhiu
+	 ITdnG2pf7l3yuCbmxo261ogfuXPFodYug6P0WZPYXAzJGbumvFxVjiS0G7HkWGgqSmQ3k
+	 TnOK7axRArkG64iBW6WToSE25pKU8NxcHySfUQFM6XesifNJWJf2fUtxigAfNooXaVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vSsMub4S;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBM8BqVQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF44606A32F;
-	Wed, 16 Dec 2026 14:03:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF44606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B980606A68C
+	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 15:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vSsMub4S
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B2D351A1ADC;
-	Wed, 16 Dec 2026 14:03:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 819C760887;
-	Wed, 16 Dec 2026 14:03:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38165103C11F1;
-	Wed, 16 Dec 2026 15:03:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429785; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=g9NiZBmUxrbq3k0h03WaziOykhFK31cZyeQSVEKwpyM=;
-	b=vSsMub4S20sE1b1wuKzv2OPG4uz+XXC4TmPTsGIXTN+DhTNdcDhitU6enObqV0KjhvZ9aY
-	QRRVSBA1dt8b9ukOtElcDruxZgtB2TpREU8x70DS9g6WrJo/wtj8oISU/yNVUvx+86Bl67
-	ooo4dWiQ+1qW+Rvhh7DjLBgbg8dcEoaf4FbABTW/m43yc97joiYMddJ2L8xAaQmPMKssKx
-	odjgmwK1MH4Jyyy+Tj5OBEFTbRQ5h0bfNcyiZOWoinYO1WuXOO5jFUmcJ83M3ZLHYIqNLT
-	AI4wc4aRlabI69+3QWtyM9BeUZ5RXGr6Yx1sB2hbnvh6P+XUToHYZTXGrmBLoQ==
-From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Wed, 16 Dec 2026 15:02:25 +0100
-Subject: [PATCH 5/5] spi: atcspi200: add Metanoia MT2824 support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBM8BqVQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47931F00936;
+	Wed, 16 Dec 2026 15:08:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433684;
+	bh=E8iDr0FM79CpuO5kcFEpCGQD8P7K9clRMZIKjJi7ugQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=MBM8BqVQpiUGJJZJlknt0+4XJ23D8Uc+0c06h2ggZh+St/XDtTjc0fIsa7YEUTOKX
+	 RAa4FdhOXd2myXjmZ0Kz23HWBcNtWALqqdYYCJxkpgryhigUoXZxt5XrTxJD5d+j5E
+	 jlQMWswWFg7Nnje2OIqfCU8yXfklmGfDvJGG04EqyJXH3OSIs2qmI9bYNn7MUZQX/W
+	 aTF9+nopFPC3S4dTHzo6rRhOINNjyjAQuaCankQYBorvofvKqRk4uLLDwJzJNm06Tr
+	 OyFEnulzLyTT5LgCsFeJxXKk9xFa08FK2ndFLL6wKL6XL+FIBbrz/QeDBaoWE2nPZT
+	 HjkfIpIW7OuvQ==
+From: Mark Brown <broonie@kernel.org>
+To: Srikanth Boyapally <srikanth.boyapally@amd.com>
+Cc: linux-spi@vger.kernel.org, michal.simek@amd.com, git@amd.com, 
+ srikanthboyapally2016@gmail.com, 
+ Mohammad Zeeshan <zeeshan.mohammad2@amd.com>
+In-Reply-To: <20261216-ospi_shutdown_v3-v3-1-20300d90c66b@amd.com>
+References: <20261216-ospi_shutdown_v3-v3-1-20300d90c66b@amd.com>
+Subject: Re: [PATCH v3] spi: cadence-quadspi: Stop controller on shutdown
+Message-Id: <179742900032.5654.1845883337438797167.b4-ty@b4>
+Date: Wed, 16 Dec 2026 13:50:00 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -64,63 +60,45 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-mt2824-spi-v1-5-f588a5bd1082@bootlin.com>
-References: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
-In-Reply-To: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
-To: Jun Chang <jun.chang@metanoia-comm.com>, CL Wang <cl634@andestech.com>, 
- Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
- linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1118; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=q2GiZx42233DMaFtQjWDpnXgGurGxgE3jqIlG+Hgf/s=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVVgbwnnHav5+XU+Myx8y4d1rmbQn6yQdT6//sTg2Rn
+ bb7mdeZjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwk4Bkjw6mITVsZN2bP173I
+ nThD/uX0L5OfGcx+/5XhMlttp+29hOOMDJeYLPkmZ37gYMpLyOid++5YmOan3wd2veDr3sC3buW
+ qk3wA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The Metanoia MT2824 integrates the Andes ATCSPI200 controller. Match
-its dedicated compatible in addition to andestech,ae350-spi. The MT2824
-uses a standalone compatible string, without the ae350 fallback, since
-this particular integration requires two clocks.
+On Wed, 16 Dec 2026 14:43:05 +0530, Srikanth Boyapally wrote:
+> spi: cadence-quadspi: Stop controller on shutdown
 
-Allow the driver to be built for ARCH_METANOIA.
+Applied to
 
-Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
----
- drivers/spi/Kconfig         | 2 +-
- drivers/spi/spi-atcspi200.c | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
-index 214850702a1e..97eaac329ced 100644
---- a/drivers/spi/Kconfig
-+++ b/drivers/spi/Kconfig
-@@ -152,7 +152,7 @@ config SPI_ARMADA_3700
- 
- config SPI_ATCSPI200
- 	tristate "Andes ATCSPI200 SPI controller"
--	depends on ARCH_ANDES || COMPILE_TEST
-+	depends on ARCH_ANDES || ARCH_METANOIA || COMPILE_TEST
- 	select REGMAP_MMIO
- 	help
- 	  SPI driver for Andes ATCSPI200 SPI controller.
-diff --git a/drivers/spi/spi-atcspi200.c b/drivers/spi/spi-atcspi200.c
-index e2a6435b555e..3b200fceed18 100644
---- a/drivers/spi/spi-atcspi200.c
-+++ b/drivers/spi/spi-atcspi200.c
-@@ -886,6 +886,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(atcspi_pm_ops, atcspi_suspend, atcspi_resume);
- 
- static const struct of_device_id atcspi_of_match[] = {
- 	{ .compatible = "andestech,ae350-spi", },
-+	{ .compatible = "metanoia,mt2824-spi", },
- 	{ /* sentinel */ }
- };
- 
+Thanks!
 
--- 
-2.56.1
+[1/1] spi: cadence-quadspi: Stop controller on shutdown
+      https://git.kernel.org/broonie/spi/c/e9f782a84084
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 

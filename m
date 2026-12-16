@@ -1,113 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425751;
-	b=bA3xfvTH5MboTjzTaEr6FA2bQzZI1b1EVKF5YpN59UgUvrzJInRniEvYOmXhnc1LcsCj
-	 3v+lFQ2XwaMi811ObyMhpYDD3Erq2lgQ5ksLjn/WN6GWVP96KblQ5u/dQPZD7MizoQgpf
-	 7yeyE/1OoidWemYPFPs4+d0e3vx9tHujiRY/jhUO/NEbKMG5y/P0oOgVqiMGPsvwuSow3
-	 ff0E3RkV5djRRD3V137lIwSK0XZVYsdjXPrnCpQMKuoDpyswUhiH97cHN0/bOhzU8BNWP
-	 z07wmkfNT0uu0HgmHUjs7GnP7RxkJUCx33538OVXSOsd4Xun/rABQG7VHlasO/iXUdg==
+	t=1797429771;
+	b=kO+8+6M706jBF2rgydINp87spptet2HJZAIBSE4wfnSQs5LoQe+40XmONyvMsFnn+ZIA
+	 w4EBqo/tKj3ePmAp7/H5UoyL0ERgQdRF4A/LHib6lakPesrXE7K+/BhK+4T1pXubm3Fj/
+	 361lzgW+iQaGCRbbEJfGUq6XEAWGkMoe5XBMO9AYsoXYcvJfqy6NSzzfgobTrcvgVYaEG
+	 FoLPrNf+Y6qYKaFkhMunLXSuHd9o5eLEdi7KHb20M2HbfmuQ7RJrE/kUsuNiITLdUzvoh
+	 9v2f+RWCjn+5VL4FLHGVqSR0ZJaRXQg6V/ztkuoygsmoMdxgy7ZENPyj6t7lV2KISng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425751;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ckDhRzfI/M1sxN15DeYtsXDs5Ms+Tfcl8xQsHaDbNEI=;
-	b=C1pNaXYn4+X1pp7TBlN9M+HvHUBZAz4pzDx7NXRhzeEr+RaUBe9wEpceggE5Whj/gNjc
-	 dEAQfnLR1+mJAYuBufiCIykNKF6TzTHBpLpIVv06fhWKy0XaI+Yvz/GLlrtskOYPFenev
-	 OR6/YmBoJbmwH9NB87Ae5wpdU1XR6sKLFjAEAl5x6FgfiVu50b3w4J0y+KY8VeTXW12j+
-	 jfclrvZdq8BrFN7m97PcitP8OHjdAO00yyYp5K541FKEhcbbf/68xjzceY9J8bFscI5Bx
-	 O5+rI7N6iPDO/xAYQL1w5zOvTfncCR71p08mFMnGWexm9Mit95OWd9lYtzBFr1XYZZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429771;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=7yCboxF1NpzoPFSebfwDIBn+zcX+ZZGyMELfAOAVHTE=;
+	b=r3IFyK6y/G+/ZTU5/CFXBL9XsAshYnSRlodHxuQiPCTFc/DT1ffmDK7dgjiy9zpQnbjN
+	 yraj8iCQjUzS+mgxcNo+h2lXCwlE451/VD9xAoxW9CnUPdhgeN57Tu0rSILWutilRy30w
+	 Eh0rTn3g6acvQETMUaOumpFvzYIXCWLvtjXGnTfurFTNQGSDOYlRc4wsDtklrg9gzSwUl
+	 99eJ7GAYUBSPL5Za3RM5cpQMiOZvnh2gIGT6LvxD0H9JyLRlsbX7hpU35cqO7C0YPNAif
+	 AvHXAXy+DFckpT9+aDFKQYLro4JeRIrlMvWqfb61z5qC15g1jC+ERfeSMSB0AHFXciQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hJ1vYns3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q+P1bVe7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ekMEve7;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E3A606A322
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 12:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E3A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA55606A321;
+	Wed, 16 Dec 2026 14:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA55606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hJ1vYns3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q+P1bVe7
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbEUb3506326
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 12:55:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ckDhRzfI/M1sxN15DeYtsXDs5Ms+Tfcl8xQsHaDbNEI=; b=hJ1vYns3D/CaUTNE
-	jlVOnH2ajU2errdkWmX5omo9FaxRVWYecRn+21t7bsRUafW58UZXFimPr3AT3UvX
-	uZO1pCZUkMGku36yiiL7qOvqqo54aty+38t17o1yGSwAILwWtaBDkW44mA0UQVJk
-	bE5QqJDxaUrJ/9UDhvPEnfZQ+gGXQDPpfpAGKyT4x6RvtK17X8pvtK08uhEhNNfU
-	DuzYzkdBLp4Z2FmtWpDMcqmzF5lFFW5COjL7X19yB0KnwcoW0IYYn/rC5yinmoIp
-	yDfjHN7i4JtXki2XKQPDyB8g6mIpPJY5QQlcAA+xgfSsozfth2cBOlDmDR2JLANG
-	oqIsow==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7u15p-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 12:55:50 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b539474efdso465042a91.3
-        for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 04:55:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797425749; x=1798030549; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ckDhRzfI/M1sxN15DeYtsXDs5Ms+Tfcl8xQsHaDbNEI=;
-        b=Q+P1bVe7qbS1TdHekppgev8wsg/fo34ejJbQA0L8ek1P+QhbITaYZRMpnsTGqGdI4S
-         8nWh5t7u7K7Mka5yF8pQ6BXie306NNr0/JQm7Y2Qk7Ikdu0OX1pAnea/E5Uap0I4RbUS
-         5L95+fxTDov7nDK5qgaiNigeXYL6lcqTCq2d8nboaNasgD+y5EeDq9d+bLddlOyfDwey
-         1s/2OVjKbtqh2cYBRHvYhI8LNLuKvwvYW/x9jYM0oCt05tCIAczsPmN0FNCDN9Z5SMe7
-         w/L4maT4lnLgsZ633jfBusiGSgwGz7b5+UQcR1F4TzqpHIyA7ED/YYTtyRYGXGYmqS5H
-         y+nA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797425749; x=1798030549;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ckDhRzfI/M1sxN15DeYtsXDs5Ms+Tfcl8xQsHaDbNEI=;
-        b=fWoyvbYB7UYlR+8OjRhqfizt2DMeqEcs4PCCD5J42sKm107YDL+oSiVbMxB5G/bGgI
-         W1LCNbkudYdA0HIg+6Evakei41Y29QtzWCq/1bZIYH2Iv/sEal8iUqNME0PcmNJJPfQh
-         kdhKNq8ZbGHgYDKgogHdpNi57bg/2wium31QY3RW8J8jzMt76WldaZNmuNpRCcElp5O3
-         /aphWaeUEaqPOs7h322o8s8qPxocuA70dCsjsQbH4D2ZAuxeGeikyrXTeC9QHdgSVse3
-         /Dy5qSHON/v/S5F3T3DQU0gFzZpsJJNugXLH/KGDqVte3/VleKECy0SIvgXq/NoGA2+d
-         22KQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrgkXQwvxgQjxeBtXROzkgfLfaheMat6SSovHI5uXi7QgtG33vtmO1RwFiqaipVWqE5jelqzl9SrE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuE0S7nLds5ZPEI+GnKcGEH8ONX8mDXn57C2/QsYHdL46RHmNg
-	RYiYai3w6V9DwdgXz8UXQGlFzuQpaz84KRF45HC2ie6fm1UihnOfUwRY54DoU17kDWZAIwl60nj
-	6iGlHgib0OztFxIUcWuzGyFyUcUbRP6xHsMTYDdOy/WuG2QrAjydMAE4CQKP3u50=
-X-Gm-Gg: AZFdTZfJvJJPkQJ5b8lGCBs+DfSco+6GC/gSTVeEz+kCB1JogI5lbMAREdp1/dOCLPD
-	FXfxJVfKIKNcEHaP8RY9uIKw53yzcb4qKnvSdoS2lZ1MKKWir3Kb2XY00Jyqwm0vC+TXQJkFts0
-	92r42s64WuRmqmrLMamdARVl0/aP3kawApBFpjok03JD3UccnolHD+wuQgr9QySKUfn365tLQv/
-	LfVUnpllUAof8/YBgMKVVAtoZX8pZM1kbTZqhjSVXofIvxJYQMiFMPYs/K2lF/WzPZ/1jS0Eh0J
-	23cp5FSLhpuYGviTTwBrKOHfpiHwocJVu8s8zHWTc71qqpApQoESMySNmD06QCI4dzVYbIupkou
-	TEbnWGLMKh0ff9Ivtbl9QC4XLliNM1tmVwuB3QvbttAPWX1GklcE4ULRvyHVn5yil4c6omAnsqi
-	vuHJq8ncTZdB1lWcaVsgrIdDAdzlc0TsA7ArsDtlLC+nox6dBJy5zB7Ai0s8szw8QZ1QwSZYjI5
-	8I=
-X-Received: by 2002:a17:90b:530d:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3b945f06b34mr4450675a91.2.1797425749140;
-        Wed, 16 Dec 2026 04:55:49 -0800 (PST)
-X-Received: by 2002:a17:90b:530d:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3b945f06b34mr4450617a91.2.1797425748516;
-        Wed, 16 Dec 2026 04:55:48 -0800 (PST)
-Received: from [10.149.117.242] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd6csm10411348a91.10.2026.12.16.04.55.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 04:55:48 -0800 (PST)
-Message-ID: <ace8a1c1-5c92-4759-b334-4c93f9e70ec8@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 18:25:44 +0530
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ekMEve7
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 965141A1ADC;
+	Wed, 16 Dec 2026 14:02:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 613A560887;
+	Wed, 16 Dec 2026 14:02:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9A6C5103C11F1;
+	Wed, 16 Dec 2026 15:02:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429764; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=7yCboxF1NpzoPFSebfwDIBn+zcX+ZZGyMELfAOAVHTE=;
+	b=1ekMEve7JNpKUlUiDB9ke5vc/gELNGp4f70cvB5+0t45kAifiREPEYH1YRU0/T1S3A4ujn
+	mlWYUWGUilCLizgJrQyEY4C4zv1mgGJtSD+LfUBPvFI0+vFvOPLlhRkCyX2AXaOb3vALxj
+	G09WXbwiHyL0pf1F5S17cG045NCKzqq2foXOABE0aAwCD1zVjMVpWTZc5AwwyCxMXHZq/E
+	e2a3suLoQg9wyiLItc3bCBf8gTIb1MtZ1U1BQ27tQ3xeb9UkznAUV5krbucIGcMZ+PA3se
+	xclUMSPElgq9LSWCmLoA+sD3zLN8fGxBi4ycwqc42xsOWYJ1NtUHhQvcedHj5w==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Subject: [PATCH 0/5] spi: add support for the Metanoia MT2824 SPI
+ controllers
+Date: Wed, 16 Dec 2026 15:02:20 +0100
+Message-Id: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -117,74 +63,103 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] spi: dt-bindings: qcom,sa8255p-geni-spi: Add compatible
- for Monaco SA7255P
-To: Krzysztof Kozlowski <krzk@kernel.org>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org,
-        devicetree@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
-References: <83c902b3b2d373f2f4a715bc2576cf030b4cf2da.1797397676.git.ninad.naik@oss.qualcomm.com>
- <103fce94-a630-4a5e-bf72-0749eaf3f48b@kernel.org>
-Content-Language: en-US
-From: Ninad Naik <ninad.naik@oss.qualcomm.com>
-In-Reply-To: <103fce94-a630-4a5e-bf72-0749eaf3f48b@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX7cVTUirAPox5
- V3knFKxsOsXYS1drjZWxZPvKeMACLKF5wgTMFW5Ux/V90nFsS16e4YAGQdSEYfhAIKa2JQHFx2l
- FaHqjz6h0vx1NO1xzkHABz+rBaBcX5rvZBOavg2po0LmXibCJYARveEck5IgnaG0Rao/6nK8R7d
- a+087mwnP0L2HfTRINdYssYuRU3MBz1C2p/+7nx8k9c9FncQoq1tkLFy2JW4hhosZiEwb7yFCbD
- frywu7WztuPBvIrsXfIgSpzKXn6sG5R4ioPDR+11BFAV0NOo4BjKRA2FlrkBMdUk3dRZNy5GND8
- oZxzCHvthDQBUWs/CdyKOBho7GM/ncwkOXGX1BRLRpg1S6mWMV5yRb5lSwLtKU7O6cGZQBENvvV
- Sb79yMCYihbSZhwvr0Ex/eXzwrC/h90bbah4K5Cf4GEJa+q2ZOz1MQonyxNpr9xeOgc4SfhWvhT
- sJbK48MmI1v5LEqDxhQ==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b228a56 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=EB_trRDZbl3c1btRtYgA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX1BEY3uIjQ/yH
- fnX0wgUyp2mIZ6+vsAv8S3PK2aQ3cJfmM6oSCFtPljj3dKL04DOb2Q5tkPDzlaFVl5dP3QXL4MN
- 7+TciyUCPv9XHUJ1kOP1pItj9fljujo=
-X-Proofpoint-ORIG-GUID: ZiAbQT47FaA2VQryXOc6Q22DK1cPekXY
-X-Proofpoint-GUID: ZiAbQT47FaA2VQryXOc6Q22DK1cPekXY
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160051
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOyZImsC/yXMSQqAMAxA0atI1hbaIE5XERe1Ro3gQKMiiHe36
+ vIt/r9AyDMJlNEFng4WXuYAE0fgBjv3pLgNBtSYGmMKNW2YY6JkZZVYbXPMMt2ggxCsnjo+v1l
+ V/5a9Gclt7wHu+wHUxMnpbgAAAA==
+X-Change-ID: 20261119-mt2824-spi-4a0a82770b2c
+To: Jun Chang <jun.chang@metanoia-comm.com>, CL Wang <cl634@andestech.com>, 
+ Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
+This series adds support for the ATCSPI200 SPI controllers found in the
+Metanoia MT2824 SoC. The SoC integrates nine ATCSPI200 instances: one
+QSPI and eight SPI controllers. This series uses the controllers in PIO
+mode for now.
 
+A previous version of these patches was posted as part of a larger
+series introducing support for the MT2824 as a whole [1]. Following
+review, it is now split per subsystem to keep each series focused and to
+avoid the large CC list.
 
-On 12/16/2026 1:23 PM, Krzysztof Kozlowski wrote:
-> On 16/12/2026 08:48, Ninad Naik wrote:
->> From: Yadu M G <yadu.mg@oss.qualcomm.com>
->>
->> Document SA7255P QUP GENI SPI controller, which is compatible with
->> SA8255P controller.
->>
-> 
-> 
-> Here you explain briefly what is SA7255P, especially that "git grep -i
-> monaco," gives zero.
-> 
-SA7255P is an automotive variant of the same die as QCS8300, where the
-platform resources (clocks, regulators, interconnects) are managed by
-firmware over SCMI instead of by Linux, like on SA8255P.
+The device tree binding adds a dedicated metanoia,mt2824-spi compatible
+instead of using andestech,ae350-spi as a fallback. The MT2824 integrates
+the same ATCSPI200 controller, but its integration differs: not all
+instances have DMA channels wired, and the controller registers sit
+behind a platform (bus) clock gate, so software matching the ae350
+fallback would not operate it correctly.
 
-I will explain that in the commit message in v2, in terms of QCS8300
-and without the Monaco name.
+For metanoia,mt2824-spi only, the binding makes the DMA channels and the
+controller interrupt optional and requires two clocks, the functional
+"spi_ref" and the platform "pclk", along with clock-names. DMA support is
+optional in the ATCSPI200 controller, and internal discussion with
+Metanoia and Andestech confirmed it is not mandatory on every instance;
+the MT2824 does not use DMA today, and DMA support for its QSPI
+controller will be added once DMA support for the SoC is finalized.
 
-Thanks,
-Ninad
-> Best regards,
-> Krzysztof
+The andestech,ae350-spi and andestech,qilai-spi compatibles keep their
+existing requirements: the DMA channel pair and a single clock, with no
+interrupt or clock-names, to preserve their existing ABI.
+
+The driver gains an optional interrupt path for PIO transfers: when the
+controller IRQ is wired, the FIFOs and the end of transfer are serviced
+from the handler, with a fallback to polling when no IRQ is available.
+
+The interrupt support was reworked to address the review of the previous
+version: the transmit interrupt is now enabled only when words remain
+after the initial FIFO fill, and the interrupt status is acknowledged
+only for the bits the driver services instead of clearing all status
+bits. The RX overrun and TX underrun interrupts are target-mode only
+and are intentionally not serviced.
+
+The driver now matches the metanoia,mt2824-spi compatible, and also
+fetches and enables the optional "pclk" platform clock, which the MT2824
+wires to its CFG bus gate.
+
+The series also brings a small build fix to select REGMAP_MMIO, as the
+driver uses regmap mmio functions.
+
+The series uses the "metanoia" vendor prefix and references ARCH_METANOIA,
+both added by the upcoming SoC DTS series. A branch holding these
+prerequisites is available at [2].
+
+A branch with the series is available at [3].
+
+The series is based on v7.4-rc1.
+
+[1]: https://lore.kernel.org/all/20261106-mt2824-v1-0-86087eaf5af4@bootlin.com/
+[2]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-prereq
+[3]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-spi
+
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
+---
+Benoît Monin (5):
+      spi: dt-bindings: andestech,ae350-spi: add Metanoia MT2824
+      spi: atcspi200: add missing REGMAP_MMIO dependency
+      spi: atcspi200: add optional interrupt support
+      spi: atcspi200: add optional platform clock
+      spi: atcspi200: add Metanoia MT2824 support
+
+ .../bindings/spi/andestech,ae350-spi.yaml          |  40 ++-
+ drivers/spi/Kconfig                                |   3 +-
+ drivers/spi/spi-atcspi200.c                        | 270 ++++++++++++++++++++-
+ 3 files changed, 299 insertions(+), 14 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261119-mt2824-spi-4a0a82770b2c
+
+Best regards,
+--  
+Benoît Monin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 

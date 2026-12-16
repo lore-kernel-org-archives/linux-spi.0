@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436441;
-	b=3/nv+WX2d6WG3jkn9GouGK0u1Z2blpjUuOBvI4fRZ17h5YrdX0izL4kOZBaEE+QzhHC2
-	 w06niJTaS1DqaFY5kOKqMArmoT79CuTVsjRud4cLp2MQYBTZf3uyXcNFk2rYu7whzTgLO
-	 IG0C6XytZISrxphNcZQOWe507GBG8eu0hg94Ile54DjLfePKOGTCyDAcwMOeM2zoVQjwC
-	 QSplDo8bHs5X9AuW/oCUBP986pJ7cC8zUgU75z3BeFxepkp0o6ybk8SOjMX/aFrylDwVF
-	 nvoMI/yLk89K3U/qSDIKBa4knwut7NnC+5zwqtsl0vmn0c5tC7EBixETLXoJLbRi9yA==
+	t=1797436442;
+	b=1VwXzYgdxNvSs5N0JepJcmblK6dhIYvt3By+R07mgEV0SkH4oNrOCsMQhJYlE1rIb/cT
+	 jDj3JQmF6ePySP/BS4CdL0lkvQDhUW8mUOf2hR9k3itbaWfl7CDciCYl08GWSMRL9Tpsb
+	 Wi053ptbkULnustxvefcbBZIYhWWT9Bi/n7NoM8vSYwvBUqW6emyrZJYRtwV1Juf5SLkZ
+	 SxB7GoVfm/GhM9fg6zMnzP3tbtCjf6oCXc/0CBRyGL89T05VYG9ngpaGPx14YZjVMW2UA
+	 rWNyJaYNYKRqo/FPRgVysDJzu8dMGLYrYuLOcvmAiIXQKKqNrENYa0psBY3sklUFT2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436442;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=txl85oNG4DngbDZauMn8+D7HL/ey3BBLzROCcWsddIE=;
-	b=cxzx6o1RhCkfgYYaAa1QcrCoF1nPGcxHddo3/O6q+FZfJ9JdUGcTZj+EaOn4oLlJ8JsX
-	 eGRGsPAFNO56q7LhA2rJ/xvkplvWdmMQ7y/2j8XT51x4Hzy46O4mWIJZ1wcHGiA3scGAm
-	 QmhNQiUyEERfhSf4SrD5W7cziy0YeHhCIg1YkLxD+aSNMo0Y5sg+QoewBJyJlV3hC0fRI
-	 25d0E9Cp8Syht3zql2hGQreeykD+jYvM0ECSTe8iUq8RldFh8lkImRJ3FQcev79Xl953x
-	 8V1He4OwOh6m6Kb0qBiL371UXu+B0OUM4zvN/qsfZY37YE+Rn1ATLqYyq1I2jt41ptA==
+	bh=WML4cwID0qe5bHUmus8rcgSgK7ddmTrqoLuxDhX1UJ0=;
+	b=jxTw2Wa5bHdmgN7DfKq5plrEAHo6+wbnEeREDW2d0aVjt+SKvYH9slb0ISi7E7wcM9T1
+	 l/3hVq87uAnsATezFGYXc0u2LgimpAxVSUls2PYc6ikRxs+okB2gJZxXFCAFhu8+bXgiS
+	 Gj+cieA/XE/nN5zrhcD4RgyI0tseYLal2jD2jFeIOfr7WlEwZNoqE1FYjIUGf0hMNair8
+	 nUlvIvFhKV8KJQ5iHNWVX2/vpTJFKB52s5VF4ANLOtSIe32UDBVaNv2MlCAI28nsAReA1
+	 4ba7yhg4/EkanRYraCbhzrbguYlc+4KINh+VAv3IjF+1QKlgX33JlQ8Vt8cmLtiGTpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lncyhXId;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPgaTh9L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9585C606A320
-	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 15:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356B7606A31D
+	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 15:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lncyhXId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27FE51F01562;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPgaTh9L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA7E1F01562;
 	Wed, 16 Dec 2026 15:54:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436441;
-	bh=txl85oNG4DngbDZauMn8+D7HL/ey3BBLzROCcWsddIE=;
+	s=k20260515; t=1797436442;
+	bh=WML4cwID0qe5bHUmus8rcgSgK7ddmTrqoLuxDhX1UJ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lncyhXIda2HB7gVG6rLeTmMadtvlzUysIexnS8/6M5JE6DSOEQYEcQerJy/6eN2cR
-	 Eh6Pf3gF7qxJq5AFFIJXZX0/X4NqjK31kTIoRAHPRDqZDegR2zw03g3LVfzqLcXux9
-	 BdHjbZCCOpvV2uVslyqDmTPLasio35WwoWfX+qq/lkKRGtPROfpH7CZWnQVvtKsYl0
-	 ta/4wsJBrhKKio8KJjQsgRa5ojVxBcS0Nh9VDFLXgzOELBINF2VFqysrY+zdGTASnN
-	 cCKeHCJaeMcMhj102ckS+GHLXMekzlPcsLw9/DUN+EmYbeJQHAD59nFDTeEo4LeAVr
-	 8YH0/Jn8Xngjw==
+	b=DPgaTh9L2bUqCImgjDo35rsb6oUAZXs8/lpRZCgo4Lc3ttg6rtcdAoHjhgq4amVqY
+	 M2E4OXyM+EZWZrwddHj+GzKeBNG3ggBrCnDHgT4L4YVOIcGv1tKq1JBT3SfbAVH8q+
+	 kaGxTCkrRRDHwocgmmZwSrLxEcuGVh+D69q8sM6B/zwwew2S4itJdo5d1DPjRvDZAa
+	 xBbRL0DTikykTs0T/uMz/0GX+E/YiwWlQ9/OZHtAQGkS3ayUb4KqFRu38LX8tCmmOa
+	 RHYwQ9fKq2d/iihBfogU0KjlJqA8+R3oy5n7y+jpAQC0GW6SNLYk38OBpZoTV9zN8n
+	 iIY3ix7EImzVA==
 From: Sasha Levin <sashal@kernel.org>
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-spi@vger.kernel.org
-Subject: [PATCH 2/3] spi: topcliff-pch: drop data->lock around the message completion
-Date: Wed, 16 Dec 2026 10:53:58 -0500
-Message-ID: <20261216155359.897024-2-sashal@kernel.org>
+Subject: [PATCH 3/3] spi: topcliff-pch: disable interrupts while the worker holds data->lock
+Date: Wed, 16 Dec 2026 10:53:59 -0500
+Message-ID: <20261216155359.897024-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216155359.897024-1-sashal@kernel.org>
 References: <20261216155359.897024-1-sashal@kernel.org>
@@ -59,44 +59,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pch_spi_nomore_transfer() calls the completion of a finished message
-with data->lock held. A client that submits its next message from the
-completion with spi_async(), which the SPI API allows and at86rf230
-does, reaches pch_spi_transfer(), which takes data->lock again. The
-worker then spins forever on a lock it already holds, which hangs that
-CPU and every later transfer on the controller. Any client of the
-controller that resubmits from its completion hits this the first time
-it does so. The resubmission also takes the controller's
-bus_lock_spinlock inside data->lock, the reverse of the order
-spi_async() uses.
+pch_spi_process_messages() and the functions it calls take data->lock
+with spin_lock(), so interrupts stay enabled while the worker holds the
+lock. pch_spi_transfer() takes the same lock and can run in hard
+interrupt context, because spi_async() may be called from an interrupt
+handler, as at86rf230 does. If such an interrupt arrives on the CPU
+running the worker while the worker holds data->lock, the handler spins
+on the lock forever and that CPU hangs. Any client of the controller
+that submits from its interrupt handler can hit this whenever the
+interrupt lands in one of the worker's locked sections.
 
-Release data->lock around the call. The worker took the message off the
-queue when it started it, a resubmission only adds to the queue under
-the lock and schedules the worker, and the code after the call runs
-with the lock taken again.
+Use spin_lock_irq() and spin_unlock_irq() in the worker and in the
+functions it calls. They are only reached from the work item, in process
+context, and every place that takes the lock does so with interrupts
+enabled.
 
-Found with slockdep.
+Found while reading the code around a lockdep report from slockdep.
 
 Fixes: e8b17b5b3f30 ("spi/topcliff: Add topcliff platform controller hub (PCH) spi bus driver")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-topcliff-pch.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/spi/spi-topcliff-pch.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/spi/spi-topcliff-pch.c b/drivers/spi/spi-topcliff-pch.c
-index 635fa001394ef..b7caff9f2aa7f 100644
+index b7caff9f2aa7f..2291eefb4282e 100644
 --- a/drivers/spi/spi-topcliff-pch.c
 +++ b/drivers/spi/spi-topcliff-pch.c
-@@ -624,7 +624,9 @@ static void pch_spi_nomore_transfer(struct pch_spi_data *data)
+@@ -518,9 +518,9 @@ static void pch_spi_flush_queue(struct pch_spi_data *data, int status)
+ 	struct spi_message *pmsg, *tmp;
+ 	LIST_HEAD(msgs);
+ 
+-	spin_lock(&data->lock);
++	spin_lock_irq(&data->lock);
+ 	list_splice_init(&data->queue, &msgs);
+-	spin_unlock(&data->lock);
++	spin_unlock_irq(&data->lock);
+ 
+ 	list_for_each_entry_safe(pmsg, tmp, &msgs, queue) {
+ 		list_del_init(&pmsg->queue);
+@@ -624,9 +624,9 @@ static void pch_spi_nomore_transfer(struct pch_spi_data *data)
  	if (data->current_msg->complete) {
  		dev_dbg(&data->host->dev,
  			"%s:Invoking callback of SPI core\n", __func__);
-+		spin_unlock(&data->lock);
+-		spin_unlock(&data->lock);
++		spin_unlock_irq(&data->lock);
  		data->current_msg->complete(data->current_msg->context);
-+		spin_lock(&data->lock);
+-		spin_lock(&data->lock);
++		spin_lock_irq(&data->lock);
  	}
  
  	/* update status in global variable */
+@@ -654,9 +654,9 @@ static void pch_spi_nomore_transfer(struct pch_spi_data *data)
+ 		dev_dbg(&data->host->dev,
+ 			"%s suspend/remove initiated, flushing queue\n",
+ 			__func__);
+-		spin_unlock(&data->lock);
++		spin_unlock_irq(&data->lock);
+ 		pch_spi_flush_queue(data, -EIO);
+-		spin_lock(&data->lock);
++		spin_lock_irq(&data->lock);
+ 	}
+ }
+ 
+@@ -1111,12 +1111,12 @@ static void pch_spi_process_messages(struct work_struct *pwork)
+ 	data = container_of(pwork, struct pch_spi_data, work);
+ 	dev_dbg(&data->host->dev, "%s data initialized\n", __func__);
+ 
+-	spin_lock(&data->lock);
++	spin_lock_irq(&data->lock);
+ 	/* check if suspend has been initiated;if yes flush queue */
+ 	if (data->board_dat->suspend_sts || (data->status == STATUS_EXITING)) {
+ 		dev_dbg(&data->host->dev,
+ 			"%s suspend/remove initiated, flushing queue\n", __func__);
+-		spin_unlock(&data->lock);
++		spin_unlock_irq(&data->lock);
+ 		pch_spi_flush_queue(data, -EIO);
+ 		return;
+ 	}
+@@ -1135,7 +1135,7 @@ static void pch_spi_process_messages(struct work_struct *pwork)
+ 
+ 	pch_spi_select_chip(data, data->current_msg->spi);
+ 
+-	spin_unlock(&data->lock);
++	spin_unlock_irq(&data->lock);
+ 
+ 	if (data->use_dma)
+ 		pch_spi_request_dma(data,
+@@ -1146,7 +1146,7 @@ static void pch_spi_process_messages(struct work_struct *pwork)
+ 		/* If we are already processing a message get the next
+ 		transfer structure from the message otherwise retrieve
+ 		the 1st transfer request from the message. */
+-		spin_lock(&data->lock);
++		spin_lock_irq(&data->lock);
+ 		if (data->cur_trans == NULL) {
+ 			data->cur_trans =
+ 				list_entry(data->current_msg->transfers.next,
+@@ -1162,7 +1162,7 @@ static void pch_spi_process_messages(struct work_struct *pwork)
+ 				"%s :Getting next transfer message\n",
+ 				__func__);
+ 		}
+-		spin_unlock(&data->lock);
++		spin_unlock_irq(&data->lock);
+ 
+ 		if (!data->cur_trans->len)
+ 			goto out;
+@@ -1206,7 +1206,7 @@ static void pch_spi_process_messages(struct work_struct *pwork)
+ 
+ 		spi_transfer_delay_exec(data->cur_trans);
+ 
+-		spin_lock(&data->lock);
++		spin_lock_irq(&data->lock);
+ 
+ 		/* No more transfer in this message. */
+ 		if ((data->cur_trans->transfer_list.next) ==
+@@ -1214,7 +1214,7 @@ static void pch_spi_process_messages(struct work_struct *pwork)
+ 			pch_spi_nomore_transfer(data);
+ 		}
+ 
+-		spin_unlock(&data->lock);
++		spin_unlock_irq(&data->lock);
+ 
+ 	} while (data->cur_trans != NULL);
+ 
 -- 
 2.53.0
 

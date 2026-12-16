@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407612;
-	b=p1z0pMB9UsRjV4h4cQg+xZDaPstqcqUWlL87FrwJz3fbM6dQNCf0X9Wl2PDiSiUuy2ER
-	 78cS/fLU0lm1TnktOr+bcG/Eoyf7nCj8hejxbnSkapKTsWgNyoUbiG6yJzUdoPILx9MZO
-	 fLHec8KYOrBfvcfHO8LtdXs/mSFY+m/Bb+7SDwJtoUpIQGy/ENFUr64W4EB3zYfKajdl/
-	 ioxvWym1I/RglPJx67ldTquvdK5GXdbZ5UwbH5M/28i3z82cUcgV+66w455ojQomaNlmH
-	 9YGpXpNvHSBgy0EynBU1V6dcaFC7BF9sjuPKfHRh6Hw+qqj15OFChHSCtDr/SAAcvtA==
+	t=1797411908;
+	b=kbhN0wr63xzOTSshhCPwc+nERlcE7rb8HsMj06ILoOFVZMW/TSioWrgbxDyytUjw+IK0
+	 FjGFh0aOV0chz3Lmk+2XOQI5ZAuFK8rnOqqfwT7phXXc4LQ+uT1IeF2iityCDfYg2ZoUq
+	 wB0bfAVst21oiunpTo56yDt27mgavpl8ScxqF1jhymNRHzQAtC+b6hJtnIJ98awQTdUVw
+	 9YwVUXFnNT2NuvMOpJDR8jROiw8VCB0k36aGob0u3+LS9j5aGeVr21eCt73IWhtnSENot
+	 1515Z8F4MmHHomnXuvkwasCkUFwAMRDZMY279np6c/iDkOn1Z8mdjMTygNVDkEsIyKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407612;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eK79scf6UyJCVwx6PdmKP/DAmaO04aaSe0njMNJJWjg=;
-	b=1S2ONKEvKhDP/IIEnSr8e/TGNqV5ACTCHvebceVq1wn7oro/XY+8BsykSWE0jPKznYjF
-	 1eSBxY1P9JUlppvQkqcDPgnpImhnvbnPPJxkB0NIoJO0XdqOjk8myp2fBIH/xUAOPwImD
-	 fJTOZenxQ63lpWe1AptGlDNwJrdvyOk7T1robJD1k8z4jfBN9Bz+pMWGLd6FRBA75tspa
-	 filw5bp994Fl1Qv3I6yqzdUKlSZjTfQgiI5o05g87ZJuCocvR87jlMc4q0hypADxRBsOM
-	 CbnmF0gvmgoFnKkIQvBkXRijYxDlUQTsziyxOKL75UzJdo2t2YgCMuBLXpfzMuBdmkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411908;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x1AwWGOF4gULa2GM+y9oR/h72xr+rYn0AyVXoT7eBuo=;
+	b=W0jeVC4gRIuyFLD9z2+SLa1NUv+5kkuqA5mCGvK/b3BHllRmzBBDlLdkwpM6gn97IA6e
+	 ow83hFFap/wxq+0Y2QkmCP9mpt9S/DVTeKQN4t2dOCelwFaoJtCJs/r1J6r4/Y7jCX69r
+	 sRbdHnPpR6BODUP05q7PlQIQoUwNdKfqzHDbUXx5XOGhmHPDLPD10gBisQ/sQ4ADvANY5
+	 NYma14Xhh2UlRY3HVj13NMgg/BKEOYkxUPz0SEElXy1edLOpF5Bq2FLHxNG7oWbcHy7O5
+	 yC24xMl5Q+TFYJEZ0fkEucAZuP9P6jmDYRD2psDUSsJ2SeHZr2AFZqQSvaf25Ryzryg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj9S62A7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IixoFZtA;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EC1606A329;
-	Wed, 16 Dec 2026 07:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40250606A31F
+	for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 09:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40250606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj9S62A7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01BCD1F01568;
-	Wed, 16 Dec 2026 07:53:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407611;
-	bh=eK79scf6UyJCVwx6PdmKP/DAmaO04aaSe0njMNJJWjg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Uj9S62A7We/7WE3P9ORIGitUbEur2CHZwC58GAiLRJTOQF8tRY+OK5HZ7stGrtTsD
-	 wPlffTujTDzwK1Zo9kBp5NRTi7xAI4zNzL8DmJDxr8CWvizAgph5SO2DQMq+jdoqxY
-	 Sq+mLqBxSMNh8dGyVGLf5xgHWbp42HcvBk7+EDbKDeqP4tukUwtiy7PNmJwOkPm9LV
-	 nGkLb49mfqL65SpyCngkVyL1pJCAsPg+SJV07KiSk1pA3pR8tQV+TNVsrvVnIYwoqv
-	 c26KDXvFkeRd3esmVGZkR+JPMBvrCkSqO19d3zmpJunKjiISiw0UQaS1yF/iVC3ggS
-	 lNH/7ENHcc+/w==
-Message-ID: <103fce94-a630-4a5e-bf72-0749eaf3f48b@kernel.org>
-Date: Wed, 16 Dec 2026 08:53:28 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IixoFZtA
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so1921173a12.0
+        for <linux-spi@vger.kernel.org>; Wed, 16 Dec 2026 01:05:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797411907; x=1798016707; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x1AwWGOF4gULa2GM+y9oR/h72xr+rYn0AyVXoT7eBuo=;
+        b=IixoFZtAn7NrF5g4o1i8lY18j4ufJTXdDKOsEa8zUT7oTjjCeEAtlDBZKDFQiW+AAS
+         RoYZrntnpTfID5NHMunkoT/GU8olD58xyn2NsAWLmFr8I9ocE3nuu3wYiG4F/wveDTRU
+         o789OVnsbyzzA894mX1TFCowa7HjuzCpbZyUlQmV9XT6XHVYAVVv9PbHd8FK8aDwGMxj
+         l0QZKBehSHnm+o9/xOBmmSXs+uGbFBEvJAKhCuaM87CUbd1EomqAQlBIqsV9p6B969wl
+         pcBgyYxB07Sha75Yp1qEiJz+op/6gCe4xz3nvy1qLBwQpC/YOKzZqI/CZ2b3BUPhTSF0
+         8VyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797411907; x=1798016707;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x1AwWGOF4gULa2GM+y9oR/h72xr+rYn0AyVXoT7eBuo=;
+        b=aGCiO/64ZW0qPTSjqnbOtozvDWKs0liZ6/FXx8H2AwmXwtLQW2Xzecwe2IL/BAMOq0
+         6/plVVh2jMDMovXdZ+PH4bdb6ob5QalDBlVD03eioifFesZh835c799yPwVe2ak2Yfk+
+         x/fJ8iGYOe7QFYqyMcbyaFxo+axVvinpW5UqQ7iRiWR70DFEMV5ARU8G0SLoM2ypqtAc
+         llKr+74rw45cD83wOJcZaJYpQpIm9HP8uH5ae8YXXidAJAJht6YwNqPocbc9Fqnb+yNl
+         XRIxjy817PAPC75VLEcWAimFaGYziB7H7FZmIfjh2rzEkhtP/rfFQeO9LQKze57b/oQc
+         pQoA==
+X-Forwarded-Encrypted: i=1; AL+hErEkhGg59hJEUoFCTkFz+RYRsHS4l2OO0xzbZvQMDyb6ykgeRvis7Brx+kiscD8f93FN2BJnCc/LLH8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETOuM4z9dQNcrACsIAk04AnFILDc+LcXBYgrznme21MEriq+SX
+	hoGFzKqlZJ1LiM6x7+Yl3bp5nEctly98wiQxLa2EAxobRD9xB2aC2ua+
+X-Gm-Gg: AZFdTZcFxR5EQ07iJGeangDzG/G1ddj/838wNDLSLefrpnpXmzW7/A9m+6AHAFOzgQw
+	v5Ge0h7aMNeG5dCmp9npT4hG1LjkKC9/ElAFBfN5KuYxiRBdsH6Zh/8kkR3yDnPmzlfyX6d9K8Y
+	i8HJURnafMF8gW1ML9xfCK3aNBQ7Heua6Q9Fby+sS3DSQd3QTVb65NynHdvW6AI0iasN1iSzhjk
+	tBRedPm67p/xxJAS9hSV4SMVMzGwClTnZLX79B0DrarOAVf26FpUp7eV14Ir1INemBfCWZtqoIY
+	2GzNiXRGAi57E9VqX6JhigFgL9qFtKyn45vVrVCtmRVFp1cgEcvazupXGaikyF1hBV0Wdef68lr
+	gH3MvEYxTslBFUd+X4p8GUazR3kYs/sTwcAZ8sO+1HYcdpM358SBPGmPt/Y9UuH/F4a2mxaTIt/
+	cIjAIouIqJBWyMmtqD5Y0mm40IBd69vEgXs7zqwnWLm/jY8galoJFgtn44RFxmgqdDAmyiDeG+T
+	XMnVv5hAb47l4c4FhnciwwkjtHBjo2IP8NhFKldFeh1uIhEvirH0BMX3eHTmu7L9+2f6gNjglTk
+	9IdrNtulpeDtRojE52DiWwWIQT4hD+WGZ7E2qMY+DNCJuDrD87T51s4vF/Y1kNG+3wfE2jRCcJI
+	=
+X-Received: by 2002:a05:6402:4416:b0:6b7:1d67:eeec with SMTP id 4fb4d7f45d1cf-6c9615e164bmr1018131a12.14.1797411906283;
+        Wed, 16 Dec 2026 01:05:06 -0800 (PST)
+Received: from angelo-Precision-7550 ([45.139.101.255])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm4013218f8f.48.2026.12.16.01.05.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:05:05 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 0/4] spi: msc313-qspi: Fixes for the FSP and the window
+Date: Wed, 16 Dec 2026 10:04:59 +0100
+Message-ID: <20261216090503.1033030-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -51,75 +100,40 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] spi: dt-bindings: qcom,sa8255p-geni-spi: Add compatible
- for Monaco SA7255P
-To: Ninad Naik <ninad.naik@oss.qualcomm.com>, Mark Brown
- <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org,
- devicetree@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
-References: <83c902b3b2d373f2f4a715bc2576cf030b4cf2da.1797397676.git.ninad.naik@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <83c902b3b2d373f2f4a715bc2576cf030b4cf2da.1797397676.git.ninad.naik@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 08:48, Ninad Naik wrote:
-> From: Yadu M G <yadu.mg@oss.qualcomm.com>
-> 
-> Document SA7255P QUP GENI SPI controller, which is compatible with
-> SA8255P controller.
-> 
+Patches 1 to 3 fix three problems I found in the MStar/SigmaStar SPI
+flash controller driver after it was applied. They were in my local
+tree, but not in the version that went in. Patch 4 drops an include that
+the driver does not need, as Uwe suggested.
+
+Patch 1 resets the FSP when a command times out, so that it cannot end
+later and make the next command return before it has run. Patch 2
+reads back the window setup before reading the window. Patch 3 makes
+supports_op() refuse dual and quad reads that the window cannot do, so
+that the core picks a single line read op at probe instead of failing
+reads later.
+
+I tested patches 1 to 3 on a Purple Pi R1 (SSD202D) with a Foresee
+FS35ND02G SPI NAND. With the full 16 MiB window, the driver reads the
+NAND as before, and UBI attaches. With a 1 KiB window in the DT, reads
+fail with -EOPNOTSUPP before patch 3, and give the same data as the
+full window after it. With a test hook that reports a timeout right
+after the trigger, the done flag is set when the next command starts
+before patch 1, and clear after it. I could not reproduce the problem
+of patch 2. Patch 4 is build-tested only.
+
+Angelo Compagnucci (4):
+  spi: msc313-qspi: Stop the FSP command on timeout
+  spi: msc313-qspi: Read back the window setup before using the window
+  spi: msc313-qspi: Refuse dual and quad reads the window cannot do
+  spi: msc313-qspi: Drop the include of mod_devicetable.h
+
+ drivers/spi/spi-msc313-qspi.c | 54 ++++++++++++++++++++++++++---------
+ 1 file changed, 41 insertions(+), 13 deletions(-)
 
 
-Here you explain briefly what is SA7255P, especially that "git grep -i
-monaco," gives zero.
+base-commit: ee56c7448f7b745bfb97eedd199f10e0db95154a
+-- 
+2.53.0
 
-Best regards,
-Krzysztof

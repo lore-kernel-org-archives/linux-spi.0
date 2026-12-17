@@ -1,74 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531299;
-	b=p2MOMc6ymjup4cmPkLbV/A3WtMCD5h2Jm2ms4vmY52kAJY1WrRvM1V8tp5ze/PcZevjJ
-	 uGiMbiTJ0xJnE9IXvqI6+Hc0pEGf77WV0HbAMkwZDvfagIcaeMap3cOu3dmn++ibN4681
-	 Z8cGFtpB81ELf3JYmwCLKSR05zcQiJovtptK81tlgMR5vQvwDAifhG7R3IYKT1wza3x/1
-	 WTGWJ1I3zdktzMX7c2IyT8N+CQJ8zFoDinRxWGykezwLa1gZJ3N8yLX3+KEVEAbwp+Na3
-	 KmpkCzWRSxNU67mCETOXPTSNea+E6p6Z/lpHewd/ZG/shGG6497SravLkG3cWC6MLvw==
+	t=1797531774;
+	b=tqC14Q9TI0suQ3/+iHKHDvA0hB8bGi0KJ/VSN9O4e206urkefzSjQ2wpnK6fe49gGVC+
+	 BIE9W/82H3EfHA+W01ksCQNg9iQQrAO6/b9ukygaJezUJF1tDtBFIU0QSXyQeEqzQ7oRQ
+	 4sA+PjH3CrqVTvFM+lkUZZEk4rZoy69nVYtCV9AGg7o11rBX1JBOzqaSplcaXlC88grNm
+	 y3FhXQOT2uXQybhQ9E9ektsy2Oze0OZuYLhPvalxw0SmoBdI+XLvgLLGI1pZf1AP7oPeQ
+	 v0LT17bvoovlLEhwvmxgqhB/lCMJDem9s9TGOjlcAmj0378NlTRSHQ3IsrS6/+lFpsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OP6imk8wAZ+T75M68LvXfUVy5hs/4hYJvmqC5eMwBD0=;
-	b=kFe26lXSP9GRvk+cuA3o21VZEb4nUaaXn3NkeXegnC0qRBpcDdWbqKkdz232kAgSn1Rv
-	 Reyp3goK3S269w85MCad6UWwn8LxxMN35heSZFMsmc9gSIALftCzS82EoszLK5izDl0q1
-	 m4sHN7dvgEnYQ0Zp0DIwFhjIh1N7K9+gsYnb0BoRKzTM2dlYZRjb1Pm4V++8jLgSTL4JY
-	 E4K6q5UU50xapvF0QN7gP6FjYOHgnmuBTJZfo01x2KXmEfIxn7bJrtlgY+ayCM2JocHSy
-	 ZJzzfahZP9S8MPs0Xo9FjGBr7CIAr4LQgP9niZGXx9tLwka0gL/J08xfeWYIQZqXDGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531774;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=;
+	b=fFismRHc7fTVEp22m4CJvqtfw7U2jVvwgnyUWlemuTr1s+m3qM6HnD/2izg2xbPdrU8z
+	 IL2RasHuVZ8Yik9OicIFKzi0uhg59Svtvg9QHuga6dk19/LKZsr6YoEgwDm2EpowSSW+M
+	 zf0Wb4q1JtqkgGN57G/kAIlLKL/Z9F6Ncwf2gHPSlECnCziU+4KjN3rgxypuLJ4WScG7O
+	 yqK8lW8024v53DBzxuUglWwlnjiN9cb7Vc8itaxZj7Ty1XL635BlCZGOv/iJSpNLLgecT
+	 txJTPHl96VtftfKVDPYowtEbWiXm0Fg3qX515M59eTG8xlrw40sxv4LFlOOr/vU8eEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N2wqHjKL;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU21k3Ir;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8330C606A336
-	for <linux-spi@vger.kernel.org>; Thu, 17 Dec 2026 18:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8330C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1087A606A31D;
+	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N2wqHjKL
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8642772b78fso577958a34.1
-        for <linux-spi@vger.kernel.org>; Thu, 17 Dec 2026 10:14:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797531297; x=1798136097; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OP6imk8wAZ+T75M68LvXfUVy5hs/4hYJvmqC5eMwBD0=;
-        b=N2wqHjKLODhIUINYpUQB51Ot9d2mzaRYGjsORYfBJRDvIZV1brBRnx3iIvNlF+WEnJ
-         BBt/xgn3JJ/OgvMiw/lDH0TlCywFA2UQ/4N9+dh9H8Mi2puKpNg//lT4FkPm4zo4PMwn
-         PlaXNcZrXMZmLvUStVz0bn++tV0R+FCT4eNy/eLDN8tMPLJLthRJ/qGZm8AkSF3gKzEq
-         jrrcKu17HAs7lu64Il4ZCeOx4a6vUmubZAHwzxf6w+KsmjVD4oD8YsWAmUavL62AWe5I
-         ORIc6WciyIcvBkKHJZaXghfzvV/4ckCnj0P595w2s57FafGEKALPyScJl5St3Nf/v/Zl
-         OoLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531297; x=1798136097;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OP6imk8wAZ+T75M68LvXfUVy5hs/4hYJvmqC5eMwBD0=;
-        b=HRFbGRoyR6PIbkfyKpA1bgT6qGkV49aiGhTDPWmtkm1O/pg+MaD62sAG2rF7WrSACn
-         rn6vFTqK6z+ttU4kUjNRZ0eF5waDzRn19BOMqaISibdl6trdrgSI+AGX3nP7YKYIq3R5
-         SBGjyuqfHvuqoUr2yalXWIy8cHE1GVnTNbu8Wu+JKVTM7QApmUEogQO2MxVCsozdvOI8
-         QtaHUnwJrMe4YBmE9t6g2l3ADCHp4oPIH7C+GTMX3YWHljq7GnxI4HdBJcRiOjcwmeSJ
-         xeQbHBhVTUI3+v/kaQxGoVfmi+8p94lggn7cpY2AvTp1T/t88izk6irjRMk7pzcq+Zfb
-         UTEg==
-X-Forwarded-Encrypted: i=1; AL+hErHD2XCAzN/XXQD05OsXawDx3O/5IUkxNHGYgLSLW8haeAqSXeb2FPgo14E6uz3kXo2pzeTw72juFl4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb9uEWsT1tsTx7EoKLbTOEUMJqjnLQ3bjZA9ZiBagNU9I4Td5a
-	//TaxellleF/z1J3B8c9YIXbRWYr067Xhc3sdVoTc85dI8/84IhFcg1eVJIOyT6uS+oqPiFzIGp
-	1HbwBOmHHgei7xQ==
-X-Received: from otgd2-n2.prod.google.com ([2002:a05:6830:70c2:20b0:865:81a4:64d8])
- (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6830:b14:b0:863:6bf9:dde8 with SMTP id 46e09a7af769-86630498be4mr1886066a34.21.1797531297278;
- Thu, 17 Dec 2026 10:14:57 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:14:53 GMT
-In-Reply-To: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU21k3Ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759F51F000D9;
+	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531773;
+	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MU21k3Ir1aP7TnIphRPgXndtKSFhllVIhdMg31wZf+GLKatJFSEvVRB5IUYRuWM3O
+	 eHyJmA/rRsp3pdevyHpr6tWEnkTDrAC42RdpWeUS7m79XbtnYJN0vuaj6dz6EqmgI1
+	 nuNfRU5mxPxeSZ8YwUS6IUqPNOgb76Filu5qnIfwCaZr9Yv/6R58NeAO5cBw70fCbK
+	 gl6TXyF7iwLhRdaiNvDjd73G9ue5PyGOdjqfsEBqGQWQ8SQHePSABVERKad8DwQ+rm
+	 EwP+Ih5z50Y8ZAQqDUoamsbWsXRY0qdb99o/O4rvX3YYXpxVVA+nVMY7Il9V5Ibeiv
+	 o1q813b6lMF4A==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 8283A38FC7EE; Thu, 17 Dec 2026 18:22:50 +0000 (GMT)
+Date: Thu, 17 Dec 2026 18:22:50 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Message-ID: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+ <878q1nddxf.fsf@bootlin.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -77,110 +96,42 @@ List-Subscribe: <mailto:linux-spi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
-Message-ID: <1797531293.series_1_spi_aspeed.v2.02.elbadrym@google.com>
-Subject: [PATCH v2 2/2] spi: aspeed: Avoid 10x repeated reads per grid point
- during AST2600 2D sweep
-From: Mo Elbadry <elbadrym@google.com>
-To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, 
-	"=?UTF-8?Q?C=C3=A9dric_Le_Goater?=" <clg@kaod.org>, Mark Brown <broonie@kernel.org>, 
-	Cooper Huang <cooper_huang@aspeedtech.com>
-Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
-	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="khxZv6B6daAeNJ1a"
+Content-Disposition: inline
+In-Reply-To: <878q1nddxf.fsf@bootlin.com>
+X-Cookie: Phasers locked on target, Captain.
 
-aspeed_spi_ast2600_calibrate() evaluates all 6 * 17 = 102 combinations of
-HCLK cycle delay and DI input delay, calling aspeed_spi_check_reads() at
-each grid point. Because aspeed_spi_check_reads() performs 10 consecutive
-16 KiB memcpy_fromio() reads (160 KiB per point), a single HCLK divider
-sweep reads up to 15.94 MiB from SPI NOR over AHB MMIO synchronously
-during probe, taking seconds per flash on real hardware.
 
-Factor out aspeed_spi_check_reads_n() taking a repetition count, keeping
-aspeed_spi_check_reads() at 10 passes for AST2400/AST2500, and use a
-single 16 KiB pass per point during the AST2600/AST2700 2D window scan.
+--khxZv6B6daAeNJ1a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Measured calibration time per flash on AST2600 EVB and AST2700 EVB
-(200 MHz HCLK, combined with descending divider search):
+On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
 
-  AST2700 EVB,  50 MHz: 2.72-2.81 s -> 0.23 s
-  AST2700 EVB, 100 MHz: 3.67-3.75 s -> 0.38 s
-  AST2600 EVB,  50 MHz: 2.02-2.18 s -> 0.19 s
-  AST2600 EVB, 100 MHz: 3.12-3.26 s -> 0.15 s
+> > Please do not stack serieses on top of of each other like this,
+> > especially not enormous ones like this.  It makes it far too difficult
+> > to track what is going on.
 
-Comparing 16 KiB x 10 against 16 KiB x 1 across 1020 grid points on both
-boards showed only 1 differing point (which also varied between two
-baseline boots) and identical selected timing midpoints in every case.
+> These were marked RFC, I didn't thought you would try to apply them, I
+> instead wanted to show off what was going on since it is a pretty
+> impacting series.
 
-Signed-off-by: Mo Elbadry <elbadrym@google.com>
-Reviewed-by: Cooper Huang <cooper_huang@aspeedtech.com>
-Tested-by: Cooper Huang <cooper_huang@aspeedtech.com> # AST2600 EVB, AST2700 EVB
----
-Changes in v2:
-- Dropped the post-scan 10-pass verify-and-retry loop per Cooper's
-  suggestion for simplicity.
-- Added Cooper's AST2600/AST2700 EVB benchmark numbers and
-  Reviewed-by / Tested-by tags.
+I track everything with b4 review which works with things in git, and
+frankly so many people are sending things in various states which can't
+be applied that I'm just getting incredibly frustrated with the whole
+idea anyway independently of any given series.
 
- drivers/spi/spi-aspeed-smc.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+--khxZv6B6daAeNJ1a
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/drivers/spi/spi-aspeed-smc.c b/drivers/spi/spi-aspeed-smc.c
-index 8c7bdf24e..8f3be7802 100644
---- a/drivers/spi/spi-aspeed-smc.c
-+++ b/drivers/spi/spi-aspeed-smc.c
-@@ -1142,12 +1142,13 @@ static u32 aspeed_spi_segment_ast2700_reg(struct aspeed_spi *aspi,
- 
- #define CALIBRATE_BUF_SIZE SZ_16K
- 
--static bool aspeed_spi_check_reads(struct aspeed_spi_chip *chip,
--				   const u8 *golden_buf, u8 *test_buf)
-+static bool aspeed_spi_check_reads_n(struct aspeed_spi_chip *chip,
-+				     const u8 *golden_buf, u8 *test_buf,
-+				     unsigned int count)
- {
--	int i;
-+	unsigned int i;
- 
--	for (i = 0; i < 10; i++) {
-+	for (i = 0; i < count; i++) {
- 		memcpy_fromio(test_buf, chip->ahb_base, CALIBRATE_BUF_SIZE);
- 		if (memcmp(test_buf, golden_buf, CALIBRATE_BUF_SIZE) != 0) {
- #if defined(VERBOSE_DEBUG)
-@@ -1160,6 +1161,12 @@ static bool aspeed_spi_check_reads(struct aspeed_spi_chip *chip,
- 	return true;
- }
- 
-+static bool aspeed_spi_check_reads(struct aspeed_spi_chip *chip,
-+				   const u8 *golden_buf, u8 *test_buf)
-+{
-+	return aspeed_spi_check_reads_n(chip, golden_buf, test_buf, 10);
-+}
-+
- #define FREAD_TPASS(i)	(((i) / 2) | (((i) & 1) ? 0 : 8))
- 
- /*
-@@ -1514,7 +1521,7 @@ static int aspeed_spi_ast2600_calibrate(struct aspeed_spi_chip *chip, u32 hdiv,
- 
- 		/* no DI input delay first  */
- 		writel(fread_timing_val, TIMING_REG_AST2600(chip));
--		pass = aspeed_spi_check_reads(chip, golden_buf, test_buf);
-+		pass = aspeed_spi_check_reads_n(chip, golden_buf, test_buf, 1);
- 		dev_dbg(aspi->dev,
- 			"  * [%08x] %d HCLK delay, DI delay none : %s",
- 			fread_timing_val, hcycle, pass ? "PASS" : "FAIL");
-@@ -1530,7 +1537,7 @@ static int aspeed_spi_ast2600_calibrate(struct aspeed_spi_chip *chip, u32 hdiv,
- 			fread_timing_val |= delay_ns << (4 + shift);
- 
- 			writel(fread_timing_val, TIMING_REG_AST2600(chip));
--			pass = aspeed_spi_check_reads(chip, golden_buf, test_buf);
-+			pass = aspeed_spi_check_reads_n(chip, golden_buf, test_buf, 1);
- 			dev_dbg(aspi->dev,
- 				"  * [%08x] %d HCLK delay, DI delay %d.%dns : %s",
- 				fread_timing_val, hcycle, (delay_ns + 1) / 2,
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayQodgAKCRAv73Ows9A4
+iV1oAQDCroVCUwJ3KuGUNvco7OCrciWhZlmZ8nilmAa4+7pc8AEAuhlYoxwSrh4O
+TrZenGiKrHQ1pDxJf8BJNzNyOJ6UwA0=
+=PksW
+-----END PGP SIGNATURE-----
+
+--khxZv6B6daAeNJ1a--

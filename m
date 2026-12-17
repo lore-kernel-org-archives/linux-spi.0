@@ -1,97 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527895;
-	b=V2fsi3aIGi9OkAw3RRKhXBtcXMJ5ROcQoqubg5cSCOaC84/+YYWXAF384y9otbhqxrZd
-	 n44G7cfl97gJ8YIlTutY7RtQGiqQBdwBUQ1OSUk9aryW/4MdlRszPskdDrahUsZBefZiH
-	 TPFHW73lanYaNVPWGa8GOMakVMpYsQsS42alE0DmeEgGcEZLp3rXMuake2Yh+yXVryG/J
-	 XgCVhAGlUIH/hbhAjWPCDogSxjQoHIO9wnay2kvEUf2xf+LqsLL1v5WcI4gZDSjPQTXDA
-	 vbznHpp55fh+D22HNIYwmZH1NHCa6WOQul8Pk1DBgckkrvR1NgiA58KM9aHFC7wkO1w==
+	t=1797529571;
+	b=FZRsTfTzsBj8dhDVIDATVW0FAhvzLe/RaW7SxEi1oTNUDoe5D+PYDv5ao8VXRmCf/3gh
+	 YSZouLPNgHF4/MHnUFJed9WMFJlkkMVtYfguwdZTh/h0EOK1rw/sVrRLVTBWirirCrMbh
+	 HnVs8WMqlMsbCDY+wL8PCSxQ1Gt29FHNEHyc6FOgWuefqlZAle1K9m0apQH3hhGNDQ8OO
+	 4vqv+vtNmYt/nEnX8fOBB8514R2e+MUVKjKBwq7SOsadJ7El0UoKfcS9XeKaAvq8F2s+9
+	 Gao0fAoL0N93NwzzUb9djsZi0l/kzHAlg8HWU0M5Y5l8CyYkym8D/6/zrgyFH/oAD5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527895;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
-	b=MGgaMhfT68xDfSZkkoBfZ2gPzF3/Yd1i54innyCuU2zDNLI9j4HKvXlFsx4+QsTLlL//
-	 zqcCBv+sd1N/RFqGuEJxzcnnoB9LQn/7DoNHNswLFzcljM7UNkSVi0EreC1VcdKC0drmZ
-	 LSBugHiSZnXgvYffsQ4AvM3SZYfjMQCGkQ45EmAYFDFnlrURTUaCNj5QFOKEKNhQkLLmN
-	 J4I2cjLrpffpxktDV/JbezfbKqzMwv3Q6fljAj6HNUgoQNgx37VMMu8E+YkiY64x6Wbur
-	 GmKIunz6UQrZVP4WJkksRehfGNstJKsBKxkIGjiCJcb+yMH3F3gLbNo45oRFqh1wZOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529571;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=wX6gaWR9rth+5h4z/966bXlzb/nutNSU3FbrIhBCSeY=;
+	b=ijuDhFZP+QmTwLUp4nDxaee25DCG2gUbK8v6L1PzCIW8j7yZq+Q8p8LlhG6K5oU9+ROP
+	 IwtNu+AY9PqAI1DsADB6Ha54YHrrFaZ8e0GZ64MagysjQ7KUE6++zt9RGjxNdJoJPknmb
+	 RjcjmU78oXdnFK32rBuaG+3+3ngMwN1gWPcECMDXqSjYoB0kZlQc0+uRvkf7c7SBStljG
+	 7VEy6J7LZkuIAy0kkCiSmCmnzsMMXp22OY/32zhzySOH+8Vhwe6h11+oiFV6kTzUZNZAc
+	 DpvetaG/mvaI6dbMkMtuRsUDBwI6raekwo2MFMTPUhsPjG+b1fmUrRzGK8x0DckL+iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGUjXKmo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB2A606A323
-	for <linux-spi@vger.kernel.org>; Thu, 17 Dec 2026 17:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB2A606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18C4606A31D
+	for <linux-spi@vger.kernel.org>; Thu, 17 Dec 2026 17:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6C2214E41A0E;
-	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 176E860439;
-	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 71883103C11C7;
-	Thu, 17 Dec 2026 18:17:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797527886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
-	b=tI57PyrrDeYpkhO+JsvD19plbiIJSjSygiSHwv+Yu/JF6iyZpEzCT8KMPa0H3TyFF4hqto
-	fo0ocbHjoBr7TbSsHSEi3JG19vx7IT0EZFYmYGito1eB/wfI/KkvXgLH5osuEJPSTw2tZH
-	yO8ia3JjO02gpPZXODcsXZzYed2NTD9k3sJgl7ZnIJ76tSgVfY8R0FdVmsfWNYfV+w4nb4
-	h2l5RMwMzuh8Rp0EcyKdq13Lchy1YAiJEH5FLp/sDN0G2CMWB7Kgl9dURgPYLO5fn3/TBE
-	wpzyJUJtRBcM7cNajco5q4uM0x4fQDqOV4FvpaLtHgnCpnVsN+ngD0Kbf0f2oQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk> (Mark
-	Brown's message of "Fri, 27 Nov 2026 15:03:39 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 18:17:48 +0100
-Message-ID: <878q1nddxf.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGUjXKmo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE961F000DA;
+	Thu, 17 Dec 2026 17:46:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797529571;
+	bh=wX6gaWR9rth+5h4z/966bXlzb/nutNSU3FbrIhBCSeY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=OGUjXKmogl05oFEdfL7iptzcP2qzX7koxZj2qWZhFS7A4kmMDPyYfLmohoJErF/hj
+	 Ghooj1qaHhLsvcj0m+Ag2IlW7Zf1Od2NOBm6agUNs3AAlpIKFFosj9i/gmttES27Y+
+	 Z0NeYDTiYkf4UxmtgDsQh2Kp4YQqEAuPs8Cr03XfEh64eJGDQDrFnlFJfizawhAOUU
+	 yvJPywuhANh1u5yfYBo9nvlSN5fEif0IbhAqjcvPyGtuwvFhXLMHrI6xZmpspxIb+Q
+	 qVfWi+2+FxiO1PqA3Vu4LvfCAqYDUJOgUrp7m3CTWuaz+MIPPnt3p0E2SykcuayI4C
+	 yA/GO2BaZ4CBQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 1CB8E38969F0;
+	Thu, 17 Dec 2026 17:46:08 +0000 (GMT)
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -101,43 +52,68 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 5/5] spi: spi-mux: add KUnit tests for forwarding
+ errors and settings
+From: Mark Brown <broonie@kernel.org>
+To: Joseph CT Chan <jctchan@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org, 
+ David Lechner <dlechner@baylibre.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Joseph CT Chan <josephctchan@google.com>
+In-Reply-To: <20261203235626.1437609-6-jctchan@gmail.com>
+References: <20261203235626.1437609-1-jctchan@gmail.com>
+ <20261203235626.1437609-6-jctchan@gmail.com>
+Date: Thu, 17 Dec 2026 17:46:04 +0000
+Message-Id: <179752956493.285774.4964763079112685438.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1690; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=8boFOleVKJRw6+a0fc0gOAQbWMeLM2QN7lEWc9R38rU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJV5O9lGd142rxxH8dWnTm3+BVXGcm9un91CkOzxjzhl
+ 18mly+c11HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJeM5nZDgrsC/JOs17rbko
+ t/TNnsMJS/Y/fPy0oiCyONkvdO/Mqw2MDLtdFtbfcZ+S68vm+0eVr2G19ZUHe07wX6tt9F/PwHh
+ jGgsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Mark,
+> Add a KUnit test suite (spi_mux) with a Device Tree overlay that
+> instantiates a fake mux controller, a fake parent SPI controller, the
+> real spi-mux driver, and two child SPI devices.
 
-> Please do not stack serieses on top of of each other like this,
-> especially not enormous ones like this.  It makes it far too difficult
-> to track what is going on.
+> +	ctlr->bus_num = -1;
+> +	ctlr->mode_bits = SPI_CPOL | SPI_CPHA | SPI_CS_HIGH | SPI_CS_WORD;
+> +	ctlr->bits_per_word_mask = SPI_BPW_MASK(8) | SPI_BPW_MASK(16);
+> +	ctlr->max_transfer_size = spi_mux_test_parent_max_transfer_size;
+> +	ctlr->setup = spi_mux_test_parent_setup;
+> +	ctlr->set_cs = spi_mux_test_parent_set_cs;
+> +	ctlr->transfer_one = spi_mux_parent_xfer;
+> +	ctlr->optimize_message = spi_mux_test_parent_opt;
+> +	ctlr->unoptimize_message = spi_mux_test_parent_unopt;
+> +	g_mux_ctx->parent = ctlr;
+> +	return devm_spi_register_controller(&pdev->dev, ctlr);
 
-These were marked RFC, I didn't thought you would try to apply them, I
-instead wanted to show off what was going on since it is a pretty
-impacting series.
+If the registration fails the global (which for some reason has
+hungarian notation in the name...) is left assigned...
 
-The series is now independent and has no more dependencies.
+> +static int spi_mux_test_init(struct kunit *test)
+> +{
+> +	struct spi_mux_test_ctx *ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
 
-Based on the feedback I received, I decided to go a little bit further
-and I would like to completely get rid of the notion of 'dummy byte'
-which is a real pain and is mostly incorrect due to the concepts of
-buswidth and DTR which are imprecise during those dummy cycles. Instead
-of doing a partial transition like in the v2 of the RFC, I am now
-preparing a complete transition. This means, each and every controller
-driver that implements spi-mem operations is impacted.
+> +	KUNIT_ASSERT_EQ(test, 0, kunit_platform_driver_register(test, &spi_mux_test_driver));
+> +	KUNIT_ASSERT_EQ(test, 0, of_overlay_apply_kunit(test, kunit_spi_mux));
 
-At this stage the series is like this:
-- 6 spi-mem changes to adapt the core to the concept of dummy cycle
-- 66 convertion patches to use dummy cycles in all relevant spi-mem
-  controller drivers
-- 3 patches to convert SPI NOR and SPI NAND to producing dummy cycles
-- 1 last patch entirely dropping support for dummy bytes
+This will get confused if probe ends up async somehow.  Not sure if
+there's a good way of dealing with that though, perhaps whoever turns
+that on should deal with it.
 
-The series is big, but except the core changes (about 10 patches) which
-are a bit thicker, the others are not so complex. I kind of dislike
-partial transitions that last indefinitely, so I am more in favor of
-keeping these patches grouped, but I know the feeling when receiving
-'patch bombs' like that. So let me know how you think this should be
-handled.
+> +static void spi_mux_error_test(struct kunit *test)
+> +{
 
-Thanks,
-Miqu=C3=A8l
+> +	if (ret == -ETIMEDOUT) {
+> +		kthread_flush_worker(ctx->child[child]->controller->kworker);
+> +		kthread_flush_worker(ctx->parent->kworker);
+
+If we time out will the flushes actaully complete?
+
+-- 
+Mark Brown <broonie@kernel.org>

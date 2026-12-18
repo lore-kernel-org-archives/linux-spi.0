@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797588435;
-	b=zDNTvpqNsoSKOBSFYz0jJlMoEoWncnkhYe60sVLvMBlJMUgvkW3WVYihsvy+cehgWLMB
-	 9WcGbB902RPYv4x4hAbVYK+QUDrApFk4KiTvYaV+PYmpH7RpSbXNdMhB8K5dvXRqa1bHz
-	 jIHHphcZiLjJkP3USM7YoatuKADasuRPaYNxwkfqefHCHNiGRceVqEwE16PV8WNee4w7h
-	 Qo2BstWmcYvKBarQLoouggSV67V9XfIZDhRlvy2TLkyTIR2RDvVdXpfcMpfAyJpnzTfE0
-	 QBy40BXzNP88O6KAUQY7FLIXReQ0iw+ndv7vOU/YfJLHh7htaa8sWBsad0/ZcSEE41g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588435;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bPwBMsZ1mIcpe/jUzJRFX/v1nSSHPcxOXjBRb+fzFV0=;
-	b=d+WzBFAGpwaprHt3z/h60QQjk3ipPdkca7niS5nDo1y448/7eH8YZSGfZXfOfOPg8+N3
-	 lBIujuk0kR8jQJLYGyQ20vgmMOf9eAMMMTlw9d+auOgIJ4vgjxGIzva4uwSOMTASzuTHa
-	 g2THVUnhDJM2OiAu74+5a5yQdRTWjpDpi2xb0TJtwIb6ZVonqgeOfzjR9s9rMr5cSxwGV
-	 GdCwEWSmNNkalf5wPKTMpD0OxYfIWfqMlAUDOC+MwdLvPP3okSTe5lhOQ5PiEkystT92t
-	 xzHK0PegHpKkSM+Vm0zfGaMxwie1jTRhn5/B99+6XVRV246+iHHkaA8K1neG8bN68jw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=CI+XURPH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.39
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011039.outbound.protection.outlook.com [40.107.74.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797588630;
+	b=quKjbu0oov6/RNeFYbsSHWBtRPyNsmoxHQYM7iVQBlGg0b3i24JQM1jtm2Ged1vEGUEK
+	 aJjn6uU9hKD5SpXAx8EvvS52Mg8OUwCeP7tbjkoWrhBwPKqkEp2bpDOlOzvE2TK6NIM0E
+	 OZaSV7NvpcqqL6SGJcv1shMmJv+weml+GiECBptmjIxBGtETNegDzkpgXMZgreLF1uUaB
+	 ANGIkOsu6hGkA+C/S5E/rkB+qkHjQI/iuAWdO/NEN+YOg9YW9BSzfwzSz7/Brvimc4sWG
+	 2RfVEjXSeFEje0mwmjtmCFMGiCZO5A55IN/3oUrxFOz9kjD1immgwv55nHuQlWKip4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588630;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=GFSkz0bwGwY2soUSQPih9WaRMZ6GyqY+nITwI2MDFH+SCjHcohQ++pJz11jtWC3v2NR5
+	 zNmDL2GSGx6Qil8DCgXpzV2ok7SOqwl7X9BpMqE/rPrX7epHbpkj5AIwFKAGruE4pDmoP
+	 Hp4S4gUj/mEGBh7HANDzDbeNSKj5g1OeiGAVwhQK83RO5vk+WT7HHJLITCdC8SKpI5Azx
+	 KOqxF8O7L0eBYGjPq/7GzPyTJH70wpcxsDrmfim3SovHiowAHsr4FP65geMNGV5shP2lU
+	 Voa6bU4ezsZmWCWDqLxQGybzzhvtZ/5JCQCazXSteWfCZhdEoxYad/ox3jc3zkV44Dw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="zOM7xuP/";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B339E606A32D;
-	Fri, 18 Dec 2026 10:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B339E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6533606A32D;
+	Fri, 18 Dec 2026 10:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6533606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=CI+XURPH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VWlad7EJEgsrSs7HcSDsBnKakE47H21P2kBGsaIweACHhdVmDMk2W7boMXHmtDvReVWa9HYXcVEtSvPoa3PmFJrwx+483cQccsxuKP7tj6KyiyatB5xhbONkhBqpiuVh7e93s5KbfRfN3DG0pw64sRs5WuEEY1RduEDUPUBTGCIavnxbOowsccofXu18eGx/qBfGvnesQHT2+nVGinPRo2n/EIxNzepmyYJI+/yalGjpXXKjXp8pXbxicJHKznn2z6jEzIRzmLFneXNPUbDwmkEzpFczlfeXdyWieuyD2KRg2Gev/r1vmZ67Go9JKsKkwryNA8xFMiXqkA4aLS9mZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bPwBMsZ1mIcpe/jUzJRFX/v1nSSHPcxOXjBRb+fzFV0=;
- b=lvPChLIucF3lAXh5enlyd1l7pAGW6O4rBcvVGLEUgBWjIcOi0/GL2LR+akH2Xpcd9mYxcXDPvtYVOUcpa2gJAEoRJz9x4Wz834G4xXsBeTKp3DYY0KsXQ+d9Bs02+9DAVkIWVXzyDNXa+ucu3hIINzglT5Zvs6B9t//7zutD7OLDwgsx7TL+WTW1m7nfrNY2vWkFsVZbSHZKeCiL19j5KKIpbBZ6JSpjtFV/xdiun+KAKZPf4Cr0sFCyvqfJrY8EUGX/gxIHKV51z0F+gkoZpbjyJwJmOR51DeluN0hKfHBsIl/r2XkgjzmYo4b770CghwXZugLdrRtCXOSKUdXCUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bPwBMsZ1mIcpe/jUzJRFX/v1nSSHPcxOXjBRb+fzFV0=;
- b=CI+XURPH77WwIHfeYQ3dY8BYzVZcwkGNdpEoU5J4Vz89qUq/k9OuZCO6LGiYiWd4el+Xqp76rtNjM/vsEyjoZ1HOOyYpMsi6QHAm4rAmdUxCJS+bCQymZQCMklC97HLdX2cIlJ8N73oCBGz3VzGpdJdQc1LgtC3twBSU5AwjDjw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by OSCPR01MB14759.jpnprd01.prod.outlook.com
- (2603:1096:604:3b1::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 10:07:09 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 10:07:09 +0000
-Date: Fri, 18 Dec 2026 11:06:52 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Mark Brown <broonie@kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-spi@vger.kernel.org" <linux-spi@vger.kernel.org>,
-	Tommaso Merciai <tomm.merciai@gmail.com>
-Subject: Re: [PATCH] spi: rzv2h-rspi: Add support for analog and digital delay
-Message-ID: <ayUFvPGBLIaZnp-s@tom-desktop>
-References: <20261216-tm-ssgrlpcsrc-3117-rspi-analog-digital-dly-v1-1-e8e374234214@bp.renesas.com>
- <TYYPR01MB660357E4702D7390255D6AD6865E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
- <ayQIQzhOIShX-Ygu@tom-desktop>
- <TYYPR01MB6603210CE884AFBDA1C508DB865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <TYYPR01MB6603210CE884AFBDA1C508DB865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-X-ClientProxiedBy: ZR0P278CA0170.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:45::12) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 70546C072B8;
+	Fri, 18 Dec 2026 10:10:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
+	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
+	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
+	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
+	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
+	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:56:53 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 11:10:06 +0100
+Message-ID: <87ld5mc329.fsf@bootlin.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -101,112 +102,54 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OSCPR01MB14759:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2de4525d-82c1-495b-5597-08df5ceead58
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|52116014|376014|56012099006|4143699003|11063799006|22082099003|18002099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261021123027099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	eAk8jlrZU9WPpWUN/gJk71coAMlzMnHNLOE+6CJsz0x0YdTBBP6bK6soaNuLDAxg3gag1V3GMqoogfhL60N1ao4m4CC83U89UvizPMEK51x04q/Fuiy2D1Rz0IHqHAjtoxl7Hpz4hjDwkOI+gazOlEvY39hyPhSr3XonJawIDDF0VkWPmspEHFG6PP4Q6b0mFFhWp9DHlVwzi9dxP+OZ0oVWLejjMFy1xZDUWgDbz5lX986FXnz0dLppUgvb9Ls7udWvNkzeXvLRSBanMZQrtk0wL4HbfzLBf1RZZOi2K6hLVE6DyELs0GAMkBCVEPnIm8TKe9oj4FCV5Lr2KXpXTUOJmZB68vZyKeUWi2dU+JGMFdL0C5MScCIte4j087hE18/fszd8VQC+G3LsfemtclpjwDidCNjtYfq8KXMt+PvGDw1bnK9zdRBbaiHxIyyrKozLjVvwbTio012zXGkp078+kHvjrLLeOzlocbtczJ2yvun2jeYQxno13eqFLiZdeRxVcOsai8O0KfBt3M5r+ksLKLlsJEwENLzqbldcmrg4XM1CSFUxwe6/QUMsUoKCHR3ySI3ZLvtr7kxSIuW/RqhspjtnkK3Jz55SuCNp2C3dnW7dHBjasnEfnBD7r3BIIiS22kfFC16RnQJULfigp/HJDitWSynEvu00EcMhyQ1OAiue08Cts0or63CnMpH60vCg6TPwliH0P+9bYKssh1jkEqSXEDBKXfmvSNwwWUc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(52116014)(376014)(56012099006)(4143699003)(11063799006)(22082099003)(18002099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021123027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?l2t8X0FWoMDjOGie8hi6lcYDCpSd375VDtm39AcSGcVKF/SnnEPchVnSbrVO?=
- =?us-ascii?Q?IH3dIN/c/pnpdcu3TkZXjZo1oWk7j1hlsGwnW1+1i62Il2knpZkGJBt4pExK?=
- =?us-ascii?Q?Y/pTE0lOT+UwCihADc/LteROTwcSQugft9I9P2C85A7pCIblxLcJaKTd6bg1?=
- =?us-ascii?Q?7Nfpebdru+vVThYdHN41YA3serwLzjl5VqFdaZ7oMHBfx1pob0yo3rHZZcms?=
- =?us-ascii?Q?54pdXa9XYXYH1UYq9pRy70a9ITc6XTK1sbORgc7MhNPxEIvLS4fbtsh/sebv?=
- =?us-ascii?Q?ST1uEgpFxdFw0od6tn1Wr2akp2JFsGC6sx8mnSF4oJf3n8zfv470U5/On04N?=
- =?us-ascii?Q?73w2iexs1pNMVTT3gNcTjcHIpD8qhk0VgSLin3x1V82YD4jG0CoVqDclIGcs?=
- =?us-ascii?Q?n09Wuceah7wF2aqfoMKJB/KOJ8qdREgxGU91EuyuOzm7A3oq7U59n/yZX94U?=
- =?us-ascii?Q?y1458S2E7Ap4PYc1SbIqqEN7r3gnZHR6oIaOnog6ZYumhnX2TGk+2CKkJEdE?=
- =?us-ascii?Q?R+wrb/MgE/752sAdaKAWFs9u5H32VgeU4uYAbPx/tSOaMbtuC/HqkWbhJmPM?=
- =?us-ascii?Q?CKreS565n0DcEbWHmv0djcwRQsai1b7xC2JX4KpLA4laTnibXFvVo6Of7rDS?=
- =?us-ascii?Q?l1d/utofTtyswGwgTcYhE5LnYSgayE8liZKiurZkdp0/m1NJDGZ7ruSKyIci?=
- =?us-ascii?Q?awiiCg2LWyRKLRNmr1Y8CQbDOttiEjF923LEAq62YCs7R5LIN6t79AQW75Lc?=
- =?us-ascii?Q?ar8t+kaQNNq23DohcjFDWEt5KVMvdRg+LleacnBI0eKCc3lLtqSQM2Q3hWVm?=
- =?us-ascii?Q?CeBfHBy3x/CejRSHeEpDfHLdLqfdufg7qNIOVZC/CUbJtIgEFk8VlWbYf0EJ?=
- =?us-ascii?Q?gMZ9Y9xAP1GurltR26xrV5N8NZbHPLbSbtO7zIxnxDAFg9RJ9rnWdVWUeiBC?=
- =?us-ascii?Q?4r6m2PIud2l6C4WRz6xX8XbJ1a4LWc2VyFIsXsEGj3lPpH8PtGKiI98iESdI?=
- =?us-ascii?Q?dB89WbGa2lwbgSKiQWk8cNdjLLCXLglyHDXIo+7EM+fnP82kVdVBqI/ii2tN?=
- =?us-ascii?Q?eZaDy9R/dDCv7JWMr4FlFaorGbMg48yB6S1F4itCnngOkwbyvlWks3ZsgaDR?=
- =?us-ascii?Q?sr5NVUWQ7ujvN/feV5LaetkYflwUu+PFwpr+SknOGTYAOYuK43iA+OFttUIA?=
- =?us-ascii?Q?T/Tc6CxR8nWpG/hVtxgiTMaFt/hpX+Ec2x2jPKgSrSD/VoaHM2sG1OOny5Jk?=
- =?us-ascii?Q?mOi9snfDPKSvs3nGkrEZAmV7A43sk7kyJfUf7kva7WUNnsnfQPM5jVt2DUEJ?=
- =?us-ascii?Q?LTd5vw61/q1TWqaj1Ag39KvRRgGyIL6muRo3enQiaHLQBo2sguxngT7RTh2k?=
- =?us-ascii?Q?4cwJq78TCATopQ/uXRJEviSP0aCiYIFzmQ69yiT3b/xej1p584/3TIpFTdir?=
- =?us-ascii?Q?bNyJPY+EwmmdBc1KEcOYv/zeKfqAxPlMGQ738tbGlUTKgvHwg95Uto5G7c0K?=
- =?us-ascii?Q?GsPiK31KXCJFdRBcmOTiWstI72AOvh4qg5AhdcWne+wHjlpbiYF3u2EqZhFJ?=
- =?us-ascii?Q?HUtVfnHuOiaHnvytZfhfWUCTJFODsl4NCRyWlQv8PHkhlCSuQiPnzoZbLUU+?=
- =?us-ascii?Q?A5eipPk+6gnVt83eYswNFlb4Qt0949gHtJ2oy9X3r0AarKrJK7LW5X286EnB?=
- =?us-ascii?Q?uYOoUxFGitHGZFOnK2QUEUW1ZUYJ41PM4quPANIUhDCQDbByRsh/BwNjKM6E?=
- =?us-ascii?Q?CJ/qNHQdjNcWNnTQRLRhnlMUvRVDPFsCwX9BGiQ0mkwxeyHlCJGU?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2de4525d-82c1-495b-5597-08df5ceead58
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:07:09.3546
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cpwvJPKFDWC60IawLXCjKpgDxngWHpAog2PXvDoWwuuy/RYO7INBAWnkwaWjl8gi1lPKHKgQIph0NCquBMsJ3ArE7KSFD5HpYZjU2YMPT1ZOzYB0Xveo5R7PCOM5UKL5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB14759
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Biju,
+On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
 
-On Thu, Dec 17, 2026 at 04:36:12PM +0000, Biju Das wrote:
-> Hi Tommoso,
-> 
-> > -----Original Message-----
-> > From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> > Sent: 17 December 2026 16:05
-> > Subject: Re: [PATCH] spi: rzv2h-rspi: Add support for analog and digital delay
-> 
-> 
-> > > >
-> > > > +	/* Receive sampling delay, either analog or digital */
-> > > > +	rzv2h_rspi_update_rx_delay(rspi, spi->rx_sample_delay_ns);
-> > > > +	conf32 |= FIELD_PREP(RSPI_SPCR_SPSCKSEL,
-> > > > +!!rspi->rx_digital_delay);
-> > > > +
-> > 
-> > I will add:
-> > 
-> > 
-> > 	/*
-> > 	 * Receive sampling delay, either analog or digital. SPCR.SPSCKSEL is
-> > 	 * only valid in master mode with loopback disabled (SPPCR.SPLP = 0
-> > 	 * and SPPCR.SPLP2 = 0).
-> > 	 */
-> > 	if ((conf32 & RSPI_SPCR_MSTR) && !(spi->mode & SPI_LOOP)) {
-> > 		rzv2h_rspi_update_rx_delay(rspi, spi->rx_sample_delay_ns);
-> > 		conf32 |= FIELD_PREP(RSPI_SPCR_SPSCKSEL, !!rspi->rx_digital_delay);
-> > 	}
+> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>> That being said, there is another angle to this: mode bits. At the
+>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> assuming they are only used for xip, which we don't support or ever
+>>> intent to support. *But* the jedec standard says the controller
+>>> shall tristate their output during dummy cycles, so they are not
+>>> just wait states but also a turnaround time for bidirectional signal
+>>> lines (so you don't have two drivers on one signal line). So if a
+>>> controller will tristate it's output the (conflated) mode bits might
+>>> sample as random values. Thus I think we must not conflate the mode
+>>> cycles and the dummy cycles. During mode cycles the controller has
+>>> to drive a known value on the bus; that is also what the standard
+>>> says. If you prepare such a large series, I think it makes sense to
+>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>> both, buswidth and dtr should be ignored. If I read the standard
+>>> correct, it assumes the mode bit width follows the bit width of the
+>>> address phase.
+>>
+>> There are no users of those mode bits, so I didn't plan to describe use
+>> them. But if we ever have such a need, the conversion will be much
+>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>> this stage.
+>
+> Even if there are no users of the mode bits, they actively has to be
+> driven as either 0 or 1. While during the dummy cycles the IO lines
+> has to be tristate. Yes, we probably don't do this today either -
+> maybe some controllers do some magic - but that doesn't mean it is
+> correct. Thus we need do distinguish between the dummy cycles and
+> the mode cycles.
 
-On second thought, the RSPI_SPCR_MSTR check is redundant: conf32 is
-always initialized with RSPI_SPCR_MSTR a few lines above, as the driver
-only supports host mode. 
+Yes, but maybe not now? I honestly don't think controllers today make
+any use of it, because it is too easy to just turn the lines tristate
+sometimes during the dummy phase. If we ever need this, we can add a
+spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+'ncycles' in the dummy structure and fill those fields based on SPI NOR
+SFDP data.
 
-I will drop it and keep only the loopback check in v2.
+But at this stage I would like to spare myself the need to think about
+those other possible use cases. It's already quite complex to stop using
+bytes, bus width and DTR information everywhere without breaking all
+those controller drivers. Let's not extend this 70-patch series with a
+feature nobody uses today?
 
-
-Kind regards,
-Tommaso
-
-> > 
-> > This way, the code fully matches the hardware manual.
-> > 
-> > 
-> > Please let me know what do you think.
-> > If you agree I will send v2 with these changes.
-> 
-> OK to me.
-> 
-> Cheers,
-> Biju
-> 
+Thanks,
+Miqu=C3=A8l

@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586001;
-	b=tA5Tmh9Lvn73rfdMB1LKXMLZMBOIXisnB3l66SFvE6T9JSXi/LOKkyGhUhxnY+ViLFur
-	 iNdCS+xlQz/jNUjaCLj8a2M7SMCxjAJ9uliKRwrEUBqE/xc90Ex8YhHU78DPTsaiTM6Lk
-	 VA5KjKxFYvUzapPYsScGeP1nz/5mZm07exeXeTzisWJYDXp9O+saK/EIxsah6r3dXMa9I
-	 DtXRa50DttbCb9Td6upSgsL9LOxq6hr87NBGg58Ryk4cCo8Lf+bd4b7cWyhapJLEBuqQS
-	 XEw7F0JqyKgetpEEt1538y8RjWpVuiqhEkHocNJ2PEdxkhYohTMmcftTxekmjTRIELQ==
+	t=1797587645;
+	b=V6k4oUigBXdaViz/NF6LG7SfImqXjBeW1o2kTb+kebcRFDa4xn+lM0oo5Nc3s4Hga8Iq
+	 T3MCuRAnVT3Wu19j/bw8/D/DRDmTqD0xCu+OE+euYinZHYj1vxN6PcpqQGB66cvGl7dxz
+	 WUdGqeht6SUyP8tG+P3Ni8f2DCLNxqHUUf99O85nhrFePcdhRSQCfPBtg7+ceC2EVY/qD
+	 p1Lur+l6WHrl0lSPj7CoGWm3yEf43us9QWuGIzkiGXBLMcxHbyMWl2vZgq/J5a3+Q5EZI
+	 d1L1iDNZUXBhYAlZZil7Zz09rsEyIl3RFL5nnT8RrWTs8XRFQgTMSRIAw+RfYzDrb6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586001;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
-	b=q57tiKKtB40SZRSgKVgO0pbiYbE1NVGKjvtMxs3gjsPOZfIRr3F+tgFT5aHLFHijRuhC
-	 VD9gRyFwE9VcAOJLfeBho4r2GuGeSykHANPujjTlmGwZOIqPGAY2rQN8+4WcQx3FfeIU5
-	 0/0EOXeqzPcELXHaB06kOguGoLaC2HJtnJgg3dZiwVrpy6wcAGTUH+ve5PwJLZ+SnFOux
-	 BGCi7aB5ihfgqCFr0f7DXAaeq29oCbDyu7GVplcxvhIYvxfJw9yhPZ35W8tf9mX+Xzs7F
-	 gOOQ0M4fbj6lN06NFBeq8guQGZUOi7XJqgjsk/rk71nMkkQBYsNG+unVuYA3NAwKsdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+I2Ju61BGp4IrMZh1GLHqtwG7KDfSHE4ldKvmeXqGsY=;
+	b=y7FKvrvykitSNDrsT+Sz01WXK5RQhQrSNJF/RtwY+yqHqFsiU76MKbtD6UMgeh7AoqK/
+	 XRVXXNVEFzWTvXeOlOxCNh6IM/5iBCDU1UIF7v+66E0atJVsORUajqANuhvXRIY9EwxsZ
+	 5z3Zah0vX2Pmye9o77GsgVtDiwFBYW6Aq4NkjXBXPM6MNQgW0Gyd4gsu45VeNvtSg3Hxb
+	 rx33d6BNO+UOEAyihcFffur76Vhpp7XibIJze3soPdWNzeBU7Ugn+0sEqMS6FMudBap3Q
+	 88WYEGJYYYVDTeNF6DML2gg68LZgK8VIcMfMSx7yGEcSNDH6FfxeKlxylylH2jbU0HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=JxkaIRxK;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2AB606A331
-	for <linux-spi@vger.kernel.org>; Fri, 18 Dec 2026 09:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2AB606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E5F606A687
+	for <linux-spi@vger.kernel.org>; Fri, 18 Dec 2026 09:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E5F606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8B36D1A1B07;
-	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 51B2D6054E;
-	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D761B103C11C5;
-	Fri, 18 Dec 2026 10:26:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797585995; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
-	b=g35JONmmLGyVRNFG7gzcyzeNyJ3+VaCfSEXxk7YnlXM6krIUh3Fo0XvohKqS0lH05smTbM
-	GBzzLITEpQSqiKMZC7BO85w+6qt2GVlHRD4mYitJBJCEIAozjS/XWlaPxmW4PzGszB6n0X
-	mzLY/qBHzNLBbp7JRP3cAog29GnmVjNNCe8EK3xUWyGgUXC88rVvpu0Tw/o3nh4qLflYo0
-	e6u2qCfi1Fg4W1HftdKHA7Cg42t1qBfz/omxYMrUbC9ieQDVh2KUbRlkbaTCTs7XGfCk/s
-	pEheyKnckxIOjEqH/yQFqhWRvuDEWlkZ581/wBcKcyv1MfnC05AQcKxjaaviIA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
- <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
- Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
- <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
- Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
-  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
-  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
- <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
- Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
- <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
-  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
- <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
-  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
-  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
- <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> (Michael Walle's message
-	of "Fri, 18 Dec 2026 10:16:36 +0100")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 10:26:18 +0100
-Message-ID: <87qzffaqit.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=JxkaIRxK
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f55eda5cfbso5261105ad.3
+        for <linux-spi@vger.kernel.org>; Fri, 18 Dec 2026 01:54:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797587645; x=1798192445; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+I2Ju61BGp4IrMZh1GLHqtwG7KDfSHE4ldKvmeXqGsY=;
+        b=JxkaIRxKMLgFcu0yae0omfS+z+cdbImXw8jnwXhfj/aVLnOUU4HaI8Oyrg18p4+TxD
+         5CYslRCmeI7Rt2ogIDW3uIyfH9qALayTfXX9aJA55gQNUuJOeClJUGsC+QaupyPHuzki
+         tKDzfVw3d6A04R5LGdNChmRK4vxHFcCBQGTlH7HW5lme0gVIGaFiTzZxAVmqFl/Iz44T
+         AckIM7x+iUesIzt3Doo0YvGNuSE7/DklMMlDnuCjaCQpX8aGLKX2S35GELdjCust/6q+
+         dPqqU9Rdj3zi8vtX+v+VeF5WqiO/KWRjkAIDw5bToTt9Hfuyfxj6VPmmZA7rAmuTwtbw
+         2RFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587645; x=1798192445;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+I2Ju61BGp4IrMZh1GLHqtwG7KDfSHE4ldKvmeXqGsY=;
+        b=ks0imww+FgIFAeiO/9kZ+jAJ/spVu6aRw+jxuTMHmX/XtHcZlY8xuJ5/TVUNokJ+VX
+         6AjYnwW472q2q5WyIi0cEJ+DKbrTeebN7HTv/SBOkvbHHybzKycQSbGPTqgJSj1uB958
+         UgRftaC/gkrCNx6SLtznq3EnA1GBjv/VlvA65Wsmf4GPPsDR8gzONfOMCFjuXfzqK9iw
+         UdGDckDLIur5FgRhLNBT9IeDzmO8L7bhHH7ow2xRIj6E0RSSjGOud97NEUccwe/xdxBm
+         1HJz2ksgcXDKykk3ITVB1G0e6SB2D13jctRNg9J8jOIhVxXtEsgUYSrndxkapEcDgRAq
+         Mg+w==
+X-Forwarded-Encrypted: i=1; AL+hErH1/pLbiDwmfGWdPWSofX57tyERt3Jg2Ujk8eIKbfHH6n6cZJak/EZ312wq91L1MCVj/oEN6i7Wbz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkIM4a/eujOtWpPaFm+Fs6I3zxnC3uUlY3CeJVWHrPKVn9v/xS
+	c4kqlDULvHp//o09/BVASAc1JuSRkFy6Qn/oZ1T9RHmzp/EEnQut4Fm4mW8EpkKP7Tk=
+X-Gm-Gg: AZFdTZe/48FMJNHrT8YsZrQobaap0btm10+Ay1SMwklrYJm742OVuCZ6ciKcbr//9Wv
+	+4IcrNg02e6c0VCC3Am4B+cbgQGAd+UP+rPXXtk00/DP8bdKfWO12WvdI33UQmcEIBK1WxjEnXw
+	C1bPJIACO1qj4vGXIMiEuhC3elRs8eoIDsXLNoc33S95eCgHsOEtRvl7GsnyWdm09duAvIseRA2
+	rm/hLTZzJ7xq6tKgsInmg3Y9pqXt6u9KSd4JXj2+2+x3+TqHZ1peddlO7J3GwVB68xdkOn65RpV
+	VDqCJbY4e3WF3lg/xtgLMwjWPMUkFy+w9lEaSQnymUjr4jlNEY2vt51lyJ3RKqYybfmh7Cf/9RP
+	3BnqYIMzObgJqU4Lh058Nmo4Jl7sLir9GwMoy+x014JeN460fqlCNYWegk6h9lO9iLU7eYmes8B
+	Q/Uyh5+cZ2hwqjVtRqboDE6fwDQbmU40C77H38RfjnuE6v+WRWbno5aYTcIQlyLxqLzDMLX42aw
+	Plz7+QCQ79NX3lwMBIkD8SzdBhW5oNmEP+rbD13UYrELuMRk7PAeHbsPYrGF85+KGa8gZh88yKj
+	tTSXWe30koDAmmj1NKG2+fhe8E0sApRVhnwW3ZvC2Q7hhrk98JxyyLOuU+GZwnnkEvgeOBtbisi
+	uWbD78P5ny4XulLpANzUziZw93trte8qlcV4T
+X-Received: by 2002:a17:902:ce0c:b0:2ef:ef0e:df69 with SMTP id d9443c01a7336-2f56b65f831mr13726265ad.36.1797587644681;
+        Fri, 18 Dec 2026 01:54:04 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9adbdsm92605955ad.49.2026.12.18.01.54.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:54:04 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Mark Brown <broonie@kernel.org>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>
+Cc: Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openbmc@lists.ozlabs.org,
+	linux-spi@vger.kernel.org
+Subject: [RFC PATCH 0/2] spi: npcm-fiu: speed up and bound addressed UMA reads
+Date: Fri, 18 Dec 2026 09:54:01 +0000
+Message-ID: <20261218095403.4156599-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -101,63 +102,64 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi Michael,
+This two-patch RFC reduces per-chunk overhead and bounds lock-hold
+duration for addressed UMA reads in spi-npcm-fiu, without changing
+direct-mapped reads, SPIX mode, or SW_CS behavior:
 
-On 18/12/2026 at 10:16:36 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+  1. Hoist invariant UMA register setup out of the 16-byte loop in
+     npcm_fiu_read(), access the uncached MMIO registers directly via
+     helpers under spi_mem_access_start(), and defer ktime_get() polling
+     to every 64 spins.
+  2. Implement adjust_op_size() to cap addressed non-SPIX UMA reads to
+     4 KiB so SPI controller locks drop between chunks and upper layers
+     loop across smaller ops.
 
-> On Fri Nov 27, 2026 at 3:22 PM CET, Miquel Raynal wrote:
->> SPI NOR SFDP data gives dummy cycles. SPI NAND devices express the dummy
->> phase using cycles as well. Those numbers are converted to bytes, then
->> passed to the spi and spi-mem controller drivers. A non-negligible
->> amount of those controller drivers convert bytes into cycles before
->> programming the registers.
->>
->> When the conversions are lossless, it is not a big deal, just time
->> spent. However these silent conversions sometimes hide bugs and
->> sometimes also prevent using certain chips/configurations, as recently
->> reported on Macronix 1-1-8 chips requiring 20 cycles. Not all
->> controllers can do that, but the ones that can, would anyway reject
->> those chips.
->
-> Did you read the past discussion [1] about this? I'd like to re-ask
-> the question if we need the dummy bus width and dtr properties at
-> all. I'm still convinced you only need the number of (full!) clock
-> cycles between the address and data phase. The standard says that
-> the controller shall tristate it's outputs during these cycles. If
-> I'm understanding your last reply here correct, you're about to go
-> into that direction, right?
+Sending as RFC ahead of the v7.5 merge window for early review.
+Feedback is welcome on whether 4 KiB is a sensible default UMA read cap
+and whether the direct MMIO polling helper is acceptable under
+spi_mem_access_start().
 
-Yes that's exactly what I'm doing. Getting rid of dummy.nbytes,
-dummy.buswidth and dummy.dtr. They will all be replaced by
-dummy.ncycles. And that's why it's becoming such a big series: all
-controller drivers are impacted. But I must say, I truly like the way it
-looks, because it removes a lot of useless churns in most drivers.
+Target tree: broonie/spi.git for-next (base-commit below;
+drivers/spi/spi-npcm-fiu.c is identical between v7.4-rc7 and
+spi/for-next).
 
-> That being said, there is another angle to this: mode bits. At the
-> moment, spi-nor just conflate both phases into the dummy phase,
-> assuming they are only used for xip, which we don't support or ever
-> intent to support. *But* the jedec standard says the controller
-> shall tristate their output during dummy cycles, so they are not
-> just wait states but also a turnaround time for bidirectional signal
-> lines (so you don't have two drivers on one signal line). So if a
-> controller will tristate it's output the (conflated) mode bits might
-> sample as random values. Thus I think we must not conflate the mode
-> cycles and the dummy cycles. During mode cycles the controller has
-> to drive a known value on the bus; that is also what the standard
-> says. If you prepare such a large series, I think it makes sense to
-> then have both a ncycles for dummy and ncycles for the mode. For
-> both, buswidth and dtr should be ignored. If I read the standard
-> correct, it assumes the mode bit width follows the bit width of the
-> address phase.
+Runtime testing: tested this exact two-patch revision (without any extra
+spi_nor_read() yield patch) on an ARMv7 NPCM7xx board running v7.4-rc7
+(CONFIG_PREEMPT_VOLUNTARY=y, SMP) in single-wire addressed UMA mode
+(direct read disabled). Verified npcm_fiu_adjust_op_size() ran 1/1/16
+times for bs=512/4096/65536 and passed 5/5 SPI-NOR SHA-256 slice checks
+against the raw image (64 KiB at 0, 17 bytes at 65539, 65537 bytes at
+65539, 131073 bytes at 7012359, and the full 44,630,016-byte rootfs at
+5963776), with no ETIMEDOUT or kernel warnings. An earlier pre-split
+revision of patch 1/2 paired with the identical patch 2/2 diff also
+passed 256 KiB at 5963776 and direct 17-byte reads at bs=1 and bs=17
+(8/8 SHA-256 checks) plus kprobe argument traces (addrn=4, dir=1,
+nbytes stepping down from 65536 to 4096 by 4096). Not exercised:
+zero-length addressed reads, -ETIMEDOUT timeout path, SPIX mode,
+direct-mapped reads, SW_CS, and multi-wire UMA reads.
 
-There are no users of those mode bits, so I didn't plan to describe use
-them. But if we ever have such a need, the conversion will be much
-easier than today. I am also not aware of any mode bits in SPI NAND at
-this stage.
+Build testing: compiled drivers/spi/spi-npcm-fiu.o on spi/for-next after
+patch 1/2 alone and after patch 2/2 with ARCH=i386 W=1 KCFLAGS="-Werror"
+COMPILE_TEST=y CONFIG_OF=y CONFIG_SPI_NPCM_FIU=y under both CONFIG_PM=y
+and CONFIG_PM=n (0 warnings), and cross-compiled/booted the full kernel
+for ARMv7 (NPCM7xx) on v7.4-rc7 with 0 warnings in touched files. Not
+compiled for ARCH=x86_64 or ARCH=arm64.
 
-Cheers,
-Miqu=C3=A8l
+Tool-assisted preparation: Gemini assisted in porting the downstream
+changes, splitting the patch 1/2 helpers, drafting the commit messages
+and cover letter, and running checkpatch.pl and the compile checks.
+
+William A. Kennington III (2):
+  spi: npcm-fiu: hoist UMA read setup and poll MMIO directly
+  spi: npcm-fiu: cap addressed UMA reads to 4 KiB
+
+ drivers/spi/spi-npcm-fiu.c | 165 +++++++++++++++++++++++++++++--------
+ 1 file changed, 131 insertions(+), 34 deletions(-)
+
+
+base-commit: 7127d054230cd6f1a73cff7a229bd3cb086f8fde
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
+

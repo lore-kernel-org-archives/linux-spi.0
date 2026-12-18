@@ -1,81 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.129
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797560863;
-	b=IQ11Mq1dQAeEWK/VrE4+LRtCquyV8mG5QaUlPR5OrpZWDY1ZTCjcCgsxe4TgzpNZmSfC
-	 xQkX5dSIx3Euv6fmQpEINCXkCX0MJ4TwpJWqy3gxMAa0/KMpCsUTFgo0iKNHCyzeaMiIZ
-	 WHcx8MnuxO71lyiSEhyaoPM5bDE34njOW7lFJRohCSeTetGC/kw3av/6Nw1kwCfqHEoX/
-	 eS93O1sx7YG13yZiqh74SeXYU1c4WGTRUxG7eYt2LY6yOkadsqVMyJlZbh3mYNQdDHS4I
-	 MKP0Tv5MKzm69WukWtoF8pG8/ESP597h9RL3K5rOCcAEbkvW60EhgvwQZCHIAS2zL8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560863;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cybz/sGLPLz05tiH9Aa7o0nJDpZcB2MfiiGj/8mWlBE=;
-	b=gUBaF4nQKc/sig6VCB0MQe9WtwFK0yD4u7Y0m2cfsKbeeiOKolU/PPS3yGyDQcaFXUUL
-	 EYmpP+yQHyZoDLnOwgyk04KyRdf5r3H2L4YSZJdBeIkl5jtTIZRcNA8pFmp0YqiNHApEd
-	 GRgiS6nH9iyxr7hHV2d4CLpDOdQdgOkG+IqTk5B14WBk8xwJ01nqb4wkeoqmdcoTkBDqC
-	 c9XMehWoixs5lHDazLPlcR7wJJBs89498kwREncWziMhhe6GUCX9Q2Kq88YfSL/WMeZ5H
-	 O925gXnFf3lgoMDGdYs8E++KlN7BGhqm9HK8Kg8Dcm1IQGx9DZrRCZbCXgvFw5iRaaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.129
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2129.outbound.protection.partner.outlook.cn [139.219.17.129])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797577898;
+	b=LwugFbcePDJwcT7X867xtrN5IFn3SvJLX0lNURw0xD9ieuyEsgP8Au4K820Evikgbdms
+	 Fmc+irBTR/T/o5DeTiyWDkc+9cFUgQPpcGxH71pwxen1sx5orrTxG4Pm/w4dMzBJkzX9z
+	 ZyIlh44Cd5MAh4EIEqU240QbbrQHvx9L4gZVDRqSnw2NW8kwADqSsdBvqMq1FLAHycrsk
+	 h82sDhNkdH/MCmF4jMdR57Setjg5JH1Se0KsVcA391eGoDAz9m5Sm8FgeuVlWIxD6H5FA
+	 oQTrGGZte4zoeCvOgrt9pAfZ7l030fytPuR5ACqHxnMk6BoP2EA44ltxk7tWfLAidKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577898;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qysyDAtJXmb+0ByUMZ80Fbq3rMNYapl+cRr9QwJ70H0=;
+	b=VraAPcbufh+z4izzK+li0QWE4sM2134xifyGdQDEK7f3iwoyNpLd6XPDJk9lgKmfoowX
+	 DPxkh8IJ5jNx8d+fbnDwbJyVu7cL0LrdgnxgMYvHldrjov6h0i2Sg5wywAZav1nTCPqW0
+	 ar2ZLAwSNPN0izMXZ8K/u5UX2Uj+fIywmIIvxLHeuMsqCkBoSEab88bTgL2LRwQ/jFvO7
+	 Qe01jwX2vr3JnaNEFp5kZkiV4Tdjg2Ui6rN/ICAgennaaTapqATgzwXyLzKUhFpFwHRuZ
+	 8vx1ZFtsNUmywgKh+KIAr+d06EMHP/Z9V1iOkvfT2qbaos6MJBUez+WHylgFkKe24Cg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=vwO19Zbn;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=a56mfkPi;
+	arc=none smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E32C606A31D;
-	Fri, 18 Dec 2026 02:27:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E32C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=jPGW5xmo10q2nWDEmevp8QcKelMP79nVP1oGoa8pfL+GrwQpiZ1YVacu9A7meSRolvKLW6kvvQKyhhW6UHsUka/aBQlFwqzntr5kkcOZbAI0oHPIzMr5pjY1+Gjmy7nrm5javHGnmzziarQTXit8YkLIhXOnBn/U0azZ0GzBqZUBvt+r4Whw1VXELPHjtMNWlLrLsM4Kx39BxU8x1xXXQRhajqOybdeNRndr45xREMJquyZZFyfh9SJqKY7qievTls//abL0I9aburlJzEHahPUTD2zSglB/V1NGhkGBtP3Osni85+xBoVpw5J90OJ3d2xnPueJve3bSKTojz1IB3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cybz/sGLPLz05tiH9Aa7o0nJDpZcB2MfiiGj/8mWlBE=;
- b=dX22WDUKReW0+bPqas6JrbrIB8d/Z27hsFAVIzQ2hqDAlfE9f/pZSlWASE498atcGpTIo2WkdtGYh8oVTxG/ee0G9tYN1fa/Ohn6ZKbgihRUN+h28P/32fZWkfCfuHrrto5vLkjFyZU9Xw5q7gI1mlb8h55b06I2u506NF2xxEqMBVcCNUgvRX67AxOg4OLbJfjHwlLjsqSmxBpP5iCBb8Etq5ek+sxWx7hwQ+dJbZluJhpOdONiVHVNtJ6a2V5ZkyrOnZ2hqGCl5MsRcJZIkpxjPoUg6j0NEuh9atpzwKf28+C5b2lOCgwl1BRYmVMNPqBLdKKSbOBtwrtsgoy/oQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:1a::13) by ZQ0PR01MB1062.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:d::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Fri, 18 Dec
- 2026 02:27:30 +0000
-Received: from ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
- ([fe80::ac58:3fa4:e5f:86b]) by ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
- ([fe80::ac58:3fa4:e5f:86b%7]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
- 02:27:30 +0000
-From: Changhuang Liang <changhuang.liang@starfivetech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CA3606A32E;
+	Fri, 18 Dec 2026 07:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CA3606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=vwO19Zbn;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=a56mfkPi
+Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
+	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3dV263308843;
+	Thu, 17 Dec 2026 23:11:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pfptdkimsnps; bh=qysyDAtJ
+	Xmb+0ByUMZ80Fbq3rMNYapl+cRr9QwJ70H0=; b=vwO19ZbnGeHf04iAEONkWnw5
+	M9UjempqTTTPx9AB8m2WIuunfOMBqDF6SqnDlT6sP5U7c7R54/upeSm6lFGkSB4D
+	llpqqxO+FNyjh3lE2NSv8DhJQnwQAKOaIakjetbZ6RFi+s72CEkdgdlHMHCxy1+Y
+	5525h9GUFnEu+OdGbs8keIjyEy3kq4s5gAbhvkYM+ebAtdcOgOYgebwADms2zx0D
+	48A11lEdvU0UfwTRLjOeu42ltNMwfnXOwxRZjFGA1VQaHvQ0PZGkUx8xvUOwb1xA
+	Fzf6dMjwOomMz6BXS2/p+lVlAgxk75v+dd50d+AyTmpIR1G5Amboz+M9d8Mjww==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
+	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4jmp2mb0dg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 23:11:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1797577891; bh=7LzbrRYlL1VGenNOxDqz8cR4jiIGSr82DvF1xv8O1Ws=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=a56mfkPiElE/VTovsqbEj0DqmU6cANA+ch2wUtzydTtUUH5kM2IP/cyYB2ZUlIkTC
+	 knKnx3XIvbfeJvj5XmAD7LAdRZuhoh7oihKoG025G8qhmv6t9iQsvkRs/zEQMoUIRQ
+	 8rWWblCSEGlFKskm8VlF+WWu9mJO8jPsRNp5oHVJzkgEgifb0OJt4KsBiZeOJ92+YM
+	 Gt2T8rGsQasnwuLpjXSGYsD88EwswC7WOKo0ZevIEbHKSoJF14An90LxsoM/aoVM5a
+	 2Xo9kEOlne6x8fZszkhoQk+X9QHjHn0h/cm5MIErJXmFZmnXPA/igWd89OEeYE86NR
+	 03sKsZlsbYA4g==
+Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id D7313401AC;
+	Fri, 18 Dec 2026 07:11:30 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 76B46C1739;
+	Fri, 18 Dec 2026 07:11:27 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Changhuang Liang <changhuang.liang@starfivetech.com>
-Subject: [PATCH] spi: dw: Add SPI_CTRLR0 to the debugfs register dump
-Date: Thu, 17 Dec 2026 18:27:18 -0800
-Message-Id: <20261218022718.48435-1-changhuang.liang@starfivetech.com>
-X-Mailer: git-send-email 2.25.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: NT0PR01CA0015.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510::9) To ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:1a::13)
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+        Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
+        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: [PATCH v4 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
+Date: Fri, 18 Dec 2026 12:40:43 +0530
+Message-ID: <20261218071053.127477-2-prakriti@synopsys.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218071053.127477-1-prakriti@synopsys.com>
+References: <20261218071053.127477-1-prakriti@synopsys.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -85,97 +102,206 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ0PR01MB1205:EE_|ZQ0PR01MB1062:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3d096749-b5e1-4236-0461-08df5cae76ff
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|376014|1800799024|366016|23010399003|18002099003|38350700014|10067099003|261021121427099003|261022105027099003|261028144727099003|261022075727099003|261102123227099003|261026140227099003|261026121527099003|261009223027099003|6133799003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	mIcJ3fYQ1zIrdkomNv945zZ+eREt3oGofWufmDpfE5bgbr0Mik18hQa92gnIj+DseV1H0Jxzrj7OYnWEuUcGxJ9wS1C3bqa7h6ttDOESXjNFSv8SO+eNHKL6PVFctUCKybDhmxANP3EAZ3qfv5ygFKZkKj/4qzN/Ki1f0/1u70VKxMjYppmksZ9bda0olD1DAqWjRhD9EEwO4HmGyka3yQ+7mEg5h5SO0Pw5IsdgRYZTtFum5a5EbgcfkQMISEo3GUx7ycp04whS+9o71gpoVcA+eYP1zCHiOeuHdMAYxK7cBZ/f6bUoenJ3oh6AzTEaLiFvGiglhySNbsSz+4oXPOAUi/NwLx8tikMkxhK33AYdfuZK4p23qxn/1saDwWxhqZ9+QzdWX1nXs/xcPULDW3gPKRZWDgamCmxOFYi5mKAJ13twleCJtEBRvZlMVxDaP1U5UNHmNMrXBs333wZbD63BXzbhhqhFBUzP7yuetev/h9zd+JZ+kIA7WthHWBowwcq0zkgea97PZ51PhOO+/uV9zePmGXW/DLo0lRVIQvi8pcYst60kdwuqIBHnuO28
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(1800799024)(366016)(23010399003)(18002099003)(38350700014)(10067099003)(261021121427099003)(261022105027099003)(261028144727099003)(261022075727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261009223027099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?GBGVztBscCtNpBYUhv205TJ6HedheTB4o+MeefAMHhmKGX4FJQ3owBvIJdsA?=
- =?us-ascii?Q?Z1CTY7ZUpA4R4HMKvKMfyTwY8psoVmyn9IrYPf2Qe4I1fp4UWshF5bX5c4+Q?=
- =?us-ascii?Q?xlnxVZSdicB6EUkkLPbYA2Nb8GEXpKO2/boogykhn7Uc//e4I00rc8n4eIgf?=
- =?us-ascii?Q?DsGkKkW/4aHHA40YB5h4LJHxwqDprdjzRhI2fjC4QWUrA/H4ZX1+VHsqfcam?=
- =?us-ascii?Q?gaWVBDP8qDKB22OpEM2cwdiU8WlChXbTMW0TR/O50dwEd1EY8ql/lNKSm7BG?=
- =?us-ascii?Q?TUp3M3yCH6+clEHUY/rHCa2a5mC0jJuZvbnkp4iUZMg9Aau7SOuwHiMW0TaE?=
- =?us-ascii?Q?tNgv/6m87tw5nsS9IEeNtlfXtxksQiLTCUD3hieeq+NmbWfOK3L7VrjMgEwr?=
- =?us-ascii?Q?JoHu9h24AHsBg5YiLEuXZQrM7aDRtnF7ZnrF4bFaz3V7zvp0TCz24jwYNf4b?=
- =?us-ascii?Q?XTzN8KDLWrw22JwLAZ2x/cEj6kpCOFtMQvAFhw0UqwwsU0oh8KiYoqpFsC5o?=
- =?us-ascii?Q?sVq2Rw/Xt7/RplUSyVQTwtt6CMaLsitX2zCoq8HTH5bUic5SmYN/KopikYPh?=
- =?us-ascii?Q?8DJBXfekrOFbijrRvcU6gUbiKH6QzgxoWbpci+UJSDwNfrkFEvVL3f49snmu?=
- =?us-ascii?Q?z2exrhcYg+QKBDouirU18uyCfagPyj5AHbIBE6anLpmc5mVcQAKxKuHSCiTZ?=
- =?us-ascii?Q?L5zJ21LsE3CahttqME3NhIn9PoiwxAW+HFVgypXYo2Q4arwGErFtaElEWW76?=
- =?us-ascii?Q?y7LHzHikNUOGddc24Nr8oJKIlE6hurQqfLAsnrRANzUesTPFB25btQdIgsJc?=
- =?us-ascii?Q?qjTUNgyNd6oF77DP+mOOPUBp2l/IIIVls15J82wuJZKl2CiRm0R1XdbNa6aV?=
- =?us-ascii?Q?aSPk8X3HrXTJy1zJkP9sQKO07bRZTh/yYqU/Ch0pTLABparbvsahcefYOISD?=
- =?us-ascii?Q?/HsdXinGGEkAs6hADbSTHBgyAxLiFHaJeHEPMlvQv32/hIeCi+qs6qGnEeMx?=
- =?us-ascii?Q?igF7I1Zqnoc3d1n8ZebcC5NejOFHtbAmvgjr94JmK17KvR/YELwHz4BM4Abn?=
- =?us-ascii?Q?gWzEVTcYEkMqUXiXZMdU8X0ZQ4vYduQG6GLUDsS6H62Ssd9S1I3F2//fepdR?=
- =?us-ascii?Q?0szLOJ3l6Qmu/tDTFayqSp/m31qUmeimbiIY2fhzSd60woCWq3KMo6GMMMiL?=
- =?us-ascii?Q?heTAf6D+wd2rpD9ygxd4i2unaSWgQCO8ttjJn8pE3AjsljGoAm2VPV5xhpLc?=
- =?us-ascii?Q?9Wzk7pcRObTEeaeIMB0OLFZ0QM5o189PthGtQtnGQ0ViZMs/8RWiFch7x1GT?=
- =?us-ascii?Q?IKu0P5Og0YwPMVQ1nWXYFFkOXR8S8NIKjfD9yjq6XaUf4bmHZoazLAkReRob?=
- =?us-ascii?Q?TbkVFTZa0uAT/0ojH21VzAo3+jt9d7l64fJV8dbi44c9DgeUBdRmgjuh6/8F?=
- =?us-ascii?Q?Atuge0ZL0li0ST5Lx1B05xinSqLYPjFwP6EZqijvRjLvWHjyxL0iWS6KuRqm?=
- =?us-ascii?Q?e3DVTRXwGTiEhODazLfkqU7d7LWtg3fZYqf9e9nZfHBhD1Xz4QeQae6WKawz?=
- =?us-ascii?Q?JCI7imf4kIUBo+3Yto206b2rE+XHz+HDW0FEVeJTxjd2JTGpgb69bXoXEeeI?=
- =?us-ascii?Q?zKQNauTNq9sWFq5WKmI1gzTJj2uKWb35fC4zq6Nq4FJw6B/qBcH17gqZgMM/?=
- =?us-ascii?Q?S7tOjIyfAdjtFpSPXYbzkfP+Vc+cuweRQaCvb6LkzyjSJDkqcHgjKUcZLujD?=
- =?us-ascii?Q?opcBQ48a2Ae5XlmFPpMw63yGIjBU/HM00yML06A/aFiOztx1atiw?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d096749-b5e1-4236-0461-08df5cae76ff
-X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 02:27:30.1957
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rSbdtJdsuiSRfCMJnYmQcZLSmPBEpWIh5DSeTBZm2urQiWJAlTh0HIdocbn8SBqOj+uifLoBejbsmDuFN4/Rn5UBfe2s0CGcVQlp2DAMVSWiHCK8Wqu7fwEZRu6c85FU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1062
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: oetg0Nc3T_MNKJl_BziPQoEg9XbV29Jn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX9cbvHBB09KYG
+ SkGmWRgwtciZ4zf2kcrGGV5n2tmoIsZpsgBVZngZDtmRqvxBrBYGS08kmCbKILXonGxenIa66h3
+ 3x5bU0qbWckUceNIU9f+JRW/V+oidPUumz6wV6DAlmS6RnmwGjPbw+K31qXHZJxmh0jVFNlib1T
+ RLNXG6yYAqL0B8ILF4KWgdkYL92P6lQdhnpRDTLFaCgZauSSCyCqNkfBoALSTVIkYfiPJA/oVyM
+ kas05ygVLBkd1eQCjbWff+Fm7M6MXbd4zvO60Q/SX3ZaEnUiJnaEUB6dhhus1+prctUi3jhAQyh
+ MoQ4Od5d6gzMnFD3l2wu6pE3NE8hWkWlAKQzAVFDG5ISWA7hIULn+17Bk6Yvh4aFgmuUUpQqn+D
+ p3azGyk5ytSpoqKwWgqeSUpuPSH3FZ6TBGfSNu5mcUDTH0GRhWpyCeI+M7RInnWhujXA6neJAWC
+ rlaiycDr3KYMJ18EpCw==
+X-Proofpoint-GUID: oetg0Nc3T_MNKJl_BziPQoEg9XbV29Jn
+X-Authority-Analysis: v=2.4 cv=dPIzC+Zb c=1 sm=1 tr=0 ts=6b24dca3 cx=c_pps
+ a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
+ a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22 a=gEfo2CItAAAA:8
+ a=jIQo8A4GAAAA:8 a=XH0FmAvwQ1DaHeVQkcUA:9 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX5Ghcoo4ZaadQ
+ H6P7f17UiRl87TtCceEvsDxQMa528NrGkeyAztZXOQHC9uw9Z5oW/JVD1v7N4VAlRc0UDIPxZox
+ g8aMN/dNI3uXHFAig4qGbxXrP0BYEU4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 priorityscore=1501 lowpriorityscore=0
+ malwarescore=0 suspectscore=0 adultscore=0 spamscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 impostorscore=0 classifier=typeunknown authscore=0
+ authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612180028
 
-The SPI_CTRLR0 register plays a key role in enhanced SPI transfers,
-as it controls how the instruction, address, wait cycles and data
-phases are sent on the bus. Add it to the debugfs register dump so
-that its value can be checked when debugging enhanced SPI transfers.
+From: Siddhant Kumar <sidkumar@synopsys.com>
 
-Only expose it when enhanced SPI mode was detected, since the register
-is not implemented otherwise, and on controllers with
-DW_SPI_CAP_CS_OVERRIDE the same offset holds the vendor specific CS
-override register.
+Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+(DWC_ssi v2.02a) SPI controller.
 
-Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
+The schema covers the MMIO register region, an optional second region
+for memory-mapped flash access, interrupt topology, clocks, chip selects,
+and DMA hooks.
+
+Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
 ---
- drivers/spi/spi-dw-core.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 134 ++++++++++++++++++
+ MAINTAINERS                                   |   6 +
+ 2 files changed, 140 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
 
-diff --git a/drivers/spi/spi-dw-core.c b/drivers/spi/spi-dw-core.c
-index bdab590a579d..899adaba179c 100644
---- a/drivers/spi/spi-dw-core.c
-+++ b/drivers/spi/spi-dw-core.c
-@@ -75,6 +75,8 @@ static const struct debugfs_reg32 dw_spi_dbgfs_regs[] = {
- 	DW_SPI_DBGFS_REG("DMATDLR", DW_SPI_DMATDLR),
- 	DW_SPI_DBGFS_REG("DMARDLR", DW_SPI_DMARDLR),
- 	DW_SPI_DBGFS_REG("RX_SAMPLE_DLY", DW_SPI_RX_SAMPLE_DLY),
-+	/* Keep last: only implemented with enhanced SPI mode */
-+	DW_SPI_DBGFS_REG("SPI_CTRLR0", DW_SPI_SPI_CTRLR0),
- };
+diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+new file mode 100644
+index 000000000000..7596bf56aba8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+@@ -0,0 +1,134 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Synopsys DesignWare SSI Gen2 SPI Controller
++
++maintainers:
++  - Siddhant Kumar <sidkumar@synopsys.com>
++  - Prakriti Sharma <prakriti@synopsys.com>
++
++description:
++  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
++  controller featuring per-chip-select register banks, dedicated CS control,
++  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
++
++properties:
++  compatible:
++    items:
++      - const: snps,fpga-dwc-ssi-2.02a
++      - const: snps,dwc-ssi-2.02a
++
++  reg:
++    minItems: 1
++    items:
++      - description: SSI controller register space
++      - description: XIP memory-mapped window for direct flash access
++
++  reg-names:
++    minItems: 1
++    items:
++      - const: ssi_base
++      - const: xip_mem
++
++  clocks:
++    items:
++      - description: SSI controller reference clock
++      - description: Register interface clock (APB pclk or AHB hclk)
++
++  clock-names:
++    items:
++      - const: ssi
++      - const: bus
++
++  interrupts:
++    description:
++      Either the combined interrupt, or the four per-source interrupts
++      (RX FIFO full, TX FIFO empty, TX FIFO almost full, write status fail).
++    minItems: 1
++    maxItems: 4
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - enum: [combined, rxf]
++      - const: txe
++      - const: txaf
++      - const: wsf
++
++  resets:
++    maxItems: 1
++
++  num-cs:
++    minimum: 1
++    maximum: 4
++    default: 4
++    description:
++      Number of native chip select lines. Further chip selects can be
++      added with cs-gpios.
++
++  dmas:
++    items:
++      - description: TX DMA Channel
++      - description: RX DMA Channel
++
++  dma-names:
++    items:
++      - const: tx
++      - const: rx
++
++dependentRequired:
++  dmas: [dma-names]
++
++unevaluatedProperties: false
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - clock-names
++  - interrupts
++  - interrupt-names
++  - "#address-cells"
++  - "#size-cells"
++
++allOf:
++  - $ref: spi-controller.yaml#
++  - if:
++      properties:
++        interrupt-names:
++          contains:
++            const: combined
++    then:
++      properties:
++        interrupts:
++          maxItems: 1
++        interrupt-names:
++          maxItems: 1
++    else:
++      properties:
++        interrupts:
++          minItems: 4
++        interrupt-names:
++          minItems: 4
++
++examples:
++  - |
++    spi@20100000 {
++        compatible = "snps,fpga-dwc-ssi-2.02a", "snps,dwc-ssi-2.02a";
++        reg = <0x20100000 0x1000>, <0x60000000 0x10000000>;
++        reg-names = "ssi_base", "xip_mem";
++        clocks = <&ssi_clk>, <&apb_clk>;
++        clock-names = "ssi", "bus";
++        interrupts = <0 42 4>;
++        interrupt-names = "combined";
++        #address-cells = <1>;
++        #size-cells = <0>;
++        num-cs = <2>;
++        dmas = <&dma0 10>, <&dma0 11>;
++        dma-names = "tx", "rx";
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ce1b9e514e08..661b5e63c742 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -27304,6 +27304,12 @@ S:	Supported
+ F:	Documentation/admin-guide/perf/dwc_pcie_pmu.rst
+ F:	drivers/perf/dwc_pcie_pmu.c
  
- static void dw_spi_debugfs_init(struct dw_spi *dws)
-@@ -86,6 +88,8 @@ static void dw_spi_debugfs_init(struct dw_spi *dws)
- 
- 	dws->regset.regs = dw_spi_dbgfs_regs;
- 	dws->regset.nregs = ARRAY_SIZE(dw_spi_dbgfs_regs);
-+	if (!(dws->caps & DW_SPI_CAP_EMODE))
-+		dws->regset.nregs--;
- 	dws->regset.base = dws->regs;
- 	debugfs_create_regset32("registers", 0400, dws->debugfs, &dws->regset);
- }
--- 
-2.25.1
-
++SYNOPSYS DESIGNWARE SSI GEN2 SPI DRIVER
++M:	Prakriti Sharma <prakriti@synopsys.com>
++M:	Siddhant Kumar <sidkumar@synopsys.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
++
+ SYNOPSYS HSDK RESET CONTROLLER DRIVER
+ M:	Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
+ S:	Supported

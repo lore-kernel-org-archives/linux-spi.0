@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797653716;
-	b=yA9vJRvw2AghMbNx5BhPawua6uWeg7ybONEsrjGUuL/7/bd2thB07n6a/kCzQaH4Khq+
-	 LN4Rbc8bR/Tr8SpspJrdcHrZO36WaZhy9tDulDbvUGJewFX+adn/LKy+8ZrSyuoXjC9y8
-	 7KB4PR7zKJFVx+YttyJBW3wpJ9egCAyxivufru54xyADu5Npcf+jHSYhkKthXpbPO0MHe
-	 nQg6Q0ugdwgT0ba2yOs5XJauyXFh9pF1g46cLvnHAn6ArHoVpSNwx6cmo3KPy+6CmX1KH
-	 5pwOaHQXCdlrj1pMxPIOyygiiYze94CfIZbs0EfFf/hWkjw0RNt45FKW8fVFWnlCm6Q==
+	t=1797686409;
+	b=Pi8u7LTW2A5RaubuaxGlGbps3qmE+gFLV5e3WMzK82/nUCpXVkyIjY+1+rkxKVGSsy6C
+	 cHxUZkUh1QJ/7PaFSIpmGkXLs2iuLTPuDp8jXjsRtWulYN6vw9NMj/zGZdfbEYPd/LxYe
+	 8KvqXwuhtEvhqQKz6RkziYeZzQSRkTJhE3VZOICpoMqvOht3NaKIrF6Ut+N738TJWb3YT
+	 rPci3Db9mSH6taIPI4fg7LDbZTFgdje0C53R0D45G4G1bbpKummzU8920YIrO3RfNK6rO
+	 qvZO7pFLxQTZYVhPuPE2e7Zi39V3jSWYHfnUjqHRG+N10wlQUW+LjTY+X5f7J705Lyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653716;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eZmOSjKuBdAtYqNjeDvB5XXl/WhYD85K9YQM5Z0bRrs=;
-	b=PJSXGcdi8sw9/2GS6fYYsfuL3NoALN6h/Ph2fa1SOtQ4CkNPLc05YpVH6HhWIKNlNRZp
-	 kNjdUIQlwqRYb53fPCBNIzxS/qHXs14gpACiWaa8afuVPRhC6UJ0Tjph2zvavo3uwya35
-	 LT4c2C2VvFXSY12lF4sYkeQFNsKOREvDZJQLqA37rC0fRzwuV5wddEAJwvGRYIA+iUqzt
-	 vMgXaMDI98P+GFL6Svc/GKw7KZPCat1unEDCOHd74dqn0SXZRTmM2iyAPa1xEyAEZBUpf
-	 rE2hzkbTvMftl1x/X6ymSYFtXv3U22DcLZMmExBOZy3J1PhzBHI37wSv5zp9qFGno1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JywGApGL7FdpRD1h8BfbKp9kh/WBwKApS+63IKcbSm4=;
+	b=gCbEfNC3yPVAZScfbBqRhbe5imqs+jqLFlixPyK4DX21MjhQ4ciy+0dwz/znJqnEEajD
+	 VhE94AxipmKS3uqhJdQqYB/sJyWIXtBVlB/d5WZr1+xZTFNi8oakWaHMV2CfVTSk17Yg1
+	 B5B2ojcLBGnrfBs2obI+ZWZ94ZhDRTPa4bc7TApyvEJdSt4Y5xuKPQ/JvOmTcrtA9+eCk
+	 pRjQSiKVx246HYtR4dDHDDt9eC0bygf0X0wQSGBmt6U7MOElWwNzENLKNHkggOLL5qsY3
+	 lMQGzOeIp72BN/6keqUuxUl/Ep/Z2tev4GTC16fbO+202Pr3vnOr3am84uuN261HMnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=168.138.187.110
-Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6893606A331;
-	Sat, 19 Dec 2026 04:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6893606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fw/ST7tT";
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C55606A334
+	for <linux-spi@vger.kernel.org>; Sat, 19 Dec 2026 13:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C55606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fw/ST7tT
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce17beaecd3so849382a12.1
+        for <linux-spi@vger.kernel.org>; Sat, 19 Dec 2026 05:20:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=eZmOSjKuBd
-	AtYqNjeDvB5XXl/WhYD85K9YQM5Z0bRrs=; b=ZtqdhJPJLVhA7DAqVhZJswJBD8
-	PcVhNKVC97TLqP5e9Q3ZKrDcqtbJ8BRXS/HFZwFN/wEAs6d6mtdq8jlUvB/Cz+U4
-	U/XWWks99mYgfOH7jsJP+tRXGMMKS8IhR+/ZywkL209t9d+REGoHIOSNd2x70aGb
-	UaGz+5cCr0lqKHi7I=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAmbyK3BCZrsEADAA--.13931S2;
-	Sat, 19 Dec 2026 12:14:49 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Mark Brown <broonie@kernel.org>,
-	Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        d=gmail.com; s=20260707; t=1797686408; x=1798291208; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JywGApGL7FdpRD1h8BfbKp9kh/WBwKApS+63IKcbSm4=;
+        b=Fw/ST7tTsxJvnjLfJTfigYTLR6TM4hn2jpqvmwaWsm94xqlm1ynriwnK7SBaNxlizz
+         IPfHsIkMLDa2xGkbZRxbBkBM88+J7KikQHRHBpzmgfYX1E3zyLP73aR6GovvPfuHluIE
+         x3ERyBO4z2YnucpSpzmjnIkHq3ta2PdXqPdjgtThacd/kE19hft3RKcu2kLjyfYvRRKb
+         oWr714pQn9rzaLXpGdRJXiHW8MttNvJL8/dvKQ9qFDtN36nG/pQXr5ofabKO56bI88k1
+         lAr1hjNC4g4QdPqQmFFvXbOcqep+fNIyhqO5NqdlHjRHB/CeTnIf9055/YUb7TicbNc6
+         bVCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797686408; x=1798291208;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JywGApGL7FdpRD1h8BfbKp9kh/WBwKApS+63IKcbSm4=;
+        b=MHKHR4NLq3ZpBO6sW6sY3QO18GXREWQtWD1PVjX3PIfRLRDLF7nNruy824c+faLvxC
+         0FE3qZNEzYi+nd5UxlaqwXyOsCVe/DCPEXhAqZDfi72oygrzSftAfOF3kpVyoPa4G5Ll
+         DhVTYHcf1OOGfrExx+Jd5MSZE2CLuIDUzUjdnVDhZdT0LQCRfoK0MYd8pQIpE0anfGiA
+         URj6F3GPyB4naGG2MYtHC+jaI+tIuXGyIyZ4+NVp5Z62eXqBzmdaEPo9Fn0+ZVL62EQS
+         Pys3zPgCtcI42rPk/ZOyl56SUAVJrVdnBi+N6bjAQGsehJ/3G5qmb9CeUywQPErvk/gQ
+         5RHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpQxsxOaKs2fq6vOK6cnccvvccGQiKH9a0+A4U2OPuk5p13CaGp+o1Z5nNybqj90SEIqm6m8OnUjs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv5WaSjhRz8MS2E2mp37aEv8EV7DCOdCfJg/8n9BIr7wgqOrtF
+	0qWGLPpQgUpiovZ/HwsUi6qwsxyVs8eH2X+T43t4YxVf0JKo++b4n/n8
+X-Gm-Gg: AZFdTZe1hlgWbz9dCkAaX9j1+6ovXhldWyvJnKe9UOCeIx13G4WSjpF89XI78qa5WLj
+	wNlQ0y+HqTNZMHOkxK1X6EqQwj+Z/7zKbm5PKOXpfCXFTdkyut22OXczjSXSednLeV7YbY/dPdt
+	MsawTc+6h6/n8O4eSUhsBRO4x0ULFgT9asiMsl2HOpC6vVCmjWKcmPBfR6N82yizEi14bl3DViq
+	7jxglNivzYziFtzsX5wFAwSpUmaZ1WSO6/GoNmMabeGNokO0F/O7CXTj5pNwdgOotDOeUl79q1P
+	HJIBC1UyNPyGgxaK7ethv03r1POUYjgJdrohRwMcRh91SRxLBzWFsXDh10Vzge7/1tRaswm17aT
+	fGyWG2EeVuySZDUoWqsZqSRrAbpJdA4q7KOubGqXO1WMz0+0giNLnktbR9TY7TnPPNRy4U4SBAr
+	ePqWQhSsPuJ0DU9BhscQSTWRG/8dCm/9K6f26TgghE9MCHkz/ipYtypiX7OQ9fOx3i1cXKsGSa6
+	OLb6YbpD8/+l/fWkjHtgu3GYCeZPZJAz6tzKeKPQQPHyRUMxpWn9jc53pysFeW6Mr5kwCn3xVaP
+	lqd5WUfXz0gcB8n05XIKFMKkKKCrod0VXT24XLcD7gkaQUskOrkFTudZUeY=
+X-Received: by 2002:a05:6a21:ed01:b0:3fa:5900:6e46 with SMTP id adf61e73a8af0-42cd04d597emr1632569637.42.1797686408029;
+        Sat, 19 Dec 2026 05:20:08 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1456f6sm1552022a12.15.2026.12.19.05.20.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 05:20:07 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: conor.dooley@microchip.com
+Cc: daire.mcnamara@microchip.com,
+	broonie@kernel.org,
+	linux-riscv@lists.infradead.org,
 	linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH] spi: pxa2xx-pci: fix clock leak on unregister
-Date: Sat, 19 Dec 2026 12:14:47 +0800
-Message-Id: <20261219041447.272337-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] spi: microchip-core-qspi: honor chip select level
+Date: Sat, 19 Dec 2026 21:19:59 +0800
+Message-Id: <20261219131959.2165831-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -61,60 +101,68 @@ List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkAmbyK3BCZrsEADAA--.13931S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJr4kZry8uFyDCFW3JFy7Jrb_yoW8XFy3pa
-	n3Wa40ya1YqF4j9a1UAa1xWF98K3W7ZFW2ka43t34fWrn5tryFyF4jkFy7tFZ8AFWIkw1U
-	Jw4Y9r1Uua4jvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gryl42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUx89NUUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUMBWslSWE3uwABsl
 
-pxa2xx_spi_pci_clk_register() registers a fixed-rate clock using
-clk_register_fixed_rate(), which allocates a struct clk_fixed_rate.
-However, pxa2xx_spi_pci_clk_unregister() calls clk_unregister(), which
-unregisters the clock without freeing the allocated struct clk_fixed_rate.
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-This leaks a 64-byte struct clk_fixed_rate whenever the device is removed
-or probe fails after clock registration, as reported by kmemleak during
-driver unbind testing in QEMU.
+The SPI core passes a line level to set_cs(). Inverting it leaves the
+built-in chip select inactive during transfers and asserted at idle.
+Use the requested level and adjust the spi-mem callers accordingly.
 
-Use clk_unregister_fixed_rate() in pxa2xx_spi_pci_clk_unregister() to
-properly free the fixed-rate clock structure.
+This issue was identified by a tool developed by our research group,
+which combines static analysis with LLM-based analysis to identify
+potential bugs in the Linux kernel.
 
-Compile-tested on x86-64 with W=1 (no physical hardware).
+The issue was identified through analysis only and has not been
+triggered or reproduced at runtime. The described failure scenario
+and impact are theoretical; we have no observed runtime symptoms or
+corresponding kernel logs to report.
 
-Fixes: afa93c9017fd ("spi/pxa2xx-pci: Add common clock framework support in PCI glue layer")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 7672749e1496 ("spi: microchip-core-qspi: control built-in cs manually")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
- drivers/spi/spi-pxa2xx-pci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/spi/spi-pxa2xx-pci.c b/drivers/spi/spi-pxa2xx-pci.c
-index cae77ac18..50e58c679 100644
---- a/drivers/spi/spi-pxa2xx-pci.c
-+++ b/drivers/spi/spi-pxa2xx-pci.c
-@@ -61,7 +61,7 @@ static struct dw_dma_slave lpt0_rx_param = { .src_id = 3 };
- 
- static void pxa2xx_spi_pci_clk_unregister(void *clk)
- {
--	clk_unregister(clk);
-+	clk_unregister_fixed_rate(clk);
+diff --git a/drivers/spi/spi-microchip-core-qspi.c b/drivers/spi/spi-microchip-core-qspi.c
+--- a/drivers/spi/spi-microchip-core-qspi.c
++++ b/drivers/spi/spi-microchip-core-qspi.c
+@@ -164,7 +164,7 @@
+ 	return 0;
  }
  
- static int pxa2xx_spi_pci_clk_register(struct pci_dev *dev, struct ssp_device *ssp,
--- 
-2.34.1
+-static void mchp_coreqspi_set_cs(struct spi_device *spi, bool enable)
++static void mchp_coreqspi_set_cs(struct spi_device *spi, bool level)
+ {
+ 	struct mchp_coreqspi *qspi = spi_controller_get_devdata(spi->controller);
+ 	u32 val;
+@@ -172,7 +172,7 @@
+ 	val = readl(qspi->regs + REG_DIRECT_ACCESS);
+ 
+ 	val &= ~DIRECT_ACCESS_OP_SSEL;
+-	val |= !enable << DIRECT_ACCESS_OP_SSEL_SHIFT;
++	val |= level << DIRECT_ACCESS_OP_SSEL_SHIFT;
+ 
+ 	writel(val, qspi->regs + REG_DIRECT_ACCESS);
+ }
+@@ -508,7 +508,7 @@
+ 
+ 	reinit_completion(&qspi->data_completion);
+ 	mchp_coreqspi_config_op(qspi, op);
+-	mchp_coreqspi_set_cs(mem->spi, true);
++	mchp_coreqspi_set_cs(mem->spi, false);
+ 	if (op->cmd.opcode) {
+ 		qspi->txbuf = &opcode;
+ 		qspi->rxbuf = NULL;
+@@ -549,7 +549,7 @@
+ 		err = -ETIMEDOUT;
+ 
+ error:
+-	mchp_coreqspi_set_cs(mem->spi, false);
++	mchp_coreqspi_set_cs(mem->spi, true);
+ 	mutex_unlock(&qspi->op_lock);
+ 	mchp_coreqspi_disable_ints(qspi);
+ 
 
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0

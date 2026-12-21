@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873727;
-	b=QCz0x6li001+5TxBzXd4yxYHwTUryqsuGtDsaShJDqPEenX3+VmTzSlNWwH3qYDsPqmR
-	 Jp+YdOnVRh6wDF+x8vOzcSuXA6yeQlyq5qmp7GoxCoHYz3yo/6wOc5iIX6h6t7hQkbOZE
-	 HbNmjCPBFb5q6brgStWoEdbXMy9S8yVF6PwkYn9hOC86xdt0nvYyYLhZI+7M13Uq6i3LC
-	 /hB5VtV9nquG+VrAgyb9JX3rNTvU6qE/LsyuiVjxdBvGGb1+cpPlf/fqWrbHwaFIXd+aK
-	 OYsY+cjnsW2cbux2dHrx/loM+LIgWONcdQYKCZvAwxuxKAlTIvabEzLbIHvBfAvw6OA==
+	t=1797874293;
+	b=DWpmMNIkznzEQQAzHAkGOoFXEkQk+zoESZjbYsd7MJGqiMJptJMBceXCy7+jNamIfvYS
+	 poeAoT2PRSoc+Js9TJb7nDz+mnBpk/cT15F1PzFL4CCBAN8YQr0UK0gv48/kSXqJcTCDH
+	 ZSm5tvdXQjzJtAvpitcZ+rOc1rac5dxwr27FRk433fK9B+d3vOvp8ufnUd/PLxKLXDP9I
+	 8Mtoi2LmwATwXVPsHuYQ6D0ACz72V4IXqTSNE+v70+ZPFlQJpnEuvxs/WAiMUIFwkujUo
+	 QPUmv6okUNwf4I22EuySI6tArtEyjv4wScts2vurrc/LkUf7G8gEy1rREnNoFM5CAyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874293;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VSuw+Gsgs8EzVzRm7Sb44C0TlALQ25B4Xz/ss08+Sjs=;
-	b=mtlLeMUJozDDRe4Ft/12aUMdV9duxOE/khSDt5CGGn7lvM/Rix4K+dYSKq7zqahwRi0/
-	 7HGhEQHivXwglAyy28ZLhb5ijPr55SH493XqV/pmGnc73NM7eKGqHBmNIdDQveIJgQZvP
-	 5GoouE0Ll6ZWcEvjX+0EeIF/wu1STbayjJVexbDAxOeUGnTS5krphq/ikxDmkMnAAXQbG
-	 Urm8XmZC1pkqaUrRoaILBPjRV2bI2S0zQd7kIARTKffz4sRcA8H92+PkzrdWoRrbwTtdc
-	 FJFpF1GePRk5Kx/MH9LMvgkw0UseXcz9KV4rQU2W521NKbyot2vNUfcXqN7417JFuFg==
+	bh=edeFsPdlpbi2sRrsJ6WboAEXAraelAP/+7ZDOdWV+kQ=;
+	b=fklQFD9733iBKKWEH+ua1acg8mrV8wKLejrg8+p0RFYzF0r7vZY8Oj130mYW4VJIZon9
+	 DF1NPnAln7SuiaGrcaV5OPvRyerrTr4DmcdMj2r9O2uSPShawZsaiD3DGylPkrpXOqAGW
+	 hrbY0vSB2Au7OXkNKHucd88ZuvEoy+6C+SclE/HobEETvum5XYTECRb+fbnjDSMrrGp6o
+	 G+B4CgvEoFRnZqKpcz9CT2+nTp/f8vzhOS76d7EBEGMW+z14g8hDG52eVHmsxIwDPpVxR
+	 W2lxJS7q5Qoyc37DJba2OJvVrLn0Y/b7RE6Mxp/aKLq93RioOP7hfwTURLPFHKHfJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMNO4rjJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjZLCyWh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C41607FD43;
-	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE56609AACE;
+	Mon, 21 Dec 2026 17:31:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMNO4rjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB0F1F000DC;
-	Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjZLCyWh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166E31F000D9;
+	Mon, 21 Dec 2026 17:31:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873727;
-	bh=VSuw+Gsgs8EzVzRm7Sb44C0TlALQ25B4Xz/ss08+Sjs=;
+	s=k20260515; t=1797874292;
+	bh=edeFsPdlpbi2sRrsJ6WboAEXAraelAP/+7ZDOdWV+kQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AMNO4rjJ1uxfqAmugmqQfNo46ZfwJrEmcJuTcaBCAocWM7qYAZDbOt28iSpBRU28e
-	 Swy7GTcnhADERrwGdlZohURbym+/00qptIn1QeoU7pR9Wp3163liC+z2/rj+aWtVZw
-	 JqbHzRVNra6cf4LAv8MddGMPRvMbZPE5djGnOXtm6Ykx6KAydYUZprDiQTdu+YXdOF
-	 qPxCGADTnlwRy7slNeaKKPTt60+UBkdY2A0JJLbtrU27eqx3K11xl9TmyjWaRo6nOU
-	 lR6qX7nEjKKzK53JWhkmwDAmcrkJWYC1mMrXtIxtKnpia8x4uh9YFxEjR8rlgaCEmZ
-	 htwP66nuJp3nw==
+	b=jjZLCyWhdtMLaINuOACHJKsaM3XaI190Yw1Er232K9GkSr3mXXb3+MuPdIGDq0E9n
+	 ih5Nb5vzWYJMF6d7pdI7bdWF4WefTg0FqVFxNRtXyfysNUTms8F6sZoKW1r6+iJwgy
+	 PTBwu2GdcyA1eArswAQZbqTEX5zZH7iAjX83cgM/FkmcyCJOCGMW6UmFPRXNwUPPy2
+	 8hoSR7D0ic1NNChKEY55jawutKCSOcrHtBHfhEAy9X3Scmm1Sc8LpXCjCaFfPJsljg
+	 R5C8ByR1RIhH6H+q5Y/1Im5P9mJbGdK28JTmL7smhll5rT/BHyEGemaUXwPxmHCk7J
+	 W35N8QPQVwKUw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+Cc: Frank Li <Frank.Li@nxp.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] spi: cadence-qspi: Prevent SPI NAND continuous reads
-Date: Mon, 21 Dec 2026 11:53:24 -0500
-Message-ID: <20261221171316.1184659-289-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] spi: ingenic: remove dmaengine_desc_free()
+Date: Mon, 21 Dec 2026 11:58:19 -0500
+Message-ID: <20261221171316.1184659-584-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,272 +69,272 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miquel Raynal <miquel.raynal@bootlin.com>
+From: Frank Li <Frank.Li@nxp.com>
 
-[ Upstream commit 3716c71d1c7783c6d731092403eb9f44c2a3a995 ]
+[ Upstream commit 69338914b1d98d2c0dcd6e9617c56907a1b3e2db ]
 
-TI AM62Ax errata i2351, entitled "OSPI: Direct Access Controller (DAC)
-does not support Continuous Read mode with NAND Flash", explains that
-the CS can be deasserted almost at any time during a transfer (basically
-there is an interconnect arbitration every 1023 byte). This is an
-expected internal behaviour of the controller, but this leads to
-spurious CS deasserts. These are totally forbidden during SPI NAND
-continuous read transfers, because they indicate an end of transfer and
-the continuous read is then stopped on the flash side.
+dmaengine_desc_free() is designed for DMA_CTRL_REUSE. If DMA_CTRL_REUSE
+is not set, dmaengine_desc_free() will return -EPERM.
 
-I initially tried to query the flash type and geometry to decide whether
-to apply a spi message size limit (there is a spi helper for that) but
-we cannot reliably get up to the MTD structure to discriminate if it is
-a NOR or a NAND we are playing with (it is not relevant to limit SPI NOR
-transfers, they are not affected). If we actually take this path, what
-limitation shall we enforce? The errata mentions 1023B, this is super
-low, less than a typical page size (about 2k or 4k, for most of them),
-so this is not usable. On my side, I only observed this problem on a
-2-page read in octal DTR mode with more than 12 dummy cycles. The
-writesize summed with the oobsize could be a relevant boundary, but it
-is still quite arbitrary. Hence, I opted for implementing a controller
-capability flag, which then is used to decide whether the SPI NAND
-continuous read feature can be enabled.
+	if (!dmaengine_desc_test_reuse(desc))
+		return -EPERM;
 
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://patch.msgid.link/20261001-winbond-v7-0-rc1-cadence-cont-read-v2-1-703e040b2d07@bootlin.com
+So calling dmaengine_desc_free() does nothing.
+dmaengine_terminate_(a)sync() will free all already allocated descriptors.
+
+Signed-off-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260929190621.3516424-1-Frank.Li@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Backport analysis: spi: cadence-qspi: Prevent SPI NAND continuous
-reads (upstream 3716c71d1c778, merged for v7.4)
+# spi: ingenic: remove dmaengine_desc_free(): backport review for 7.3.6
 
-**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6)
+The commit message calls this a cleanup ("calling dmaengine_desc_free()
+does nothing"). On this hardware the second removed call is also a use-
+after-free read. On Ingenic SoCs, `dmaengine_terminate_async()` frees
+`rx_desc` immediately. The old code then reads `rx_desc->flags` from
+that freed memory, and with slab poisoning on it calls a garbage
+function pointer.
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem `spi: cadence-qspi`. Verb "Prevent". It works around
-  a hardware erratum: SPI NAND continuous reads must not run on TI AM6x
-  OSPI.
-  Record: [spi/cadence-qspi] [prevent] [disable SPI NAND continuous read
-  on TI am654-ospi because of erratum i2351]
-- **1.2 Tags:**
-  - Signed-off-by Miquel Raynal (the MTD/NAND maintainer; he applies to
-    nand/next and created the `mtd/spi-mem-cont-read-for-7.2` tag).
-  - Signed-off-by Mark Brown (SPI maintainer).
-  - Link to the v2 posting.
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3 Bug:**
-  - TI erratum i2351 says the OSPI DAC "does not support Continuous Read
-    mode with NAND Flash".
-  - The controller can drop CS during interconnect arbitration, roughly
-    every 1023 bytes.
-  - A CS deassert ends a SPI NAND continuous read, so the host then
-    reads garbage.
-  - The author reproduced it with a W35N chip on this controller in
-    8D-8D-8D mode with extended dummy cycles: the first 6144 of 8192
-    bytes were correct and the rest read as 0xFF.
-  - Failure mode: silently wrong read data.
-- **1.4** This is not a hidden fix. It is an explicit hardware-erratum
-  workaround.
+## Phase 1: Commit message
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/spi/spi-cadence-quadspi.c`, +8/-0.
-  - Adds a new const `cqspi_am654_mem_caps`.
-  - Adds a compatible check in `cqspi_probe()`.
-  - Scope: single-file, surgical.
-- **2.2** Before: every Cadence instance got `{dtr, per_op_freq}`.
-  After: `ti,am654-ospi` instances get the same two plus
-  `no_cs_assertion = true`. Probe path only.
-- **2.3** Category (h), a hardware workaround or quirk.
-  - The flag has exactly one consumer in this tree:
-    `spinand_cont_read_init()` at `drivers/mtd/nand/spi/core.c:998`.
-  - With the flag set, that function no longer sets
-    `cont_read_possible`.
-  - SPI NAND then falls back to ordinary page-by-page reads.
-- **2.4** The fix is obviously correct: `dtr` and `per_op_freq` are
-  copied unchanged, so only the new flag differs. Regression risk is
-  very low.
-  - SPI NOR is unaffected because only the spinand core reads the flag.
-  - The only cost is losing the continuous-read speed-up on TI SoCs.
+- **1.1** Record: subsystem `spi: ingenic:`; verb "remove"; claimed
+  intent is to drop no-op `dmaengine_desc_free()` calls.
+- **1.2** Record: Signed-off-by Frank Li (author) and Mark Brown (SPI
+  maintainer); Link:
+  patch.msgid.link/20260929190621.3516424-1-Frank.Li@oss.nxp.com. There
+  is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3** Record: the message says `dmaengine_desc_free()` only works
+  for `DMA_CTRL_REUSE` descriptors and returns -EPERM otherwise, and
+  that terminate_(a)sync already frees every descriptor. It does not
+  mention the freed-memory access.
+- **1.4** Record: this is a hidden bug fix. In `spi_ingenic_dma_tx()`
+  the removed call runs right after
+  `dmaengine_terminate_async(ctlr->dma_rx)`, which frees `rx_desc`
+  synchronously on dma-jz4780 (Phase 5).
 
-### Phase 3: Git history
-- **3.1** What exposes the bug is the continuous-read support, not the
-  line being changed:
-  - Core continuous read: 631cfdd0520d1, nand/for-6.12.
-  - Macronix: 11813857864f4, 6.12.
-  - Winbond W35NxxJW: 5e85bff62bccf, 7.2.
-  - Winbond W25NxxJW: e1ff8802ac57a, 7.2.
-  - The capability itself is 38fbe4b3f66e5 (`mtd/spi-mem-cont-read-
-    for-7.2`) and its spinand consumer is 9e3997d3ab661 (nand/for-7.2).
-    Both are in this tree.
-- **3.2** No Fixes: tag. Functionally, this completes 38fbe4b3f66e5 and
-  9e3997d3ab661, which are present here.
-- **3.3** This was v1 patch 4/4 of the March 2026 series. Patches 1–3
-  landed in 7.2. Patch 4 fell through the cracks:
-  - Mark said "they don't apply to even v7.3-rc1".
-  - It was resent as v2 on 2026-10-01 and applied for v7.4.
-  - Without it, 7.2 and 7.3 ship the flag with no controller setting it
-    (`grep` finds no setter in `drivers/spi`).
-- **3.4** The author is the NAND maintainer and wrote the whole series.
-- **3.5** All prerequisites (struct field,
-  `spi_mem_controller_is_capable()` check in spinand) are present. `git
-  apply --check` succeeds cleanly on v7.3.6.
+## Phase 2: Diff analysis
 
-### Phase 4: Mailing list
-- **4.1**
-  - `b4 dig -a` found v1 (2026-03-26, 4-patch series) and v2
-    (2026-10-01, this patch alone).
-  - The code in v1 4/4 matches v2.
-  - Mark Brown applied v2 on 2026-10-13. No NAKs.
-  - On 2026-09-28 Miquel warned: "Without these, people using this
-    controller with continuous read capable devices may observe spurious
-    issues hard to debug".
-- **4.2** Santhosh Kumar K of TI pinged on 2026-06-10 asking why it had
-  not been picked up, so the SoC vendor wants it. Michael Walle reviewed
-  patch 1 of v1.
-- **4.3** The bug comes from the TI erratum (sprz544c) plus the author's
-  own reproduction. There is no external user report.
-- **4.4** Patches 1–3 are already in this tree. This is the last piece.
-- **4.5** A lei search found no stable-list discussion of this patch.
+- **2.1** Record: one file, `drivers/spi/spi-ingenic.c`, +1/−4.
+  Functions touched: `spi_ingenic_prepare_dma()` and
+  `spi_ingenic_dma_tx()`. A single-file surgical change.
+- **2.2** Record:
+  - **Hunk 1** (`dma_submit_error` path): the old code called
+    `dmaengine_desc_free(desc)`, a no-op because REUSE is never set, and
+    then returned an error. The new code just returns the error.
+    Behaviour is unchanged. `vchan_tx_submit()` never fails, so the path
+    is effectively dead anyway.
+  - **Hunk 2** (tx prep failure path): the old code ran
+    `dmaengine_terminate_async(dma_rx)` (which frees `rx_desc`) and then
+    `dmaengine_desc_free(rx_desc)` (which reads `rx_desc->flags`). The
+    new code only runs the terminate.
+- **2.3** Record: memory safety, a use-after-free read.
+  `dmaengine_desc_free()` evaluates `tx->flags & DMA_CTRL_REUSE` (bit 6,
+  0x40). `flags` sits at offset 4 of `struct dma_async_tx_descriptor`.
+  - Normally the stale flags read gives -EPERM and nothing else happens.
+  - KASAN reports a slab-use-after-free.
+  - With slab poisoning (0x6b bytes), bit 6 is set, so the code calls
+    `desc->desc_free`, which holds a poison pointer. That is an oops.
+    This is my own reasoning from the struct layout and was not
+    reproduced.
+- **2.4** Record: the fix is obviously correct. It only deletes calls
+  that cannot do anything legitimate, because the driver never sets
+  REUSE. Regression risk is effectively zero.
 
-### Phase 5: Semantic analysis
-- **5.1** Touches `cqspi_probe()` and a new const struct.
-- **5.2** Effect path: `cqspi_probe` → `host->mem_caps` → spinand probe
-  → `spinand_cont_read_init()` → `spinand_use_cont_read()` on every
-  multi-page MTD read (UBI/UBIFS, `mtd_read`).
-- **5.3** No new callees beyond `of_device_is_compatible()`, which the
-  same function already uses for jh7110 and rzn1.
-- **5.4** Ordinary filesystem or MTD reads of more than one page trigger
-  it on affected boards. No special privilege is needed beyond normal
-  file access.
-- **5.5** The `ti,am654-ospi` compatible appears in AM62, AM62A,
-  AM62P/J722S, AM64, AM65, J7200, J721E, J721S2 and J784S4 DTSI files.
-  - `k3-am62a7-sk.dts` puts a `spi-nand` octal flash on OSPI.
-  - The 7.3 W35N01JW entry has `cont_read_cache_octal_variants` starting
-    with the 8D-8D-8D/24-dummy variant, which is the configuration the
-    author saw corrupt.
+## Phase 3: Git history
 
-### Phase 6: Local tree
-- **6.1** The buggy combination exists here: Winbond continuous read
-  (7.2), the capability (7.2) and the TI DTs. Macronix exposure exists
-  since 6.12.
-- **6.2** Applies cleanly (`git apply --check` passed). No conflicting
-  churn.
-- **6.3** No other fix for this is present. No driver sets
-  `no_cs_assertion` in v7.3.6.
+- **3.1** Record: `git blame` puts all the removed lines in
+  ae5f94cc00a7f ("SPI: add Ingenic JZ47xx driver."), first in v5.16. The
+  buggy code has been present since then.
+- **3.2** Record: there is no Fixes: tag. The effective origin is
+  ae5f94cc00a7f, which is in this tree.
+- **3.3** Record: the file's history in this tree runs up to
+  3974a585be78a. Upstream, bb308b27016c9 (rx-request error path) sits
+  between this tree and the fix, but it touches a different hunk. The
+  fix is standalone (series of 1/1).
+- **3.4** Record: Frank Li (NXP) sent the same cleanup to other drivers:
+  0f6be986ad0eb (i2c: imx-lpi2c) and 71a77ab76e741 (net: allwinner).
+  None of them depend on each other.
+- **3.5** Record: no dependencies. `git apply --check` of the upstream
+  diff succeeds on v7.3.6.
 
-### Phase 7: Subsystem
-- **7.1** SPI controller and SPI NAND storage. Peripheral to important:
-  it affects TI K3 embedded platforms, which are widely used in
-  industrial products.
-- **7.2** The driver is actively maintained. It received many fixes in
-  7.2 and 7.3.
+## Phase 4: Mailing list
 
-### Phase 8: Impact and risk
-- **8.1** Affected: TI K3 SoC users (`ti,am654-ospi`) with a continuous-
-  read-capable SPI NAND (Winbond W35N/W25N, Macronix, GigaDevice).
-- **8.2** Trigger: multi-page reads, a normal operation. It is timing-
-  and arbitration-dependent, and was reproduced reliably in octal DTR
-  with extended dummy cycles.
-- **8.3** Failure: reads return 0xFF instead of the stored data. That is
-  data corruption on read, which can break UBI/UBIFS and boot or rootfs
-  on NAND. Severity HIGH.
-- **8.4** Benefit is high for affected users. Risk is very low: an
-  8-line probe-time flag that falls back to the pre-7.2 read path.
+- **4.1** Record: `b4 dig` found a single revision, v1 [PATCH 1/1],
+  dated 2026-09-29. The thread holds only the patch and Mark Brown's b4
+  "Applied" reply. There was no review discussion, no NAK and no stable
+  nomination.
+- **4.2** Record: sent To: Mark Brown, Cc: Vinod Koul (dmaengine
+  maintainer), linux-spi, imx and LKML. The SPI maintainer applied it.
+- **4.3** Record: no bug report; there is no Reported-by or Link: to
+  one.
+- **4.4** Record: sibling per-driver patches exist (Phase 3.4); each is
+  independent.
+- **4.5** Record: a `lei` search turned up no stable-list discussion.
+  That search may simply have missed, so this is unverified.
 
-### Phase 9: Synthesis
+## Phase 5: Code semantics
+
+- **5.1** Record: functions touched are `spi_ingenic_prepare_dma()` and
+  `spi_ingenic_dma_tx()`.
+- **5.2** Record: `spi_ingenic_dma_tx()` is called from the transfer_one
+  path (line 250) when `can_dma` allows DMA. That covers every DMA SPI
+  transfer on these SoCs.
+- **5.3** Record: `dmaengine_terminate_async()` calls
+  `device_terminate_all` directly, which is
+  `jz4780_dma_terminate_all()`. That function then:
+  - collects every descriptor list with `vchan_get_all_descriptors()`,
+    including `desc_submitted`, where `rx_desc` sits after submit;
+  - frees each descriptor through `vchan_dma_desc_free_list()` →
+    `vchan_vdesc_fini()` → `jz4780_dma_desc_free()` → `kfree()`. The
+    free is synchronous.
+- **5.4** Record: the bad path runs only when tx descriptor preparation
+  fails after rx succeeded. The realistic trigger is a `GFP_NOWAIT`
+  failure of `kzalloc` or `dma_pool_alloc` in `jz4780_dma_desc_alloc()`,
+  i.e. memory pressure on small embedded boards. The descriptor-count
+  limit cannot trigger it, because `can_dma` caps the length using
+  `max_sg_burst`. The path is reachable from ordinary SPI I/O, but
+  rarely.
+- **5.5** Record: the jz4780, x1000 and x1830 SPI nodes in the DTs use
+  `ingenic,*-dma` controllers, and all of those are handled by dma-
+  jz4780.c. So the synchronous free applies on every supported board.
+
+## Phase 6: This tree
+
+- **6.1** Record: this is v7.3.6, and both removed calls are present at
+  lines 168 and 189.
+- **6.2** Record: clean apply.
+- **6.3** Record: there is no other fix for this here. None of the
+  sibling patches are in v7.3..HEAD.
+
+## Phase 7: Subsystem
+
+- **7.1** Record: SPI controller driver for Ingenic MIPS SoCs.
+  Criticality: PERIPHERAL (driver-specific, embedded).
+- **7.2** Record: low activity; only a handful of commits to this file
+  since 2021.
+
+## Phase 8: Impact and risk
+
+- **8.1** Record: affects users of Ingenic JZ47xx, X1000 and X1830 SPI
+  with DMA.
+- **8.2** Record: needs a tx descriptor allocation failure after rx
+  succeeded. That is rare, not directly controllable by unprivileged
+  users, and depends on memory pressure.
+- **8.3** Record: KASAN UAF report, or an oops when slab poisoning is
+  on. The probability is low but the failure is a crash. Severity:
+  MEDIUM.
+- **8.4** Record: benefit is low to moderate, since this is a UAF on an
+  error path. Risk is effectively none, since it only deletes calls that
+  do nothing on this hardware. The ratio is favourable.
+
+## Phase 9: Synthesis
+
 **For backporting:**
-- It is the missing final patch of a 7.2 series whose infrastructure is
-  already in 7.3.6 but has no effect without it.
-- Continuous reads on TI OSPI were newly exposed for Winbond in 7.2.
-- It works around a documented vendor erratum, and the SoC vendor asked
-  for it.
-- It is tiny, applies cleanly, and the fallback is the conservative read
-  path.
+- It removes a real use-after-free read of a just-freed descriptor,
+  present since v5.16.
+- The change is tiny (−4/+1), applies cleanly, has no dependencies and
+  was applied by the SPI maintainer.
 
-**Against:** no external user bug report, and the trigger is
-configuration-dependent. It also gives up a performance feature on TI
-SoCs, but that only reverts to the behaviour that applied before
-continuous-read support for these chips.
+**Against backporting:**
+- The commit is framed as a cleanup and has no bug report.
+- The trigger is rare (an allocation failure) and the driver is niche.
 
 **Unresolved:**
-- I did not confirm which NAND part ships on AM62A7-SK.
-- I did not reproduce the failure myself.
+- No reproduction or KASAN log exists.
+- The slab-poison crash scenario is inferred from code, not observed.
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (the author tested on a W35N with
-   this controller).
-2. Fixes a real bug: PASS (erratum plus reproduction).
-3. Important issue: PASS (silent read corruption).
-4. Small and contained: PASS (+8 lines).
-5. No new features or APIs: PASS (sets an existing capability).
-6. Applies to the local tree: PASS (clean).
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (trivially correct deletion; in
+   mainline/next since next-20261001).
+2. Fixes a real bug: PASS (the UAF read of `rx_desc` on the tx-failure
+   path).
+3. Important issue: PASS, marginally (memory-safety bug; crash under
+   poisoning; rare trigger).
+4. Small and contained: PASS (5 lines, one file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS (`git apply --check` succeeds).
 
-**Exception category:** hardware quirk or erratum workaround.
+**Exception categories:** none apply.
 
-### Verification
-- [Phase 1] Read the full commit message of 3716c71d1c778. Tags: two
-  SoBs and a Link only.
-- [Phase 2] Diff: +8 lines, one new const caps struct and a compatible
-  check. `dtr`/`per_op_freq` unchanged.
-- [Phase 3] `git describe --contains`:
-  - 38fbe4b3f66e5 → `mtd/spi-mem-cont-read-for-7.2`.
-  - 9e3997d3ab661 → nand/for-7.2.
-  - 5e85bff62bccf and e1ff8802ac57a → nand/for-7.2.
-  - 631cfdd0520d1 and 11813857864f4 → nand/for-6.12.
-- [Phase 3] `grep no_cs_assertion`: defined at `include/linux/spi/spi-
-  mem.h:402`, consumed only at `drivers/mtd/nand/spi/core.c:998`. No
-  setter in `drivers/spi` in v7.3.6.
-- [Phase 3] Checked upstream (origin/master, v7.4-rc5): no later commit
-  references 3716c71d1c778 as fixed.
-- [Phase 4] `b4 dig -a` found v1 4/4 (2026-03-26) and v2 (2026-10-01).
-  Read both threads: Mark's "don't apply to v7.3-rc1", Miquel's warning
-  about hard-to-debug issues, TI's ping, Mark's apply notice. No
-  objections.
-- [Phase 4] lei search turned up no stable-list discussion.
-- [Phase 5] `git grep ti,am654-ospi`: nine K3 DTSI files.
-  `k3-am62a7-sk.dts` has an octal `spi-nand` on OSPI.
-- [Phase 5] `winbond.c`: W35N01JW has `cont_read_cache_octal_variants`
-  with 8D-8D-8D/24 dummy first.
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6: clean.
-- UNVERIFIED: the exact NAND part on AM62A7-SK; whether other Cadence
-  integrations (non-TI) are affected (the patch deliberately limits the
-  flag to TI).
+**Decision:** this is a zero-risk, tiny change that removes a genuine
+use-after-free on an error path in code present since v5.16. The benefit
+is modest but the risk is nil, so I lean YES.
 
-The patch is a small, low-risk erratum workaround. It completes a fix
-series already in this tree, and it prevents silent read corruption on
-TI K3 boards with continuous-read-capable SPI NAND, a combination this
-tree already enables.
+## Verification
+- [Phase 1] Read the upstream commit 69338914b1d98 (`git show`): tags
+  are only the two SoBs and the Link.
+- [Phase 2] `include/linux/dmaengine.h:1735-1747`:
+  `dmaengine_desc_free()` reads `tx->flags`, returns -EPERM unless REUSE
+  is set, and otherwise calls `desc->desc_free`. `DMA_CTRL_REUSE` =
+  1<<6. `flags` is the second field of `struct dma_async_tx_descriptor`
+  (line 624).
+- [Phase 3] `git blame -L 160,192`: the removed lines come from
+  ae5f94cc00a7f, which `git describe --contains` places in the v5.16
+  merge window.
+- [Phase 3] `git log v7.3..HEAD` for this file and the sibling drivers'
+  files: nothing related.
+- [Phase 3] `git show bb308b27016c9`: an independent hunk in
+  `spi_ingenic_request_dma()`, not needed.
+- [Phase 3] Upstream siblings 0f6be986ad0eb and 71a77ab76e741 exist and
+  are independent.
+- [Phase 4] `b4 dig -a`: single v1 1/1. `b4 dig -m`: the thread has 2
+  messages (patch plus Mark's Applied). Vinod Koul was on Cc.
+- [Phase 4] `lei` search for stable discussion: no results (UNVERIFIED
+  whether any exists).
+- [Phase 5] `drivers/dma/dma-jz4780.c:574-598`: `terminate_all` collects
+  all lists and frees them synchronously. `virt-dma.h:185-195` shows
+  `desc_submitted` is included. `virt-dma.c:112-120` with `virt-
+  dma.h:116-129` shows `desc_free`/`kfree` is reached when REUSE is
+  clear. `jz4780_dma_desc_free()` calls `kfree(desc)`.
+- [Phase 5] `jz4780_dma_desc_alloc()` uses `GFP_NOWAIT` for both
+  allocations, so a NULL return from prep is possible.
+  `spi_ingenic_can_dma()` bounds `len` by `max_sg_burst`.
+- [Phase 5] DTs `jz4780.dtsi`, `x1000.dtsi` and `x1830.dtsi`: the SPI
+  nodes use `ingenic,*-dma` controllers, all matched in `dma-
+  jz4780.c:1106-1118`.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  upstream diff passes.
+- UNVERIFIED: the oops under slab poisoning comes from code reasoning
+  about the 0x6b pattern having bit 6 set; it was not run.
+
+I couldn't delete the scratch directory `/tmp/ingenic-dig`, which holds
+the downloaded lore thread. The safety check blocked it because it had
+become the working directory. You can remove it with `rm -r
+/tmp/ingenic-dig`.
 
 **YES**
 
- drivers/spi/spi-cadence-quadspi.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/spi/spi-ingenic.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
-index c31e225f240a8..d272b43d298f6 100644
---- a/drivers/spi/spi-cadence-quadspi.c
-+++ b/drivers/spi/spi-cadence-quadspi.c
-@@ -1741,6 +1741,12 @@ static const struct spi_controller_mem_caps cqspi_mem_caps = {
- 	.per_op_freq = true,
- };
+diff --git a/drivers/spi/spi-ingenic.c b/drivers/spi/spi-ingenic.c
+index adcf85bccbcc0..65a7be2c70a19 100644
+--- a/drivers/spi/spi-ingenic.c
++++ b/drivers/spi/spi-ingenic.c
+@@ -164,10 +164,8 @@ spi_ingenic_prepare_dma(struct spi_controller *ctlr, struct dma_chan *chan,
+ 	cookie = dmaengine_submit(desc);
  
-+static const struct spi_controller_mem_caps cqspi_am654_mem_caps = {
-+	.dtr = true,
-+	.per_op_freq = true,
-+	.no_cs_assertion = true,
-+};
-+
- static int cqspi_setup_flash(struct cqspi_st *cqspi)
- {
- 	struct platform_device *pdev = cqspi->pdev;
-@@ -1798,6 +1804,8 @@ static int cqspi_probe(struct platform_device *pdev)
- 	host->mode_bits = SPI_RX_QUAD | SPI_RX_DUAL;
- 	host->mem_ops = &cqspi_mem_ops;
- 	host->mem_caps = &cqspi_mem_caps;
-+	if (of_device_is_compatible(pdev->dev.of_node, "ti,am654-ospi"))
-+		host->mem_caps = &cqspi_am654_mem_caps;
+ 	ret = dma_submit_error(cookie);
+-	if (ret) {
+-		dmaengine_desc_free(desc);
++	if (ret)
+ 		return ERR_PTR(ret);
+-	}
  
- 	cqspi = spi_controller_get_devdata(host);
- 	if (of_device_is_compatible(pdev->dev.of_node, "starfive,jh7110-qspi"))
+ 	return desc;
+ }
+@@ -186,7 +184,6 @@ static int spi_ingenic_dma_tx(struct spi_controller *ctlr,
+ 					  &xfer->tx_sg, DMA_MEM_TO_DEV, bits);
+ 	if (IS_ERR(tx_desc)) {
+ 		dmaengine_terminate_async(ctlr->dma_rx);
+-		dmaengine_desc_free(rx_desc);
+ 		return PTR_ERR(tx_desc);
+ 	}
+ 
 -- 
 2.53.0
 

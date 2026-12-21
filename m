@@ -1,93 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871632;
-	b=Dit4+IN9K4wsHi+7Zt4JE5x0zrRdFkADkzzVA13y5QdcLt6AhdVRHbAMPaOlslNbePQ8
-	 /53UFhwFBaRCmXX00i/Z1h2U08dg9/XDOO1H5/2bkRYsjnFmAJutb5Afgr0ZVUxhgappi
-	 lyHESmvcR3TZu6n0wX6j27+1TAqIS5niKnHlHQXSowjbTVaHXy4KqEViWeox1ONYh+u0n
-	 xIc5SJ5dvwkZcofungOmJmTvzwNLFHXkQTbYSzAg7bOHCbfARWPIgAbwYprufr1dtiXL5
-	 AmXSLQvBugGlQbSWLQpqXJAMiquZsgz0GuR4xXu+Dz+V53po+omYM3d8HKLUuUbuHzA==
+	t=1797873494;
+	b=1ThqiAmy2bZc2cZcig/1AbeKve0wl01xsuWXbkO/Dl8sXBiNPMBnrUjh/PNPo4wSDgU+
+	 JUXD2YoDjBj8nG/nI7PL6Qf6kFBxAQ83TerWT5bsaiCIGdvr4/RzB3qR+7Ux4KPA3r9LY
+	 jZUgzycLb2WTfjuJgkIuU0Kylm4Uor9HNAqLKAgbGgCOCdcR8l3jc4DsZDYuR5ulGVR3y
+	 eqAJO+fu6onbTxZAQSOE+fqIMZz74WkO2+s1mgxz6/uijwMTFVGaTpGugzYe4Qqd9huCd
+	 QkouPgpi2OIj/j2+I6cVJlpwWdHSvmJ0EoOwZBLkZA+zPchLu09ORKnolISguD8SqUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871632;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=qNX2OCz9jDNxmuynrmTB/gvP2BoFVZQmFniNVBRE0SI=;
-	b=QjuvSUL+LIFXMZriVNkfniG4AT8ewJ6HQhy/QeJjYuLAI+K2lyEVF7mGpwN5zgwSiXvk
-	 /Vh3TehZuDqk+OE+JJ6EtLMF7u3BnsA32xqpafFenYKG0SVuuJvQNe8B42SCaNVS1eIs6
-	 g6YRvtVvWJS9CHhv6f4riWv4/YUMv+rWk6ScBdCvWL3vKwWYdJNNbkmpJmXf6nUEZATHF
-	 EA8R2FJztPtnwaMld5Nc4DuBVbJ0PgqvERStVd4/VrRbdaWaA9k8WGQSDOwL4WMvmbuuP
-	 cMwxZuJV307glUQK9KYI6obC9ok+wklcfzmLHvcMherwvU9CcgJdL9lwKtO1WYTM4iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873494;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=/E+35tDKq0vJTJ5lK6EUb80LIDQ+3W/le3aUDylgj1A=;
+	b=2OvwaR7CebA2qAHzcRhWUYpI+9NifCLEOl2mT5EjuqobnwVS8OI6MHgrRga3n+J4GuEk
+	 NaO+N9cpMf8Z/EpPGHV+9pMuIpabltTgtSfBtzJXw3FaoUtzNz6K3ZPGRvpuLR8Vaoi4K
+	 Dwfsv/kWWbA6qhcGdj+pDOkoiTwTjzr5O2Uf5wFCHPMy97KTAkdZMDY/PVKImYrAO7LoS
+	 cP6h910BM7t19Jd818njHNm/zoxwTKscyHcvmPSo8HaZkYsh67fS8wtUuk9GjHPoQarT2
+	 oV8mu+TNaWYToFGFNxe5XhvqPfPCELdhPr6Ex2F0/am8ePMY9QW56AZsHtvdeMWUX3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL0pfCYK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhyPQbOq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8292F606A31A;
-	Mon, 21 Dec 2026 16:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F6F6073B4D;
+	Mon, 21 Dec 2026 17:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL0pfCYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C681F000D9;
-	Mon, 21 Dec 2026 16:47:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhyPQbOq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875B81F00ACA;
+	Mon, 21 Dec 2026 17:18:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871632;
-	bh=qNX2OCz9jDNxmuynrmTB/gvP2BoFVZQmFniNVBRE0SI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aL0pfCYKyLj328Tc6TZgLXgC0uIq36FOA/lSRPNNaP4nGoH0HKHGQafsym+ybOSaY
-	 ZzRu1npjvZU64Ds4O1iMfQDOu8PlWzveW36DvNbKh7myrko1zx9ACOZBKI7Bfv97Jx
-	 IGB791GzmwOf4yW/WrdMlgj2SLqZp8ZtIgGGb1fcz/Pa3fUy4NpsSHaC0hckLXrBhE
-	 ojykWNHa+kzIwExHPgHxuo4Otk+bQgL1IiyBTnUFfwVXs6L4aCnYQmgVd1YA8k8qLD
-	 WaDHvrWXLXqVThZbI+kTFW6UUN0DASelm2PmeiuQCygah1Yyu7Q/CLwD+LMMfx/Psv
-	 n+F7KudWViZiQ==
-Date: Mon, 21 Dec 2026 16:47:01 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
- cycles when relevant
-Message-ID: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
- <878q1nddxf.fsf@bootlin.com>
- <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
- <878q1iaakj.fsf@bootlin.com>
+	s=k20260515; t=1797873494;
+	bh=/E+35tDKq0vJTJ5lK6EUb80LIDQ+3W/le3aUDylgj1A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZhyPQbOq+cvefHTfaLTZqfFMGBP6tp/giqFr/jlzdmW9+f7tWVHXN2GBO9Ug5e1EN
+	 7MYnch7lpoZL0wskL9XzG4GpH/5pPYSplwY7MUnt4m4tOia3yNvjX0DUrcUvJvvffq
+	 QCz6dYxGu26+lY8593v5w6i2eOfxfeKqrfS55eZC76igF55ntyi2njE4l0UV651CT2
+	 FnoSfmqTO/9ZCidXfThGF/GXEQpq9/y2kJduk8bGmi/H8nQQEK5QROeXfHj3SB15pP
+	 dymjPT4P+jqdvEsdLgIpp8KtOGH/T3Qm0K2NALHhK8MnKCIw4deN5dxxq6UsWlSG3d
+	 HCpjevQ4g2wDw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Jonas Rebmann <jre@pengutronix.de>,
+	Mark Brown <broonie@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	linux-spi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] spi: spidev_test: rewrite unescape() to stay in bounds
+Date: Mon, 21 Dec 2026 11:51:15 -0500
+Message-ID: <20261221171316.1184659-160-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -97,65 +63,367 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="r3V0OXfq9b/oOi2B"
-Content-Disposition: inline
-In-Reply-To: <878q1iaakj.fsf@bootlin.com>
-X-Cookie: Love IS what it's cracked up to be.
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+From: Jonas Rebmann <jre@pengutronix.de>
 
---r3V0OXfq9b/oOi2B
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+[ Upstream commit c79bbeadabc07e9a4c68ca16a3744a2264d6fbae ]
 
-On Mon, Dec 21, 2026 at 04:59:56PM +0100, Miquel Raynal wrote:
-> On 17/12/2026 at 18:22:50 GMT, Mark Brown <broonie@kernel.org> wrote:
-> > On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
+unescape() could read the source buffer out of bounds for inputs like
+"\\x" and could write the destination buffer out of bounds due to lack
+of checking against the len parameter.
 
-> >> These were marked RFC, I didn't thought you would try to apply them, I
-> >> instead wanted to show off what was going on since it is a pretty
-> >> impacting series.
+For better readability and consistency, rewrite it as a simplified
+version of unescape_string() in string_helpers.h. This includes
+rearranging src and dst parameters.
 
-> > I track everything with b4 review which works with things in git, and
-> > frankly so many people are sending things in various states which can't
-> > be applied that I'm just getting incredibly frustrated with the whole
-> > idea anyway independently of any given series.
+Signed-off-by: Jonas Rebmann <jre@pengutronix.de>
+Link: https://patch.msgid.link/20260924-spi-sun4i-spidev_test-v7-13-126e31a07fdc@pengutronix.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-> I haven't transitioned to b4-review yet, looks like a great tool
-> though. Maybe it would be worth asking Konstantin for some magic feature
-> that sends a message to the author of a series you cannot apply and
-> therefore breaks your workflow? LWN shows you've been very **very** busy
+LLM Generated explanations, may be completely bogus:
 
-I did mention being able to reply to unapplied stuff from within the
-tool to him already, though probably the message would be basically the
-same as the one I sent you which I've been sending in this situation
-since forever.
+**Backport `c79bbeadabc07` to the checked-out v7.3.6 tree.** Its
+`spidev_test` utility still reads past the end of an incomplete
+hexadecimal escape and ignores the output-buffer length. The fix works
+independently of the other patches in its series. A three-way file merge
+succeeded, the resulting utility compiled, and its corrected parser
+passed 65 sanitizer-backed checks.
 
-> during the 7.4 cycle by the way, congratulations!
+### Phase 1 — Commit message
 
-There's still literally hundreds of serieses of backlog to get through
-one way or another ATM :/
+| Step | Record: |
+|---|---|
+| 1.1 | The subsystem is `spi: spidev_test`. The verb is “rewrite,” and
+the stated purpose is to keep escape decoding within the source and
+destination buffers. |
+| 1.2 | The complete trailers are `Signed-off-by: Jonas Rebmann
+<jre@pengutronix.de>`, `Link:` to the [v7
+submission](https://patch.msgid.link/20260924-spi-
+sun4i-spidev_test-v7-13-126e31a07fdc@pengutronix.de), and `Signed-off-
+by: Mark Brown <broonie@kernel.org>`. There are no reporter, tester,
+reviewer, acknowledgement, `Fixes`, or stable trailers. |
+| 1.3 | The author identifies two defects: incomplete input can make the
+decoder read beyond the source, and the decoder never checks `len`
+before writing. The body gives an example but no crash trace, affected
+release, or field report. |
+| 1.4 | This is an explicit bounds fix. The readability changes are
+secondary. The new loop enforces a limit that the old function accepted
+as an argument but never used. |
 
-> So I guess I'll anyway try sending this massive 70-patch conversion
-> series (still working on it), you'll tell me if you want it to be
-> handled differently.
+### Phase 2 — Diff analysis
 
-Sure, that sounds good - base it off -rc1 when that is released or
-something.
+| Step | Record: |
+|---|---|
+| 2.1 | One file changes, `tools/spi/spidev_test.c`, with 21 insertions
+and 17 deletions. The affected functions are `unescape()` and
+`transfer_escaped_string()`. |
+| 2.2 | Hunk 1 includes `<ctype.h>`. Hunk 2 validates both hexadecimal
+digits before consuming an escape, checks capacity for each output byte,
+and returns the number written. Hunk 3 updates the sole caller for the
+new source-first argument order. All three changes concern command-line
+data parsing. |
+| 2.3 | The old code assumes `%2x` consumed two digits. A one-digit
+conversion can succeed, and end-of-input can return `EOF`, which passes
+the old `if (!match)` check. The unconditional four-byte advance can
+therefore take the next loop test past the source terminator. The caller
+allocates `strlen(str)` bytes, sufficient for ordinary decoding, but the
+old loop has no write limit if it continues past the input. [Local
+decoder](/home/sasha/linux-cve/tools/spi/spidev_test.c:95) |
+| 2.4 | The new digit checks short-circuit at the terminator, and both
+output paths respect capacity. There is a compatibility change worth
+recording: malformed escapes can now be sent literally. Two literal
+backslashes followed by `x41` also produce different bytes. The old
+parser emitted a backslash and `A`, while the new parser preserves all
+five input bytes. |
 
---r3V0OXfq9b/oOi2B
-Content-Type: application/pgp-signature; name="signature.asc"
+### Phase 3 — Git history
 
------BEGIN PGP SIGNATURE-----
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the unchecked loop, four-byte advance, and writes
+to `30061915be6e3`, which added terminal input in 2015. Ancestry checks
+place it in v4.1-rc1 and v4.1, after v4.0. Commit `a20874f78be63` later
+added the incomplete `sscanf()` return check. Both are ancestors of
+local `HEAD`. |
+| 3.2 | The candidate has no `Fixes:` target to follow. Inspection of
+`30061915be6e3` independently confirmed the origin. |
+| 3.3 | The similarly titled `0278b34bf15f8` fixed a different defect by
+changing `strlen(str + 1)` to `strlen(str)` in the caller. It left the
+decoder untouched. Upstream history places the candidate last in a
+series that also changed transfers, buffer selection, and diagnostics. |
+| 3.4 | Jonas Rebmann previously added word-delay support to this
+utility in `3ec83a377a995` and authored several patches in the series.
+The listed SPI maintainer is Mark Brown, who signed off on this commit.
+[SPI maintainership](/home/sasha/linux-cve/MAINTAINERS:25838) |
+| 3.5 | No earlier series patch is a functional prerequisite. The
+candidate uses standard C library operations, and its exact decoder
+compiled and passed tests in the local utility without the preceding
+changes. |
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspWAQACgkQJNaLcl1U
-h9AIawf/VZvF3SWe23Xi37wFO0mNIYKO7zR5tpCTamuaco+/i04Z4YH1etHEpRx5
-1fZbxP7DKw48bOlcHXLQVWBonQYoSCdnv3jxYAOs0pRDVzR3IE9bKdpHRAjbsSmo
-kJw6WZJWTy0SaER6qyHNnM2pC+F4HM1AtR2mcZODx1MTg/uBQc1AU5hpdfMJK2LJ
-7RdwuRAqUFUrtTUa8um+ZgKKn7J9zO/RtTEkkmL3sHNL8w53Py8wV8OF8ThpE3ly
-hxwz1xLKdvUCDoZxTueMfOKKcthq4kwtS1wmUq7eVjVRzkIAFlM8qC8bB0weYfwr
-MrLgumw+WOIK3M25eL0uLAIwYMX+rA==
-=++fD
------END PGP SIGNATURE-----
+### Phase 4 — Mailing-list research
 
---r3V0OXfq9b/oOi2B--
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the v7 submission by patch ID. The series ran
+from v1 through v7, with the bounds fix introduced in v2. Comparing the
+archived revisions showed the same edited lines across v2–v7 despite
+surrounding context changes. The v7 patch had zero direct replies. Mark
+Brown’s series-level reply identified the commit by hash. [Original
+patch](https://lkml.iu.edu/2609.3/01485.html) · [v2 cover
+letter](https://lkml.iu.edu/2609.2/02168.html) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/25/697) |
+| 4.2 | `b4 dig -w` listed Mark Brown, Jonas Rebmann, Marc Kleine-Budde,
+`linux-spi@vger.kernel.org`, `linux-kernel@vger.kernel.org`, and
+`kernel@pengutronix.de`. Brown’s sign-off and reply establish maintainer
+involvement. No independent test or review trailer was recorded. |
+| 4.3 | The commit link leads to the patch submission. The v2 cover
+letter attributes discovery of the pre-existing issue to Sashiko. I
+found no separate user crash report, sanitizer report, or affected-user
+count for this defect. [Author’s
+account](https://lkml.iu.edu/2609.2/02168.html) |
+| 4.4 | The submission was patch 13/13. The preceding patches add such
+things as compare mode, split transfers, and diagnostics. The parser
+backport needs none of them. [Series and patch
+list](https://patchew.org/linux/20260924-spi-
+sun4i-spidev._5Ftest-v7-0-126e31a07fdc%40pengutronix.de/) |
+| 4.5 | I found no stable nomination, objection, or reason to withhold
+this candidate in the archives searched. The broader stable-list search
+returned nine messages, all concerning the separate 2016 allocation fix.
+[Stable-list archive results](https://lore-
+kernel.gnuweeb.org/stable/?q=spidev_test+unescape) |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | `unescape()` implements the decoder. `transfer_escaped_string()`
+is the only other modified function. |
+| 5.2 | Within the local utility, `main()` calls
+`transfer_escaped_string()` when `input_tx` is set. That function is the
+only caller of `unescape()`. Both run in the userspace process.
+[Dispatch](/home/sasha/linux-cve/tools/spi/spidev_test.c:506) |
+| 5.3 | The caller allocates TX and RX buffers, decodes into TX, passes
+the returned byte count to `transfer()`, and frees both buffers.
+`transfer()` uses that count for `SPI_IOC_MESSAGE(1)`. [Allocation and
+call](/home/sasha/linux-cve/tools/spi/spidev_test.c:340) · [Transfer
+ioctl](/home/sasha/linux-cve/tools/spi/spidev_test.c:152) |
+| 5.4 | The reachable option is **`-p`**. `parse_opts()` takes its value
+from `optarg`. The program then opens and configures the device before
+invoking the decoder. The `-i` file-input path bypasses it. [Option
+parsing](/home/sasha/linux-cve/tools/spi/spidev_test.c:308) · [Device
+setup](/home/sasha/linux-cve/tools/spi/spidev_test.c:455) |
+| 5.5 | A search of `tools/spi` found no sibling decoder with this
+pattern. The kernel has a separate `string_unescape()` implementation.
+The candidate borrows its structure without introducing a dependency on
+it. [Kernel helper](/home/sasha/linux-cve/lib/string_helpers.c:324) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `HEAD` is `1a0388846138e`, tagged **v7.3.6**. Its tracked source
+contains the ignored `len`, incomplete conversion check, and fixed four-
+byte advance. |
+| 6.2 | **Minor context adjustment.** Default `git apply --check` failed
+on the adjacent `transfer()` declaration. With two context lines, the
+caller hunk still encountered a different RX-allocation block. With one
+context line, all hunks applied. A separate three-way file merge
+succeeded without conflicts and produced the byte-identical full file
+used for the build and tests. |
+| 6.3 | The 2016 allocation correction is present. Inspection of the
+current parser and path-limited history found no equivalent decoder fix.
+|
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this change. The affected component is the
+userspace SPI testing utility. The patch touches no SPI core, driver, or
+UAPI file. |
+| 7.2 | The local `tools/spi` history shows occasional changes over
+several years. The most recent local change to `spidev_test.c` was word-
+delay support in 2024. The driver subsystem has continued to receive
+fixes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is people running this utility with
+command-line TX data and access to a spidev device. |
+| 8.2 | The trigger is input-dependent and deterministic at the parser
+level. On the normal CLI path, an unprivileged user can reach it if
+device permissions allow opening and configuring the device. The utility
+has no explicit root check. Field frequency is unknown. |
+| 8.3 | **MEDIUM overall severity.** The verified defect is an out-of-
+bounds read in the utility, with possible further reads and writes
+because the output loop is unbounded. A process crash or corruption is a
+possible consequence. A kernel crash, privilege escalation, and a field
+occurrence were not established. |
+| 8.4 | **Moderate benefit, low regression risk.** This removes a
+concrete memory error from a reachable path with one private helper
+change. The principal trade-off is that existing invocations using
+malformed or overlapping escapes can transmit different bytes. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** the defect exists locally, the failure follows from the
+code and verified conversion behavior, and the isolated backport builds
+and passes bounds tests. **Against:** the affected population is narrow
+and some command-line inputs change meaning. **Unresolved:** field
+incidence and physical-device testing. |
+| 9.2 | The six requested criteria are assessed below against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6). |
+| 9.3 | No exception category applies. This qualifies as a memory-safety
+bug fix. |
+| 9.4 | Backport the parser fix on its own to v7.3.6. The tested three-
+way result resolves the contextual differences without importing any
+series features. |
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Source lookahead and
+destination writes are bounded. The patched decoder passed 65
+ASan/UBSan-backed checks. |
+| 2. Fixes a real bug affecting users | PASS | The local `-p` path
+reaches the faulty decoder with user-supplied text. |
+| 3. Important issue | PASS | An out-of-bounds access with possible
+process-memory corruption warrants fixing in a shipped utility. |
+| 4. Small and contained | PASS | One file, +21/−17, with 69 lines in
+the default unified diff including context and headers. |
+| 5. No new feature or API | PASS | The signature change is private, and
+the patch updates its sole caller. |
+| 6. Applies to the local tree | PASS | The three-way result matched the
+compiled and tested backport byte for byte. |
+
+### Verification
+
+- **Phase 1.** Read the Makefile version, exact release tag, Git commit
+  body, and trailers. Initial sandbox commands failed before execution
+  because `/tmp` had exhausted its inodes. The checkout checks succeeded
+  on retry. The matching project directory had no `memory/` index.
+- **Phase 2.** Inspected the unified diff, `--numstat`, and both local
+  function bodies. Checked the host C library’s `%2x` results for empty,
+  single-digit, nonhexadecimal, and two-digit inputs. The returns were
+  `EOF`, `1`, `0`, and `1`, respectively.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  allocation-fix diffs, and checked ancestry against `HEAD` and the
+  release boundary. Reviewed path-limited file, author, and decoder
+  history and the SPI `MAINTAINERS` entry. Confirmed the candidate is in
+  `origin/master`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Compared raw archived
+  patch revisions, read the cover letters and maintainer replies, and
+  checked the v7 thread and stable-list searches. Direct lore queries
+  encountered HTTP 403/503 responses. The public-inbox mirror and
+  mailing-list archives supplied the discussion and search results.
+- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
+  established the callers, option dispatch, allocations, ioctl, and
+  separate file-input path. Searched neighboring SPI tools and inspected
+  the kernel string helper.
+- **Phase 6.** Checked default and reduced-context application, then
+  compared an independent three-way merge with the context-adjusted
+  file. Built the full utility using this checkout’s SPI UAPI headers.
+  The temporary patched copy’s decoder matched upstream byte for byte.
+  The tracked source still matched `HEAD` afterward.
+- **Phase 7.** Read the SPI subsystem entry and compared the last 20
+  path-limited commits for `tools/spi` and `drivers/spi`.
+- **Phase 8.** Checked CLI device setup and privilege checks. Ran the
+  corrected parser under AddressSanitizer and UndefinedBehaviorSanitizer
+  on plain text, valid binary escapes, incomplete and unrecognized
+  escapes, adjacent backslashes, and destination capacities from zero
+  through one beyond input length. All 65 output, length, and buffer
+  checks passed.
+- **Phase 9.** Compared the measured diff, local applicability, test
+  results, and user impact against the checkout’s stable rules.
+  **Unverified:** no physical SPI transfer was tested because no
+  `/dev/spidev*` device was available. The verdict does not rely on a
+  field crash, exploit, or estimate of affected users.
+
+**YES**
+
+ tools/spi/spidev_test.c | 38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
+
+diff --git a/tools/spi/spidev_test.c b/tools/spi/spidev_test.c
+index b16fb381a4c8d..d3b2d33b8ae45 100644
+--- a/tools/spi/spidev_test.c
++++ b/tools/spi/spidev_test.c
+@@ -13,6 +13,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <ctype.h>
+ #include <errno.h>
+ #include <getopt.h>
+ #include <fcntl.h>
+@@ -96,28 +97,31 @@ static void hex_dump(const void *src, size_t length, size_t line_size,
+  *  Unescape - process hexadecimal escape character
+  *      converts shell input "\x23" -> 0x23
+  */
+-static int unescape(char *_dst, char *_src, size_t len)
++static int unescape(char *src, char *dst, size_t size)
+ {
+-	int ret = 0;
+-	int match;
+-	char *src = _src;
+-	char *dst = _dst;
++	char *out = dst;
+ 	unsigned int ch;
+ 
+-	while (*src) {
+-		if (*src == '\\' && *(src+1) == 'x') {
+-			match = sscanf(src + 2, "%2x", &ch);
+-			if (!match)
+-				pabort("malformed input string");
++	while (*src && size--) {
++		if (src[0] == '\\' && src[1] != '\0') {
++			src++;
++
++			if (src[0] == 'x' &&
++			    isxdigit((unsigned char)src[1]) &&
++			    isxdigit((unsigned char)src[2]) &&
++			    sscanf(&src[1], "%2x", &ch)) {
++				*out++ = (unsigned char)ch;
++				src += 3;
++				continue;
++			}
+ 
+-			src += 4;
+-			*dst++ = (unsigned char)ch;
+-		} else {
+-			*dst++ = *src++;
++			*out++ = '\\';
++			if (!size--)
++				break;
+ 		}
+-		ret++;
++		*out++ = *src++;
+ 	}
+-	return ret;
++	return out - dst;
+ }
+ 
+ static void transfer(int fd, uint8_t const *tx, uint8_t const *rx, size_t len)
+@@ -355,7 +359,7 @@ static void transfer_escaped_string(int fd, char *str)
+ 	if (!rx)
+ 		pabort("can't allocate rx buffer");
+ 
+-	size = unescape((char *)tx, str, size);
++	size = unescape(str, (char *)tx, size);
+ 	transfer(fd, tx, rx, size);
+ 	free(rx);
+ 	free(tx);
+-- 
+2.53.0
+

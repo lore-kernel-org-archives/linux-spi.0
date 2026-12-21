@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874987;
-	b=jHteTyHsjxPGtAsayITNRTMjJZstFqqcjn9kUFxFMhQvW/uhC5BIPkMiUyRz1giJbACz
-	 Qga3U52TwB3RLJfNeQFZkJTmZjjrQOmg0OyCrdJrY7wSaIhU7zTV5xDukmouCB99EQuqf
-	 OwRM3ZDB0kU5nZyx43Bg552fMllhH+ffRCMgxLoF0QBJtXoWGhSf8Z2IFMr08eQd81mC+
-	 Hha51/1QEM2zJns6RGybxKkT/KD3leHYEYqtqIrprkRtJa1Xbub1HZTX7Aq7lHLoDyPYO
-	 E2puWPcRgEXw8kKdBRor4WseNVTFIZs9zkKXgxKLnz/5ATCXO1qPiNqCHDQw1/Hj5cg==
+	t=1797875143;
+	b=xPxtE80LDggevgoF+X/MszRcq4ldrA0fa20Nxo87uMlqyCI+S422+FhRpm4NUO7RDy3S
+	 pUwPvjH8aFG6yoe7V7+dHFGRDwDyL5CvhQ5bd65Up1YnnyvhqtCM1W4ynhAZsoTDTsrzA
+	 oo5fFLCl5g5T3jQi4NWUgF40uvWq9Sd4ey9Y38/L4OV+B4+jPIi7OYwLNzXpvxzD9gQza
+	 FHE7FoRP7kmv+sP1XkYSGMp54O1I8jwobZ3HLMvFaNzQzX9c4IJrvWeem+PVA4mTplyBr
+	 R4zR1Tk/iYJvKSnACgwJLalaKA0R+rcSGT64DInTYeRUUmhlYAMZd9gJ6OxVj+trCKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yYArGpYeDtntzHo2M8LMlO+cR0K8zQVxou0CIWrYUdk=;
-	b=DTQV5tsqWuLcDc6IM89A7+eRTAgQagwDBJCbnaS3/2mhGwGpcEasIqyXU/dikr7dnown
-	 ZmB2zT54T62WpXVMTFt/r/XeLzcxkUpFdT7DgGfTUGlGO/zjx36ohncfOgva09PT4H5Js
-	 Mk4f81KaTxuHUtP8CQj+/aODPkv/1SK0Z823iRl3Txd8Q/zpIJN2V4tpKTpLFN+oNfNBq
-	 0dRje7hF/32RXJ93ZQ7WaGKDCzCkJCTToPGvXlx5DdGLD1jMXactz7VSqYy/LmMkscw2p
-	 2DgQ4fZxwpcGxYzcVMaSbLlblK9ynMRyZ7W7idLOLfEgvEFK1V7DTt5nSzWxiWcfc1g==
+	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
+	b=Zfzr0dBqYEpML09qfvioyuZ3DCU+DFQH5y05kVayZ+mKHKe4JHirCl10xr1GcpfxwjpG
+	 13uzRWMhyX8EUAFqo9JUOES2SJkl7TzEU1V5nAErmg2LsL3HOoh0hSaR+Hh5r4JTnaJ0R
+	 l9ZZkrXgqIwVAVuJ3KEib1P3RW4pRDh1SlQ8/DMOpF5fonjrdbwKXQpLwgCJyD4K4DKHL
+	 EvBlaMAy4hMozTnVL4fTs9NNbi2vLvV7KpoW0tHxSyhB84otEMno+siFXTj9PTHlCqEQZ
+	 K210lGkD3ir4XkX/Gga3KkIlogbHjy4ObzHuyrpPF447pxdMLl5+tJv5f387vSKsnlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMlF27F3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E257760C62AB;
-	Mon, 21 Dec 2026 17:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1ABA608A206;
+	Mon, 21 Dec 2026 17:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMlF27F3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2711F000DB;
-	Mon, 21 Dec 2026 17:43:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1E1F000DA;
+	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874986;
-	bh=yYArGpYeDtntzHo2M8LMlO+cR0K8zQVxou0CIWrYUdk=;
+	s=k20260515; t=1797875142;
+	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JMlF27F363GXLF5qdUfHhcxdWsWVFZdeeBaikIaDmNrzfH4RHwv4Wae4ion1RmIs1
-	 KU4xusXej8mA3iv4vJDk3eZsuPDMifyy6QBHwHVwd94mHWdmn+uDCIrldO47yborD9
-	 gnYzdyGGExIQgJcMgoBEY/4Ovlb6vUpWhp1UQV5qdU0Zj+/ZOIlkD3n12UoIwUajL2
-	 yn1msuWsuJ/q+/aYJ4xiHZrIbvUnM120S9dIZPiYWjnntN5IBQfCt65jtmuUE49ncp
-	 0P8NAzXNIz/401WTJlP2X065IFSMqwAx0G+JZXT+NOKQiwkHR8lkVyZKv8A23ROPT9
-	 Jo6Nk6y490Y9g==
+	b=ZaCyQDn6LX4KliPm99+bwnXHP6FLx81DBhbl/dpcnk3liKb4ibjwsq1xhyvV9SuTh
+	 9k5UUAz2q9mk5uPMzMC7GPQfBI4s2m9DW1uldps8+frVse3dHgR2UBsW4snqMD0ev4
+	 kb2aq3byLvDD12D2Uhpn9V3LarkzFn/wykL7EBrPDc8WTWcyPSo1nOyNUdznVnhjHG
+	 giZOscVBAo0u2w74Xosg77GjCpxe6TTkrqP237S9+nbX187CNs3MHIFOLsuKIKU5PW
+	 AMAcJT/I08Di7esoafK9NkIBJUbELgcStOgW8u87QO6NKovUJrg7Fs+WdDhAp1iT/N
+	 v4mLDLmWiedzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
+Cc: Chunfa Zhang <zcf1810@163.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: use dmaengine_get_dma_device() for DMA mapping
-Date: Mon, 21 Dec 2026 12:04:52 -0500
-Message-ID: <20261221171316.1184659-977-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] spi: fix zero-length scatterlist entries for vmalloc buffers
+Date: Mon, 21 Dec 2026 12:06:20 -0500
+Message-ID: <20261221171316.1184659-1065-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,357 +69,345 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peng Fan <peng.fan@nxp.com>
+From: Chunfa Zhang <zcf1810@163.com>
 
-[ Upstream commit cb5a15943d7d9c78cc5bef86ee080010c1029c70 ]
+[ Upstream commit daa9bdb942a6d90f6560f94f4a4804c66430b1dc ]
 
-Replace chan->device->dev with dmaengine_get_dma_device(chan) in the
-SPI core (spi.c) and SPI mem (spi-mem.c) DMA mapping helpers so that
-DMA mapping goes through the correct device when the DMA controller
-has per-channel IOMMU domains (chan_dma_dev=true).
+spi_map_buf_attrs() sizes the sg table with
 
-Assisted-by: Claude:claude-opus-4-6
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260916-spi-dma-v1-1-2b30657d373d@nxp.com
+	DIV_ROUND_UP(len + offset_in_page(buf), desc_len)
+
+but fills the entries with
+
+	min(desc_len, min(len, PAGE_SIZE - offset_in_page(buf)))
+
+Those two expressions only agree when a page boundary coincides with a
+chunk boundary.  On 64K pages with a controller whose max_seg_size is
+smaller than PAGE_SIZE, a buffer that is not page aligned produces a
+table that is one or more entries too large, and the trailing entries are
+filled with length 0.
+
+dma_map_sgtable() maps every entry up to sgt->orig_nents, so such an
+entry reaches dma_direct_map_sg() -> dma_direct_map_page(size = 0).
+dma_capable() computes end = addr + size - 1, i.e. addr - 1 for a zero
+sized mapping, which is false for any buffer above the device DMA mask,
+and swiotlb_map() then calls swiotlb_tbl_map_single(size = 0) ->
+swiotlb_do_find_slots(), where
+
+	BUG_ON(!nslots);
+
+fires because nr_slots(0) is 0.  On 4K pages desc_len always equals
+PAGE_SIZE and the page boundary absorbs the offset, which is why this has
+only been observed after switching to 64K pages.
+
+Fix the entry count to match the way the loop consumes the buffer.
+
+Signed-off-by: Chunfa Zhang <zcf1810@163.com>
+Link: https://patch.msgid.link/179334613930.227576.16591083055909656623@163.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cb5a15943d7d` to the checked-out **v7.3.6** tree. Its SPI code
-still maps buffers through the DMA controller device even when the
-channel has its own mapping device. On hardware with a separate IOMMU
-domain for that channel, the resulting DMA address need not be valid for
-the transfer. The patch applies cleanly, both changed files compiled,
-and a before-and-after test verified the device chosen for mapping and
-unmapping. [SPI message mapping](/home/sasha/linux-
-cve/drivers/spi/spi.c:1449) · [DMAengine device
-selection](/home/sasha/linux-cve/include/linux/dmaengine.h:1806)
+**Backport `daa9bdb942a6` to the checked-out `v7.3.6` tree.** Its SPI
+mapper contains the faulty scatterlist count, and the patch applies
+without modification. The change prevents a reported kernel `BUG()` by
+making the allocation agree with the loop that fills it. The corrected
+count passed independent arithmetic tests. Hardware validation of the
+fix remains unverified.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `spi`, action `use`. The stated intent is to
-use the DMAengine channel’s mapping device for SPI messages and SPI-
-memory operations. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-6` · `Signed-off-by:
-Peng Fan <peng.fan@nxp.com>` · `Reviewed-by: Frank Li
-<Frank.Li@nxp.com>` · `Link: https://patch.msgid.link/20260916-spi-
-dma-v1-1-2b30657d373d@nxp.com` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies the root cause and the condition that
-exposes it. SPI reads `chan->device->dev` directly, bypassing channel-
-specific mapping when `chan_dma_dev` is set. The message gives no
-affected release, observed fault, reproducer, or crash trace. |
-| 1.4 Hidden fix | The neutral verb “use” describes a correctness fix.
-The old and new expressions return different devices on a supported
-DMAengine configuration. |
+| 1.1 Subject | `spi` is the subsystem and `fix` is the action. The
+stated intent is to eliminate zero-length scatterlist entries when
+mapping vmalloc buffers. |
+| 1.2 Tags | `Signed-off-by: Chunfa Zhang <zcf1810@163.com>` and
+`Signed-off-by: Mark Brown <broonie@kernel.org>`. The `Link` trailer
+points to the [v2 submission](https://patch.msgid.link/179334613930.2275
+76.16591083055909656623@163.com). These are the complete trailers. |
+| 1.3 Body | The author describes a crash observed after switching to 64
+KiB pages. The allocator counts the initial page offset as transfer
+data, while the fill loop consumes only actual bytes and restarts
+segmentation at each page boundary. An overcount can therefore send a
+zero-length entry to DMA mapping. The body identifies the SWIOTLB
+assertion but gives no kernel release or stack trace. |
+| 1.4 Hidden fix | This is an explicit correctness fix. Its scope also
+includes the `CONFIG_HIGHMEM` kmap case because that case shares the
+vmalloc counting branch. |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/spi/spi-mem.c` +4/−4 and `drivers/spi/spi.c`
-+2/−2. Six assignments change across three functions in one subsystem. |
-| 2.2 Hunk behavior | `spi_controller_dma_map_mem_op_data()` selects the
-channel’s mapping device for outgoing TX or incoming RX.
-`spi_controller_dma_unmap_mem_op_data()` makes the identical directional
-selection on completion. `__spi_map_msg()` resolves TX and RX
-independently before mapping transfers. Its saved devices are
-subsequently used for synchronization, normal unmap, and partial-failure
-cleanup. |
-| 2.3 Mechanism | DMA mapping takes a `struct device *`. The IOMMU
-scatterlist mapper looks up the domain for that device and installs the
-mapping there. Passing the controller device can therefore leave the
-buffer unmapped in the channel’s domain. [IOMMU scatterlist
-mapping](/home/sasha/linux-cve/drivers/iommu/dma-iommu.c:1412) |
-| 2.4 Quality | The helper returns the channel device when
-`chan_dma_dev` is set and the original controller device otherwise. The
-SPI core’s `dma_map_dev` and parent fallbacks, and SPI-memory’s parent
-fallback, retain their existing precedence. Regression risk is low. The
-OMAP ordering caveat is recorded below. |
-
-### Phase 3 — Git history
+## Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | Core blame points to the
-`master`-to-`controller` rename `8caab75fd2c2`. Following the expression
-backward found `3fc25421f55e`, first released in v3.17. SPI-memory
-inherited the choice in `c36ff266dc82`, first released in v4.18. The
-relevant semantic change came later: `ab650ef6d548` introduced per-
-channel device selection in v5.11. Tegra’s per-channel IOMMU
-implementation, `321c0a15f027`, first appeared in v7.2 and is in this
-checkout. |
-| 3.2 `Fixes` target | No trailer to follow. Direct ancestry checks
-confirmed the original core and SPI-memory code, the DMAengine helper,
-and the Tegra provider change are ancestors of local `HEAD`. |
-| 3.3 Related history | `367cea239fc9` corrected partial-map cleanup,
-`af6aaacd42f7` cleared cached devices on unmap, and `9b81a87c5244` added
-KUnit coverage. These address mapping lifetime and ownership. The six
-assignments under review still select the controller device. |
-| 3.4 Author | Path-limited history shows prior SPI contributions by
-Peng Fan, including `cc1273dfac26` and `2d9a744685bc`. The local
-`MAINTAINERS` entry names Mark Brown as SPI maintainer. [SPI maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25838) |
-| 3.5 Prerequisites | Both files already include `<linux/dmaengine.h>`.
-The local helper implements the required semantics, and the patch
-applies independently. The subsequent upstream file-history search found
-no follow-up mentioning this helper or per-channel IOMMU in the searched
-commit messages. |
+| 2.1 Inventory | One hunk in `drivers/spi/spi.c`, 18 insertions and 2
+deletions, all in `spi_map_buf_attrs()`. |
+| 2.2 Before and after | The old code rounds up `(len + offset) /
+desc_len` once. The replacement counts the bytes in the first page, the
+chunks needed for each subsequent full page, and the chunks in the final
+partial page. This models the existing fill loop, which stops at either
+the segment limit or the page boundary. [Local count and fill
+loop](/home/sasha/linux-cve/drivers/spi/spi.c:1342) |
+| 2.3 Mechanism | This is a scatterlist sizing error on the normal DMA
+preparation path. An overcount can leave entries after all bytes have
+been consumed. Independent arithmetic tests also found undercounts when
+the segment size does not divide the page size. In that case the local
+loop can exhaust its entry count with bytes left over. |
+| 2.4 Quality | The fix changes only the count for page-backed buffers.
+The revised calculation matched the fill loop in 113,712 exhaustive
+reduced-page cases, 384 comparisons using 4 KiB and 64 KiB pages, and
+30,000 compiled C comparisons. The C checks included zero lengths and
+used the count and fill expressions extracted from the candidate. |
 
-### Phase 4 — Mailing list
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. `-a`
-found one revision, v1. Frank Li reviewed it. Mark Brown raised a
-specific concern about OMAP McSPI using different channels per chip
-select, then accepted the patch upstream. The five-message thread
-contains no NAK or stable nomination.
-[Submission](https://patch.msgid.link/20260916-spi-
-dma-v1-1-2b30657d373d@nxp.com) · [Brown’s review
-comment](https://lore.kernel.org/r/fb9f84f1-15cc-44d5-93bc-
-dd19e6ab9690@sirena.org.uk) |
-| 4.2 Recipients | `b4 dig -w` identified Peng Fan’s two addresses, Mark
-Brown, Frank Li, `imx@lists.linux.dev`, `linux-spi@vger.kernel.org`, and
-`linux-kernel@vger.kernel.org`. Li’s two replies carry the same review
-and count as one reviewer. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-thread and targeted archive search supplied no separate incident report,
-hardware test result, or affected-user count. |
-| 4.4 Series | The archive returned one standalone patch. The maintainer
-acknowledgment identifies it as `[1/1]`. |
-| 4.5 Stable discussion | Searches of the stable archive by subject,
-helper name, and `chan_dma_dev` returned no matching discussion. A
-control query on the same endpoint retrieved the v7.3.6 release
-discussion. This establishes the search result only. |
+| 3.1 Blame and introduction | `65598c13fd66` introduced the offset
+formula in v4.3, when `desc_len` equalled `PAGE_SIZE`. `df88e91bbfd1`
+first allowed a smaller device segment size in v4.6 while retaining that
+formula. `ce99319a182f` supplied the present page-aware fill calculation
+in v4.17. All three are ancestors of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame, the
+historical diffs, and release-tag ancestry establish the sequence above
+independently. |
+| 3.3 Related history | Recent local changes address partial-map
+rollback, DMA-device bookkeeping, and KUnit coverage. They leave the
+count intact. The candidate was submitted as a standalone patch. |
+| 3.4 Author | A path-limited author search found this candidate as
+Chunfa Zhang’s only `drivers/spi/` commit in the inspected
+`origin/master` history. Mark Brown is the listed SPI maintainer and
+signed the commit. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25838) |
+| 3.5 Prerequisites | The patch uses existing local variables and
+arithmetic helpers. The complete local `spi_map_buf_attrs()` body
+matches the candidate’s parent. No prerequisite backport was identified.
+|
 
-### Phase 5 — Code semantics
+## Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `__spi_map_msg()`,
-`spi_controller_dma_map_mem_op_data()`, and
-`spi_controller_dma_unmap_mem_op_data()`. |
-| 5.2 Callers | `spi_map_msg()` calls `__spi_map_msg()` from the
-transfer pump. Four KUnit cases also call it. Both SPI-memory helpers
-are called by `atmel_qspi_dma_transfer()`, `atcspi_dma_trans()`,
-`stm32_ospi_tx_dma()`, `stm32_qspi_tx_dma()`, and
-`ti_qspi_exec_mem_op()`. |
-| 5.3 Callees | Core mapping reaches `spi_map_buf_attrs()` and
-`dma_map_sgtable()`. SPI-memory goes through `spi_map_buf()` and
-`spi_unmap_buf()`. The core retains a separate mapping device for each
-direction. The DMAengine client documentation explicitly prescribes this
-helper for scatterlist mapping. [DMAengine client
-contract](/home/sasha/linux-cve/Documentation/driver-
-api/dmaengine/client.rst:130) |
-| 5.4 Reachability | An authorized `spidev` caller can reach the core
-path through `SPI_IOC_MESSAGE`, `spidev_message()`, `spi_sync()`, the
-transfer pump, and `spi_map_msg()`. For SPI-memory, `spi_mem_exec_op()`
-can dispatch to `atcspi_exec_mem_op()`, which calls `atcspi_dma_trans()`
-for eligible transfers. That function passes the mapped scatterlist to
-the selected DMA channel. [spidev dispatch](/home/sasha/linux-
-cve/drivers/spi/spidev.c:494) · [ATCSPI DMA transfer](/home/sasha/linux-
-cve/drivers/spi/spi-atcspi200.c:304) |
-| 5.5 Similar patterns | Tegra Quad SPI already uses
-`dmaengine_get_dma_device()` separately for RX and TX. Driver-private
-direct accesses also exist, including in `spi-ep93xx.c`. Their exposure
-would require a separate provider and call-path analysis. [Tegra Quad
-SPI](/home/sasha/linux-cve/drivers/spi/spi-tegra210-quad.c:787) |
+| 4.1 Revisions and review | `b4 dig` matched v2 by patch ID. It found
+v1 on October 21 and v2 on October 30, 2026. The additional v1 posting
+was a sign-off spelling resend. Brown objected to v1 returning success
+for a wholly zero-length transfer because callers and KUnit rely on an
+error. V2 dropped that early return. It was the latest revision found.
+[Maintainer review](https://lore.kernel.org/r/179304133837.199157.673055
+0891265304113.b4-review@b4) · [v2 submission](https://patch.msgid.link/1
+79334613930.227576.16591083055909656623@163.com) |
+| 4.2 Recipients | `b4 dig -w` identified Chunfa Zhang, Mark Brown,
+`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown
+reviewed v1 and acknowledged applying v2 to his SPI tree. [Maintainer re
+ply](https://lore.kernel.org/r/179357789840.1716893.13299052372879866631
+.b4-ty@b4) |
+| 4.3 Bug report and testing | The v2 submission says a reporter hit the
+`BUG()` on an arm64 board running 6.1.158 with 64 KiB pages. The author
+reported 20,000 randomized comparisons against the fill loop and
+explicitly said the fix had not been boot-tested on hardware. The number
+of affected systems is unknown. [Author’s test notes](https://patch.msgi
+d.link/179334613930.227576.16591083055909656623@163.com) |
+| 4.4 Series | The maintainer identified the patch as `[1/1]`. The
+review change concerned zero-length error handling. The sizing change
+carried forward from v1. |
+| 4.5 Stable discussion | Searches of the stable archive by exact
+subject and by `spi_map_buf_attrs` plus `nslots` returned no matches.
+Neither retrieved review thread contained a stable nomination or an
+objection to backporting. |
 
-### Phase 6 — Local tree
+## Phase 5 — Call paths and impact surface
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. All six old assignments are present. The local Tegra
-GPCDMA driver configures the channel device’s IOMMU, sets
-`chan_dma_dev`, and programs the channel stream ID. The Tegra264 device
-tree supplies `iommu-map`. TI K3 also uses the flag for channel-specific
-coherency. [Tegra provider](/home/sasha/linux-
-cve/drivers/dma/tegra186-gpc-dma.c:1547) · [Tegra264 device
-tree](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:99)
-· [TI K3 provider](/home/sasha/linux-cve/drivers/dma/ti/k3-udma.c:423) |
-| 6.2 Applicability | `git apply --check --verbose` succeeded. The
-`spi.c` hunk moved by nine lines. Both patched translation units
-compiled to x86-64 objects with SPI and SPI-memory enabled for the
-check. |
-| 6.3 Equivalent fix | Direct inspection of the assignments and the
-related local history found no equivalent local fix. The earlier cleanup
-changes use whichever devices SPI selected. |
+| 5.1 Function | `spi_map_buf_attrs()` is the sole modified function. |
+| 5.2 Callers | `__spi_map_msg()` calls it for TX and RX buffers on
+transfers accepted by the controller’s `can_dma()` callback. The other
+direct caller is `spi_map_buf()`, used by the SPI-memory DMA helper.
+[Message mapping](/home/sasha/linux-cve/drivers/spi/spi.c:1449) · [SPI-
+memory mapping](/home/sasha/linux-cve/drivers/spi/spi-mem.c:39) |
+| 5.3 Callees | The mapper allocates the table with `sg_alloc_table()`,
+resolves each page with `vmalloc_to_page()` or `kmap_to_page()`, fills
+entries with `sg_set_page()`, and calls `dma_map_sgtable()`. The DMA
+layer passes `sgt->orig_nents` to the backend. [SPI
+mapper](/home/sasha/linux-cve/drivers/spi/spi.c:1352) · [DMA
+mapping](/home/sasha/linux-cve/kernel/dma/mapping.c:331) |
+| 5.4 Reachability | The synchronous transfer path and SPI worker both
+reach the message pump, which invokes `spi_map_msg()`. Userspace
+`spidev` operations can reach the pump, but `spidev` allocates its
+transfer buffers with `kmalloc()`. That trace establishes ordinary SPI
+I/O reachability only. An unprivileged trigger for the affected buffer
+branch was not verified. [Message pump](/home/sasha/linux-
+cve/drivers/spi/spi.c:1990) · [spidev buffers](/home/sasha/linux-
+cve/drivers/spi/spidev.c:589) |
+| 5.5 Similar patterns | A search under `drivers/spi/` found the faulty
+offset-plus-length expression only in this mapper. TX, RX, and the SPI-
+memory wrapper share the correction. |
 
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** These are shared SPI message and SPI-
-memory paths. Exposure depends on the controller’s DMA configuration. |
-| 7.2 Activity | The last 20 local `drivers/spi/` commits include OMAP
-DMA setup, Meson DMA unmap, and Tegra chip-select fixes. The subsystem
-is actively maintained. |
-
-### Phase 8 — Impact and risk
+## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Platform- and configuration-specific. The affected
-path requires SPI DMA and a channel whose DMA mapping device differs
-from the controller device. |
-| 8.2 Trigger | An ordinary DMA-eligible message or SPI-memory data
-operation is sufficient under that configuration. Device selection is
-deterministic. A process with access to a suitable spidev node can
-submit a message. Deployment permissions and field frequency are
-unverified. |
-| 8.3 Severity | **HIGH for affected I/O.** Selecting the wrong device
-can produce a DMA address that the active channel cannot use, causing
-the transfer to fail. The wrong device was demonstrated locally. A
-physical IOMMU fault, corruption, or system crash was not observed. |
-| 8.4 Trade-off | High benefit for affected transfers and low regression
-risk. One limitation is concrete: OMAP’s `omap2_mcspi_can_dma()` assigns
-channels for the current chip select, while `__spi_map_msg()` reads the
-controller’s channel pointers before calling `can_dma()` in its transfer
-loop. This patch cannot correct a stale channel pointer on entry. The
-review and source establish the ordering concern, but no new OMAP
-regression was demonstrated. [OMAP channel selection](/home/sasha/linux-
-cve/drivers/spi/spi-omap2-mcspi.c:1438) · [SPI mapping
-order](/home/sasha/linux-cve/drivers/spi/spi.c:1458) |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The old count and page-limited fill loop are both
+present. [Local source](/home/sasha/linux-cve/drivers/spi/spi.c:1344) |
+| 6.2 Apply check | `git apply --check --index --verbose` succeeded. The
+sole hunk matched with a nine-line offset and required no edits. |
+| 6.3 Other fixes | Local history includes fixes for element size,
+integer types, and zero-length dummy transfers. None corrects this
+count. Comparing the function with the candidate parent also ruled out
+an equivalent local fix. |
 
-### Phase 9 — Synthesis
+## Phase 7 — Subsystem context
 
-**9.1 Record:** The case for backporting rests on the local DMAengine
-contract, a provider that implements per-channel domains, six verified
-wrong-device selections in the source, and a clean standalone
-correction. The limits are the OMAP channel-publication order, the
-absence of a field report, and the lack of an end-to-end hardware test.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**. This is shared SPI core code used by
+DMA-capable controllers. Exposure depends on the transfer buffer and DMA
+device. |
+| 7.2 Activity | The latest 20 local `drivers/spi/` commits include DMA
+setup and mapping-error fixes in OMAP and Meson drivers. The core file
+also has recent DMA error-handling work. |
 
-**9.2 Record:** Assessment against the requested stable criteria. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7)
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Exposed systems use SPI DMA with a vmalloc or
+qualifying highmem kmap buffer and a device segment limit smaller than
+the page. The workspace’s current `.config` disables SPI. That
+configuration cannot exercise the path, but the checked-out tree
+supports affected configurations. |
+| 8.2 Conditions | The mismatch depends on the page offset, length, and
+segment limit. It is deterministic. The 64 KiB observation is credible,
+but page size alone does not determine exposure. The local DMA helper
+accepts a device-specific segment limit and defaults to 64 KiB.
+Frequency and unprivileged reachability remain unverified. [DMA segment
+limit](/home/sasha/linux-cve/include/linux/dma-mapping.h:667) |
+| 8.3 Severity | **CRITICAL when the assertion fires.** The local
+direct-mapping backend passes each entry’s length to
+`dma_direct_map_phys()`. If an empty entry takes the bounce path and the
+resulting allocation size is zero, this tree reaches `BUG_ON(!nslots)`
+in `swiotlb_search_pool_area()`. These are the local function names
+corresponding to the reporter’s stack description. [Direct DMA
+mapping](/home/sasha/linux-cve/kernel/dma/direct.c:608) · [SWIOTLB
+sizing](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1586) ·
+[Assertion](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1174) |
+| 8.4 Trade-off | **High benefit for exposed systems, low regression
+risk.** The change prevents malformed DMA tables and a reported crash.
+Its scope is one calculation, its arithmetic was independently checked,
+and v2 addresses the maintainer’s error-handling concern. The main
+residual uncertainty is hardware validation. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting rests on the reported hardware
+failure, the matching local defect and assertion, the tested correction,
+maintainer review, and a clean apply. The limits are the configuration-
+specific exposure, unknown incidence, and lack of a verified post-fix
+hardware run.
+
+**9.2 Record:** The candidate meets the requested stable criteria.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The helper implements the
-documented contract. Both files compiled, and the before-and-after test
-exercised both directions and both fallback policies. |
-| Fixes a real bug | PASS | The local functions demonstrably pass the
-wrong device when a channel advertises its own mapping device. |
-| Important issue | PASS | The wrong mapping domain can prevent SPI DMA
-I/O from completing successfully. |
-| Small and contained | PASS | Six assignment replacements in three SPI
-functions. |
-| No new feature or API | PASS | Uses an existing inline helper. |
-| Applies to the local tree | PASS | Clean application and successful
-object builds against this checkout. |
+| Obviously correct and tested | PASS | The count models the existing
+loop page by page. Both the author’s tests and independent comparisons
+passed. |
+| Fixes a real user-affecting bug | PASS | Reported arm64 board failure
+and independently verified local counting error. |
+| Important issue | PASS | A malformed DMA entry can reach a kernel
+`BUG()`. |
+| Small and contained | PASS | One function, one hunk, 18 additions and
+2 deletions. |
+| No new feature or API | PASS | Internal arithmetic change. |
+| Applies to the local tree | PASS | Index-aware dry run succeeded
+without adjustment. |
 
-**9.3 Record:** No exception is needed. This is a runtime DMA
-correctness fix.
+**9.3 Record:** No exception category is needed. This qualifies as a
+runtime crash fix.
 
-**9.4 Record:** The demonstrated device-selection error and the narrow
-correction justify backporting to this checkout.
+**9.4 Record:** Backport the reviewed v2 commit unchanged to `v7.3.6`.
 
-### Verification
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject on `origin/master`, read the full commit and
-trailers with `git show`, and verified upstream ancestry with `git
-merge-base --is-ancestor`. |
-| 2 | Inspected `git show --numstat` and every hunk. Read the local
-helper, both fallback paths, cached device uses, DMA mapping
-implementation, and IOMMU domain lookup. |
-| 3 | Ran line-limited blame, path-limited expression and message
-searches, recent file history, and author history. Read the origin and
-provider commits. Checked adjacent release tags by ancestry to establish
-the first releases cited above. |
-| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m` and read all five archived
-messages. Direct HTML access failed, including HTTP 403 responses. The
-b4 mailbox supplied the thread. After initializing b4’s search
-configuration, the all-list query returned that same thread. The stable
-endpoint returned 404 for the candidate queries and results for control
-queries. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace the message pump, spidev dispatch, the five SPI-
-memory callers, DMAengine registration, map/sync/unmap, and comparable
-driver code. |
-| 6 | Verified `HEAD`, Makefile version, prerequisite ancestry, local
-assignments, and DMA-provider configuration. Ran the clean-application
-check and compiled temporary patched copies of both files. The sandbox
-initially failed because `/tmp` had exhausted its inodes. The checks
-completed using a temporary directory in the checkout, which was
-removed. A final diff confirmed the reviewed sources match `HEAD`. |
-| 7 | Read the SPI `MAINTAINERS` entry and the 20 most recent path-
-limited subsystem commits. |
-| 8 | Compiled and ran the actual changed function bodies and local
-DMAengine helper with instrumented mapping calls. Tested absent,
-ordinary, and per-channel devices independently for TX and RX, with and
-without `dma_map_dev`. **Before:** wrong map/unmap device in 10/18
-message cases and 12/36 directional SPI-memory cases. **After:** 0/18
-and 0/36. Inspected OMAP’s callback ordering separately. |
-| 9 | Compared those results with the local stable rules.
-**Unverified:** physical DMA execution, a field incident or affected-
-user count, and runtime behavior when switching OMAP chip selects. The
-verdict rests on the verified mapping-device error. |
+| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
+describe`. Scoped subject searches located the upstream object on
+`origin/master`. Read its full message and trailers. |
+| 2 | Read the patch, `--numstat`, and the local fill loop. Compared old
+and revised counts against loop consumption. All 113,712 reduced-page
+cases and 384 page-size checks passed for the revision. Compiled the
+extracted C expressions with undefined-behavior instrumentation and
+passed 30,000 further comparisons across 4, 16, and 64 KiB pages. |
+| 3 | Ran bounded line blame, inspected the introducing and intermediate
+diffs, checked ancestry against release tags and `HEAD`, and searched
+file and author history. Verified the count’s origin, the introduction
+of sub-page segment limits, the later fill-loop fix, and the SPI
+maintainer entry. |
+| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
+Read both review threads and the v1 resend. Direct web fetches failed,
+and one `lei` query timed out. `b4` and its archive client recovered the
+messages. Two scoped stable-archive searches returned the archive’s no-
+match response. |
+| 5 | With semcode unavailable, searched the source for direct callers,
+wrapper callers, sibling expressions, and `spidev` buffer allocation.
+Read the SPI pump, scatterlist allocator, DMA dispatch, direct mapper,
+and SWIOTLB allocation path. |
+| 6 | Compared the full local mapper with the candidate parent, searched
+local history for equivalent fixes, and ran the index-aware apply check.
+The function bodies matched, the patch applied, and the tracked worktree
+had no changes. |
+| 7 | Read `MAINTAINERS` and the latest 20 path-limited subsystem
+commits to verify ownership and activity. |
+| 8 | Checked `.config`, DMA segment defaults, bounce-buffer size and
+alignment handling, and the zero-slot assertion. **Unverified:** post-
+fix hardware behavior, incidence, and an unprivileged trigger. Kernel
+KUnit tests were inspected but not run. |
+| 9 | Compared the verified results with the checked-out stable rules.
+The technical decision requires neither a stable nomination nor an
+assumption about deployment prevalence. |
 
 **YES**
 
- drivers/spi/spi-mem.c | 8 ++++----
- drivers/spi/spi.c     | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ drivers/spi/spi.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-index 5f973ebfb8b6e..189d3c332c314 100644
---- a/drivers/spi/spi-mem.c
-+++ b/drivers/spi/spi-mem.c
-@@ -46,9 +46,9 @@ int spi_controller_dma_map_mem_op_data(struct spi_controller *ctlr,
- 		return -EINVAL;
- 
- 	if (op->data.dir == SPI_MEM_DATA_OUT && ctlr->dma_tx)
--		dmadev = ctlr->dma_tx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_tx);
- 	else if (op->data.dir == SPI_MEM_DATA_IN && ctlr->dma_rx)
--		dmadev = ctlr->dma_rx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_rx);
- 	else
- 		dmadev = ctlr->dev.parent;
- 
-@@ -92,9 +92,9 @@ void spi_controller_dma_unmap_mem_op_data(struct spi_controller *ctlr,
- 		return;
- 
- 	if (op->data.dir == SPI_MEM_DATA_OUT && ctlr->dma_tx)
--		dmadev = ctlr->dma_tx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_tx);
- 	else if (op->data.dir == SPI_MEM_DATA_IN && ctlr->dma_rx)
--		dmadev = ctlr->dma_rx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_rx);
- 	else
- 		dmadev = ctlr->dev.parent;
- 
 diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index c0bce20bac564..17bf07182358f 100644
+index 17bf07182358f..bd4d7cdd0634b 100644
 --- a/drivers/spi/spi.c
 +++ b/drivers/spi/spi.c
-@@ -1456,14 +1456,14 @@ int __spi_map_msg(struct spi_controller *ctlr, struct spi_message *msg)
- 		return 0;
+@@ -1340,8 +1340,24 @@ static int spi_map_buf_attrs(struct spi_controller *ctlr, struct device *dev,
+ 	int i, ret;
  
- 	if (ctlr->dma_tx)
--		tx_dev = ctlr->dma_tx->device->dev;
-+		tx_dev = dmaengine_get_dma_device(ctlr->dma_tx);
- 	else if (ctlr->dma_map_dev)
- 		tx_dev = ctlr->dma_map_dev;
- 	else
- 		tx_dev = ctlr->dev.parent;
- 
- 	if (ctlr->dma_rx)
--		rx_dev = ctlr->dma_rx->device->dev;
-+		rx_dev = dmaengine_get_dma_device(ctlr->dma_rx);
- 	else if (ctlr->dma_map_dev)
- 		rx_dev = ctlr->dma_map_dev;
- 	else
+ 	if (vmalloced_buf || kmap_buf) {
+-		desc_len = min_t(unsigned long, max_seg_size, PAGE_SIZE);
+-		sgs = DIV_ROUND_UP(len + offset_in_page(buf), desc_len);
++		size_t off = offset_in_page(buf);
++		size_t first = min_t(size_t, len, PAGE_SIZE - off);
++		size_t rest;
++
++		desc_len = min_t(size_t, max_seg_size, PAGE_SIZE);
++		/*
++		 * The buffer is first split at page boundaries, then every
++		 * piece is split into desc_len chunks.  Sizing the table with
++		 * DIV_ROUND_UP(len + off, desc_len) does not model that and
++		 * leaves zero-length entries whenever a page boundary does
++		 * not coincide with a chunk boundary (which trips
++		 * BUG_ON(!nslots) in swiotlb on 64K pages).
++		 */
++		sgs = DIV_ROUND_UP(first, desc_len);
++		rest = len - first;
++		sgs += (rest / PAGE_SIZE) * DIV_ROUND_UP(PAGE_SIZE, desc_len);
++		if (rest % PAGE_SIZE)
++			sgs += DIV_ROUND_UP(rest % PAGE_SIZE, desc_len);
+ 	} else if (virt_addr_valid(buf)) {
+ 		desc_len = min_t(size_t, max_seg_size, ctlr->max_dma_len);
+ 		sgs = DIV_ROUND_UP(len, desc_len);
 -- 
 2.53.0
 

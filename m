@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797971578;
-	b=mdHI5umS+fHpn/rS9Ag3AsPyrOn+xE8O6wRlyNmaMWEfTHG7DtZfbOvjbMCp6J24O4ki
-	 kWug+qJBsyf/XJqvlIVmZjlLHCOxmoFkw1JT0olsAdsukPhOB6CuNMJyNph23pV84bH/5
-	 sBAg+g/UGacghsP+9TZt1/5FJ74xj5i5jbEZ5AO1M4HNDT4hwfpoN+JgnEywX6gXROE1U
-	 YN5CgVlU8APAQ6DHmUUpCFzkj2iP4PlAZz9SL5nujXErjlvk/KSMX0N7sGEEoSSSXyLMy
-	 BLtdg7PfkHGT7/vGgzzrj4+0Warf7wR4JYEAqIcVbXnrZT2C+4Z3rk5/qnmVFwxsexw==
+	t=1797971589;
+	b=FFF+aMP+eSG3Wt+T+ZT65biBQH8vU35s1PQRiGglYSm6wr9lKlaEM319uAxWUdMIUxfe
+	 a0HvBz/PdF7CBv7VM6vhK4Iq06Kn52IvOMuexRmWWtUwd5B44pKPHijFwxsHtroVENcmy
+	 sz2kKdKraU7VM+C+1kZ+eQjEKEfHf012owEt152s88LAXndSmBpIs8pOvAt1DQ4OtXtdQ
+	 Osv5B6l+6qPFdkrBLhOH6Rg3CFUGdbDPZSpsQPZ2GKl6Q8n5akvR9NsSmgVDqNjpKLutr
+	 ajHwW4Zb5e02vTcvbyivlmXVpF2q8Zw7zE6xvCAJ8mw51oKoKAgWaPV4gPUiwjJxsJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971589;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
@@ -27,100 +27,100 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=I1CBGRS2H0diJZ9v4C6fzG62H6cTWG7zDTiveHocQw4=;
-	b=A7p5tffh0VG3ivWoL2tRQgzzsGBw84RBBguGEfSApWDEHe02fELbq7CS2nbGDl2YypMy
-	 g6BWHlg/oz0LH90MgPpFb2135Cevs6wIIoU9oauxKC9Y2JkGRwq7UhW5tHdYszR3EXxze
-	 lr/jZd618UhnDDRkVkAj/HK9DC+IPCulNUaIRprmoP4Hpdx2nXGdsdXboPRfuaWoX0iPa
-	 mbcNDlb7fzQbEfdTp3gd1WCO2i8qIxbhiftqTcLs2Dq98n83NGREMmv/+PrpXrrbsvf8c
-	 2donBI2FZoI2DJGyP7x4RTKbX6FxnnSGoPc5GTrWCf8QZ2mbfzBY7u0wpM211NrBwgg==
+	bh=TK48oOP/LUkRQm8usFHBLZ8y9IDxbQrTQ1GBssK6S2Y=;
+	b=E3p19JB3Pvwx/jfUDP87/4A+TWte+GCrBwhritqZS9lKq59pbQQHBIjWpo9aX7kL5gPs
+	 Ld4LD8/+El4CIUos+q1s3XGm+hB/ouMD3fJBAuD7pYdwpfRoO6P3S14uV4BNN+vR4hF02
+	 KIyH56ezbwpfLCC9rdVs1NkSbeS95C+FvQS9s8PPDPjGsVOq6ldbL6L0l4+j1IOgxLzLW
+	 NwLGotNWTsWpzQgJIlF31mcEthAlY3TEDIKh6mgxKRXdj7eRRTo26Wx6YwG79TKlt+/me
+	 WG430Yn1/Vf8hto7ztXFeV2kq0GCiWt2nLxJ24g0beOs1R63nU52Y/frP53fVAIQHMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=LhOse4S8;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ouCiNZ4a;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=I6mOKRwU;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=TRCBWcRV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFF2606A31A;
-	Tue, 22 Dec 2026 20:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEFF2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21336606A68A;
+	Tue, 22 Dec 2026 20:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21336606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=LhOse4S8;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=ouCiNZ4a
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMJk0RN4039764;
-	Tue, 22 Dec 2026 14:32:27 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=I6mOKRwU;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=TRCBWcRV
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMJk3Us642707;
+	Tue, 22 Dec 2026 14:32:49 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=I1CBGRS2H0diJZ9v4C6fzG62H6cTWG7zDTiveHocQ
-	w4=; b=LhOse4S8pNj8H3tFNO1Y29EXDhXcbcLWfKFRFNKQPNZlh38uyDWGhVURI
-	QX19Jf3BmnZAbEpa8XdDP/1sRORaxBVl2cVdD6icn1s+oU8gypmcH2NE4nAwCB1y
-	8ZMqJIfEvg4knJr3atq8FC8Zc+8ObwcALITcVqkB7SKBDVjQTWh0smYC9aT5YEkm
-	NmlG9l7eBUkHehExba8+xGmgZ6A6o+Y7p30rV+/dYEvwr17kuVZUrgCoiCBPIq2J
-	DVi9CIkVPYEGhdhurCVtZ7htV8VKb2BGZZr/IXHGerFV33EzLAZRY5dpI35jrbbU
-	WGa1YmFLUYsa0aD7YjNYV5UOFqt3w==
-Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11012059.outbound.protection.outlook.com [40.93.195.59])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jqpmj388b-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 14:32:26 -0600 (CST)
+	proofpoint-05-2026; bh=TK48oOP/LUkRQm8usFHBLZ8y9IDxbQrTQ1GBssK6S
+	2Y=; b=I6mOKRwUJ6/zTZSKEwwL5e46mFpnIiYKOFJGp5bOQKI7jW1MJzvXFIP0v
+	ZvaFLbKxUljNoMmqfldoZQpYHB/6q2by3oAT5m2eK/kRxxEjMxFtYyUyzEY2IIOD
+	Q3+RJvVF/o1nIqleKKklDCbjK9reULM/vUrPh+yVK9kHcXo3H8VV2mHgNWrNqIb8
+	wwA0l7o+sIbepfbcW1/GZRTEnyC11KGbtxq2hXar6WgTrT0BI1QT8cjSUFPd6hTh
+	HfQQVOEMtCCGMhV3wRWJihE1rg1HuKfwa0CUFWLBwz9a5WorteMM7SNmdN1G7oTX
+	Fg6kDALy4llKH/a8TfIjD7dQ1OcjA==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010033.outbound.protection.outlook.com [52.101.56.33])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jqmv7uq7n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 14:32:49 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OyXUCenjm0gMg3jAQ48eYDJuSKxpmsWR5vRf+TipyJFppNRjXE/xZSYFLJ847FLJkVqujXlG0Fcmjwx7wktyAUFThnR3WMwFhEPHeKUp3gYrbhJyFx/zeQ+aw3pGy1ZN2qkEadyQmKnadBbrkf+Jd3M1IDQAYl3oMHPuHvpDmzHU6s/Iqvq+KXZ376QwphBdBKKBnXlT8vCkXybSq1n2Y2/OC22aCMtx3m+Rp52wBJXOtJ6n1R7GF+CY9gRiUoyngybOJ5fTIUktLp+vr0viqyRfGW1xKphlOK0sbBZ6gQKLFOq81TuirIuqDXZYrjY39TYWcia+9fKL6W5m8OISLg==
+ b=XTTllqJMj+YLJsyNRMNwJm7cCXSkCYaJzw3Jn8MZcjJ4+UPlVoPuHbnpeBVQ/cY+U6+lFPGye2INzIYztPcY6iYrO1o4WdUUk5MbUV7GPvH0VQV0PW9xRbG7FYEpjh/8bm7qsaYgH9Qpkn8fMC7SryD7k7TA1gKDjcvpagsYVE4dUMPcX2nYmuT5ba/9CMdhyVGF7VqcXjx89IX+42zvmZQVUzoNzEEr9dj4X7weBPYMYvXbUufQ7+vHY5cbr2aStI5Y7hhJOGf2CMmMiL8tBA5TwtTiwg4FpCMW/CmixiIlE0dc1GNbzIbmxYHOND9q076veJJmK6MmdWGNVP3a+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I1CBGRS2H0diJZ9v4C6fzG62H6cTWG7zDTiveHocQw4=;
- b=nfEOibS55Kdy3SbG5hgADbtgnNRzJGbIua7k3gvnT3coPBivgx3cbOY/R9RUHmJrI1TyMshyZLIy8RGBOjRNO1Z9fSCh4mlteKz1YU9Joa7GXQdsRUkjv2A8RuwzOhT18/fztkum2Pz6FX0y39wvpk0Eyd1omITqMYntRa3y9wFaQPLT4VAMt3QY/ORU5F/FXUu8Splh44QTNnJ0DsJlj2vhiN2ozOemwlPjUas95OWK2Ne2aR9Bh661nGB8MOETyySfBYwGORv0HHHbxqSMK/wTP8dhCvOVGfvvVPuhYym7/pQxl9mKtNdlZLEe2qtvrOQ/zV950xQmLGf63CPCjQ==
+ bh=TK48oOP/LUkRQm8usFHBLZ8y9IDxbQrTQ1GBssK6S2Y=;
+ b=QmkUCWfgmRc3vqfcU/OB5piVbaxKNw3+09qJtFswmw/ZLeAQdCRdsxJFt2Q9ygDDZn/GuHJwXHFE7us81oXf1QXw9GJroSHrSs0ycSt0XtHMOHPkWWRnEWNm4NYocZ/dOoAywq+dME7Y8EWEO1c10rxpVR+XKX+mmfaAD7XrruQ2jRxKW3sQy6sEkJOh14Q+w/kWzB9DP2+2prHPgO1vfvf5JLRzgaB3sNTjjqRotlFhU20vMlG72GxvaDF0kqm8GhU9Jtvz0uU702Zzou6qooTExTPzgivE7AJhO8DhgUQ974MMaJ+5jQ3Yl1+yMTVRGwaEa2DupBLGPRlvOlACxw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I1CBGRS2H0diJZ9v4C6fzG62H6cTWG7zDTiveHocQw4=;
- b=ouCiNZ4a49e9fsWRv2qh/z61BCziBOm8aQTDRkW9wV3jK32q1QLbDOr1Y89hx+JBFqnpIpdzDzPcKkd259zrp3av63t/YED2Q7XDIjTkwmvK/Do1M8A0T0p7wc4AOZpeBZV5zWkspyaPGCwSnG3uYfctFmpxS/kJFkFpe+jA3qc=
-Received: from CYXPR02CA0009.namprd02.prod.outlook.com (2603:10b6:930:cf::17)
- by CO1PR10MB4546.namprd10.prod.outlook.com (2603:10b6:303:6e::12) with
+ bh=TK48oOP/LUkRQm8usFHBLZ8y9IDxbQrTQ1GBssK6S2Y=;
+ b=TRCBWcRViHF+6Bv5RVic41jjBAS2zCvE7ibNW5PlgHH6WYUkqvh5YLY1zR+BlrO5EmUbdEYM9kjB/N4UmS1//VDAzA817Bni4eSQ7mChuUt/iAp0MVqD2p8wIr1vWE74Pl9K+KiJSgs+TuDJ4QaZP6dJuNZVat+YtlfkYZfWVgs=
+Received: from CH0PR03CA0348.namprd03.prod.outlook.com (2603:10b6:610:11a::23)
+ by BN0PR10MB4854.namprd10.prod.outlook.com (2603:10b6:408:123::5) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
- 2026 20:32:23 +0000
-Received: from CY5PEPF00000E78.namprd02.prod.outlook.com
- (2603:10b6:930:cf:cafe::22) by CYXPR02CA0009.outlook.office365.com
- (2603:10b6:930:cf::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
+ 2026 20:32:45 +0000
+Received: from CH2PEPF000166C1.namprd04.prod.outlook.com
+ (2603:10b6:610:11a:cafe::13) by CH0PR03CA0348.outlook.office365.com
+ (2603:10b6:610:11a::23) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
- 22 Dec 2026 20:32:23 +0000
+ 22 Dec 2026 20:32:44 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- CY5PEPF00000E78.mail.protection.outlook.com (10.167.247.40) with Microsoft
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ CH2PEPF000166C1.mail.protection.outlook.com (10.167.252.11) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 20:32:22 +0000
-Received: from DLEE207.ent.ti.com (157.170.170.95) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 20:32:43 +0000
+Received: from DFLE206.ent.ti.com (10.64.6.64) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
- 2026 14:31:59 -0600
-Received: from DLEE208.ent.ti.com (157.170.170.97) by DLEE207.ent.ti.com
- (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 14:31:46 -0600
+Received: from DFLE205.ent.ti.com (10.64.6.63) by DFLE206.ent.ti.com
+ (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
- 2026 14:31:59 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE208.ent.ti.com
- (157.170.170.97) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 14:31:46 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE205.ent.ti.com
+ (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 22 Dec 2026 14:31:59 -0600
+ Transport; Tue, 22 Dec 2026 14:31:46 -0600
 Received: from santhoshkumark.dhcp.ti.com (santhoshkumark.dhcp.ti.com [10.24.50.21])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BMKVXAB3774297;
-	Tue, 22 Dec 2026 14:31:53 -0600
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BMKVXA93774297;
+	Tue, 22 Dec 2026 14:31:40 -0600
 From: Santhosh Kumar K <s-k6@ti.com>
 To: <broonie@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
         <conor+dt@kernel.org>, <miquel.raynal@bootlin.com>, <richard@nod.at>,
@@ -131,9 +131,9 @@ CC: <linux-spi@vger.kernel.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <linux-mtd@lists.infradead.org>,
         <praneeth@ti.com>, <sebin.francis@ti.com>, <u-kumar1@ti.com>,
         <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
-Subject: [PATCH v12 03/19] spi: parse spi-max-post-config-frequency-hz into post_config_max_speed_hz
-Date: Wed, 23 Dec 2026 02:01:10 +0530
-Message-ID: <20261222203126.648930-4-s-k6@ti.com>
+Subject: [PATCH v12 01/19] spi: dt-bindings: add spi-max-post-config-frequency-hz property
+Date: Wed, 23 Dec 2026 02:01:08 +0530
+Message-ID: <20261222203126.648930-2-s-k6@ti.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261222203126.648930-1-s-k6@ti.com>
 References: <20261222203126.648930-1-s-k6@ti.com>
@@ -150,139 +150,103 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E78:EE_|CO1PR10MB4546:EE_
-X-MS-Office365-Filtering-Correlation-Id: 803b045a-13a5-4b98-f623-08df606aaf10
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C1:EE_|BN0PR10MB4854:EE_
+X-MS-Office365-Filtering-Correlation-Id: 19dc30ab-ccb5-4786-3e31-08df606abb98
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|376014|23010399003|1800799024|7416014|56012099006|6133799003|3023799007|921020|22082099003|18002099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|261028144727099003|261009223027099003|10067099003|261021121427099003|261021123027099003|261102123227099003;
+	BCL:0;ARA:13230040|376014|7416014|23010399003|82310400026|1800799024|36860700016|6133799003|921020|18002099003|22082099003|10067099003|261026121527099003|261102123227099003|261009223027099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261022075727099003|261021123027099003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	bevBOiTfMu/QtL4Ie0GUg6hELssztDYdzrYhv307BXER7dZSuBp0VDQzVMNg1d5OkJj2whO+tA+1VDMLFDlc42B838urR6V0+l0O7fLQaGDs/TKAP7VBqY/tat4t0UcrwmEM0PB8uL7ayuaTFnntvp+eomOpW0GSEaTLrrnh/G75MJKACWfcz2JT+4pHwrFmLjJw6QE1I9cS0s5lSBoQatjVmqpMPtdyibJ1gYJcu8k1lRrluktHzKfMaOrfXmFVEfoF+cRLJZFUAzXECwhnjzbfXXDbCSsG7z3FS0l2FoY7+O1X7PhueHR10SQEkTq8Ww53qJtM8K6TBrBEL2/8HCnfoiIGxYnwn25Ce7aYVZbSd1OfLCEtIm78Sh6dJbM5FmTh7xJRZOGmp29dWVAxELx76STHn+EuVSc6EN17oCWf8rLibGcfc/cXY4OugwCcwdclB5apw8dfbNT5qkSP8T0n9EXMUdM5/OzikpaQ4/+jLUx39Zrn6MEo3FruxDq0OgIMRMDo79DuIwuHbpyCFFDNO9YsLK7TPeOpgnKV4Yq64u9cVVy1lH7O2umvAjoxSUmKoY9/gap5L2mnArzsSq9vWjMPymVgIUYWx9gs0ysAxHTWi2+gGsU5u6PTAEx4UFlOgdnSGu/m1cwP2ejGZzk3SajtVuCySy28dpX/NMIcfKWG5uLAkD0SGLLe91cjKZ21fa/nty5K44Y7MdzMCz2VsZU8oyzXy785ZopPV7yI3vVACzEYd0hGmlQcc403
+	U0zFMkVMio3m4G7fauBiGzo2n8TGolsEsz1GCZ0IPn2CFdAGsOW86RJdVB9y2aj/DhB3Eauu3eKYxDGE407c7GjSwwu+eO/HN8gB+Ys2gg8Vxb/CaIcIMQNRnsPbjHAukukn437tp001lroDy/2tAMaN7nkQaEdtKwAUo0g+nltukfGwyE9R2sNqjns/PZ/zPMOfN4cvGJ7Ff2osPL03vIh8jg3rUHUbMJ6vTDMzRnDiKPAsVOySTMpJiKbqe6KbgdA2oT44sJnUnys0gxE473PHC6d07hT6mlr7qVMG3bwdSUCyrV56Z1FMM116F6n/UXMhbBAlBFTFFqHlL4rH6N1pi3C25cZpMdrDcI5vbkDVSJ8Bmnn/1gioJaM3Fde9CF5DEeHtInw6Xbwon0Evi8/x4wq8oXAaX32esO05po9IJjCNKYM4Kpce+PnV7H7VEMxqbShZg4IjakTQ7rgH5XAasdjmFoTeCunc46noCqOpCpIsSmRK+LqLsykin7pisRmDkwbx0p5YDwCYSwjay9umwBT2Y+V3UANLcVTWKP7EMeeDLmAh+B3IEPPrnle15GdpvLi2ajTK/hD573hpTxsWJR37PObf+zJp4uayD7DwKWUzfqW7iXbDUn+j2chqUs4hRrV1FQwIlRcrwMS85vpft04/osBo2vlEdxGYuNJ5mLBAgypHlSm9VNKhCgN7bENXYqFTdr2sAMjJLlqTbVCV2wUzRKmrRqK38nFJ1IbnbizX+ny01YmSjB6NY7mP
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(23010399003)(1800799024)(7416014)(56012099006)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(261028144727099003)(261009223027099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(82310400026)(1800799024)(36860700016)(6133799003)(921020)(18002099003)(22082099003)(10067099003)(261026121527099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261021123027099003)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	I10O/NO29Su2jTHVLZI7lq0+IgbEKbBd0sThXLQC6hbUWhAkK2AyWZxTdVm0PlRzGAG+wHyiJZgaZtCO9y4O4cWSk3W5s5JsumbnQhJr+pePNcUrZhuLYAv6+hed/D9rRft8+9L/NF19XevMN0gQq3JS5OpXzUBKxHDiGf27jpQXlGMn5FUBLuJfi7jjLTvnbn8tI/0WTGCHmIESUDmBKeOfPcTIzjjsD+7IEK5SF2lpp7LLvtWF4O2kfFVYOkSNGyrQAcuaQVRPvc9nP5eTiVc4e4prWMSDCJCeoARHojsw4jVYpERcOed0Yw+pro6f4e7YGX37GvFx+z00OvSb6ZzKiSGuDeLN/z6sdUaVmSStu7m61mMpoNADCv/ee/j7RjOP2MVe8j/345uWKR39zga9l1Gcbm3h5QnVsXLJV3AOFTyWR5htgHyBOAxrTiUs
+	iLIosKwDNqByU+v/s5vUuHfVnBLtTJex8Vd4amoJZP5OmFA3kLdHUOznH3Soyin2pFFYqBjRMDyabpRCCUneJWpcBTJ0TzLjffMX/8SZotu7iBluhNDKkqwYImN4ddZ80tYm4d/4krUS44wTub8IWbNn8yBO0Az1mRx1wpWut/SDULGSw2hCSSGJWBTeZkmybn6D80MNmLhRtokbFrbU/Mo3Rb3f3mK5RMyeXyesOef42nS7uWuLtLAwxjv+394PWimPSqbG0+cDy6RHttstXu3XljQRKSnGtbXDSI1CY2+P1tluS65uyi3eqqFPh7a/0K0dngev5xTcUWGoRbYPZdsA0wYbnoh3WFrbfZp8i7FXrg00ViTUnWESZtePELVvyf2XPQf5VlBRpmkQB2j6Y+ejt6u7mOTUh7ot6hS+gVDwela9/m0pzJJqQZ5Q83/k
 X-Exchange-RoutingPolicyChecked:
-	kcYBOhD1neqC+TKMEIMNN0tlD9LBdQfjazajIPrGJw17oMI6AjXoyNl8iqtv5w2dZwSYPdZ5mJNum5pF6ud2huzkmbVvXiao/VSW4nGRa/+X54UD94eZy3caEaeroPK9vC99gh23d4/k2yE2U3DBHbZxQoZKPecVd6lDdmVpDU26U/XLdpFT/+667DQ4EQGcepjD88yMRO23+SjtprJVk2i7hc/HoMLNiBs6y/eJyYA1HVzRc8BFk21adCttpVx4LceyCAovNgCwtCUw2aBEkxtgnhlazZtUsOUW++yCKJ/85I1H6zgEjoF8eIf3Y1TMS+0WeGDNVYQQERy0osa70w==
+	JmJMTStiJy+yeHADnw4kjccyzruZLbBYZIAHk6kPkghgJBnRxXfRyOMiaoQg/W0EqVGcjuWUIcqqAmU+YCRhdvJ/I1aiDte6DNxhOuktPnwhR5CxVN6hquRhe0dEa2Au5FcQP2fO8hgzHcpaD4VgFC2cZQ6nqi1npvlqopmyzPGGrOB55WOMae/RbAmgjAgTK52E3s0N6d07U9IesxQybycb+0XHO/MY3raLBMOjrKq3N/koidODrZk1WR0OTHvOLGNs/A8khYdXO7GOM4ZM/pMct9omEeGliyLShXLR88WoTd7+C3HyJghqhm1WDNwcOIHdcO5taL6Njp6RQt++cQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 20:32:22.8907
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 20:32:43.9093
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 803b045a-13a5-4b98-f623-08df606aaf10
+X-MS-Exchange-CrossTenant-Network-Message-Id: 19dc30ab-ccb5-4786-3e31-08df606abb98
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E78.namprd02.prod.outlook.com
+	CH2PEPF000166C1.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR10MB4546
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX+ZDkVDEa+zum
- yNKQG2gFI/UmuxkAeAllZQRna2D2JTqboMKFmhid/VoyciKKu4xKpNqyrDKNip7IOoo5G3nciqO
- PllMaFAtcPA5xJCm2P6KIICtEDLwcF0fua+M272MkzlTrHGrTI5DTFvojzJBAtTbsUY+ThO5wJs
- AfZD1U4G1A8LnkYTuI9lFgepLxbwJ3lgbpuaNj55Jn6+8c7R2R2QoWmWD5nDksIJ/s0LxVmhWSa
- mKa7pzXIbnCkUa/5zJ6CsvZKF4I9wLj5qFGKnrRN/evqwIV2B3lb1vZXdDle6cu7Pw06Uz4VlLc
- x+4LTuZCHl6g6c+P1G0Vqj6WVwPM2WDX/pBaNcCfjmVlXarCo6BS0kxstzI34UB6c/lPVr1fUJ7
- uG7UzPleWjGDzQXnzqHt1mvxYOZW6RLJV6dixEJghwssdXvWuAfUFwPWBX3hJzWS5VuJ5YuMU3Q
- p0W9Ttyb5WS2beKR3Rg==
-X-Proofpoint-ORIG-GUID: eG1L8ZU-f2_d_8yv1ET8MdAOm4cAa1U4
-X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b2ade5b cx=c_pps
- a=kKSmHeP+WC7M7nWjYtsSRw==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=jwouBfj2j3NM8CExmVVE:22 a=sozttTNsAAAA:8 a=TtE9_4K5JcBH-qTnGAQA:9
- a=O8hF6Hzn-FEA:10
-X-Proofpoint-GUID: eG1L8ZU-f2_d_8yv1ET8MdAOm4cAa1U4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfXz7JbibBQ/08J
- Vsf1lltKq8LtIcYv20uc461RrRuHwa7O2pS3pbb6dRFplfh/Ti26Kenj1jbllrHxYRrE3z9NzBc
- ld3p+ZwOHuBDkschcauBYlU1vwhtwYM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR10MB4854
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX6oJqzBT3tvnL
+ YeM8evX/3RSsNYNY/Os0jiPShwSK9Efv8uhlQAuKB0uB9HhaB+9qURzQTFnreSmed5Y37XTSrVZ
+ P38xSfT05Z54PqUIZVsriWtWLu0/E/tWLqvhvDyWi8PuoHlArev8rQgteNN8jBuLdxPF6gVuECQ
+ hpTlvsf6RjOqHpzSZa0+WoQTxDPzAH2yWfrhwg9TyWRGHjU52RqSrpxVxUaLSQmeVsxJ0NvAu0Z
+ rTeQgqhDdnO9AF4eQkLbGdgg5TpUNSaWtgl2tBTCfQLRWcks4tsymwCglkZZIFu9bB437Rt+xf/
+ XmFnHv6NntOjxsACmHdywsVCzee2QUESGg2euvg82OTH5HVn+UDTqzXjLLU0ZD441HbRCGeStRq
+ GCyfP1avxQgqK/TWw6fWDkNhy8XVQnMw6WmtenjkqdkVSwCXDB+SRrRvcGvfaFpPdvZp7vEIJEq
+ /X0aVRdwTzhPyS53oJA==
+X-Proofpoint-ORIG-GUID: hMmYHeczmHKIX8-Fh5zzkL2oG9_3cSI_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX30Q8T4uXmb7I
+ qaI56Cr+nInwIVb2RpsCptsLxF3EqWaLIcBnk7R3DSYXnVeHiuseyjt3XvRDtFzT81h87Ik8Qhf
+ fRa2xEbMVsHBKmiJW1BCPN9Z2735ZpA=
+X-Authority-Analysis: v=2.4 cv=HrjjiETS c=1 sm=1 tr=0 ts=6b2ade71 cx=c_pps
+ a=3IxC/HLiWPPRhiYFHlIRMw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22
+ a=sozttTNsAAAA:8 a=yq2DIpI3RgEP_g99gr0A:9
+X-Proofpoint-GUID: hMmYHeczmHKIX8-Fh5zzkL2oG9_3cSI_
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_06,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 spamscore=0 clxscore=1011
- phishscore=0 suspectscore=0 malwarescore=0 impostorscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220065
 
-Add post_config_max_speed_hz to struct spi_device and read it from the
-spi-max-post-config-frequency-hz property in __spi_add_device(), next to
-rx-sample-delay-ns, so that device tree, ACPI and software nodes are
-covered alike.
+Add spi-max-post-config-frequency-hz, a generic property for SPI
+peripherals that operate at two distinct clock rates: a conservative
+rate always reachable without controller configuration, and a higher
+rate achievable only after controller-side configuration.
 
-This supports SPI devices that operate at two distinct clock rates: a
-conservative rate always reachable without controller configuration,
-and a higher rate achievable only after controller-side configuration
-such as PHY tuning. max_speed_hz remains the conservative
-pre-configuration rate and post_config_max_speed_hz carries the
-post-configuration target for the SPI-MEM layer.
-
-On the initial setup, __spi_setup() caps it to the controller maximum
-and ignores it if it does not exceed max_speed_hz. Later spi_setup()
-calls leave it untouched, so a temporary max_speed_hz change cannot
-discard it. Zero when not set, preserving existing behaviour.
+spi-max-frequency remains the conservative pre-configuration rate and
+spi-max-post-config-frequency-hz gives the higher post-configuration
+target, which must be greater than it. The property therefore requires
+spi-max-frequency.
 
 Signed-off-by: Santhosh Kumar K <s-k6@ti.com>
 ---
- drivers/spi/spi.c       | 16 ++++++++++++++++
- include/linux/spi/spi.h |  4 ++++
- 2 files changed, 20 insertions(+)
+ .../devicetree/bindings/spi/spi-peripheral-props.yaml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 198cd8171523..17704bf7a8ec 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -939,6 +939,8 @@ static int __spi_add_device(struct spi_device *spi, struct spi_device *parent)
- 	 */
- 	device_property_read_u32(&spi->dev, "rx-sample-delay-ns",
- 				 &spi->rx_sample_delay_ns);
-+	device_property_read_u32(&spi->dev, "spi-max-post-config-frequency-hz",
-+				 &spi->post_config_max_speed_hz);
+diff --git a/Documentation/devicetree/bindings/spi/spi-peripheral-props.yaml b/Documentation/devicetree/bindings/spi/spi-peripheral-props.yaml
+index 8a6288e6b20b..036a953254ab 100644
+--- a/Documentation/devicetree/bindings/spi/spi-peripheral-props.yaml
++++ b/Documentation/devicetree/bindings/spi/spi-peripheral-props.yaml
+@@ -45,6 +45,14 @@ properties:
+     description:
+       Maximum SPI clocking speed of the device in Hz.
  
- 	/*
- 	 * Drivers may modify this initial i/o setup, but will
-@@ -4432,6 +4434,20 @@ static int __spi_setup(struct spi_device *spi, bool initial_setup)
- 	     spi->max_speed_hz > spi->controller->max_speed_hz))
- 		spi->max_speed_hz = spi->controller->max_speed_hz;
- 
-+	if (initial_setup && spi->post_config_max_speed_hz) {
-+		spi->post_config_max_speed_hz =
-+			min_not_zero(spi->post_config_max_speed_hz,
-+				     spi->controller->max_speed_hz);
++  spi-max-post-config-frequency-hz:
++    maxItems: 1
++    description:
++      Maximum SPI clock frequency in Hz achievable after controller-side
++      configuration, such as PHY calibration. Must be greater than
++      spi-max-frequency, which remains the rate used before that
++      configuration.
 +
-+		/* A post-config rate is only meaningful above the base rate */
-+		if (spi->post_config_max_speed_hz <= spi->max_speed_hz) {
-+			dev_warn(&spi->dev,
-+				 "setup: post-config speed %u Hz not above max speed %u Hz, ignoring\n",
-+				 spi->post_config_max_speed_hz, spi->max_speed_hz);
-+			spi->post_config_max_speed_hz = 0;
-+		}
-+	}
-+
- 	mutex_lock(&spi->controller->io_mutex);
+   spi-cs-setup-delay-ns:
+     description:
+       Delay in nanoseconds to be introduced by the controller after CS is
+@@ -173,6 +181,9 @@ properties:
+       Only for STM32H7, (Master Inter-Data Idleness) minimum time
+       delay in nanoseconds inserted between two consecutive data frames.
  
- 	if (spi->controller->setup) {
-diff --git a/include/linux/spi/spi.h b/include/linux/spi/spi.h
-index f62b21af5d75..9da3ec2f2334 100644
---- a/include/linux/spi/spi.h
-+++ b/include/linux/spi/spi.h
-@@ -141,6 +141,9 @@ extern void spi_transfer_cs_change_delay_exec(struct spi_message *msg,
-  * @max_speed_hz: Maximum clock rate to be used with this chip
-  *	(on this board); may be changed by the device's driver.
-  *	The spi_transfer.speed_hz can override this for each transfer.
-+ * @post_config_max_speed_hz: Maximum clock rate achievable after controller
-+ *	configuration (e.g. PHY tuning). Capped to the controller's maximum;
-+ *	zero when not assigned or when not above @max_speed_hz.
-  * @bits_per_word: Data transfers involve one or more words; word sizes
-  *	like eight or 12 bits are common.  In-memory wordsizes are
-  *	powers of two bytes (e.g. 20 bit samples use 32 bits).
-@@ -201,6 +204,7 @@ struct spi_device {
- 	struct device		dev;
- 	struct spi_controller	*controller;
- 	u32			max_speed_hz;
-+	u32			post_config_max_speed_hz;
- 	u8			bits_per_word;
- 	bool			rt;
- #define SPI_NO_TX		BIT(31)		/* No transmit wire */
++dependencies:
++  spi-max-post-config-frequency-hz: [ spi-max-frequency ]
++
+ # The controller specific properties go here.
+ allOf:
+   - $ref: arm,pl022-peripheral-props.yaml#
 -- 
 2.34.1
 

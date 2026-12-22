@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988307;
-	b=ur0OS8WwmNvw2AoCz6rGCIYj56/+0GGehVwy9asLhoy6y2mFJ4YPt2Fg0KyT8QKn0JSS
-	 VPu3MF44050lmVf/LsDEz1ZwNJNnZ+j4SpevycK/kY1ta1VOrohdgrlwfzTfSTy8U2A8Z
-	 dimnu8zDGbMG2UbFZ0MabpQGb6ti2MZzMx3EtO/c8Z7uoAd/zh6fuGiP/TXbgZ1vajmir
-	 XlyyxFUxIFs+bq4Clp91H6lWWGRDjNOPoUyuJWYSq9bE1tA6/PR865ZWmGeqSW0cDNfuQ
-	 kh+xC41416CYi4suKtTQEpwZmzXFBxhD1IcDESHsz0I+ghM+tIgtwg/P8F21CL8saiA==
+	t=1797989717;
+	b=U/R9yL3GM9WATA8mSabag3CQmx100vfYKqB2rKeSPgWzkORvAavZQfOD9l7xdPM0Pu7P
+	 4ltLGBotckJ6gUXYYE9ekQ83NssFsq3/imbSg2fktP1UYLyMT6Jew8NWhxkgBdde/ykFx
+	 NQVYD1MX3kpvAp5rhZYlVpzv9THdd24aJxNTrFbLie8VCHrEd6N/cbDUV6+ztt1q4I8t9
+	 oQPVfHY4jPpA9QGoarNKIyjBSWEIw4mpTUUqAVq66Y2eFV3JK96hA+mS06+7p5fK366L9
+	 yaPHZ2YhQwJ98PWgH12sQYYOt1bgCztAn6dCiXA/al3dmlsmsuS87LMiboa1zBAqUtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989717;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
-	b=r1WanZDX6Y+ss6sB8I3FWWYJo0e5WNu8JFwG0RQPJTAAVnS5CMqkMFPdo8P9xHTx+tp3
-	 kBVYFQ5yf04e0FB/tUk87nCOXHoD0tRV5NeV/z9tMPhynsRruQZnUUhwFDpPxKAJH+2Ni
-	 pdhKJw/anenf0E+5xehMijUCQgYK0iW9J++HlRwvxCADaBhaNSntBe2K6SzuIcUWGgFsk
-	 aJ+WCsvi/ipsD/3J311g1VpZIkHnMGW5Xv0SmV3OeWVxiKU25jPJ20Iezyggt7ZKYf49K
-	 FuJZHmx29sYFwqrGqPpGst/qyKhsZK81xDVENQOZhco7fEtCWnC6iSGplh6JftOpq1A==
+	bh=1fKhePWMgKeFml99Oz/1uq5hHnOwdXn6LRWynWMCE6U=;
+	b=RTevsbeq7diXwF4XH6sJOYUel/5uxkXiilbzKONX/Ca5p6AlwnhlJjrJ1Ya88KxHNfW4
+	 TPTvjTKsEe0UkzqGNKk8kHJAF831qdYGs6RpvNO6Yh8tnIMfipfhubUQb9oHwTsBcVvck
+	 bq1TQwoB3+1flBxJHzpSy6xsBlGe/gjjifqTDCQQfrjAM1qyX2kU9mL7r+U8sgKt87vAJ
+	 cfHED4swX0vrH/d05Cq090wxHmauIeegaY0IWWWxbRPsQfymSVWGow6eiX54ZiUV94tAq
+	 p2D+XdUMpmFJfEAMVarcNsNV3fKhzZsKFHpLmJbu/kpxXtbcrmIwQsv80ZE728U/Bsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abrHVTSV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC1606A338;
-	Wed, 23 Dec 2026 01:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E3D606A337;
+	Wed, 23 Dec 2026 01:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CAF1F000D9;
-	Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abrHVTSV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4332E1F000D9;
+	Wed, 23 Dec 2026 01:35:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988307;
-	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
+	s=k20260515; t=1797989717;
+	bh=1fKhePWMgKeFml99Oz/1uq5hHnOwdXn6LRWynWMCE6U=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Yrcv3A8VCLZ6GJDNO6RSRTj3oaSiO7negyGgHtASk6bsAPQUnHz42x64knqmf5YL+
-	 v9ezRFNTxxQnEgP2aOM9vIEyWwLkNdpuD8cqieLzldVIRAH0ZrEw8DPUQxxRYlewgA
-	 6ulcmVgbSFM7jvzjYeJn3MBsJeap+JP6vuU7YW9G7EuB+4rzTZJGv1fMaDS9gXM3MY
-	 Na0d+P+iRbe4Ipmm54NDmp8WTXrTkv3u6SWfZNFn7ZjZq5NS8NFBZWiYMjcmP5ZfTi
-	 J+Sjouze7Z0CH/LA8Iew761F56/ZuK+rxvdAJ7IHBm+7Itqz4j15mHlCOg/kTzqb0x
-	 GaJ0Kl1Cq3gkw==
+	b=abrHVTSVsM7tf2CpucugwWbOQAzblo4vKerZLxdKSlnQ8Q+e6gVQ2YSsTt1A5cFYh
+	 4jJVjRd0nFmBlsP3UaqUi4HSCMCRRweRhVJsSXz9iBUkOmkXHaUkF/z/yMn2e+ZdbU
+	 vEZ/Oo5QURBRQC77kZ9io4wFaMVeLCx7Iu9hAtupz9N4NRCapj4kef76m0o4QI60qm
+	 5kvK7XfthVinT2QFOmgrtTWvRGu6m9w90vOZbDYJFq8UtqDCHNX5DdmyREOGDu29yf
+	 eM7U/JsNeR7Za7o59FzrmKS+lExYxeQwgCQDtwf3G305JaHtbzhpk+VQXxBWFXR7Zy
+	 UIdqsbbpXUVXw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 0C6163AC6343;
-	Wed, 23 Dec 2026 01:11:45 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 7F7443AE17BD;
+	Wed, 23 Dec 2026 01:35:15 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Mark Hasemeyer <markhas@chromium.org>, 
- Frieder Schrempf <frieder.schrempf@exceet.de>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- "Kevin Hilman (TI)" <khilman@baylibre.com>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-References: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-Subject: Re: [PATCH] spi: spi-mem: reject operations once the controller is
- suspended
-Message-Id: <179795022041.962067.5724153652723785511.b4-ty@b4>
-Date: Tue, 22 Dec 2026 14:37:00 +0000
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
+References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
+Subject: Re: [PATCH v3 0/3] spi: ma35d1-qspi: Fix continuous reads
+Message-Id: <179795039214.962067.11645347362868600808.b4-ty@b4>
+Date: Tue, 22 Dec 2026 14:39:52 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -69,17 +67,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1147; i=broonie@kernel.org;
- h=from:subject:message-id; bh=BZ+xU+Pk+xdjvfA7UZDcC5IO7Xd9HZyN8yxJQ34/YpI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S+Iil14fsd0ds/puJXO+QdevtrmEbBn7XuDqbPuH
- 3gRVx5T1VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJbDBj+GdUr2ZSWiuY9UCC
- x6d977WmEvUtBg+kchc6S4QrFkcn/GH4X7GqWyRBVfCOv8D/pYpN73XTPnJ3z9pZ59O2TfpzjNR
- HLgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1589; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=G++LpAdcK3n6t2oPgIwKRBiCD9nehUfvgsgPANtuj1A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VYMnJhw9pCu9y8pn+RSff4nHDB7eaVrbVX3O8FVVs
+ tV76RtmHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjInfsM/13Uo55eefDUoaYz
+ LpO3vPZhH5/Yp08P97H7Z3e8eVCn94nhr1Crm4D+zLy2YxlZTN5V14TjEl9cPMNxu2h5XNvnaH4
+ hHgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 17 Dec 2026 10:54:17 -0800, Kevin Hilman (TI) wrote:
-> spi: spi-mem: reject operations once the controller is suspended
+On Thu, 17 Dec 2026 17:22:52 +0100, Miquel Raynal wrote:
+> spi: ma35d1-qspi: Fix continuous reads
+> 
+> The controller is arbitrarily limiting the size of the SPI
+> accesses. Patch 1 drops that limitation, which makes it suitable for
+> flash continuous reads.
+> 
+> Patch 2 is a general improvement follow-up.
+> 
+> [...]
 
 Applied to
 
@@ -87,8 +93,12 @@ Applied to
 
 Thanks!
 
-[1/1] spi: spi-mem: reject operations once the controller is suspended
-      https://git.kernel.org/broonie/spi/c/8f4a659d329c
+[1/3] spi: ma35d1-qspi: Drop a pure software limitation
+      https://git.kernel.org/broonie/spi/c/0dd33470b2d1
+[2/3] spi: ma35d1-qspi: Reschedule during long PIO transfers
+      https://git.kernel.org/broonie/spi/c/4b0a3b8482e8
+[3/3] MAINTAINERS: Add myself as Nuvoton MA35D1 SPI controller driver maintainer
+      https://git.kernel.org/broonie/spi/c/ce7b5c08f279
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

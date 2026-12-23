@@ -1,59 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026124;
-	b=TiQGnk5rkxE4WGNtpOXksGe1Z8MEzjgiowaO003brhrgjtcqpoAssRgVJ5o/VGMP1CRk
-	 I6ehbP+hJaAVub+aM8E7lHhik+qLBhoKH7MWGaUxdXR1ws/5o47ByHJCCoLk//p1E6GUf
-	 aNbfCL/YKJ64d6JfQmZ+MtVh2U8Cc6l374DNj3x5mdqeSzXYt5koJ2fTGBh9gEjjIEubc
-	 gfjpxlqo9uLcpkLeDlrGEMIL4tMl5nReTx/QX1ZVEzjq+hfhjjEZmiQzh6jpJrIxELPX9
-	 0CPsHEcKNGkV9tGKPmAt82SqN9WBXrx4OdquHm1J80iZK+TGtO8pM0vNUnAS4IKnAmw==
+	t=1798027295;
+	b=R0duunsx8402eNGco+fXYn1VNrLdUFvrwLPfvFJH31VdLpVJeHpMEBSVuktOj9U5MaaY
+	 2BlCSJAOWVmVRlaUs++6G8dzZb5zHVFVXe1FaZDa+UjF/7FSd/qxFaFCVF/FWEzhSOnRj
+	 0mQ5arsONv56oC317kNY8K3K9ozlfzc1zGI5cgxAPUaeG8JV9Xa6Nq2EZU2VmZTdaOuGS
+	 KKIVbNcMSiloMYUTnu9SqZCZDEDdDWE7Yb6d3LNlfxQRKti5pZLWnr+s8xe8G3ZNlua9E
+	 jaVm6P5Ady9mTh43UFcMMMtej2S9xO4eFf6Z+w6eLJ4SrCsPuQexiZuvw63DuE05w9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026124;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5K6ZNsPG4YXOabs5yPF3A3xQwbmxBpcicev2Dl86D94=;
-	b=uW/ZgP0giRuAcTJcmMUpHjsLHnvZPH7gdyHSuOY76lXMRihGm6g75AvVfzUtse/ZVQRW
-	 S3ugVdzYxXKNfHscDJAMS+jKCBe1xB8VcxrLrzvwUXh0SIIFqydziLlrs3s55g7u3Vzkk
-	 9SmXgsuHlgpgk7e+9VsH5NN+nORjjUZLpWCQjo8D9DhxgiW45XD1KQiMgDNoUQbkbdSU6
-	 7CVVWefY4aw1PM+1x3aX4PstxAhay7Z0VPR2hjc8FdjzIdL6g9zFUBu9kzvDj7SfaHE+s
-	 Gcg0C4KdDvv78k/VOlT/osNCKcg7ARsYhlet1k8C6lLxwfnukfNwY5JQ88z+S1o3ZyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027295;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=coR8929OMK0vs12ZQRD37M0zfH25T29Oje9Iejs3YYM=;
+	b=hPEDF0/ENWDh0aVFCLhDywb6db4aQXvyP1IyoV07xdqUJYVYR/N9Nv+Wfo/Pwhm+BZlm
+	 mHfp6AlhHJmmAXdzkTcMHSk16HtSh1NjKydtX9ZLY0bD4j73HonI4rsv933on/Ni44PtE
+	 nZxteWVcjw2lyIlEs/TX3yhtnyGnJxZiQQcj+L8k0YmBJa0GJdLUY2NdtGoeSdvwxTBB/
+	 kULE6UdKnvwd1yTr/vkLlm/uhDQnS2rqIsTbZnZHUdXZsRLY8PikmHXIFXgJTzbmVvEpg
+	 6gdk5nCSYXFoFsTKIlm0yYJdMK+5bee2ZVdMV1GaBfYNA+H5ouIqbdZpt/65GsAUc0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ih3TcxPB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf+C81Ps;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2B2606A33B;
-	Wed, 23 Dec 2026 11:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A04606A333
+	for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 12:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A04606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ih3TcxPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556C01F000DA;
-	Wed, 23 Dec 2026 11:42:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798026124;
-	bh=5K6ZNsPG4YXOabs5yPF3A3xQwbmxBpcicev2Dl86D94=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ih3TcxPBt14yJnsxKMeI4OsT8i/ldUPitAyncveYDyAAurj/5DhDFf7a7F6MhTvHM
-	 v1DLCuHpMqOuosFj3/PbsqD58XJuM6z/mO66lSF1FbdFfZuIaOu/89yhJfifmFJXql
-	 K0mWf7aqjGmQWwQs7OmgZl60btXTXZKwrLLS8SOnlbZr9S7c0oRTI6X3LCj57ilNxR
-	 LJmBwVoYDckvQ6U74DoHz/uqcI9V2/G6I1+cn8zFv+1L9oZwGOncyRCylPw1V26VDp
-	 gHurlhhynfSJTOheSf9qZVHTgPyCDGNNJIKXuOOYzaHeso0NGwVFH9z56oMS/+il/s
-	 UDvwJk/LxjQJA==
-Date: Wed, 23 Dec 2026 12:42:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Santhosh Kumar K <s-k6@ti.com>
-Cc: linux-kernel@vger.kernel.org, grmoore@opensource.altera.com, 
-	u-kumar1@ti.com, pratyush@kernel.org, marex@denx.de, linux-spi@vger.kernel.org, 
-	vigneshr@ti.com, devicetree@vger.kernel.org, srikanth.boyapally@amd.com, 
-	linux-mtd@lists.infradead.org, takahiro.kuwano@infineon.com, richard@nod.at, 
-	computersforpeace@gmail.com, mwalle@kernel.org, sebin.francis@ti.com, robh@kernel.org, 
-	conor+dt@kernel.org, broonie@kernel.org, m-shah@ti.com, miquel.raynal@bootlin.com, 
-	praneeth@ti.com, krzk+dt@kernel.org
-Subject: Re: [PATCH v12 01/19] spi: dt-bindings: add
- spi-max-post-config-frequency-hz property
-Message-ID: <20261223-debonair-fair-dalmatian-0abddd@quoll>
-References: <20261222203126.648930-1-s-k6@ti.com>
- <20261222203126.648930-2-s-k6@ti.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf+C81Ps
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f596e11047so6570895ad.0
+        for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 04:01:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798027294; x=1798632094; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=coR8929OMK0vs12ZQRD37M0zfH25T29Oje9Iejs3YYM=;
+        b=rf+C81Ps8QLHm4znf7Lb7aoXGN/FvXORIKk8KD1QLDSFNXV2TZ1SX29xGHmr/dny2B
+         TVJmAP8C398S/t6Y5gt5J17LJ5LUDQbkbTMHqP9TdA2CVMF+ATjaWFNTVEuqUThiJHS1
+         48R8KScZ7gCe9nvQwH8MoT9hfgKTR0U61ShezGen7eOvuk/PgRKceQfRW7yxvJ1FHMBZ
+         Q24hjdmYRdAj4aVanUALEAWhWc2a7Q5hj2bUrtEyzNdA3fZnL5aLLBPhe22RbVLGdjBZ
+         Co5rc17xH600Epi7S6x9fsnoSK8T+OCrqk0IhVGp5ywTU2zasq4f7OvalQaE/rw3ygKd
+         n7hQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798027294; x=1798632094;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=coR8929OMK0vs12ZQRD37M0zfH25T29Oje9Iejs3YYM=;
+        b=H3WL+ol1OWpByvw0bfnQ7J+5POUeITAxrsSWpLvLB1cEobJFq12cC2NzdctnKI4kEE
+         /0heKB8c0r4V1H62Nk3urOCCYrdbPS6DZeDjjxqh3Tvow6v0D33VRntfEd1x+jQ7VyyX
+         CSTJWSCwONiBPRh1+hrMN5YWjb/xRAxRCKu9q5jmWRofMVvmJ8Hsfve2+O7ZgN4RtDkN
+         X6YoVdlWC5q3wgnTznLJCSHkt4C3T8QACBBS29ZSB02/OVq4xKEowlT1UsMv85d/jNa/
+         bKO4VOUf8v39TGm686lsRWnSUxpD8LTHO6DhryovRC5jXT8Jj20hEMZoUNECom/T+Foh
+         oKVA==
+X-Gm-Message-State: AB4q+uFYpR/5LK63nlt8+arCueZmi9GOHP8QEFTWJsUa6NdRAPabG4/x
+	KbPAc//XtOHd6hW2MJQH/P+oa6Xu3Ejrtqx06SUlQeIliaC6tGIplflk1CL5shWFfC0=
+X-Gm-Gg: AZFdTZc6yYLj5WCwcwr34Fyq6E+mAvIjnXZ8MIiCSb7p/TAVibwfZ1g+Ye+qLBhHiTH
+	7noPjHkh9jcTHDiOqmMWzS7q/5GDU344HQI+Tm+02NMsWR+ESGxhIVv4roNeEL/cEpNtkTe/Xj8
+	uMK31ErzRFawDQOEKaVtNlNvE5z2Pi9eVCht12KW86d3pRQt6nXXKzydeaQfsfRBYiCF5eW/7hn
+	Nmo0QGop/XobjHWeRBWuOoEkFQ//atYHN+Ayc6diUcJ0JOzwZLhrBtcAB9ryMbsir8KUaM+lEQF
+	W9cdJnDb/Dt8mVG1g/6XDWReUVdEXSv2utTpPv4efM92gYH2vJugmtEicoLls/8kMS6I9aZDs96
+	SIX4Dv+QhFrNgSFw1SpquhUBHWdJSaAs9S4qWZ7Ue+bF/zvwewGsdskqhR+Jb3BIKWrrr4SDVVV
+	IdF/MVo7qZLh501B/YOjlddOekpQnqu9kWHhkrEl/9MZudAI36Ms6NJGWg7rsPTTprCEtGlaTzq
+	hvkg4CQ9E1ADxmZGMU7bCdlpp1Llmcwi7xorU9FNXYsCBm+a24KIf4j/pMkiQ2ggQXwpP9qvRai
+	lQrrRoOjGLFHA6okxxHTalBlaupDwSgHA17rOYEmaZYLNalRhI+Rb+xK8JGdKolvsrdIwbMPFGM
+	m2EFukzV6BWvG
+X-Received: by 2002:a17:902:f651:b0:2f5:a149:efed with SMTP id d9443c01a7336-2f772300d4bmr43631945ad.55.1798027293609;
+        Wed, 23 Dec 2026 04:01:33 -0800 (PST)
+Received: from BIH-L-56496.youdao.internal ([103.135.240.82])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm92737215ad.22.2026.12.23.04.01.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:01:33 -0800 (PST)
+From: Wendi Mao <maowendi230@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Wendi Mao <maowendi230@gmail.com>
+Subject: [PATCH 0/2] spi: rockchip: Preset mode polarity before asserting chip select
+Date: Wed, 23 Dec 2026 20:01:14 +0800
+Message-ID: <20261223120116.607-1-maowendi230@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -63,33 +96,51 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222203126.648930-2-s-k6@ti.com>
+Content-Transfer-Encoding: 8bit
 
+This two-patch series ensures CPOL/CPHA and native SPI_CS_HIGH
+(CR0_SOI) are programmed into ROCKCHIP_SPI_CTRLR0 before chip select
+is asserted in both the normal and atomic host transfer paths of
+drivers/spi/spi-rockchip.c:
 
-On Wed, 23 Dec 2026 02:01:08 +0530, Santhosh Kumar K wrote:
-> Add spi-max-post-config-frequency-hz, a generic property for SPI
-> peripherals that operate at two distinct clock rates: a conservative
-> rate always reachable without controller configuration, and a higher
-> rate achievable only after controller-side configuration.
-> 
-> spi-max-frequency remains the conservative pre-configuration rate and
-> spi-max-post-config-frequency-hz gives the higher post-configuration
-> target, which must be greater than it. The property therefore requires
-> spi-max-frequency.
-> 
-> Signed-off-by: Santhosh Kumar K <s-k6@ti.com>
-> ---
->  .../devicetree/bindings/spi/spi-peripheral-props.yaml | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
+1. Implement ->prepare_message() in host mode only to preset CPOL/CPHA
+   and native SPI_CS_HIGH before the SPI core asserts chip select
+   (after auto_runtime_pm resumes the controller), closing the gap left
+   by commit 3a4bf922d42e when switching between devices with different
+   clock polarity on a shared bus or after system suspend/resume.
+   Skip the register write when CTRLR0 is unchanged and read back
+   CTRLR0 after writel_relaxed() so the update lands before asserting
+   a GPIO CS. rockchip_spi_setup() is left intact to minimize risk.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+2. Call the same helper before spi_set_cs(spi, true, false) in
+   rockchip_spi_transfer_atomic(), which bypasses ->prepare_message().
 
-Best regards,
-Krzysztof
+Both patches were compile-tested on arm and arm64 with W=1 and no
+warnings.
 
+I tested an equivalent backport of patch 1 on an RK3562 running a
+5.10.160 vendor kernel. A temporary module sampled CTRLR0 and SER
+around the SPI controller callbacks while alternating between a
+mode 3 touchscreen on CS0 and a dummy mode 0 device on CS1. CS1 was
+not muxed to a pin.
 
+With ->prepare_message() enabled, CTRLR0[7:6] matched the target mode
+before SER selected the device on all 10 transitions (five in each
+direction). When the module bypassed ->prepare_message() for the
+dummy device only, CTRLR0 still indicated mode 3 at transfer_one()
+entry on all five switches to mode 0, with SER already selecting CS1.
 
+The test covered register ordering. I did not measure pin waveforms
+or test GPIO CS, active-high CS, suspend/resume or atomic transfers
+on hardware.
+
+Wendi Mao (2):
+  spi: rockchip: Preset mode polarity in prepare_message before CS
+  spi: rockchip: Preset mode polarity before CS in atomic transfers
+
+ drivers/spi/spi-rockchip.c | 42 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
+
+-- 
+2.17.1
 

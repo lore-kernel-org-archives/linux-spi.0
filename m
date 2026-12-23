@@ -1,48 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798059402;
-	b=cfe/xYUTxYkNcqkDnd3MTWLvh5hSwHvo5JOlntE9GUsrbuqMz0CEztIXbd+R9RiWNxR5
-	 M8CVZbgG3Pj6uf5hIlXtEDd1DSZnkOEwkiWMfyS1BinTcd2yGcQrHfJmtEwjuSaZnbGf+
-	 E8dRa6ot2R2IyhtBHA0+aAQWreKwmY3J8sVQxj09e9JpuPH8PkHoBRTYY9jdjGaTJSp+0
-	 STaxpnjISUTwKI6qoxo5bTGRau7jb+cK59ZjZkW77kv9kN+ugFn8k9PrTpysSZM70DOJx
-	 +EMj0BBmTUEOM0TUQGZApJBDvaoV0jGqlcDycUeCy117WNEV/68GtVftiKj0WCyX/ew==
+	t=1798061116;
+	b=5kKXbCOUo6fDMcJKcBZYlWoc8HJk8NsVI9mm9wl5PIRSS8BS+sIBuLxmx154q34Hy4pU
+	 gwIFQkOhH/J6l+izms+MNMd9hMFyzvC9kIC240TdST3I2JB1hls6z5qrUz+iAzti+b2hd
+	 QGSkkIwDit1DESV24UPicIDVZ/UwfEzGnSiu9gxo+zLqYuy8AQTaRC8LVkyjjHFmt3Pr2
+	 Z8tXlO6NaVU+JY4XzxILo8Z/yBs+IGzaayaDgDbLIuqWIGePDwoi6ueuFJtCw+33CinCd
+	 TrFr01Ka7Uqj23xa1QDfRc3MqiO+fWcQY/9SrepX/udBe/m1+XsWoSNZwyRPEiZgXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798059402;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2cTVLhk5mHslMCP5gyJUipHPWIe5c4qT2DevbcwpPxo=;
-	b=TL1rhkJIqIYKlhZaUwpf9OvxXS3AL22jO/MvHDhxVVPnBYmC5qq6jUv8ENLEh7XmaOql
-	 TuRwsfWEdH/+6rIk2Ctog8i+z2Yl3plFslTW+fpBtqblKeMqqemM7gLU8fzJhk2tgNdgc
-	 uoHjjf4txTEGXWIfNzLkidRvHIEmHiNeY0TZJzt7D45fUvHb8ESwoqqBWYaaSRUdKAsJi
-	 RkrWGTosNQx/5vn0o4sVHB/bZwOYFAn4C+zSHRVi6g29SYHjoaT62mX/qNWlzlRBEv2g2
-	 iHC3KvP8NDq1HVjwa0Hn6NhbsP4sSOYO+kQbBLMpfH87ZNMQaNEP9wqqw1eL37SBfxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798061116;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=pCgU5VAqTiPv3tUIXZ+H+VrkVOHt8gXRjkUkdvgUQ+U=;
+	b=QEOoSKe0Wjuh0hoNLHy4Amxb8CIA/kwvN4+i7jDrCh4FVtNZ8U2l13fZKvFaVZxlBqXl
+	 O1l2Xzi+2bNEDaWo+aGY5DPlVUjsJIbN9glYmCNxitABbLIcKRXVj4OPEDFYFYM3q5NoQ
+	 zgd6OcyNIMtO2y0Wv0sfi7n13vqtnFaPEuhQkEfMGXVSaZlsR7L5zomDVS7+wIsB1SnfO
+	 /dfTcea6DkX1G9+xJ+e2jncPQWwiMnZnmyFTKaWRuFMrseHcphku8pQ5l0MXfGMVcTwaU
+	 +RqBLgqrY0t/r/5K+eDF5q32RadHViJBlmrqyh+YOHTkrlZ02WDHUe9asj4TEf5KQsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zimh0ihQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OQ8+O/AZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE3E606A31A
-	for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 20:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCE7606A31A;
+	Wed, 23 Dec 2026 21:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zimh0ihQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54DF1F000DA;
-	Wed, 23 Dec 2026 20:56:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ8+O/AZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C211F000D9;
+	Wed, 23 Dec 2026 21:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798059402;
-	bh=2cTVLhk5mHslMCP5gyJUipHPWIe5c4qT2DevbcwpPxo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Zimh0ihQQAvSnc9FJct/fphuXrwA8ZzeEBlY70ddUjT0vOdTcjjwOq28sShkiPC+M
-	 4hTWoAisU5RcsGWYrJ6q8QRuMDrmpv8HSJW530nbcthn1mDsf6dxRK+UPiOIdhA7rC
-	 /7zT1sauZSBVxdd1EhyA47cMtFCLWN+CEWM2IGg3S0E4ZNDyetZX+z4tOtEX7GzzQV
-	 afAjLyzmg8K+PVTkg4CfV7sjyf7avKks7s9SjceCXQ80iZ7RV8dovtLJB3541yHAj0
-	 v7wvvus2MbxU0D00ucAlbkjf70VBMf5hiGdBER9GcHztFunzkpTuxNvWh+hCIZi8f6
-	 Vdf9Ox/E1+oSA==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id E05F93B9CFDC;
-	Wed, 23 Dec 2026 20:56:39 +0000 (GMT)
+	s=k20260515; t=1798061116;
+	bh=pCgU5VAqTiPv3tUIXZ+H+VrkVOHt8gXRjkUkdvgUQ+U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OQ8+O/AZrcwlzqQTaWcnha6wQnXyQsizQ5HJXZhyqUdknDzJrpG93wrwxbzn5LPuu
+	 HePdcRhDH3vVQh1pCX2jYLwUCOVS9I40qTBSuWxkzPLh4DgVgJsRR1nA2VVg+Co2UC
+	 hJVNFsXwUBaygYXVMrkp8BTDwBFDIoc9Al9Vs7Ng50T3nUm7QYFrAIoInCYExf7/dj
+	 aiAfA0yLYe4voIS9mHiO9WrH4sv3GquavtNFEqZLErBUPMj+Lhu1cb8U0Ho6RpuukE
+	 rcB3JFlD9xzK2dbsRzyViiohZYLDNx/l9PFIwbdN/BVF535h+qCWLUsxzTWowKNNzy
+	 7y9yTa6r3UDNw==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 05F9F3C1C290; Wed, 23 Dec 2026 21:25:14 +0000 (GMT)
+Date: Wed, 23 Dec 2026 21:25:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org,
+	vishal.l.verma@intel.com, dave.jiang@intel.com,
+	alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
+	jasowangio@gmail.com, eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com, baohua@kernel.org,
+	xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
+	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 10/10] spi: Fix driver matching for devices created via
+ new_device
+Message-ID: <ae7bf2fb-393b-4f87-8aa9-ce8ef20d4414@sirena.org.uk>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-11-dakr@kernel.org>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,57 +75,34 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] spi: airoha-snfi: strip plane select bit from dirmap
- offs
-From: Mark Brown <broonie@kernel.org>
-To: Vikrant Yadav <vikrantyadav4802@gmail.com>
-Cc: lorenzo@kernel.org, ray.liu@airoha.com, broonie@kernel.org, 
- mikhail.kshevet@gmail.com, linux-arm-kernel@lists.infradead.org, 
- linux-spi@vger.kernel.org
-In-Reply-To: <20261130162743.12168-1-vikrantyadav4802@gmail.com>
-References: <20261130162743.12168-1-vikrantyadav4802@gmail.com>
-Date: Wed, 23 Dec 2026 20:56:39 +0000
-Message-Id: <179805939926.962067.7228703610746560116.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1183; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ktvZgWq7WmBISsrgIsHu6AQeTzgX8ouz11Fp4OA1IJQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1TNv9Nvzc9G9DgZmh9KqulhjVw8+kjbbV2e7XjbOsv
- +xwebtPRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACayIImR4WPtjabIkJyk7s9V
- Dr8tZv2TdPCU3/zGsXT+bAajJdsDuxj+F4U9miIYn/ZIjlGji8Xry+1THAeqxLKlpNmOv5tvIyf
- CBAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7+3q7n6qoHbFIFD9"
+Content-Disposition: inline
+In-Reply-To: <20261220231616.2142382-11-dakr@kernel.org>
+X-Cookie: Phasers locked on target, Captain.
 
-> When a SPI NAND chip sets SPINAND_HAS_READ_PLANE_SELECT_BIT or
-> SPINAND_HAS_PROG_PLANE_SELECT_BIT (e.g. Macronix MX35LF2GE4AB), the
-> SPI NAND core ORs the plane into the column address it passes to the
-> dirmap callbacks as offs:
-> 
->     offs = (plane << fls(page_size)) | column
-> 
-> For a 2048-byte page, plane 1 sets bit 12, so offs is 0x1000 for a
-> data or data+OOB access and 0x1800 for an OOB-only read.
 
-> @@ -565,6 +565,9 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
->  
->  	as_ctrl = spi_controller_get_devdata(spi->controller);
->  
-> +	/* offs may carry the plane select bit, keep only the column */
-> +	offs &= ~desc->info.offset;
+--7+3q7n6qoHbFIFD9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Does this work with SPINAND_HAS_READ_PLANE_SELECT_BIT?
-REG_SPI_NFI_RD_CTL3 still gets written with just plain offset.
+On Mon, Dec 21, 2026 at 12:15:54AM +0100, Danilo Krummrich wrote:
+> Commit e0db3f62dbe6 ("spi: add new_device/delete_device sysfs interface")
+> set both modalias and driver_override to the supplied driver name. This
+> lets drivers like spidev bind even though their SPI ID table omits their
+> own name.
 
-> @@ -758,6 +761,9 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
->  
->  	as_ctrl = spi_controller_get_devdata(spi->controller);
->  
-> +	/* offs may carry the plane select bit, keep only the column */
-> +	offs &= ~desc->info.offset;
+Reviewed-by: Mark Brown <broonie@kernel.org>
 
-Similarly with SPINAND_HAS_PROG_PLANE_SELECT_BIT.
+--7+3q7n6qoHbFIFD9
+Content-Type: application/pgp-signature; name="signature.asc"
 
--- 
-Mark Brown <broonie@kernel.org>
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayw8OQAKCRAv73Ows9A4
+iY+OAQCC2vm2qBN03+3rm6gCKTRuFxoUPDiL5VpGxdBLKDr34wEA6Z/z/95WlB9D
+1UJU9WrakMMF3OEBkgjDGGN7wWA2KAs=
+=jVtL
+-----END PGP SIGNATURE-----
+
+--7+3q7n6qoHbFIFD9--

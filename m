@@ -1,48 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798061408;
-	b=A6UzFLo9TDer+NZseWbfyqFCI1svGv+DvpCsdz0JySEaZ8rY9FSv9IvMPEmuhglphPgA
-	 sOIdivlqkdjDuOQPpiivbof5bwen9B3FOZNNFFhKqfdbOCWu/rLtPRTuQhPg5DVypq1iU
-	 P0OmIvFvoIiS8qHDiRMXj2FKgLRNEEN3iIAFfjwh03UP5NAy8bunsUQIpbPG5+Yun/QTA
-	 yFV+RM+pXJ3vXAdbamfCdNVllqjD+4xw2I+ZWyYrOxL7U5E3AfoDZ5OxSESjXrROCSxif
-	 fN/TR3OlFoaVGMUeaQVwMwfFcCkUF23Ghnk4w9X+MW/O+qc5ekVeCenD5o+7Aw6mb8g==
+	t=1798067763;
+	b=Nnt5bAhU7D2BEkiaFlKPGAFoWb/tXJIyesPO9wbbZxsJsSaz+iaf7S5SQ6Q0YQY+a4Su
+	 L9sJYtnn/LTRL80SeU0cy/nk5raG0iaUXWSxqKdivE5QJALv6SzYe5FeE02b2B3Tq/bYd
+	 WiP/sDkkxDMdhMUSFRMzB1/5WE3w82FTg6S1avHPQnCW5AtaBmvlxKO9gJzLWTPJtLqPb
+	 xbfNZ/XH/BxGoTKIDf7REZ8zOC+l+I2CtkQvQfdhzbraSpmCWm5fnuoSsgbm6Mo2FlTF8
+	 JsXKJqIJiJw1aBWYgAAa3+2IX+F4qJlIfi4CM6rr9KDHZYMKWpJ86SSUavxuU9Y/0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798061408;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=7+dfpaY/NY/pk2uwAmqER0T93I6SmF2EPrj10L3NLjI=;
-	b=FaDr5GTuX8yrbE/8f7RXf5nUrfm+Yucso6S13/giLFs7HExu9wND7cW0sbvR15wrmIsR
-	 2bJEwS0uecAZHPP/wQe8OXjzIDkIDbNhCm8Pa08LFlKsfWS/0LRaDDRtjDLMNNToGTiXZ
-	 R8A2ex1PC8eYaWTC/hLIDfCVSQ3qanykFd6NUM28tfCP0vU2LSsi+bOeTGLiny4lySamE
-	 TSAejHHLuH4hS4FY6IQ2tjWWiHxGNYsxeFGaijjTkEPVz4AULeF6U7NS5JJw85Se3Hv3L
-	 PrCC7xUKHZ/cMPBtN3egjUTP3CYAsll8aXMl6uVWVqYwjW0/GE+zDl0Lt2uOiKMk5kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798067763;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=UYdK9CIFtGMefZoBxkSK9ukPt6B/2vsHButXtJg+mV8=;
+	b=osXDWgNO/Y6RY/0rJLUuqIays14w2JOYD5tos7IEdv9AyN3fzUhtFEBjqJUv6fy5THDX
+	 6DFWiOQB2KPU0GYKFoY8YerzL5jiIIIzW5KOXPLgXtuFtD9X0TcJwgbWxBlsutsLvwcRd
+	 Wm0W7tY+HVi4mTcttIfhke/OJtC8FmEMl3QRogbWV5qO+5ZqFESujB2rs+Ins1QzJqA/x
+	 Z7+kHCxFo6Zu+Kx3Tpk9G65kzYWDGGJJc7F/tB6xplamM944U5+k15V+/2rhd93mXwUpb
+	 hL5iFEFrrR0jSqVXEdkGmqYLdKcSEtkeKBq/rkJ2KExVPt/es1mHlhu16GAIR33/Oag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr2eAP1g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJQsNOvB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C52606A31A
-	for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 21:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63EA606A31A;
+	Wed, 23 Dec 2026 23:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr2eAP1g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2481F000D9;
-	Wed, 23 Dec 2026 21:30:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJQsNOvB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4F41F000D9;
+	Wed, 23 Dec 2026 23:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798061407;
-	bh=7+dfpaY/NY/pk2uwAmqER0T93I6SmF2EPrj10L3NLjI=;
-	h=Subject:From:Date:To;
-	b=Jr2eAP1gImfQGFk2avL6o5rlbaBCpW3VNOg/3QPMin7oPvJU4ohCN82yjeGpk5b3Q
-	 PKwNqfL+GQM3DSgIKedO2XXp5mugpZ1i0z2GyuP4BSewrcljWEldIyjmxk68mz+pWo
-	 8W/E0ribhvMZFXW34h9uxsLEHgnN6AZmvoukXNY69d+kqi94eHojEQEFRv6z+JrilN
-	 KMAdW0oDtJbj1/EJE4ZTLZoyae83n3j4PIxngaJdS0MF09doG+2CkUpqkenOCG56iy
-	 jclClkgIN8C4+9bDpyoB9lJcyx6evWyVAC/KqXlAKwgb8E1qaMnk4gn+349M0gR7O0
-	 pHTVOOKc5lPlg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 724483808236;
-	Wed, 23 Dec 2026 21:30:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798067762;
+	bh=UYdK9CIFtGMefZoBxkSK9ukPt6B/2vsHButXtJg+mV8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jJQsNOvBArvfM44O4uQo5R/bQr3ptWBg2E/iUcbiQbulDHfTaZyT3MEuz4pbSVYFB
+	 +0oJGz1ikgtf4reRtePUyvO75GzUcv/FPKb1Z3WfLPo7bfHn6NLFt8tZ2cFaHNR0IF
+	 CZSBwNWlafx2+47Fc9+ZM8uNEsuMTxI+zsitx3e195+Lg4bzVUZXd+TQKVKci0qxgE
+	 mOtYsMaz3U4bDtU//+h5WGTnPBAYDCygB0qa2qqPytmH7UnHa4Cll/PnExwYOU8GT5
+	 tPOKo7nQmgkarNdOMSALCO0rUmXEcDlEBWHFd53EErUvD+d6xovYeZ/zFle9MhOgFk
+	 saLXqWm3GLYwA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id CB1303C1C744;
+	Wed, 23 Dec 2026 23:16:00 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: =?utf-8?q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+ Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261220095647.660606-1-christophm30@gmail.com>
+References: <20261220095647.660606-1-christophm30@gmail.com>
+Subject: Re: [PATCH v3] spi: pxa2xx: Load idma64 before the controller
+ drivers
+Message-Id: <179806101592.962067.17041582007614047585.b4-ty@b4>
+Date: Wed, 23 Dec 2026 21:23:35 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,39 +65,46 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179806140586.1989220.15439033571320193044.git-patchwork-summary@kernel.org>
-Date: Wed, 23 Dec 2026 21:30:05 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1128; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=4YrYt5HsuqxRc1yg/zE9A7JUaHc4D/n+/+tgal8Jbjs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1wgzSD3yxXraV52iewnLrUz9mCRQ9XBZmYLrxtLrJp
+ qRLAS3FHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIdT8jw5LENkbVffqcqV+b
+ BW6tS9dmzzP122g0LcC0v7dj1kvpEkaGKSsfXV3u/tRzruZ0Kecur3VT5I8w+v3369Dbbcb1Qam
+ QBwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hello:
+On Sun, 20 Dec 2026 10:56:47 +0100, Christoph Müllner wrote:
+> spi: pxa2xx: Load idma64 before the controller drivers
 
-The following patches were marked "accepted", because they were applied to
-broonie/spi.git (for-next):
+Applied to
 
-Patch: spi: spi-mem: reject operations once the controller is suspended
-  Submitter: Kevin Hilman (TI) <khilman@baylibre.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1247115/
-  Lore link: https://lore.kernel.org/r/20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-Series: spi: ma35d1-qspi: Fix continuous reads
-  Submitter: Miquel Raynal <miquel.raynal@bootlin.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1246947/
-  Lore link: https://lore.kernel.org/r/20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com
-    Patches: [v3,1/3] spi: ma35d1-qspi: Drop a pure software limitation
-             [v3,2/3] spi: ma35d1-qspi: Reschedule during long PIO transfers
-             [v3,3/3] MAINTAINERS: Add myself as Nuvoton MA35D1 SPI controller driver maintainer
+Thanks!
 
+[1/1] spi: pxa2xx: Load idma64 before the controller drivers
+      https://git.kernel.org/broonie/spi/c/8319d07fc5fa
 
-Total patches: 4
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 

@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989717;
-	b=U/R9yL3GM9WATA8mSabag3CQmx100vfYKqB2rKeSPgWzkORvAavZQfOD9l7xdPM0Pu7P
-	 4ltLGBotckJ6gUXYYE9ekQ83NssFsq3/imbSg2fktP1UYLyMT6Jew8NWhxkgBdde/ykFx
-	 NQVYD1MX3kpvAp5rhZYlVpzv9THdd24aJxNTrFbLie8VCHrEd6N/cbDUV6+ztt1q4I8t9
-	 oQPVfHY4jPpA9QGoarNKIyjBSWEIw4mpTUUqAVq66Y2eFV3JK96hA+mS06+7p5fK366L9
-	 yaPHZ2YhQwJ98PWgH12sQYYOt1bgCztAn6dCiXA/al3dmlsmsuS87LMiboa1zBAqUtA==
+	t=1798014789;
+	b=xkV8z/RvIK8671SU62MImtPU1rVqlA7j/uTrtnMRdQwLpkbu+7Z4PmIDSUXDKFGrIs+E
+	 1S6NxGFx19urWaUHoQ+TeLhHhngn8HXqEFEzxu1QQHLZvkdBcjxZB3Hjz+EbQq26Ht6yP
+	 7Z6oDq/+SkAhSItfAs2ZCAxSJgEM1co18Duejfz3GzJYCg095JktUEUjqsUyzKR6F9wI7
+	 jrCMah9v72TS4fh5gbGdyBjv16vnl3gU/0GRYBqOknjKLg+3Cpx/ySoLPmod/EI3cxtjm
+	 p1HiCxdZCkmQSGFKFWulk4tsVAtysX8yPdf4QpFiWV1io5bhFsr4AWnqs9EiDgT7xaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989717;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=1fKhePWMgKeFml99Oz/1uq5hHnOwdXn6LRWynWMCE6U=;
-	b=RTevsbeq7diXwF4XH6sJOYUel/5uxkXiilbzKONX/Ca5p6AlwnhlJjrJ1Ya88KxHNfW4
-	 TPTvjTKsEe0UkzqGNKk8kHJAF831qdYGs6RpvNO6Yh8tnIMfipfhubUQb9oHwTsBcVvck
-	 bq1TQwoB3+1flBxJHzpSy6xsBlGe/gjjifqTDCQQfrjAM1qyX2kU9mL7r+U8sgKt87vAJ
-	 cfHED4swX0vrH/d05Cq090wxHmauIeegaY0IWWWxbRPsQfymSVWGow6eiX54ZiUV94tAq
-	 p2D+XdUMpmFJfEAMVarcNsNV3fKhzZsKFHpLmJbu/kpxXtbcrmIwQsv80ZE728U/Bsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sVKCR49QaFz1VhCFNwgbaAoxjJe+l48qXr3lVVN057g=;
+	b=VShSReFuLlEVfKIBh4JK8KO4djKPsnPXFLGdhA/LVXuAIbf8ewFKaVUhGL1HcJHAJ73A
+	 gwyajGY0ukLmBkdB1Ij9+/rhPAPJp4MPgqcfbIovuxdogyhAqYI7t2L1WUh61VTLKSYoy
+	 6UDYvtTsWvA6ZpLKTlsAdiEKR+aV85qCdZd5OEZpVIVoy9wcaztSfgiqoVb7vfTcKvC2g
+	 G3EEl48/UVmEsX3JPVk3VPUVPeJPSGC2UIyRhXgmScTzRELP2wKGBILfJeN2wnb+oRpWP
+	 rX2bnWVbl0kFdUA1RrtmU73Iwk0l0YeW93Vd2ktwcaRLO6sGkGNhCuJEittrpy1V4yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abrHVTSV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyJJEOTn;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E3D606A337;
-	Wed, 23 Dec 2026 01:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC36606A31A
+	for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 08:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC36606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abrHVTSV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4332E1F000D9;
-	Wed, 23 Dec 2026 01:35:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797989717;
-	bh=1fKhePWMgKeFml99Oz/1uq5hHnOwdXn6LRWynWMCE6U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=abrHVTSVsM7tf2CpucugwWbOQAzblo4vKerZLxdKSlnQ8Q+e6gVQ2YSsTt1A5cFYh
-	 4jJVjRd0nFmBlsP3UaqUi4HSCMCRRweRhVJsSXz9iBUkOmkXHaUkF/z/yMn2e+ZdbU
-	 vEZ/Oo5QURBRQC77kZ9io4wFaMVeLCx7Iu9hAtupz9N4NRCapj4kef76m0o4QI60qm
-	 5kvK7XfthVinT2QFOmgrtTWvRGu6m9w90vOZbDYJFq8UtqDCHNX5DdmyREOGDu29yf
-	 eM7U/JsNeR7Za7o59FzrmKS+lExYxeQwgCQDtwf3G305JaHtbzhpk+VQXxBWFXR7Zy
-	 UIdqsbbpXUVXw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 7F7443AE17BD;
-	Wed, 23 Dec 2026 01:35:15 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
-References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
-Subject: Re: [PATCH v3 0/3] spi: ma35d1-qspi: Fix continuous reads
-Message-Id: <179795039214.962067.11645347362868600808.b4-ty@b4>
-Date: Tue, 22 Dec 2026 14:39:52 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyJJEOTn
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f3f8e00920so9648885ad.1
+        for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 00:33:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798014789; x=1798619589; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sVKCR49QaFz1VhCFNwgbaAoxjJe+l48qXr3lVVN057g=;
+        b=nyJJEOTnuPSFEUIiso7/wk/fkOcjwmX6ml2EpY7Bh/reo0201zUvC0no6vBoZLpDqC
+         2wyaa66onR7jMQ7V/hgpF5fsAOOJqA/ZxBExKbFtfPsS5rmhQyijAoz7qusORnjXZ201
+         wk787lYz66tOcM1yg5oSUdqnxtect/KTCkVZfPrx6Bah8hwT5nfTwVct+1yffIehEMBc
+         sN85PjYr1gS12n59iF2GCH/HGM415vBH8Kx6U/NQZzpDuFx7a66SBgs1wFP/d1FFejDx
+         J9X/Kcbd39UNbU7/PVvqk02q75Myoh95uDMe9ZcpHuZleP8uNzR/EFHUhAVu0Fzes/9V
+         erHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798014789; x=1798619589;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sVKCR49QaFz1VhCFNwgbaAoxjJe+l48qXr3lVVN057g=;
+        b=d7tnA8m/fs3NUgFWorc76LC7+CsmCRmY7iA7LtZml+WUEUWC1yZy2dq3gKLhjGMx/H
+         vr7YJXifXSq60/IrRBL3VHQFlX2Fzot2Tz9fcYfkdT1TtwAftLDjiNAFpnYLBbPBl7eY
+         PS2+y+NwA17tzbozqxnzxegPcB21pkSLTK98JceK/0Ax/5D7zyeqUMh1nf7KVgVEvckT
+         MTbaWvbqz8UH7kUo//OtkOpArgvzezIDjxTlVZiUzQek6eao4wXvtP+pcMSYy3wKlW5G
+         LJI0506q8SXUpLKqAYlW5lHmqNF6y+Jefy0QKCPBQXoEXpaQlGF7Y5oREp3Ped7JvN9u
+         PQMA==
+X-Gm-Message-State: AB4q+uFM+rHItWW+rqWcSzVVFPDSHMe3zOG5D13JcBagMi0Sg53dDUim
+	SUa/6Ig2k3gjSAb4lEfa08kHw5lfkxmKg14XTg1FtWIfNoGbLTEEP+itvqEblgbK
+X-Gm-Gg: AZFdTZdQXVX4LgzhRVRwR8tqLx4yVc8LSo8dcKIRVq56PDuMNI6bUMynqRPAJZtFD1C
+	++C8fD2GlqaPoaf8KqjqF9/1RSPbtPXIYd0y3ArNl/jSPrG6ybae8cGnXJ6Bky5EzCJHEpuITFU
+	l5y06VSVxwJJLMK31Afx4Sg3yg5LPp6sfo/jj18AatbRKWU0HBeJuwD98duKtY889zE/X/YBXAN
+	NWDvzdDJsZhPylnyokgdI0IfKdJg7hpMeN+yOpCjQTgYHqz9gCqE7EaisYuX9thmhI3p6j8RIN0
+	bJOnVHARY4a+/0D/LlU24azY+iwqyKxOWhadeKWN9rZ3OH1+PxJl6yco14/+5031a2JO+nZ8xyv
+	SAdyRYcukHEnfYywMpOd1tevc+GlDtuijapWB3BKfiVGsmHB1wXULDeMYCj3mBvusRraeWv1DE8
+	cTRG7wcAjQ2cqQ01s1SU8uJP6oSHmydAldg+cDxYragXOtPg5I6L23+yyPFZ3n8yOPOdNdOug3J
+	fn4VzSzVfwzp8j+8cQ+enVYtcmQcgWKFTaakiph0CxayJDAgGVjG713MRgzOw+HbZWFuRxFHTN7
+	5n9i+juLb6ab9iYGWP7CMcVtVRauXB1aXWlexcHQgHesVvUbSnWu3N4XCLiq+MdWXOXITNFyGw1
+	JzLlhgfAbe3mF
+X-Received: by 2002:a17:903:32c3:b0:2f5:a1c5:bdf5 with SMTP id d9443c01a7336-2f76549dc4fmr43973775ad.2.1798014788700;
+        Wed, 23 Dec 2026 00:33:08 -0800 (PST)
+Received: from BIH-L-56496.youdao.internal ([103.135.240.82])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88282325ad.66.2026.12.23.00.33.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:33:08 -0800 (PST)
+From: Wendi Mao <maowendi230@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-spi@vger.kernel.org,
+	Wendi Mao <maowendi230@gmail.com>
+Subject: [PATCH 0/2] spi: oc-tiny: Fix mode/CS ordering and drop shared setup state
+Date: Wed, 23 Dec 2026 16:32:53 +0800
+Message-ID: <20261223083256.1807-1-maowendi230@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -64,58 +93,36 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1589; i=broonie@kernel.org;
- h=from:subject:message-id; bh=G++LpAdcK3n6t2oPgIwKRBiCD9nehUfvgsgPANtuj1A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VYMnJhw9pCu9y8pn+RSff4nHDB7eaVrbVX3O8FVVs
- tV76RtmHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjInfsM/13Uo55eefDUoaYz
- LpO3vPZhH5/Yp08P97H7Z3e8eVCn94nhr1Crm4D+zLy2YxlZTN5V14TjEl9cPMNxu2h5XNvnaH4
- hHgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 17:22:52 +0100, Miquel Raynal wrote:
-> spi: ma35d1-qspi: Fix continuous reads
-> 
-> The controller is arbitrarily limiting the size of the SPI
-> accesses. Patch 1 drops that limitation, which makes it suitable for
-> flash continuous reads.
-> 
-> Patch 2 is a general improvement follow-up.
-> 
-> [...]
+This two-patch series fixes mode programming order and removes
+controller-wide mutable setup state in the OpenCores tiny SPI driver
+(drivers/spi/spi-oc-tiny.c):
 
-Applied to
+1. Move programming of TINY_SPI_CONTROL into a new ->prepare_message()
+   callback so CPOL/CPHA is configured before the SPI core asserts the
+   GPIO chip select, preventing a spurious clock edge on CPOL=1
+   devices (similar to commit 3abac122d4a1 ("spi: gpio: Move SCK to
+   its idle level before chip select")), and drop the shared hw->mode
+   field that caused devices on a shared bus to overwrite each other.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+2. Compute the baud divider directly in tiny_spi_setup_transfer() from
+   the transfer/device speed (guarding against hz == 0) and remove the
+   shared hw->speed_hz/hw->baud cache along with tiny_spi_setup(),
+   which previously violated the SPI controller ->setup() contract.
 
-Thanks!
+These patches were verified against the OpenCores tiny_spi RTL and
+compile-tested only (arm cross-compile with W=1, 0 warnings); no
+OpenCores FPGA hardware is available for runtime testing.
 
-[1/3] spi: ma35d1-qspi: Drop a pure software limitation
-      https://git.kernel.org/broonie/spi/c/0dd33470b2d1
-[2/3] spi: ma35d1-qspi: Reschedule during long PIO transfers
-      https://git.kernel.org/broonie/spi/c/4b0a3b8482e8
-[3/3] MAINTAINERS: Add myself as Nuvoton MA35D1 SPI controller driver maintainer
-      https://git.kernel.org/broonie/spi/c/ce7b5c08f279
+Wendi Mao (2):
+  spi: oc-tiny: Set SPI mode in prepare_message before asserting CS
+  spi: oc-tiny: Compute baud divider per transfer instead of caching in
+    setup
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+ drivers/spi/spi-oc-tiny.c | 30 ++++++++++--------------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+-- 
+2.17.1
 

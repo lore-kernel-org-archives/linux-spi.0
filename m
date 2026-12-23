@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014794;
-	b=G4rlsd0mtDL4OfGog1YsZRc2nJ7Um8FI91qQ8sWMoFJDEcZcilk9zKLFq5fhbMqKMYKA
-	 9GDLFfobbrJ3crZ2XlVQmKOuBXI+zG07dWKjKS6OqwBlfrEpuC8VftAbEF+y04aEyR7tv
-	 VD3yPDTJWrPdcRyMe3IMScjN3jaWkKnwKwBBEgE8Nw4/pJpP+ne9sZ8aje8wSRiN5dPL7
-	 R64Eybbo7ryh7/+PoHBnMitsNrpFvR3Ojx6kZc3KvXjMACNM4RyH6W6iPvFzyv2vXiVND
-	 5eHTDqXdRvMrW8qfw5JG+QAFYIN8VYhpmgYfU3q1OeGYE58VK64kXd6sZ092zCSNVZQ==
+	t=1798014798;
+	b=Kla2JtuUMtk5UC6mzFfvYEPuOl5S5IAtOgYAFM61vUA9XjZd7w93Ti8BJLWbGbf9jJhS
+	 gsjizlaqp7slatijYUywR/4JcifxlegyU0FGvQrIK+bWp/G++lW/wQp4FxUPKeB6hJVAT
+	 uaN6yHleVAmANtGvEEDGGQNJ1Y8mhD2K0ePTqve9f2Xb4yCalT2zLyJkLuppl6pWI1hXd
+	 IZQYRpMuz7/MoNPuH2I3y1do1wcIJeOcK8Rusnku9jxs+35Rg0iHTD6qqCG13SNRoPamn
+	 HSU9znZ6/QMUCK3qdL9tMnmPkIfS/VBkvOwA97wiL3k+CNnr2k6/CDXjJ1Sk3ou4RQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014798;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YZTNJvED7ccr81ueHenP67f9nB89Ub3Uq6p/ayyR+Uo=;
-	b=Bk4Np7auMQVNKDNJ35wGCVvHg5i4UFvWeZnybFvzh6XlkWdMySTV6m1EbPHqZK8esmkL
-	 uL280Xwd5mUsmfLX60mvcd47iPbD245bL/Zj1mrOVIXGNJV8vy7MeoGXurMJ2hz0HuRXL
-	 4AbHAviTAuHljAtzmspB03lSVgmMvIRSKEPzTS5+sGVHqYQAt23TTXPl6YYmFpg/qv7KJ
-	 q78edvyQ3GMDYsJnP+yu9vJ2ks0zTh9en/xwvBkzlen/ZujDhUM0Z039s5cU3WNHAxa8t
-	 9ofvi2kJRIA6C4LQsCEoWCfEJCZ0tdMHkgDZEIJI1jgj9+DmeGvnYhaLNVEj4DqBdCw==
+	bh=Ps/hQu9P5oOpoGJpzyn745yTPHGk8rzgLiMqfcDcVrI=;
+	b=JPTXk5U3ljcH/lme4yEzIV34gS+049mBUb6nZ0nwi+Q6C760novYHq229HOQBv54g4u+
+	 zMh+YjSd9yHS3+eo0FgoVh8cBRRqjU+VI2yOfxKHEOwbnQcT1leG8XpLi7h2F1FBKG/aA
+	 mpbh4KHO7BMBeW1ezy+F9NapSQabMUqxVTEqk2aLWh0p4PK5oqVrHLFbANieWjZBCW2RG
+	 7iDWDlKgBpKGTiS4t97UT1QOjJyGp9HFtl6pRguxa4XCB7930XziEYE/DNeqtAOSRuyuT
+	 HsfNjabKfb9iQJNNFEM4InFdgQwpC1n2HL6Q9QkQAQ1g+lWYutRYsbAqh09v9zclU0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNnT1jSv;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUY1E6el;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323E5606A333
-	for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 08:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323E5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857D8606A333
+	for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 08:33:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857D8606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNnT1jSv
-Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f0f18feff0so8542285ad.1
-        for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 00:33:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUY1E6el
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f71bcc2762so9361385ad.3
+        for <linux-spi@vger.kernel.org>; Wed, 23 Dec 2026 00:33:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798014793; x=1798619593; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798014798; x=1798619598; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YZTNJvED7ccr81ueHenP67f9nB89Ub3Uq6p/ayyR+Uo=;
-        b=VNnT1jSvutHJoILbgFM/VbIST+6lSOq0gH3w5MKNzpZzT05A5JMxTkIBtvODvSGF4c
-         4zOecsvU4rlYXMyBJxrHDN06p0mvbhW5gH1y5wu8Ff6OaJS3SDqbT+iXIfur6RVj+sYM
-         N7gFwU3OeNuU1/F3suSZWBnles49xGuDlj/OJv3AAvFXwvtgtT073/h3ec+ywpF/dFNe
-         6GhyiTBodYqYB8uDreiZre9V/YY0R81jEmCIiUQPUQtYeqBM+7BdmgkptzP7kVmi5ScL
-         lcphNkcthgAkVC13gO4iWa/Uuo2q5LflEenT4/OGoDI/GPET9HY6DzuUKYjAXneiXFN/
-         zz+Q==
+        bh=Ps/hQu9P5oOpoGJpzyn745yTPHGk8rzgLiMqfcDcVrI=;
+        b=sUY1E6elVVsvjLykM/eQc0g6hJVDM1KKeYpjCxL0O3S4Mto5kTzWzYuGQ6JNeUCE5e
+         XtpYzwL8xEb+PpsjSlfCsvmFwUMWyfbqGglgZcR13xBkZqRcFsEQQ/pz24XtC55aYhHq
+         xZL0wTnntbHCz94ZsAvds3hrUwudyGWFdfoVsxI2pBHMVIVo4afo8VSG1lPuijda3sPR
+         jg05a1DZ1yNI+IKmqde7Vtj2fD7lqqCzoFO+dbm+q9AARTl07COhdKWMeHlv3dnS6uvI
+         +17Mx4P4F7L/jcfGvTn4u5i4pZaw0Of6kGCLM9r7r+2btC5Kd5BMbyfxes0ImRxFWq0C
+         JNhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014793; x=1798619593;
+        d=1e100.net; s=20260707; t=1798014798; x=1798619598;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZTNJvED7ccr81ueHenP67f9nB89Ub3Uq6p/ayyR+Uo=;
-        b=dLcdsS0pNfuaECP1bbbsiCAGbA98NYtno+c5CPOMQTpAEpY5mKX9ikwngWkwJgl/o8
-         Fpbe7Oz9B+CklapEZh6z/G1y6pEUy7AXthrUX90PCpHd4MKozCoZyQcc4t2l/Ztb/Xm7
-         eXdsOjQtYZKvgmvTm3Cg5uvPsgYgshau+CHbMstSGpC0aHIqRnv4pAnELti2JHPuwHab
-         oKhF/n6qU1c4shkTTNGgvWWZuDTNhEcKY1v9iAlqSmGNmmwOURr3rcsKaXQfbV3TmMEu
-         4ZRmySqO+kKK8Bcex0oPJRJCwhbX0BlUCc1qAyff3CMYzdIeZWMQ0Jco6lWn5VO8pCxj
-         xZ2A==
-X-Gm-Message-State: AB4q+uGozv5JAC+zY+k/DoHbACY/i6UgnLW2Jl1JAlUhx5lQV+o6Pgn0
-	pU/XrBZaGyVgyU6InkmGChNP0VAartuiRB9tDGElXGmjoJiFhLcm1QITToB86oRRy4o=
-X-Gm-Gg: AZFdTZfNTytEYhGfCLw1ooBQD4RtcvQOpYBoAxpo+VgHuyKfwFw/YHukdGqFZacJx4+
-	QHpB2q2cyckLHm7z7linTev1gO4epoSz+SnXRrsX4xsHSvx/Rytg6RZ8Xio9eGciVcQYtLJN3iL
-	b1Bw07pYNbzDfGKoTdi4aOLUoSnk9jOAkbQKzqeOygUrGWY5deH6Dg/lY9hgcpC3Sx0Mn/6ft+l
-	cGrD6ROIQCeu9tDznpI/a0Vbkj5m2hJChknewWyyh21Gcx1YX/MF04/ETDC+tjaM99xl1adm66n
-	nWa3ffB3AiUB+NPpQCHUMJAxA8tguV2D4IaQNK8ZcXx7m+/FsbNnSJbcRrV2z9ivnu95bVk02zy
-	EFR5/xFnhKZyJ8ISDs8IDtW8iMrJ7k1oUYwTHG8zKgSJil51BYlnd2FJannSoAlr2F2WLvkf+25
-	dRkLY2qRBUirxzSs52UW39M1i9peurCMGlYscaGSHV06Y24dTc6CY699QzeFNTaYMldUJ+NNZAR
-	fS89CIFa/ZiXlwkhcI740DY/dGyTNK6OeQW04KO0XAIWDdDbDIayeHduHFBhAtImg4GQukZesbF
-	j/ReJTPZNtGWQW0+Hgg3UBLY6VsX7dusV5GyXIyer0OLCNZ0AKhK7TDMeLJDPmHj+1XIX/wz8nJ
-	5Q40WpJkwszWo4G5WoFDTgPMX8cdRVeHFgg==
-X-Received: by 2002:a17:903:2b0f:b0:2f5:643a:a870 with SMTP id d9443c01a7336-2f7723d6109mr40314275ad.54.1798014793396;
-        Wed, 23 Dec 2026 00:33:13 -0800 (PST)
+        bh=Ps/hQu9P5oOpoGJpzyn745yTPHGk8rzgLiMqfcDcVrI=;
+        b=mtJD92jAzK6V4NNEBpSYG4+KIGxh+nCQOT6RcR4ehjIycmLgzCgpESk4gUPFytw7rd
+         63yPVTvrmCWGYr/wfvnA/oVueg/hjdz2nY6bJsICURasDhcmIQemhilyZBSCP6oaqHue
+         XjJDM6ZJkq8KC4YG0QFTJGMFktufE9FUW9ZtI0WO4eApacHsEiGOoAvsspjAo9ehoSJN
+         U8LJVehrqYog4Y9dCNOaLjlKkKbKQ/s1OtIQ/OGxxLYjC0qnKJtF4Dva3w2WRaxN/u3Z
+         9AszCW46MlUq1cC+kl2z3iUfpBExD5x3/8ZuxDVKI4GesI6eSXy/b9UHPx7+xbuOPLGz
+         PZJg==
+X-Gm-Message-State: AB4q+uFcxV6bWm4oCh1nKMRLFRPEWwnTv5DKD0J1L5NCHBkGA0E78nLd
+	NuDxlxo2halwnJp1VEWjx++M4fcFNjO62PFaod7I/AU4DyMsRWpN6f+v
+X-Gm-Gg: AZFdTZdB5RFrPDNRUUcR6HQe4Z+5/zIVU+/8U79Ot+HUSfam3pBgH+YwQWUcmd9ECnJ
+	Ds/H1JpLjJcYNAQ7K48a/ULfsZelOFZN3JGyv2GhlaO5b9ReY5IBCQ9SdDi1oWOSQDpduEpoQVX
+	JZa1+zeSZlDuQK4vW2I4QGqzATS8sAmE+T92oLIFRw8ZnNRMLnit80/DR97YT9vvOYI05fUTHPr
+	nx65Y2uH9wSoxGxdEJBLndm/dp0Qc+Kmzb1HOdG7ArfQGq/heW8a+1DcwVO3g5roG1N6OZst9WE
+	lL3I1sG4H+7/ka3pYB+apdbvlzrFMhZ8yIqFt1VEfn1UhBkVDmB2qNOOzLxITP8hU4KgNMGRwSn
+	pSRDgBg/a63aWDc5lUgRVR5WCtj8Q9hREhSnGmAbfgFrK+wBP9a2e/QG/AjQhOeI0di3+uQZE60
+	t3etCIp4WHEZFiquS6TaJh2as9ne/uqbykk44jR50XXq2a3d4vYyL5Icjgv0qlMAHhQj3rPlsTi
+	I/riIF1keLNI2Q8qD3JkTrhrMd4WhYHIHWOzjMCtk4gATWmr2O9lCJzUmr4o+pdsSy5WXw7/UlX
+	991kBuUHVgMm+4NmWFo6d27340m7BJQhN39c7MrRUjsevfbXU+kXUjz8Kxhk/1Roj2qi3+u6EN2
+	SLiZGeHMeaWT/
+X-Received: by 2002:a17:902:c40c:b0:2f7:7250:3762 with SMTP id d9443c01a7336-2f772503e2emr41793925ad.34.1798014797802;
+        Wed, 23 Dec 2026 00:33:17 -0800 (PST)
 Received: from BIH-L-56496.youdao.internal ([103.135.240.82])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88282325ad.66.2026.12.23.00.33.11
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88282325ad.66.2026.12.23.00.33.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:33:13 -0800 (PST)
+        Wed, 23 Dec 2026 00:33:17 -0800 (PST)
 From: Wendi Mao <maowendi230@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-spi@vger.kernel.org,
-	Wendi Mao <maowendi230@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] spi: oc-tiny: Set SPI mode in prepare_message before asserting CS
-Date: Wed, 23 Dec 2026 16:32:54 +0800
-Message-ID: <20261223083256.1807-2-maowendi230@gmail.com>
+	Wendi Mao <maowendi230@gmail.com>
+Subject: [PATCH 2/2] spi: oc-tiny: Compute baud divider per transfer instead of caching in setup
+Date: Wed, 23 Dec 2026 16:32:55 +0800
+Message-ID: <20261223083256.1807-3-maowendi230@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.1
 In-Reply-To: <20261223083256.1807-1-maowendi230@gmail.com>
 References: <20261223083256.1807-1-maowendi230@gmail.com>
@@ -100,86 +99,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver has two issues with how it programs the SPI mode into
-TINY_SPI_CONTROL:
+tiny_spi_setup() caches spi->max_speed_hz and its computed divider in
+the controller-wide hw->speed_hz and hw->baud fields. Updating shared
+controller state from ->setup() violates the SPI controller contract:
+another device on the bus may be transferring concurrently, updating
+hw->speed_hz before hw->baud can race with tiny_spi_setup_transfer(),
+and another device's divider can leak into a transfer that does not
+specify its own speed_hz.
 
-1. tiny_spi_setup() stores spi->mode & SPI_MODE_X_MASK in the
-   controller-wide struct tiny_spi (hw->mode). When multiple devices
-   with different modes share the bus, setting up one device overwrites
-   hw->mode for all others.
-
-2. tiny_spi_setup_transfer() writes TINY_SPI_CONTROL from
-   spi_bitbang_transfer_one(), which runs after the SPI core has already
-   asserted the GPIO chip select in spi_transfer_one_message(). In the
-   OpenCores tiny_spi core, SCLK idles at the CPOL level driven from
-   TINY_SPI_CONTROL, so updating CPOL while chip select is active
-   toggles SCLK on a selected device and produces a spurious clock edge
-   for CPOL=1 transfers (on the first transfer after reset or when
-   switching from a CPOL=0 device to a CPOL=1 device).
-
-Write msg->spi->mode & SPI_MODE_X_MASK to TINY_SPI_CONTROL in a new
-->prepare_message() callback, which the SPI core calls before asserting
-chip select, and drop the shared hw->mode field.
+Compute the divider directly in tiny_spi_setup_transfer() from
+t->speed_hz (falling back to spi->max_speed_hz, and defaulting to 0 if
+both are zero to avoid division by zero). Remove the shared hw->speed_hz
+and hw->baud fields along with tiny_spi_setup().
 
 Fixes: ce792580ea2c ("spi: add OpenCores tiny SPI driver")
-Cc: stable@vger.kernel.org
 Signed-off-by: Wendi Mao <maowendi230@gmail.com>
 ---
- drivers/spi/spi-oc-tiny.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/spi/spi-oc-tiny.c | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/spi/spi-oc-tiny.c b/drivers/spi/spi-oc-tiny.c
-index 1cd2a934c..cc369bdea 100644
+index cc369bdea..7c173b60e 100644
 --- a/drivers/spi/spi-oc-tiny.c
 +++ b/drivers/spi/spi-oc-tiny.c
-@@ -44,7 +44,6 @@ struct tiny_spi {
+@@ -42,8 +42,6 @@ struct tiny_spi {
+ 	int irq;
+ 	unsigned int freq;
  	unsigned int baudwidth;
- 	unsigned int baud;
- 	unsigned int speed_hz;
--	unsigned int mode;
+-	unsigned int baud;
+-	unsigned int speed_hz;
  	unsigned int len;
  	unsigned int txc, rxc;
  	const u8 *txp;
-@@ -63,6 +62,15 @@ static unsigned int tiny_spi_baud(struct spi_device *spi, unsigned int hz)
- 	return min(DIV_ROUND_UP(hw->freq, hz * 2), (1U << hw->baudwidth)) - 1;
- }
- 
-+static int tiny_spi_prepare_message(struct spi_controller *host,
-+				    struct spi_message *msg)
-+{
-+	struct tiny_spi *hw = spi_controller_get_devdata(host);
-+
-+	writel(msg->spi->mode & SPI_MODE_X_MASK, hw->base + TINY_SPI_CONTROL);
-+	return 0;
-+}
-+
- static int tiny_spi_setup_transfer(struct spi_device *spi,
+@@ -75,27 +73,13 @@ static int tiny_spi_setup_transfer(struct spi_device *spi,
  				   struct spi_transfer *t)
  {
-@@ -74,7 +82,6 @@ static int tiny_spi_setup_transfer(struct spi_device *spi,
- 			baud = tiny_spi_baud(spi, t->speed_hz);
- 	}
+ 	struct tiny_spi *hw = tiny_spi_to_hw(spi);
+-	unsigned int baud = hw->baud;
++	unsigned int hz = (t && t->speed_hz) ? t->speed_hz : spi->max_speed_hz;
++	unsigned int baud = hz ? tiny_spi_baud(spi, hz) : 0;
+ 
+-	if (t) {
+-		if (t->speed_hz && t->speed_hz != hw->speed_hz)
+-			baud = tiny_spi_baud(spi, t->speed_hz);
+-	}
  	writel(baud, hw->base + TINY_SPI_BAUD);
--	writel(hw->mode, hw->base + TINY_SPI_CONTROL);
  	return 0;
  }
  
-@@ -86,7 +93,6 @@ static int tiny_spi_setup(struct spi_device *spi)
- 		hw->speed_hz = spi->max_speed_hz;
- 		hw->baud = tiny_spi_baud(spi, hw->speed_hz);
- 	}
--	hw->mode = spi->mode & SPI_MODE_X_MASK;
- 	return 0;
- }
- 
-@@ -220,6 +226,7 @@ static int tiny_spi_probe(struct platform_device *pdev)
+-static int tiny_spi_setup(struct spi_device *spi)
+-{
+-	struct tiny_spi *hw = tiny_spi_to_hw(spi);
+-
+-	if (spi->max_speed_hz != hw->speed_hz) {
+-		hw->speed_hz = spi->max_speed_hz;
+-		hw->baud = tiny_spi_baud(spi, hw->speed_hz);
+-	}
+-	return 0;
+-}
+-
+ static inline void tiny_spi_wait_txr(struct tiny_spi *hw)
+ {
+ 	while (!(readb(hw->base + TINY_SPI_STATUS) &
+@@ -225,7 +209,6 @@ static int tiny_spi_probe(struct platform_device *pdev)
+ 	/* setup the host state. */
  	host->bus_num = pdev->id;
  	host->mode_bits = SPI_CPOL | SPI_CPHA | SPI_CS_HIGH;
- 	host->setup = tiny_spi_setup;
-+	host->prepare_message = tiny_spi_prepare_message;
+-	host->setup = tiny_spi_setup;
+ 	host->prepare_message = tiny_spi_prepare_message;
  	host->use_gpio_descriptors = true;
  
- 	hw = spi_controller_get_devdata(host);
 -- 
 2.17.1
 

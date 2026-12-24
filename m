@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127005;
-	b=U6KAblPDE1KTYsBNcGQMqUHdmr3Deh3GDEzrLs5ZKRXwphBOmNlwOzRMbSRY0WdEq+ns
-	 KHgXiAy0eiEaZ3NLy9+4YZjeYHs81spjZ73lSsbNV+HjUZ2s/luDQJgKSmBypmlhKJES0
-	 ptZeixr8zg0R3V13lA4Bb7v4XhBMahszWh3BoEjNtpYqyCQHb11k7xHRLp5WYvzX2WTFb
-	 +ulvipm2VMOsm5upppGBYlUr+8z6Sn/vc1+G8X6ODSodJ/GpqfjnUG5Fw9CqOb+cKqEF+
-	 iV7YN4oNvJ3isQX4aph3dCUErnSnVFG+9LE7Yh3DrbVTbMxbQaUZn8aAB9tK4YMW15Q==
+	t=1798127203;
+	b=mA9P++P2xpYr/1gLdBdd994CuGURbWsBOD1EgpcGwBo9w72BVoTUieETQSaVADTsD9F0
+	 8vTgBV3ypxlVnEFhqyxbtRgl9g9PqrNrCrwRF5+uq9QNT8bswl+/7cxpZQOIi2T6P0qVs
+	 XAWFY6hKSnymBTkR1lleHR1AbShEgWX1czL6Aek6aaD5DCnwfSZHKkPQ7Cyt3cMHqwbyx
+	 VRUotDJ1FYH9J9csRUxHP9JXxUhoVqAoemgMb4mflmmPWyZWq3/4np8auKba0ua9TI/Ld
+	 xD2Pla2MHRQzcIBRjVdOD6kGxDHFL38UktLlhC8I7RLDZfYzz88V+OKGLphyqcJB1bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127203;
 	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Mw3kUqg6qNfG3+2KQHi6Spu+Cfu/Hzgn9Ow8pCEsD8A=;
-	b=sOrykmIM+CALt0Np5LCNZ8cHtbjGRIKpAh4Gynzn+fmnK8dHllBKbwozsfCLDRHEr3nQ
-	 t/KgzcE8GAokHJ5WBDVXiPxQJiRAU6ZaAq6K3j0gwvindQfzGSaAPZYPynNGhwRHmP/4R
-	 teicnVZ8CesnmvaZBCKtiSsztngxGgdrMOgbqnr4M/QEmClti3cZNds9i/QcGIUhmJoEU
-	 ufY6oMQDSnea9bBpNtm6HeTRkwCjUt9kCYoHVCxRkonFkGZUfvI9mNEFTZmqd5WQYkYnW
-	 C0xlCdl6QjDTOukA8MOyArxCLbfgzjZmzP1Vi5baWtuM4t9/7tP1NMbJNFbVOy/sXcg==
+	bh=Ll+9wX8sxanS5b3Bn10e7s8GQwybyqIhxTlGR5TSVvg=;
+	b=2XBlT4kab4x+ClUPWPmz9LfgnDogbu7+iwSnOM/Pd8HHdlUzaa2cb7W/j6czeAnNgvv5
+	 ZCZV+VWV3Bnct8QJRTLbOGHXMwU6yEOmqx3k8QGzVJUCLkANeT0lvGlbH2rzRd8ZbVDV+
+	 aJwn7aww6QuuZtdbmam42qQGe1sWY1yhYBbiH4iHpQplBtocGpV1RXN4GlsUkN0h4+HYj
+	 mlyrErO44/vPTx20mBcNAH1E4Ul30zUyT98AAkdvm5I4dEMRfB5/10B/ATUuCf7N3qzlD
+	 c6rSVGCEtVJin0HrN2aKuPRUxJBQIQi1PS6pG+9J9izDL/isPKRHPd5R/aGCmHElOhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd44NIb0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXY1222w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80357606A31A
-	for <linux-spi@vger.kernel.org>; Thu, 24 Dec 2026 15:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FA5606A31A
+	for <linux-spi@vger.kernel.org>; Thu, 24 Dec 2026 15:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd44NIb0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34781F000D9;
-	Thu, 24 Dec 2026 15:43:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXY1222w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135AF1F000D9;
+	Thu, 24 Dec 2026 15:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798127005;
-	bh=Mw3kUqg6qNfG3+2KQHi6Spu+Cfu/Hzgn9Ow8pCEsD8A=;
+	s=k20260515; t=1798127203;
+	bh=Ll+9wX8sxanS5b3Bn10e7s8GQwybyqIhxTlGR5TSVvg=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=bd44NIb0bYRFvzYRNPg3yLXieD2QydnBTkeGNa31eksS04cAhoNllN06MNEoZV7oy
-	 1y93cOQ2xT0yK9660EhzG79cxvVCh9puBDeWNS0bJHgjXrQHF+7W+R4r8fYxfbs4QB
-	 ZX9LxFTBaHfBcFV31VTqsIbYBzcmWUAvYgT2lUP3R72iMZHZlMLng7um6TQswhy8HU
-	 YVz1aTaw1HKOipono8F0KcF2GKXv0+LSZkZKQrv16e4cguyYFlDblr3pnnrZhJHRSV
-	 nUBCTKdBHroLybshlr2ZcqAO2ZR1fTOiNH8w5NXCVMxr/W8c6UvGk/GZwIw3u8I8uH
-	 1U9TiizH+ncMw==
+	b=TXY1222wjyQHirabLYjIyJsJyK/cEkf3YUUOGvflTwGRmsu8Zc0ZNHo0xpf1/lvba
+	 on+0tTEKFM6xuXf1abxCBwi6zCbIDzEvTC4o7LH2CTx3Ywse8evYIsP2CHgQCZkbCI
+	 ALhcZAVQJDlM6boE/YBnj/jBfCqMMLCANAU/aCCtes1dnVhBXVpeePAifKJ2KrHtbe
+	 Ba1qyDsf8/piHQLBpt9AZpjYjTOmonWNtoimrfWDc5kLzVYGvEzDyokM3mBwTFLVGP
+	 9IFZJfLBGYmhILtvIWRfMW189zXFGwt3oZsDO4SEqCAFXcCLfxPCycfq+Feo82x6lr
+	 3/oT0pADKsSdA==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 015033DE8783;
-	Thu, 24 Dec 2026 15:43:21 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 962E03DE879E;
+	Thu, 24 Dec 2026 15:46:39 +0000 (GMT)
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -54,64 +54,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] spi: topcliff-pch: fix the message queue flush
+Subject: Re: [PATCH] spi: pci1xxxx: Abort suspend when an SPI queue fails
+ to stop
 From: Mark Brown <broonie@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>
 Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-In-Reply-To: <20261216155359.897024-1-sashal@kernel.org>
-References: <20261216155359.897024-1-sashal@kernel.org>
-Date: Thu, 24 Dec 2026 15:43:19 +0000
-Message-Id: <179812699944.962067.13938676046565860541.b4-review@b4>
+In-Reply-To: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
+References: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
+Date: Thu, 24 Dec 2026 15:46:38 +0000
+Message-Id: <179812719880.962067.18362591454193396158.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1655; i=broonie@kernel.org;
- h=from:subject:message-id; bh=+skcossAaGsZxsoFVdh51s4qGENq0svB1rIGBZ2xz0Q=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1bWeoGM2YX1Dlut/Bh6NAO18woa6j6vmlad0KJY2rf
- 77iCivuKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwEQsKhj+KUl+f8G8/8lLxWkX
- X6RreHd94LOLU+z4Wsi9Z5rupqBkDYY/vM8iWm4dq7H3lTKJSe755/EyfUnHYVbnEKmQu1MYz/h
- zAwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=629; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=xseu5l/QxDLQW8lWFQwXLGWokDzq5PejKRaX+KL2pY0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ17eLnuX4s32Og75DdbTVF30iU4XPRboYZe859/Hcr8
+ 0T2db7yjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyEWZ/hD3fQ27t7zGqXWgn/
+ a2N/sOzNsbx28z3LEtcXbOQ0nPvHJ4Hhf/nDYyY+5y7FBpzO//445ulOlg+ikkpbA3x8bu0/3va
+ gkQcA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> Add pch_spi_flush_queue(), which moves the queue to a local list under
-> data->lock, then unlinks each message before it sets the status and runs
-> the completion without the lock held. Use it in all three places.
+> The driver's per-transfer wait can finish while the SPI core still has
+> queued work. If the queue fails to drain, spi_controller_suspend()
+> returns -EBUSY. The driver ignores the error, applies a mask that can
+> suppress SPI completion interrupts, and reports success to PCI PM.
 
-> Found while reading the code around a lockdep report from slockdep.
+> @@ -1069,14 +1070,28 @@ static int pci1xxxx_spi_suspend(struct device *dev)
+>  		while (spi_sub_ptr->spi_xfer_in_progress)
+>  			msleep(20);
 
-> +static void pch_spi_flush_queue(struct pch_spi_data *data, int status)
-> +{
-> +	struct spi_message *pmsg, *tmp;
-> +	LIST_HEAD(msgs);
-> +
-> +	spin_lock(&data->lock);
-> +	list_splice_init(&data->queue, &msgs);
-
-When we trip the -ENOMEM case we might have scheduled another invocation
-of the work item due to something else being submitted.  This splice
-will drain the new message, then when the work runs it assumes it was
-scheduled with some work on it and try to treat the list head as though
-it were embedded in a spi_message which isn't going to go well.  This
-needs a check for the list being empty adding to the worker or
-something.
-
-> @@ -560,15 +576,7 @@ static void pch_spi_set_tx(struct pch_spi_data *data, int *bpw)
->  
->  	if (!data->pkt_rx_buff) {
->  		/* flush queue and set status of all transfers to -ENOMEM */
-> -		list_for_each_entry_safe(pmsg, tmp, data->queue.next, queue) {
-> -			pmsg->status = -ENOMEM;
-> -
-> -			if (pmsg->complete)
-> -				pmsg->complete(pmsg->context);
-> -
-> -			/* delete from queue */
-> -			list_del_init(&pmsg->queue);
-> -		}
-> +		pch_spi_flush_queue(data, -ENOMEM);
-
-The failed allocation was for the current message which is already
-dequeued and in flight, I think we need to propagate the error to the
-caller here.  This was already buggy.
+We also need pci1xxxx_spi_transfer_with_io() to clear _xfer_in_progress
+when it fails, otherwise this will hang.  That's a preexisting issue
+though.
 
 -- 
 Mark Brown <broonie@kernel.org>

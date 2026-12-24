@@ -1,90 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107876;
-	b=GMEErGwK44htnVQZJEgm/medS1L2G1TK5iv7AJ8Bc168MHxRvD1AQtDPfwGgCoR215LR
-	 3G+cprZz1FCW0AqqYYsIDT1luDbIY2CksGe0+WvamGPwNXyzWTziR56OZvYtwQwRJJ8/x
-	 eQIJnozt1+Hel7lSNeqnmH9IpQo5rMYR8LOv52e0IRZQV512OJqkvfaS0Dph2tqpEnoNm
-	 tS5Wtwoh/D1hO3ZFp5Z7NHSxYzRmaRcf8if7xI5ef5J9u8rNZQQ9leGYQI1xbGn0tl+0c
-	 2QidazUWSNba/Jq758vIbvnH+dzwIfJ94CRaoNA3B2kKIQHqCAJSloZRQC1OoGrJEjg==
+	t=1798108170;
+	b=Ptq79X59DdpE5cCAiF14SK9RRQYyY37XvDKxPE9TeWT2N9xaLhu14An7u4EY4OnFw6Lq
+	 t1zuH+dP9tGA0/GzFIsWSSCW0J7dju1qqLhADSrSIrVJDUcftr3MTIcxis4SGUdcqvobF
+	 tLyg0Mxn9+avYaMBa6ar9q5wcdupEZYY+qIcypioX/meX+Won4rY38kZOB8O+dhfeBjod
+	 F41KYponOn7u0ywkq4C+Wxcl6seSyDJj3ck6qjR+VyQ+56GgFSJinf8kRodTt7yqLvyn1
+	 i940rEtdLPGWA53RZoblN2zb7+oJoKKK9uqwsVGHZGodsktfMsSMe8mxQkc1Fn/0oOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107876;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=uL73P5K2Y4Fa6DiklIwMM7onPQ2BPIWI27gJVJIZ9/I=;
-	b=ToAHuFh98nqhwzJqy3M7U/bnr4reuMnqVvweNQ/xhLBEE5I5X9u7p179E0A5BhtKyt9s
-	 24sgsAkTLMcbsXrKgaDaJaFMxM0jWFDiiy6zmUw4v4n8ZYUw1lsdhkwblsLZK+FDtEysR
-	 JGxZ3wGh16jm/PV1XoAX2Px/bvHTFBCGhl4r4olVOTMVXwtbkE3/Xg+U7yXjt0KDM+/s8
-	 neaaQ7EeYAA7yJUllKRA4nJRcJJi/H701I0VtDz84SWMy8k4E8Ezln8Hkvwr3TKuckoSr
-	 QA1wEmLR8guOrLJntlDt/KXean9+SfUAZ2GnPH6hY1h7OCB9tIbvzzUe+G8BEyv2BZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-B4-Tracking:
+	 X-Change-Id:X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=rI5DlWveSoUuS3Cpexw2bmZkFHRKWGxRCABLOOiGOTo=;
+	b=cy1KLqEnRWyVJaQEQf3AfZqLFmAmE/TUe4t5MYweCypNB/R0/3P15j9ZjkkSpIsPDvE8
+	 Qjew0JPS9upkbvIpG7mekuH7Dw4fCbx7+UdbJmWcB4BC33vTcaY6GoYvqCyq5oaO5vVra
+	 nvHNKlCBZUWxxOfz20617ECuiqKhmiwfr4U7yi5i/oYX9FNZ3tnNtBhjlKYTYWNSi3gfU
+	 1NZD1wbgyjI6AuH+/V0R3vBNpYyJfVEmLh1GRDOPaUkjC4gGVgkzcHQXwtJBaP8vftK2j
+	 H8JN9Nu3sEuDToURfTRGzh+sLOUU7rmnpe7JXWtc5IAmaFSUQ6L5emPd+opGMcBKaeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jNaUqakU;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--khtsai.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TrrMPnJE;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CEF606A31F;
-	Thu, 24 Dec 2026 10:24:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1CEF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6D8606A31F
+	for <linux-spi@vger.kernel.org>; Thu, 24 Dec 2026 10:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--khtsai.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jNaUqakU
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 47CA91A1B31;
-	Thu, 24 Dec 2026 10:24:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C8B8604ED;
-	Thu, 24 Dec 2026 10:24:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23807103C0F75;
-	Thu, 24 Dec 2026 11:24:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798107863; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=uL73P5K2Y4Fa6DiklIwMM7onPQ2BPIWI27gJVJIZ9/I=;
-	b=jNaUqakUhovHgyI/szOzNrFSDdWKrBMQI0pG8IR7+BbYLaZSlQyCSN82OYAZXHWFJkuJJ8
-	5Qt7GNpHbTertmKeoviH3smz9MceVkz9r+ipEzcO0dRv3zfKqRYbj3h7uVBG4HqYztxcTM
-	YB/a8CMlTlijcOH8w38HmVQ8rucWmPr+9NWC0OFd2jI2NiCsjE8JBK1yIT3J3BMkHU7QRu
-	sPr3fVxEGUPFnZOGUsLYSKGp4dVWVO9/fbdj2r/P9UEjy6Er6xOSCvV6Hpq7OjO5XGgKjO
-	mWw4xUQkdpl97cTF3P3Wx3gZ9N7RJSSuQp1lTn+z/UMwmNVVM9NEzFQCfsRCMw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: <Takahiro.Kuwano@infineon.com>
-Cc: <mwalle@kernel.org>,  <broonie@kernel.org>,  <liang.yang@amlogic.com>,
-  <feng.chen@amlogic.com>,  <xianwei.zhao@amlogic.com>,  <han.xu@nxp.com>,
-  <conor.dooley@microchip.com>,  <valentina.fernandezalanis@microchip.com>,
-  <daire.mcnamara@microchip.com>,  <haibo.chen@nxp.com>,
-  <jyanchou@realtek.com>,  <eleanor.lin@realtek.com>,
-  <mcoquelin.stm32@gmail.com>,  <alexandre.torgue@foss.st.com>,
-  <pratyush@kernel.org>,  <richard@nod.at>,  <vigneshr@ti.com>,
-  <tudor.ambarus@linaro.org>,  <rostedt@goodmis.org>,
-  <mhiramat@kernel.org>,  <mathieu.desnoyers@efficios.com>,
-  <nicolas.ferre@microchip.com>,  <alexandre.belloni@bootlin.com>,
-  <claudiu.beznea@tuxon.dev>,  <matthias.bgg@gmail.com>,
-  <angelogioacchino.delregno@collabora.com>,  <yogeshgaur.83@gmail.com>,
-  <chris.packham@alliedtelesis.co.nz>,  <j.neuschaefer@gmx.net>,
-  <michal.simek@amd.com>,  <thomas.petazzoni@bootlin.com>,
-  <alvinzhou@mxic.com.tw>,  <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
-	(Takahiro Kuwano's message of "Thu, 24 Dec 2026 09:17:37 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-	<MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 11:24:03 +0100
-Message-ID: <874ic3564c.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TrrMPnJE
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f731a544d6so43001815ad.2
+        for <linux-spi@vger.kernel.org>; Thu, 24 Dec 2026 02:29:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798108169; x=1798712969; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rI5DlWveSoUuS3Cpexw2bmZkFHRKWGxRCABLOOiGOTo=;
+        b=TrrMPnJEZrXc1w5CrIT1oDq5uweDqaq2cyAa75Sj2aP9Ar03aAPStxP8wVCqMi4KkE
+         KrjdZKdfsNLnSwMrE7rBFvNUB6w4njK6yNKbcq16/jmRJ0vZ6PIcsq6xZES/rae3KqN5
+         hcumfmp92L8/BNPz1wEdBJCfGfK6KJtbmwNvK/1+frLu/1fREveo7CItWJ7igKV5jN+k
+         YIWX9LvUJQ57I5HDwJlC0Ykgdfp4lp1sT8Sr8gc7uWFG+8UjsxlwG1DQKv87cnjOYVdj
+         84EzGz3JteCssohDTP0x2dm1DvKPUi4mnTWdkPE3X2+dCMrQU7aqDl/sdWmg99cv/hx9
+         HbEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798108169; x=1798712969;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rI5DlWveSoUuS3Cpexw2bmZkFHRKWGxRCABLOOiGOTo=;
+        b=w0xhHdjV55IT3NYNnqOttkUb+5zgNTxbI2LEJQwDIGdCn2tVfTZQnMdqzhCpN4ZuNZ
+         gYZwLLa/0l7H6jrJQfE7ifCTjN1/KZRtmVaU5Y2Sa6FUlFtjEG+0y3twLHKXZody+OdU
+         tYZfue77g0HxqJbKq2khfK96JU3AvlOWBePPQUT+l8M1bo3lVBnOCniEumu+0BWWnQPT
+         uqS3+Z+X6P9la7Bo6BY8+RWV2fxcOaiODYYXdj9q7g4oWsmHeC9GW1EPwcg8cr0EEeq5
+         pytncNveC5pcAE3v6en+Y78xnrmJ/EyGWe+OMwZnOxXOaJymyH7WmUXzjxOv/AfVB98t
+         wIFw==
+X-Gm-Message-State: AB4q+uEVA5AKlmsvp+a6zDQ7Ezm6PEXmkOFCrVZiT8ELJARjS5kMkGue
+	c6lzj/24Fb6utLTODS1H6thnErEbBAHFmByu1WWj6foflkh4WmeKoaq1Lm9KFAUpKSOSRYYc5an
+	c3ZfurQ==
+X-Received: from plbkz4.prod.google.com ([2002:a17:902:f9c4:b0:2f0:4f60:5499])
+ (user=khtsai job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e54d:b0:2f5:5da4:1160
+ with SMTP id d9443c01a7336-2f77236153fmr88464925ad.45.1798108169298; Thu, 24
+ Dec 2026 02:29:29 -0800 (PST)
+Date: Thu, 24 Dec 2026 18:29:16 +0800
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -93,31 +75,55 @@ List-Subscribe: <mailto:linux-spi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAPvzLGsC/yXMQQqDMBBA0avIrDvQhBCLVxEXnWSiU6iGjLYF8
+ e6N7fIt/t9BuQgrdM0OhV+isswV5tJAmO7zyCixGuzVemOtQ3KoWTC+MTJtY1LMT7wFnxwTGR9 aqGkunOTz2/bD37rRg8N6vuA4vn7TxSx4AAAA
+X-Change-Id: 20261224-b4-spi-dw-debugfs-pm-8c6f4ebb16c7
+X-Developer-Key: i=khtsai@google.com; a=ed25519; pk=abA4Pw6dY2ZufSbSXW9mtp7xiv1AVPtgRhCFWJSEqLE=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798108167; l=1200;
+ i=khtsai@google.com; s=20250916; h=from:subject:message-id;
+ bh=gsAlx3nMGTRbyim9cLQePqKdABtM/ALtiC8sTohrIg0=; b=pujylZflni1sliPua42cDcWl6tm5pKJxnHVfyPbsN4GpBuWK9nWjBvGdA9He3LMYhZ4L3lBma
+ HMbOWWuuV0JCO525vZsfyTe0Gy5hzg2Zae5VoqhEzw3A0hXFgaUsHpi
+X-Mailer: b4 0.15.2
+Message-ID: <20261224-b4-spi-dw-debugfs-pm-v1-1-6f4241676750@google.com>
+Subject: [PATCH] spi: dw: wire up debugfs regset device for runtime PM
+From: Kuen-Han Tsai <khtsai@google.com>
+To: Mark Brown <broonie@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>
+Cc: linux-spi@vger.kernel.org, stable@vger.kernel.org, 
+	Kuen-Han Tsai <khtsai@google.com>
+Content-Type: text/plain; charset="utf-8"
 
+Set dws->regset.dev to dws->ctlr->dev.parent so debugfs_regset32_show()
+resumes the controller before reading registers, avoiding bus errors or
+hangs when the controller is runtime-suspended. This matches the parent
+device already managed by the SPI core via ctlr->auto_runtime_pm.
 
->> >>>>> That being said, there is another angle to this: mode bits. At the
->> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
->> >>>>> assuming they are only used for xip, which we don't support or ever
->> >>>>> intent to support. *But* the jedec standard says the controller
->> >>>>> shall tristate their output during dummy cycles, so they are not
->> >>>>> just wait states but also a turnaround time for bidirectional signal
->> >>>>> lines (so you don't have two drivers on one signal line). So if a
->> >>>>> controller will tristate it's output the (conflated) mode bits might
->> >>>>> sample as random values. Thus I think we must not conflate the mode
->> >>>>> cycles and the dummy cycles. During mode cycles the controller has
->> >>>>> to drive a known value on the bus; that is also what the standard
->
-> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
-> bits match with the pattern, the device enters continuous mode [1].
+Fixes: 8378449d1f79 ("spi: dw: Use regset32 DebugFS method to create regdump file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kuen-Han Tsai <khtsai@google.com>
+---
+ drivers/spi/spi-dw-core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Aouch.
+diff --git a/drivers/spi/spi-dw-core.c b/drivers/spi/spi-dw-core.c
+index bdab590a579d..ccb91b6d384a 100644
+--- a/drivers/spi/spi-dw-core.c
++++ b/drivers/spi/spi-dw-core.c
+@@ -87,6 +87,7 @@ static void dw_spi_debugfs_init(struct dw_spi *dws)
+ 	dws->regset.regs = dw_spi_dbgfs_regs;
+ 	dws->regset.nregs = ARRAY_SIZE(dw_spi_dbgfs_regs);
+ 	dws->regset.base = dws->regs;
++	dws->regset.dev = dws->ctlr->dev.parent;
+ 	debugfs_create_regset32("registers", 0400, dws->debugfs, &dws->regset);
+ }
+ 
 
-This would require a lot more than just identifying the mode bits. It
-requires a buffer attached to the dummy operation or, as hinted on the
-wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
+---
+base-commit: fa5ccd654e4616f0527885235aeb9e6e1cdec22e
+change-id: 20261224-b4-spi-dw-debugfs-pm-8c6f4ebb16c7
 
-I will have a look this afternoon, I saw the Cadence xspi also seems to
-support mode bits. We will see if I can do something useful with it.
+Best regards,
+--  
+Kuen-Han Tsai <khtsai@google.com>
+

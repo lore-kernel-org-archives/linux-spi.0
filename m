@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798155436;
-	b=YnKLNJ8WV4jSwKTDovn6T0pa5ig9wgWnnLgGDHNPhXl65roHcBbLB5K1jTcleHJrZNoA
-	 glDan+ONRtDFqT0UlONL1Es05JkzqmtxD6CPNIenk1rEBmkNVc8/nE2MLAuRUlIoxKt3f
-	 Rc4uwkW1i1kUnIvZ6sR8NnObN0UiUktf0QbPtUJzBwgs1+ixTjqg+1ekciY745MpMRBsM
-	 7C1GfSXz4sKNO85ICfstiddrR8h3BcAHHJrr2AfhFp3C0sZOUVMWXgQc37pH0bp9fHTbz
-	 8wxM6jlgKAKxs7PUEFD3ebKv33i+C7FxtS/+U7+tJhpFG+Ot0pi2e8pFhv0s/KSLkqA==
+	b=m1D2dI6xhM6tY4HO9WAVqjjgayNSlU58ypFQ+MPsg+CH3tJ1Yzga0cau+3Icw5R1YjQn
+	 mKFwYKQsv6RO/wRsTawCHHIUvOFDz5Jiao88KgsV1ydEK3REjhmFDklfz2bTTqNfB13Y3
+	 ej0hUB4rRt1MoFEAaTSmsToJHyYbJK5A9IuTNyHpgLEYCt4qg634cc0p1KgSMWD05ZoOo
+	 Q1YdjS7SFsKb1qbo7g7NlQHpAjmsNh7a32ki+TfsHPRCBEurt1Bi2caeJXsmIs/uZqh4J
+	 JvHiYLjdUM/jG54GYeH7Ptd+8x6ajGUjzNMFxoQabMXxvdVoeNiL2NZPT+xf27e8gyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798155436;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=l2ukVDfqdAHfZnQ677wX5P6UsJYjXXn5Y7/7m4fU8rM=;
-	b=K6VEWFqVQzX62XmpWmNoaOBIGSbnVVNerVBO6HOcEIbzmSNSkkWqz6uu8fHvhbWqWw+a
-	 qNb7COFjAK7bwOv/pboPNDOccac9QbvQJLs4FjZSWkkGEYs1PZSBKn2bfDl3NkQxTOOr7
-	 uEjXOphyeU+ZqkVTLzoNfPAxz/QtO7xGv9yH9Oxro2V0qwQUVWhnk/jQDEybG2EaXYDbw
-	 OC+4VkRKZBI2gKwN1t78V+4BRb5yqjCrfxmeR8vRFCswQ1yRKASYzplO/gRTmFBlG2Dvk
-	 jq+9STfeBKzKQbPjw9LXNdHbobRfcCYWRqiC8X1PsU0pZ+YAPOKxXv43WSHYUIhCr4g==
+	bh=fXlyWcwzZzlUiL2o7jRlDleKeBrAuNuR1UE03//Lyn8=;
+	b=uII9LeTtu9mhYtiLJ0Zq2N2+qY7eNRshpZyYO3Oq45K8XVpcmNlVKLFi9jh06+Ggm01e
+	 5qE6Mjxgd5+/7CNWR/v/04ASdEDGvbRyqmjquI+YrzAbG/1La3X+z7XOgpxkf3MNQHPnG
+	 C4Yd+uRSsg/hQ1+27G/0Lx3GIaqF6tT8jkjsCJ8tM4FankgWKin1FjnOS1+U20rYLModI
+	 wQXxsoRcBnpTgzoZVkSr+5/wisFBNNkrlQVjW0Yi0ZrC2SdtKBLKtGxqK4Y92/0Qqqh93
+	 AyMKC5XGgrshxxJN2uGeU4y2cSsMWcPdq735049pSwTp34wpVbMHJE51A1XdpU2OqFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdX0bV0F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQIiTB5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FDD606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513D7606A327
 	for <linux-spi@vger.kernel.org>; Thu, 24 Dec 2026 23:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdX0bV0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3F01F000DD;
-	Thu, 24 Dec 2026 23:37:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQIiTB5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1DA1F000E4;
+	Thu, 24 Dec 2026 23:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798155436;
-	bh=l2ukVDfqdAHfZnQ677wX5P6UsJYjXXn5Y7/7m4fU8rM=;
+	bh=fXlyWcwzZzlUiL2o7jRlDleKeBrAuNuR1UE03//Lyn8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XdX0bV0FQV9LzVXC/JBlb7np2y5PMiJ2/axHaJqYOc9jRaANUy0e4DSiLavDazsaF
-	 VTFaYm6uRMKQ0elNOMDvoRs7KSz7sO3/YAyC13eXxpmn6cKYipTBWVKyGFghnAifMQ
-	 xkHVuOTIhev2bxbJPJPUxwkfAc9whxqbGlv4nY6mgKfVgOunKKx+THBGPx7zukmtX+
-	 E6RNPy6/K1j2gR0zbdwlyMEsFLFTGcuURlzfxIJqwkgDCkzHtk1f+vO6oMmcgwKNHF
-	 rAA3C9MrnBblnFvIWDy2yHjtSU2Vl8zQlVg3g1gANY7Oskdm7j78Vz6vmZLy1iSojF
-	 DvE0LUYNl1pLQ==
+	b=iQIiTB5dWLQ84coAycETVce0bfB0irIjbfqXugm4saMqKHrBemaDndpFt/2xVM+hu
+	 +nFgm1eTxYfnLj2g3tigRSJgkAcuyg2SonxMsst3tguco1+zFKkBrgHm3IaA0/PK1W
+	 fPh3hJmLR0ylGSPu02adup4MEUpAcfByNW7NvjAsF5rTFDDOGxX5yFHL7TQS1sqh+B
+	 mp6ZReJ1XrPsIkeSw0lejnowpqmGRTOfXoJ4hXKharR1ksgMPZ2yiM7fV7WIVeeOw5
+	 +IMTah9JmGgpHWMGwKUQKmv2aLN5RNBQhVkxNO4n7wIQtg9q8S24o2qT3pJpbj+CNY
+	 SJMARCOxL8nHg==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 1DA443E6928F;
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 581843E69298;
 	Thu, 24 Dec 2026 23:37:14 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Wendi Mao <maowendi230@gmail.com>
-Cc: linux-spi@vger.kernel.org
-In-Reply-To: <20261223083256.1807-1-maowendi230@gmail.com>
-References: <20261223083256.1807-1-maowendi230@gmail.com>
-Subject: Re: [PATCH 0/2] spi: oc-tiny: Fix mode/CS ordering and drop shared
- setup state
-Message-Id: <179811697784.962067.13708701136064136617.b4-ty@b4>
-Date: Thu, 24 Dec 2026 12:56:17 +0000
+To: Heiko Stuebner <heiko@sntech.de>, Wendi Mao <maowendi230@gmail.com>
+Cc: linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org
+In-Reply-To: <20261223120116.607-1-maowendi230@gmail.com>
+References: <20261223120116.607-1-maowendi230@gmail.com>
+Subject: Re: [PATCH 0/2] spi: rockchip: Preset mode polarity before
+ asserting chip select
+Message-Id: <179811694025.962067.13158704849032751454.b4-ty@b4>
+Date: Thu, 24 Dec 2026 12:55:40 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -65,19 +66,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
 
-On Wed, 23 Dec 2026 16:32:53 +0800, Wendi Mao wrote:
-> spi: oc-tiny: Fix mode/CS ordering and drop shared setup state
+On Wed, 23 Dec 2026 20:01:14 +0800, Wendi Mao wrote:
+> spi: rockchip: Preset mode polarity before asserting chip select
 > 
-> This two-patch series fixes mode programming order and removes
-> controller-wide mutable setup state in the OpenCores tiny SPI driver
-> (drivers/spi/spi-oc-tiny.c):
-> 
-> 1. Move programming of TINY_SPI_CONTROL into a new ->prepare_message()
->    callback so CPOL/CPHA is configured before the SPI core asserts the
->    GPIO chip select, preventing a spurious clock edge on CPOL=1
->    devices (similar to commit 3abac122d4a1 ("spi: gpio: Move SCK to
->    its idle level before chip select")), and drop the shared hw->mode
->    field that caused devices on a shared bus to overwrite each other.
+> This two-patch series ensures CPOL/CPHA and native SPI_CS_HIGH
+> (CR0_SOI) are programmed into ROCKCHIP_SPI_CTRLR0 before chip select
+> is asserted in both the normal and atomic host transfer paths of
+> drivers/spi/spi-rockchip.c:
 > 
 > [...]
 
@@ -87,10 +82,10 @@ Applied to
 
 Thanks!
 
-[1/2] spi: oc-tiny: Set SPI mode in prepare_message before asserting CS
-      https://git.kernel.org/broonie/spi/c/1006e1102771
-[2/2] spi: oc-tiny: Compute baud divider per transfer instead of caching in setup
-      https://git.kernel.org/broonie/spi/c/283edfe11acc
+[1/2] spi: rockchip: Preset mode polarity in prepare_message before CS
+      https://git.kernel.org/broonie/spi/c/2a369109a0fb
+[2/2] spi: rockchip: Preset mode polarity before CS in atomic transfers
+      https://git.kernel.org/broonie/spi/c/1854e6ff2326
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during

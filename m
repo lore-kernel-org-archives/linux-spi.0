@@ -1,48 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127203;
-	b=mA9P++P2xpYr/1gLdBdd994CuGURbWsBOD1EgpcGwBo9w72BVoTUieETQSaVADTsD9F0
-	 8vTgBV3ypxlVnEFhqyxbtRgl9g9PqrNrCrwRF5+uq9QNT8bswl+/7cxpZQOIi2T6P0qVs
-	 XAWFY6hKSnymBTkR1lleHR1AbShEgWX1czL6Aek6aaD5DCnwfSZHKkPQ7Cyt3cMHqwbyx
-	 VRUotDJ1FYH9J9csRUxHP9JXxUhoVqAoemgMb4mflmmPWyZWq3/4np8auKba0ua9TI/Ld
-	 xD2Pla2MHRQzcIBRjVdOD6kGxDHFL38UktLlhC8I7RLDZfYzz88V+OKGLphyqcJB1bQ==
+	t=1798133534;
+	b=Yx0p4lZWzUqXJrLNsSGlpAJPsVVLhiROlGR1e63FT/6MgV8OsMtJpz218fB84YV2ogCZ
+	 bl6/NSKy3RplKOtMTQh1kShosDE3rXHiSP5K8j2cr21upjdaUGfMShDmt4tP3BeKUevUR
+	 D4SduwvFgIHF504knv9Sw49fuXQ4ugjDQNsiWj9CnhCXtMnGHKSXoayaWCkV1efmEPAAT
+	 ycJ19Zb6mK6cf+pGnbQS0k9YxXpXMLwkiQj6+WVi/Btm4KZhNCHr4TsGRmfK6JUXxUeO3
+	 16b6B0IpEzMLNAS2qtwBsl2lkdvA4lmW2kmwX50TOLnKOLIyq7hM07jWfWP+e+Zyd6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127203;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ll+9wX8sxanS5b3Bn10e7s8GQwybyqIhxTlGR5TSVvg=;
-	b=2XBlT4kab4x+ClUPWPmz9LfgnDogbu7+iwSnOM/Pd8HHdlUzaa2cb7W/j6czeAnNgvv5
-	 ZCZV+VWV3Bnct8QJRTLbOGHXMwU6yEOmqx3k8QGzVJUCLkANeT0lvGlbH2rzRd8ZbVDV+
-	 aJwn7aww6QuuZtdbmam42qQGe1sWY1yhYBbiH4iHpQplBtocGpV1RXN4GlsUkN0h4+HYj
-	 mlyrErO44/vPTx20mBcNAH1E4Ul30zUyT98AAkdvm5I4dEMRfB5/10B/ATUuCf7N3qzlD
-	 c6rSVGCEtVJin0HrN2aKuPRUxJBQIQi1PS6pG+9J9izDL/isPKRHPd5R/aGCmHElOhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133534;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wgiU12nCwUUApciCbube7frPUdE3fmB/S1/YuTBPTWY=;
+	b=BH/FR/UD1szt4ggGXbqgHIFg6tz1cRgM5ek+hjLV2b74zCzNdO4dI9fYiUCOFngcLKGw
+	 RNTxVF67zx174C6Y7xBjG722NsaogspIChSnx2WeCx9/OUJ2UiNR9yHIG2ARmWaW89Pho
+	 nliiwdTdKazGgVtguPBUp2HFJeItGvqcXL1tBTv+oO5oRc3qb91yg+ggaYunxt+iwuZJm
+	 HC6a24DprTF2pKFcBNWQtBbw8QncEwAZRd+4kIleB8ZY4It6VHqUZsvRQq2i0XDzq/WOL
+	 luG2B/teNNwSyf2VvYvu9pVqDgdgpKflbG7C3+nJSC2aBBOvUSz8Xcz2wWrblgNjYow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXY1222w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxPPFewG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FA5606A31A
-	for <linux-spi@vger.kernel.org>; Thu, 24 Dec 2026 15:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7939606A31A;
+	Thu, 24 Dec 2026 17:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXY1222w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135AF1F000D9;
-	Thu, 24 Dec 2026 15:46:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxPPFewG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E811B1F000D9;
+	Thu, 24 Dec 2026 17:32:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798127203;
-	bh=Ll+9wX8sxanS5b3Bn10e7s8GQwybyqIhxTlGR5TSVvg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=TXY1222wjyQHirabLYjIyJsJyK/cEkf3YUUOGvflTwGRmsu8Zc0ZNHo0xpf1/lvba
-	 on+0tTEKFM6xuXf1abxCBwi6zCbIDzEvTC4o7LH2CTx3Ywse8evYIsP2CHgQCZkbCI
-	 ALhcZAVQJDlM6boE/YBnj/jBfCqMMLCANAU/aCCtes1dnVhBXVpeePAifKJ2KrHtbe
-	 Ba1qyDsf8/piHQLBpt9AZpjYjTOmonWNtoimrfWDc5kLzVYGvEzDyokM3mBwTFLVGP
-	 9IFZJfLBGYmhILtvIWRfMW189zXFGwt3oZsDO4SEqCAFXcCLfxPCycfq+Feo82x6lr
-	 3/oT0pADKsSdA==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 962E03DE879E;
-	Thu, 24 Dec 2026 15:46:39 +0000 (GMT)
+	s=k20260515; t=1798133534;
+	bh=wgiU12nCwUUApciCbube7frPUdE3fmB/S1/YuTBPTWY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AxPPFewG/h6nbitx4jBdf6S6CAXiDff8jJLK8FTbEIM0AwakeBg00aL5Qg1P2Mys+
+	 aAw6TBGSpPFt6N93BnjAgOpp3JwnbLndxrOeGCYopp9UOCChsPIlm41h3Zo3UTZVkr
+	 hDc1YB90ogQTcmcJtoaiUpgrwCKzhYIAABJqQmZOzdKtSbbJmc7I9oXLxgiP2kxF7n
+	 /NF9TA4BjkO03lvcTjw7s5uB2z1prGx9pownnuJDZvINUxmwI1tz7uz/+TMQyPj37L
+	 Q/Wbl2/43ZepyPsOD9uXpSNhvIYc5NLAOrHXx66n2cYG8rgc24HYrtUc/2zlp7ZNFj
+	 yfKdUUFy9qGRQ==
+Date: Thu, 24 Dec 2026 17:32:10 +0000
+From: Conor Dooley <conor@kernel.org>
+To: l1za0.sec@gmail.com
+Cc: conor.dooley@microchip.com, daire.mcnamara@microchip.com,
+	broonie@kernel.org, linux-riscv@lists.infradead.org,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] spi: microchip-core-qspi: honor chip select level
+Message-ID: <20261224-mouth-unmolded-93e34ef34d6f@spud>
+References: <20261219131959.2165831-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,39 +58,100 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] spi: pci1xxxx: Abort suspend when an SPI queue fails
- to stop
-From: Mark Brown <broonie@kernel.org>
-To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-In-Reply-To: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
-References: <179598033436.2.1173770915388682869.pattern-ext-051.1@gmail.com>
-Date: Thu, 24 Dec 2026 15:46:38 +0000
-Message-Id: <179812719880.962067.18362591454193396158.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=629; i=broonie@kernel.org;
- h=from:subject:message-id; bh=xseu5l/QxDLQW8lWFQwXLGWokDzq5PejKRaX+KL2pY0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ17eLnuX4s32Og75DdbTVF30iU4XPRboYZe859/Hcr8
- 0T2db7yjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyEWZ/hD3fQ27t7zGqXWgn/
- a2N/sOzNsbx28z3LEtcXbOQ0nPvHJ4Hhf/nDYyY+5y7FBpzO//445ulOlg+ikkpbA3x8bu0/3va
- gkQcA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ho4lBHKEHufNfZxc"
+Content-Disposition: inline
+In-Reply-To: <20261219131959.2165831-1-l1za0.sec@gmail.com>
 
-> The driver's per-transfer wait can finish while the SPI core still has
-> queued work. If the queue fails to drain, spi_controller_suspend()
-> returns -EBUSY. The driver ignores the error, applies a mask that can
-> suppress SPI completion interrupts, and reports success to PCI PM.
+--ho4lBHKEHufNfZxc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> @@ -1069,14 +1070,28 @@ static int pci1xxxx_spi_suspend(struct device *dev)
->  		while (spi_sub_ptr->spi_xfer_in_progress)
->  			msleep(20);
+On Sat, Dec 19, 2026 at 09:19:59PM +0800, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+>=20
+> The SPI core passes a line level to set_cs(). Inverting it leaves the
+> built-in chip select inactive during transfers and asserted at idle.
+> Use the requested level and adjust the spi-mem callers accordingly.
+>=20
+> This issue was identified by a tool developed by our research group,
+> which combines static analysis with LLM-based analysis to identify
+> potential bugs in the Linux kernel.
+>=20
+> The issue was identified through analysis only and has not been
+> triggered or reproduced at runtime. The described failure scenario
+> and impact are theoretical; we have no observed runtime symptoms or
+> corresponding kernel logs to report.
+>=20
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: 7672749e1496 ("spi: microchip-core-qspi: control built-in cs manua=
+lly")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 
-We also need pci1xxxx_spi_transfer_with_io() to clear _xfer_in_progress
-when it fails, otherwise this will hang.  That's a preexisting issue
-though.
+I'll test this after my xmas holidays.
 
--- 
-Mark Brown <broonie@kernel.org>
+Thanks.,
+Conor.
+
+> ---
+>=20
+> diff --git a/drivers/spi/spi-microchip-core-qspi.c b/drivers/spi/spi-micr=
+ochip-core-qspi.c
+> --- a/drivers/spi/spi-microchip-core-qspi.c
+> +++ b/drivers/spi/spi-microchip-core-qspi.c
+> @@ -164,7 +164,7 @@
+>  	return 0;
+>  }
+> =20
+> -static void mchp_coreqspi_set_cs(struct spi_device *spi, bool enable)
+> +static void mchp_coreqspi_set_cs(struct spi_device *spi, bool level)
+>  {
+>  	struct mchp_coreqspi *qspi =3D spi_controller_get_devdata(spi->controll=
+er);
+>  	u32 val;
+> @@ -172,7 +172,7 @@
+>  	val =3D readl(qspi->regs + REG_DIRECT_ACCESS);
+> =20
+>  	val &=3D ~DIRECT_ACCESS_OP_SSEL;
+> -	val |=3D !enable << DIRECT_ACCESS_OP_SSEL_SHIFT;
+> +	val |=3D level << DIRECT_ACCESS_OP_SSEL_SHIFT;
+> =20
+>  	writel(val, qspi->regs + REG_DIRECT_ACCESS);
+>  }
+> @@ -508,7 +508,7 @@
+> =20
+>  	reinit_completion(&qspi->data_completion);
+>  	mchp_coreqspi_config_op(qspi, op);
+> -	mchp_coreqspi_set_cs(mem->spi, true);
+> +	mchp_coreqspi_set_cs(mem->spi, false);
+>  	if (op->cmd.opcode) {
+>  		qspi->txbuf =3D &opcode;
+>  		qspi->rxbuf =3D NULL;
+> @@ -549,7 +549,7 @@
+>  		err =3D -ETIMEDOUT;
+> =20
+>  error:
+> -	mchp_coreqspi_set_cs(mem->spi, false);
+> +	mchp_coreqspi_set_cs(mem->spi, true);
+>  	mutex_unlock(&qspi->op_lock);
+>  	mchp_coreqspi_disable_ints(qspi);
+> =20
+>=20
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> --=20
+> 2.43.0
+
+--ho4lBHKEHufNfZxc
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCay1W/QAKCRB4tDGHoIJi
+0icNAQCV9tFHbs6ajRe5oJYkdddDb4iChtxBLZE1YvV+L/4PhAD/eNLmbIMEG5o6
+eAatOyx4NtsfLRh83/7jXmMHxjdFeQU=
+=195f
+-----END PGP SIGNATURE-----
+
+--ho4lBHKEHufNfZxc--

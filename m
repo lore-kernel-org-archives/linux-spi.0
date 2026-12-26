@@ -1,60 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798234133;
-	b=mIP0Ef83XXQt/6fQcavkGXtQaIsIQh4U3k76gMgqz/Q6vD3/TSDpxGZnI+3n99xL9/+g
-	 thNjGfM5xE7pqBoZhptLCEiOZEJFyme/Hrb7CUVadJ8y/iFZ8Lg0kAMopu/zgViXQbirn
-	 m7/llV8Dqu4ShcbC4Ph3pJNkzwc0byBcjth/OiZ4SEjlFtXG2+uTp+E0reU5DPZcHXaHZ
-	 EYbBSLO2sa0KLX6B1TpkyX6Tt5bE469/JQR7f21QdXBuUyMhSLXA8QF1sXEdvRbDl79Hh
-	 n9VAUNa3tKWXQh9vfTgvxql/q9gIFcba+Y4MGwuiXFE7ZKKSzib4K/TZk9UpHGDHWNQ==
+	t=1798297005;
+	b=j4L2UkKdjUOmshJxDQEuzizEKpfQMoOnQ8hUSxYebR66jQe6XK2Z7rEkmC6RWqaZHSLJ
+	 RO98eiHnSEDJv7ENbyEPiYsk8Nih8ThakRzVW3/dtxcEpgJbp3/nv9c373mbqDSuVYJbR
+	 PdT+G3OG1OsqMKQztwWXL1VTc0gGx79gE1kjsXTiZsdGnd2GKTmFsaf77c9aQFjPzE5No
+	 wT/aCtNEAXJZIlXWb8aWreDeNxRrumJfGbzoA0kQ9qSYu7StvycwTYXCH9hPoCH6lXTqO
+	 wEJWAAuiZnXhuGSbWe3KbrojYgPJzBg1ugWS4Q+2wBfZk85z6Gchq/ciUbMHo8MtWWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798234133;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vBFdf6PX1EGcCQ5k68pI5xk6QY5CKbuRSybXMY4Fl8A=;
-	b=AMY5o1PWQvuRV6xivXKf0QX+ObMpOy5zUAUK07iQUuyseCutV90HYnRu2qtOfkolDi2T
-	 tv3nVU/ClOBcMe0ut8EnZV9n7gQ34I2iFb8a7xtqoODqnI0oG/ubr+vLXwv+6lUAbFR7t
-	 MCYjUFNQa5M2rI+HmPwTObQJnflaZ229BXetDV3ZLNObHGKzt1M1Nir+x1hfYqa/vUNwN
-	 IjXMuI0erN148hw50nUoqWOP/FeUzNzOUNl8/YRdWeFgSENtQrP1BlAWbrzCU0P3gB0Hu
-	 r7NmQGX9cbr8vjcSzhOAzdgo7wwLzN+luyJzqysglqDIbXxqueZaSLiT2JY9FahDRfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297005;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
+	b=YKM6w+WhsYkasaoP6J7reMTWe7246qWVXGIEHx5AfTwfiBhQhrvS4s3ma+BPrpFbjkod
+	 b2h6m08ayiZUWO2vszjsOZNi/m453RJ0R86L3EhOPS2fEJEzD6tmCnbPnXz2zuttuSR4t
+	 +9esv60gYFrJWh/qCynJZx94ff2LhjphvwY3Tw/r0tKYAT/fCqqgnsrMHsinX8OxrS+S1
+	 KsLHNwFHLIFgGP9ZGJYGpwvXuwIE193fV2htoOr51H3k2QsoVHb+eKo4McnInkmkkGXQM
+	 h4L2kIQIyQ5mW4IK/5O2Fc3jP1g5c7t9iIuxhR3DOZsfKJjNalvN9jaO5YFGnhLFX8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrD6FkZj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=vip.qq.com;
+	spf=pass smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FE6606A31A;
-	Fri, 25 Dec 2026 21:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2A4606A32A;
+	Sat, 26 Dec 2026 14:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC2A4606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrD6FkZj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEEA51F000D9;
-	Fri, 25 Dec 2026 21:28:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798234132;
-	bh=vBFdf6PX1EGcCQ5k68pI5xk6QY5CKbuRSybXMY4Fl8A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RrD6FkZjDVhhlLBjphzDTJ5Uxohyf1KnA4Bvd8k3fkaVmYmPgf4Fk/Uv7g87JxOtN
-	 BlsYXKssgZNp82u/TR+Gf0ESmC3YZp2gBz3J9aMu3yEuhh2AnZtJ+HGTThGSttrLM3
-	 uE8TEl5E6k5cFMPt6RvT6/SKSWCEDl4fqMU/5fsQOeMI8rHbQMxRXBUOZ7IaJprM1q
-	 a3zH9wMtsb8DIQ5DuoN/x5u1e5gJLX3ABybH2MZMASWRhp1yjUbrdxHne4R7nGx+rc
-	 EBgVH6nSGhXw6DoHju6+YARzeRSEl3vkr2MBxklRRFBam2kwYusAsuk0i4UAv1JC+p
-	 Hyh4Z7fOi6Ktg==
-Date: Fri, 25 Dec 2026 22:28:49 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Cristian Marussi <cristian.marussi@arm.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
-	mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com, arm-scmi@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-serial@vger.kernel.org, linux-spi@vger.kernel.org, 
-	linux-i2c@vger.kernel.org
-Subject: Re: [PATCH v4 0/8] soc: qcom: geni: Derive SE clock configuration
- from OPP table on SA8255P
-Message-ID: <ay7f0hUqiaMyL-hX@zenone.zhora.eu>
-References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798296993;
+	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=wzV247ecpGy7pCH6W1baZWoNHOXmv8cTgaSBeCywqDg2INQpXAJkH3Doi4ZRQfkJ6
+	 hHv38uZyktQhPBDRXQ6ePaWJN3o4dnIM0nEvgzAhvR2QHSk8LOBYDe/61tSWIxQ/Is
+	 TtbsXzPDcE1cQYCVqBN2jfRHxslaIu+DNfr7KdoA=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id E1E97A22; Sat, 26 Dec 2026 22:56:30 +0800
+X-QQ-mid: xmsmtpt1798296990tnlou1s05
+Message-ID: <tencent_8A48C2FFB0119D12F37A2EAE59EF62114708@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5Q0zt4vu2FmsZgEVeZLAj9CN0x3TAIDRNmWZS2OORoPjs/R/y68
+	 /QXtEuQIlXTdzs8ONuOI2bTtVLB3ZTOKKGOdTyHHPa1WarBTXB9rT3BJlXvlItpve8YBL1ccrPwM
+	 w1YnYDYbrmiao5bYeZ/VDKV5hSvfiuap/zshGz08on5KtY5JE4HTe0pZYsySAoopxGZ82rqKfI8f
+	 MTiAZYq5cHwNxo24FXQKmWc846opMPpzpNDpunve/fG74CqkBH3fomWPEA/WxccjMQSPMQN2n56X
+	 imkjFrSpCPiSwI1EWRTn+zFoZ8CnVoiyz1wX9bfFHbldnOC0PGeDD28o6VDgSV0dzzCkRgxuixfG
+	 KOPb4rpHDuw4TIJT+ZowsMWKjWUEld8zXDq+APA0IoHT1uY+P+uz/XZXCghEpbfcYJLMZ/sOKXId
+	 XJ6o4QIy+vC4uozR7L5Sr4vXhktdSxZ8A/d9S2kOrtttS6rnLM7fzkYE3uT4R6hFjdclkpvz2JUx
+	 giROmsRI9yX4aT057YEA58mlBdG6I8wsZNh4HgvbcOhv+CyYJuLDPVOpwAEWNj1Z0xFKHPDWiIaz
+	 YXx2y/BrAnBDUXAbaxConUKMPG2a1EzBsWCLV2TZbHykZF0nLumXnShDTmw+lyDAbb0SuTlblHPr
+	 3gtkfyniiVsubHV/bLb1l+pxPYgyQxUhrZZ9v3E2RiTGtAfctKXSfJ9X3/qyXb/0wJD5BoUIhmA0
+	 U8FG3ssiLpbJ7bUh4i2AguF6bT/9BoWGjpFZCxGr5aHI6yjuPOIG/pUbmtKc1exTMzAdMIGvQGlg
+	 lKIimNHJEK7RZhRgqPX1GXzMRxOWCBXp1NyMU282y5w6IH2RlLP8VCxmJ+VgeEv1TsTwDXmwQDcX
+	 oTcMhn4nsdxzRZKMrQzXaHuKoqN1TkJlHCEUvgPmuG51DteVwGiDn7PTijbj9iyovyfUQEa1s/Mw
+	 yM38nUZPUTafDjjh8OEBvAyM1FV1WoQTWfbOL9LTxWwjtn2ul/bucUnBlPuibIu7Gma7mybPyiVo
+	 BB4DigZubFqG6lGgkkrcy71GKq7W/KIrnUmgT/sDeIaOIafzdMzSSSeV1CJ260+Hec1VOazg==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+Sender: pnut@vip.qq.com
+X-OQ-MSGID: <5b6bb58334a470b5242812f75df79677@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+    Mark Brown <broonie@kernel.org>,
+    Sebastian Reichel <sebastian.reichel@collabora.com>,
+    Lee Jones <lee@kernel.org>, linux-spi@vger.kernel.org,
+    linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+    linux-input@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH 1/4] Input: rk805-pwrkey - enable the wakeup interrupt
+ during system suspend
+In-Reply-To: <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
+ <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-1-cb12621c1fb4@cherry.de>
+ <avUGEQhSKlko0Fm9@google.com>
+ <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+Date: Sat, 26 Dec 2026 22:56:14 +0800
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -64,24 +88,57 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Hi Praveen,
+Hi Jakob,
 
-> Praveen Talari (8):
->       soc: qcom: geni-se: Populate clk_perf_tbl with SE source clock frequencies from perf OPP table
->       soc: qcom: geni-se: Add helper to set SE clock rate via OPP
->       soc: qcom: geni-se: Remove OPP rate reset from resource deactivation
->       serial: qcom-geni: Use geni_se_set_rate() for source clock configuration
->       spi: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
->       i2c: qcom-geni: Vote for SE clock rate using OPP
->       i2c: qcom-geni: Use common GENI resource initialization helper
->       i2c: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
+I tested the spi-rockchip.c draft in your November 20 reply on a
+Cool Pi CM5 GenBook (RK3588, RK806 on SPI2). Both kernels used the
+same Armbian-based 7.3.10 tree with the Inno USB2 v5 series, DT and
+config apart from the release suffix. The only source change was
+your controller draft (resulting blob 504068b15c184).
 
-on the three i2c patches above, Sashiko's reviews make sense, can
-you please check them?
+I used RTC wake from s2idle (freeze). Without the draft, all four
+cycles failed to read RK806 IRQ status on resume. The trace showed
+4, 3, 3 and 3 failed reads respectively. Each logged three messages.
 
-Thanks,
-Andi
+  spi_master spi2: Failed to power device: -13
+  spi_master spi2: noqueue transfer failed
+  rk8xx-spi spi2.0: Failed to read IRQ status: -13
+
+All 13 reads fell between resume_device_irqs() and the outer
+pm_runtime_enable() for the SPI controller, a 0.79-1.04 ms window.
+
+With the draft there were no such errors in four matched cycles.
+In each cycle both four-byte transfers completed and read_irq_data()
+returned 0 while runtime PM was still disabled (depth 1). The IRQ
+thread dispatched a nested IRQ and returned IRQ_HANDLED in all four
+cycles. In two of them the thread returned after the outer enable.
+
+The controller returned to autosuspend with zero usage after resume
+and again after a follow-up read. I also saw one get and one put on
+both pm_test=devices and pm_test=platform unwind paths.
+
+In each set three cycles started with SPI runtime-suspended, but
+sugov traffic woke it before the regular suspend callback. The fourth
+started with a verified SPI read. This leaves the fully idle case and
+a physical power-button press untested. Deep sleep is on hold pending
+SMMUv3 system PM support for PCIe on this board.
+
+An independent verifier ran a fifth s2idle cycle with the draft.
+Across my four matched cycles and that fifth cycle, the counts for
+the three messages above were 0/0/0. In the fifth cycle,
+read_irq_data() returned 0 just 35 us before the outer
+pm_runtime_enable(). The verifier also ran pm_test=devices and
+pm_test=platform back to back. Both completed with balanced runtime
+PM references and none of the three errors.
+
+These results apply only to the November 20 draft. I did not test
+patches 2 and 3 of v1 or a formal v2 in this comparison.
+
+Tool assistance: Antigravity CLI (Gemini Neon) coordinated the plan.
+OpenAI Codex (GPT-6) automated the tests, analyzed traces and drafted
+this reply. A separate Antigravity CLI (Gemini Neon) session completed
+independent blind verification of the SPI results.
+

@@ -1,44 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454400;
-	b=iDHrTqXDUDt4M947/IsqlbwFF/LsYhskVh2ZHV9PsxeYKlhWXBySJmIm4wbf8aC/wope
-	 XwXEtyoD3LM9FM6W56aB50r0+j1+lJ5gWsuSMr74qhtllldDs25mcAMOo9CvJi2PPeS/E
-	 N1/mUoAmXG/efWrfyL/MKvcyk9/x076o4eVS/UVZk+IToo77yHohOg8QCDzjw/W1In9RN
-	 vH45qsrI+psPSZS2Ueo25xz4vbwn/R+1mumGWz7I88iTO7EpyoCG8t9/ADgnWRGxngijf
-	 LEQ0CGsuMZpFobhYCRmLBKu+AaagXvGoHKrwr507nyMG/em1ZJ2r8D38VKmePwRB7kQ==
+	t=1798478316;
+	b=qZEO7lroOybGQq9JWLKr+NJRnNLQR1RUICjt21MDOcMQe93PersI/nFsneo3juYWInAS
+	 jOWa4MFUPbbz9WCCB53EVRugm/02BlxmkcHzVri9Zfiu3DR9vwuo/+bocT5TZLzL3sY2g
+	 FiCpsYTvd+FVT6WzyQ1mHEvWaTdnN7btyQAfC78IfTOB165RTJTPeFnxFgefBzgwzlGuq
+	 wQLWol/QVrPaCoGyRw2jNbQPGR4FZh0IUsSyFq8c5ZG1CRxiyuD2yNXjQVj+uzMI5H78i
+	 pJrc+SghkIYRY900yvunbZ4CMf16YoVkCpWeUtPlzm5yOii8KZIDTqtsu+nLQfoTuOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454400;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
-	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
-	b=4IlH7oZB3ySJ1moH2SpBWF3HuOmsUs/5OWtL6qR35S8So9+nhlm836HxapNUZ3OtapzP
-	 Z/u/X2kpWfvUm35l882AgVgLSYP8dD0nmBm/pUKypcMubA73VV0YniqWOLuVlJqkEMWI1
-	 9pT3nuEzyIIKpu9x2ruumPS/sVkjyCi7xa1RV2bviRoGmNqoRoy1/DQWUXGxOUD2sApC/
-	 eDUzZvlkbCJY274Kp++Oj4NjsImPNj/ea+qQh3WWYBsBeRmKqta4ceDzb66YMelyhWRCY
-	 Ff4XgdnNxcVs8Vsi2cvpbJz0lB05QtM+6rS8ioPvWxttspX0krsewpuSDnTC1+dI0jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478316;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=oxv+nd9dPTPWKBiOyrYCsjrem5TSY03VcJu4zpJFQZ8=;
+	b=yy4USIp5c9qAFb/tn+tvk2cfC+HBHzp1SbrZY+lyVE9COEGvDrzDtNwLMQgmNrz0Kula
+	 AeavV5w8xRBQqNcFaWmsvyyJXDzW8TabPcXhxpr8rFU2AKq0LSYCTerc6wZGEJ5n5EXQe
+	 b8gxIBkKSsOIy93XMQU1SiG5GkSx9q9GSLaSJhm29CTvlQMI8tQLRsGCs1+jWDzGYa1Js
+	 VBNCXtDWVzFcz4LcLeIQV0cs8wmnOLaH1kCOHFuFKhWjGYq2481QGxYa3WGcNBi2rxe/n
+	 L2zoxwNVvnQLANRerGxMGbgAkGeC0J2b6HhhFuA/QJpjRy1YdaJSWYqrm9VLCH/+QXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQPbvwom;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7D3A9606A683;
-	Mon, 28 Dec 2026 10:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA0C606A684
+	for <linux-spi@vger.kernel.org>; Mon, 28 Dec 2026 17:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17451F000E7;
-	Mon, 28 Dec 2026 10:39:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQPbvwom
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E421F000D9;
+	Mon, 28 Dec 2026 17:18:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454400;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=QlWn44XLsaOMTThkq7Zmt+kKdOrRiqB9JYsojLL25EbVr+xYZw3wgnhrfVY28MP0B
-	 TWHIgPpMIiUZtP+pgsIsSTeKXLYvTmXA31wYGbSe8r587/or2BvWDmIR+m8wgw6CNI
-	 q03+drPuYxPZok6dwhjuAnJLqfj8kkZMsd414SOB36NEKPnEnA8g9gdYi9P56Ti+2D
-	 gnW2O27YJSJQW0FDMYx5W83Emmhmy5SkDhklKvstJ7VlE8jU/VEHW8C0eJFhhOu3eF
-	 jQtpf1CcTYGKO7pLczlPeXgSxwP5r9icnjIQylOBZ3R6C5B0LNDLm/nqph7lv4vMNL
-	 Km0Rr9xTrxs6Q==
+	s=k20260515; t=1798478316;
+	bh=oxv+nd9dPTPWKBiOyrYCsjrem5TSY03VcJu4zpJFQZ8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OQPbvwomf85vxzWKins5nlAPTk2ofZ7/bnXcHv1RiH78kSynqntYVFlP2cbCHqChQ
+	 hVKQRV/ZzxaYtY7aVQAIjzhF5uxiqpPZzp8VHRwjRiUOYLmelRn0LNfPqSUKHpfqA1
+	 2huxLMVSDYLcs30DE8uJwFHi+UbxYPG9hK/aPRjFP6eRmbLEjuhVJIfZN5CGfaXJ2W
+	 mvfgb5UOgAHLHoSPfsKD0OQrtJKX7aHl71djdcQ8J+v+GDgIIN7avQNcVjTJsZVpPO
+	 ZMS6QVPSI/uZssLalkVYFDQAOKytClOu4uZ4Dt+4MVSam4H/Ipj5cfOulu9q5phPxw
+	 gjzLAilugtlLQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id BE4BF432F188;
+	Mon, 28 Dec 2026 17:18:33 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: linux-spi@vger.kernel.org
+In-Reply-To: <20261227004954.3107355-1-sashal@kernel.org>
+References: <20261227004954.3107355-1-sashal@kernel.org>
+Subject: Re: [PATCH v2 0/7] spi: topcliff-pch: fix the message queue and
+ error handling
+Message-Id: <179840018997.962067.3568708491695933051.b4-ty@b4>
+Date: Sun, 27 Dec 2026 19:36:29 +0000
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -47,139 +61,68 @@ List-Subscribe: <mailto:linux-spi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 28 Dec 2026 11:39:56 +0100
-Message-Id: <DNWAVK26UXIS.1TPOBWP1H38H6@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2340; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=dsTzK/hirxJNlTWJA1tCP/f+PM2jMAuC7sK3z5EKBqE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNZj5dJhC/fFr73Aq7rddc/6yY3zyXNbh+pX/SshvF6
+ rKHfh307ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEvv1l+KdwU3ZSx9LlTP2b
+ a+cqCbElGZjafog8tSPsyLFMF5n3+wsYGV6Fm/f9kVjeXC622Xbi+l3tE/a7c09sO2ycrPTudFx
+ nLxcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Sat, 26 Dec 2026 19:49:46 -0500, Sasha Levin wrote:
+> spi: topcliff-pch: fix the message queue and error handling
+> 
+> The driver mishandles its message queue and several of its errors. The
+> worker can run with an empty queue and take the list head for a message,
+> the flush on removal walks the queue wrongly, data->lock is held around
+> completions and with interrupts enabled, and a message whose buffers or
+> DMA setup fail, or that has a zero length transfer, is reported as sent,
+> is never completed, or crashes the worker.
+> 
+> [...]
 
-On Fri Dec 18, 2026 at 5:38 PM CET, Miquel Raynal wrote:
-> Can you show me how to use those mode bits in the fspi driver? If you
-> can give me a diff that can be applied and writes nmodes and ndummy cycle=
-s
-> to the correct fields, I'll have a look. Don't bother about the external
-> details, just assume you get those two u8 variables as part of the
-> op->dummy structure, show me how you would use them.
+Applied to
 
-Totally untested/unverified:
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
---snip--
---- a/drivers/spi/spi-nxp-fspi.c
-+++ b/drivers/spi/spi-nxp-fspi.c
-@@ -652,16 +652,43 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
- 		lutidx++;
- 	}
+Thanks!
 
--	/* dummy bytes, if needed */
--	if (op->dummy.nbytes) {
--		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : =
-LUT_DUMMY,
-+	/* mode bits, if needed */
-+	if (op->mode.nbits) {
-+		u8 lut_op;
-+
-+		switch (op->mode.nbits) {
-+			case 1: lut_op =3D LUT_MODE; break;
-+			case 2: lut_op =3D LUT_MODE2; break;
-+			case 4: lut_op =3D LUT_MODE4; break;
-+			case 8: lut_op =3D LUT_MODE8; break;
-+			default:
-+				/* should of course go into spi_mem_supports_op() */
-+				return -EOPNOTSUPP;
-+		}
-+
-+		if (op->addr.dtr)
-+			lut_op |=3D 0x20; /* translate LUT_MODEx to LUT_MODEx_DDR */
-+
-+
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, lut_op,
-+					      LUT_PAD(op->addr.buswidth),
-+					      op->mode.value);
-+		lutidx++;
-+	}
-+
-+	/* dummy cycles, if needed */
-+	if (op->dummy.ncycles) {
- 		/*
-+		 * Can we always use DUMMY_SDR, even if address phase and data
-+		 * phase is in DDR mode? That would simplify things.  Assuming
-+		 * we can. Otherwise use DUMMY_DDR with ncycles * 2.
-+		 *
- 		 * Due to FlexSPI controller limitation number of PAD for dummy
- 		 * buswidth needs to be programmed as equal to data buswidth.
- 		 */
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, LUT_DUMMY,
- 					      LUT_PAD(op->data.buswidth),
--					      op->dummy.nbytes * 8 /
--					      op->dummy.buswidth);
-+					      op->dummy.ncycles);
- 		lutidx++;
- 	}
---snip--
+[1/7] spi: topcliff-pch: return from the worker when the queue is empty
+      https://git.kernel.org/broonie/spi/c/598a724218ad
+[2/7] spi: topcliff-pch: fix the message queue flush
+      https://git.kernel.org/broonie/spi/c/9d439b0fb80d
+[3/7] spi: topcliff-pch: drop data->lock around the message completion
+      https://git.kernel.org/broonie/spi/c/754e1d12db60
+[4/7] spi: topcliff-pch: disable interrupts while the worker holds data->lock
+      https://git.kernel.org/broonie/spi/c/e7bc52e8c72d
+[5/7] spi: topcliff-pch: fail the message whose buffers cannot be allocated
+      https://git.kernel.org/broonie/spi/c/efa06827c093
+[6/7] spi: topcliff-pch: fail the message when its DMA setup fails
+      https://git.kernel.org/broonie/spi/c/5b3af087a11a
+[7/7] spi: topcliff-pch: complete messages with a zero length transfer
+      https://git.kernel.org/broonie/spi/c/303858e4ca31
 
-I wouldn't conflate the mode bits with the dummy cycles. The mode
-bits has an actual value, thus it should be counted in bits along
-with the actual value.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Dummy cycles are really.. just cycles, no matter if SDR or DDR,
-though some controllers as the fspi one might need to convert it to
-DDR half cycles, if you cannot mix SDR mode cycles with DDR
-address/data phases.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
--michael
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Type: application/pgp-signature; name="signature.asc"
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
------BEGIN PGP SIGNATURE-----
+Thanks,
+Mark
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI8fRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h5EQF/cJfo6NsRRHBQWZqB36kDP9RxzDMC7ysz
-ZX59j7g2CD1rYlkEwuepFwB6xVr3bcrAAX9KsCsCbjcLLpM3xDrii+iRX/6WJlbZ
-6KF7ebD3DIauW9xTZebEJ+gXz4vzAKOVnZI=
-=YFEw
------END PGP SIGNATURE-----
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c--

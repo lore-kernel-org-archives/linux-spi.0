@@ -1,84 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297005;
-	b=j4L2UkKdjUOmshJxDQEuzizEKpfQMoOnQ8hUSxYebR66jQe6XK2Z7rEkmC6RWqaZHSLJ
-	 RO98eiHnSEDJv7ENbyEPiYsk8Nih8ThakRzVW3/dtxcEpgJbp3/nv9c373mbqDSuVYJbR
-	 PdT+G3OG1OsqMKQztwWXL1VTc0gGx79gE1kjsXTiZsdGnd2GKTmFsaf77c9aQFjPzE5No
-	 wT/aCtNEAXJZIlXWb8aWreDeNxRrumJfGbzoA0kQ9qSYu7StvycwTYXCH9hPoCH6lXTqO
-	 wEJWAAuiZnXhuGSbWe3KbrojYgPJzBg1ugWS4Q+2wBfZk85z6Gchq/ciUbMHo8MtWWA==
+	t=1798332317;
+	b=lp/OhxP98Ibd6nGnt9lqF0SDw9hAx1O84gettaVS2FYQ4b6xL74Vk0GvzzKddZfysxRl
+	 qoN78pL4Z9YUg8BOUk8Tx7suSgTkYgtvjYVeCxVLeOiTzPP5K25UkzfBd4eJxQ9sHr32K
+	 GQJ5OfEofsVMTHTOZO3KUau5A9uzK1zlINijq4NNP+MNaDrSn7AOWO2Nb4NjeGnwCOng5
+	 8s++/yMC8bkQlGoQ3qeNOmYLwXHvQifSVw+mHCNi/fRZkKMuShqIgQyl1Dzn8mFUMd2yW
+	 I6uME4lDxJCv49uHbeTnVOtOGBsCyDVU/BVNyeqL24sdKjfUhnU7hTM8iWCQtctDtEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297005;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
-	b=YKM6w+WhsYkasaoP6J7reMTWe7246qWVXGIEHx5AfTwfiBhQhrvS4s3ma+BPrpFbjkod
-	 b2h6m08ayiZUWO2vszjsOZNi/m453RJ0R86L3EhOPS2fEJEzD6tmCnbPnXz2zuttuSR4t
-	 +9esv60gYFrJWh/qCynJZx94ff2LhjphvwY3Tw/r0tKYAT/fCqqgnsrMHsinX8OxrS+S1
-	 KsLHNwFHLIFgGP9ZGJYGpwvXuwIE193fV2htoOr51H3k2QsoVHb+eKo4McnInkmkkGXQM
-	 h4L2kIQIyQ5mW4IK/5O2Fc3jP1g5c7t9iIuxhR3DOZsfKJjNalvN9jaO5YFGnhLFX8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332317;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=+1Beud4qYQghsbhfdjSOw9CmS4udDfF80pax7iDxQso=;
+	b=SbGUUDS5sfe2aMlEpguDiDfQAOF8X8E4Jd4OVYIy0IZT1yXt3kClPRf9cEJniVTA/WV1
+	 lMUH/+CPrxYJj72gOXRq3kVIcWbPDAXbb0qHrZBjD8xFODEXgW05T3hoK5kKIbs69OMt1
+	 qZEjMYbSs+e8h8yKmLMqwr9udXadyvuEfAxDx1mJXTSNhvB0RdpAuV5MIG7SjFQ7u12pF
+	 e8IvJkcK3na4/YVnIXFMTeInb0O/EcrqEmXol3AarolH/GBmkRXBlBPq1EhomW+hzcJkw
+	 yNAoTyM9BABFvd3P7sJspXOfCZibx3lxSBudilmx0eVq4XmtdJrC1ND0pNXumPnWoIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRzxkD07;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2A4606A32A;
-	Sat, 26 Dec 2026 14:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC2A4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2BD606A31F;
+	Sun, 27 Dec 2026 00:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798296993;
-	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=wzV247ecpGy7pCH6W1baZWoNHOXmv8cTgaSBeCywqDg2INQpXAJkH3Doi4ZRQfkJ6
-	 hHv38uZyktQhPBDRXQ6ePaWJN3o4dnIM0nEvgzAhvR2QHSk8LOBYDe/61tSWIxQ/Is
-	 TtbsXzPDcE1cQYCVqBN2jfRHxslaIu+DNfr7KdoA=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id E1E97A22; Sat, 26 Dec 2026 22:56:30 +0800
-X-QQ-mid: xmsmtpt1798296990tnlou1s05
-Message-ID: <tencent_8A48C2FFB0119D12F37A2EAE59EF62114708@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5Q0zt4vu2FmsZgEVeZLAj9CN0x3TAIDRNmWZS2OORoPjs/R/y68
-	 /QXtEuQIlXTdzs8ONuOI2bTtVLB3ZTOKKGOdTyHHPa1WarBTXB9rT3BJlXvlItpve8YBL1ccrPwM
-	 w1YnYDYbrmiao5bYeZ/VDKV5hSvfiuap/zshGz08on5KtY5JE4HTe0pZYsySAoopxGZ82rqKfI8f
-	 MTiAZYq5cHwNxo24FXQKmWc846opMPpzpNDpunve/fG74CqkBH3fomWPEA/WxccjMQSPMQN2n56X
-	 imkjFrSpCPiSwI1EWRTn+zFoZ8CnVoiyz1wX9bfFHbldnOC0PGeDD28o6VDgSV0dzzCkRgxuixfG
-	 KOPb4rpHDuw4TIJT+ZowsMWKjWUEld8zXDq+APA0IoHT1uY+P+uz/XZXCghEpbfcYJLMZ/sOKXId
-	 XJ6o4QIy+vC4uozR7L5Sr4vXhktdSxZ8A/d9S2kOrtttS6rnLM7fzkYE3uT4R6hFjdclkpvz2JUx
-	 giROmsRI9yX4aT057YEA58mlBdG6I8wsZNh4HgvbcOhv+CyYJuLDPVOpwAEWNj1Z0xFKHPDWiIaz
-	 YXx2y/BrAnBDUXAbaxConUKMPG2a1EzBsWCLV2TZbHykZF0nLumXnShDTmw+lyDAbb0SuTlblHPr
-	 3gtkfyniiVsubHV/bLb1l+pxPYgyQxUhrZZ9v3E2RiTGtAfctKXSfJ9X3/qyXb/0wJD5BoUIhmA0
-	 U8FG3ssiLpbJ7bUh4i2AguF6bT/9BoWGjpFZCxGr5aHI6yjuPOIG/pUbmtKc1exTMzAdMIGvQGlg
-	 lKIimNHJEK7RZhRgqPX1GXzMRxOWCBXp1NyMU282y5w6IH2RlLP8VCxmJ+VgeEv1TsTwDXmwQDcX
-	 oTcMhn4nsdxzRZKMrQzXaHuKoqN1TkJlHCEUvgPmuG51DteVwGiDn7PTijbj9iyovyfUQEa1s/Mw
-	 yM38nUZPUTafDjjh8OEBvAyM1FV1WoQTWfbOL9LTxWwjtn2ul/bucUnBlPuibIu7Gma7mybPyiVo
-	 BB4DigZubFqG6lGgkkrcy71GKq7W/KIrnUmgT/sDeIaOIafzdMzSSSeV1CJ260+Hec1VOazg==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-Sender: pnut@vip.qq.com
-X-OQ-MSGID: <5b6bb58334a470b5242812f75df79677@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-    Mark Brown <broonie@kernel.org>,
-    Sebastian Reichel <sebastian.reichel@collabora.com>,
-    Lee Jones <lee@kernel.org>, linux-spi@vger.kernel.org,
-    linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-    linux-input@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH 1/4] Input: rk805-pwrkey - enable the wakeup interrupt
- during system suspend
-In-Reply-To: <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
-References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
- <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-1-cb12621c1fb4@cherry.de>
- <avUGEQhSKlko0Fm9@google.com>
- <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
-Date: Sat, 26 Dec 2026 22:56:14 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRzxkD07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455FC1F000DA;
+	Sun, 27 Dec 2026 00:45:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798332317;
+	bh=+1Beud4qYQghsbhfdjSOw9CmS4udDfF80pax7iDxQso=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=JRzxkD07M20iXP53tdg9zwg5Kf3p+8CHQLFFguAgdY1s+vhzUXHE3IWVCcSmf7CX8
+	 ck0suHmHwatYQxwsJrUruXVF7S8ARP9ex4g2Ga5/A/U4DLOBr2vN8kx5vl0Tm44kbD
+	 ZETRN7539sjkiFR3j6jC64F8wkrXhufFM4ocaLPIn0pNHTE+cEl/96fktJRMLQn552
+	 Q8Py7pKBzzdq4jwC/LsqSkyCMmYzoMBEQ5ogGbvNllyb5SEJiI0XTgBz8jEn5DlWH+
+	 Moh2ylELKHcsn/1JYhL14Oe0L9yrT0qdGw14T8FfElVHP/eqreiayfxsqVl3cUWPxy
+	 4/8yU76QnnmOQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 41F373F85E11;
+	Sun, 27 Dec 2026 00:45:15 +0000 (GMT)
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -88,57 +52,49 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC
+ SSI v2.02a controller
+From: Mark Brown <broonie@kernel.org>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Siddhant Kumar <Siddhant.Kumar@synopsys.com>, 
+ Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com, 
+ Conor Dooley <conor.dooley@microchip.com>
+In-Reply-To: <20261225045916.410247-2-prakriti@synopsys.com>
+References: <20261225045916.410247-1-prakriti@synopsys.com>
+ <20261225045916.410247-2-prakriti@synopsys.com>
+Date: Sun, 27 Dec 2026 00:45:13 +0000
+Message-Id: <179833231317.962067.14724095628360799398.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=677; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=CIkMJc31A5vb533VxrnUepxJEBjZBQXP01reGn25c/Y=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIN4mcpfT6T+PfOWylpiQvH7HSPH9d+sLtC2jvvRG5Dc
+ eOl53ufd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAivVoMf+VbeGXutHj0HX67
+ Wmti/ZnkiRzlv8pCaq9Xzru8m6/OTJXhN8s9W5Ni1uwjCt8+quxZ8Ob5E51Pdk7pqgJfFuvvFL8
+ ixwYA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Jakob,
+> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+> (DWC_ssi v2.02a) SPI controller.
+> 
+> The schema covers the MMIO register region, an optional second region
+> for memory-mapped flash access, interrupt topology, clocks, chip selects,
+> and DMA hooks.
+> 
+> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-I tested the spi-rockchip.c draft in your November 20 reply on a
-Cool Pi CM5 GenBook (RK3588, RK806 on SPI2). Both kernels used the
-same Armbian-based 7.3.10 tree with the Inno USB2 v5 series, DT and
-config apart from the release suffix. The only source change was
-your controller draft (resulting blob 504068b15c184).
+The signoff of the person sending the patch needs to come last, please
+see Documentation/process/submitting-patches.rst for details on what
+this means and how it's supposed to work.
 
-I used RTC wake from s2idle (freeze). Without the draft, all four
-cycles failed to read RK806 IRQ status on resume. The trace showed
-4, 3, 3 and 3 failed reads respectively. Each logged three messages.
-
-  spi_master spi2: Failed to power device: -13
-  spi_master spi2: noqueue transfer failed
-  rk8xx-spi spi2.0: Failed to read IRQ status: -13
-
-All 13 reads fell between resume_device_irqs() and the outer
-pm_runtime_enable() for the SPI controller, a 0.79-1.04 ms window.
-
-With the draft there were no such errors in four matched cycles.
-In each cycle both four-byte transfers completed and read_irq_data()
-returned 0 while runtime PM was still disabled (depth 1). The IRQ
-thread dispatched a nested IRQ and returned IRQ_HANDLED in all four
-cycles. In two of them the thread returned after the outer enable.
-
-The controller returned to autosuspend with zero usage after resume
-and again after a follow-up read. I also saw one get and one put on
-both pm_test=devices and pm_test=platform unwind paths.
-
-In each set three cycles started with SPI runtime-suspended, but
-sugov traffic woke it before the regular suspend callback. The fourth
-started with a verified SPI read. This leaves the fully idle case and
-a physical power-button press untested. Deep sleep is on hold pending
-SMMUv3 system PM support for PCIe on this board.
-
-An independent verifier ran a fifth s2idle cycle with the draft.
-Across my four matched cycles and that fifth cycle, the counts for
-the three messages above were 0/0/0. In the fifth cycle,
-read_irq_data() returned 0 just 35 us before the outer
-pm_runtime_enable(). The verifier also ran pm_test=devices and
-pm_test=platform back to back. Both completed with balanced runtime
-PM references and none of the three errors.
-
-These results apply only to the November 20 draft. I did not test
-patches 2 and 3 of v1 or a formal v2 in this comparison.
-
-Tool assistance: Antigravity CLI (Gemini Neon) coordinated the plan.
-OpenAI Codex (GPT-6) automated the tests, analyzed traces and drafted
-this reply. A separate Antigravity CLI (Gemini Neon) session completed
-independent blind verification of the SPI results.
-
+-- 
+Mark Brown <broonie@kernel.org>

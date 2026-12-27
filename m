@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798332596;
-	b=rVZSow/+npI0DZJp1i9iyq+PHBJgm1spSaO7dwXzqr1VzH7po8RUhC/3trZkKMyfgG6G
-	 rXXZ1uYociVq66tPxmbu8LvSssg6gjOw30d01mzzZCV98OjBZfVCJ8+spZ85p6SGg39rw
-	 toMtnD9tulWQnynH5KGhgIElCAfKt7V12Un6QEMWmUO3KGg0PQBKlIcvM4LY6hkHUlrFI
-	 FXwmABEB3HpledLjYdfJe5KLMaYLZRNZIlc6Nqa6oo244PgFQIzJYUkZrXx0XO0bZ6tWw
-	 XIbQDxdxGIXgTyTNt/anceZSoRPAfbuIE6YGTrtLFoxv1T0yMYoC1SxzLTClK69WyYQ==
+	t=1798332597;
+	b=5jiSArDvzMlVFQWzxiFovgAbCauPAt+OY90ZanLLaYAq44aOpu4isJJjxIuLj7Eqd+y7
+	 smsjA9qIDK1hI/MvNXZOqpWrXI21UWqyfs/4xD1aTvANd8mqYujKgnawg/yd1ID1W1RUH
+	 /wBF3ogNp+MGB1hLDf4BW3YBP29OlzKsIjs/otpAvXU73MeRs1ev8pl5dGbRGzhCQyF/g
+	 ZCruOKBvbBrNSfiSf2HU2A+BZ02vp+jU/YY0F1BkWXJmj2Lh/rHXmkH/QMCT9kydFLFdw
+	 uJyDtJIOXq6z2smTtYRVgopRsf5PESphhJgAKtP2qh7nLQjo7NZR2z09R9Qc7rkQyQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798332596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ia2l88FRfMRh6Z6aofgTPdaMKHkRGHGWIff3B4EASKQ=;
-	b=jpCzfaKLo3RUYiAbtOVcLi9/kfePe6KWZPG7W1K/Zv3i/230sFbm6ic8dp8RLgUnGrOj
-	 gA53GsvXm9IM4iotKC93+SvFVgKLVRWGfou2fOULEMtNEl4nhXvFvl0F/8s6C8naZLh4D
-	 gDjsrKoGGaFEsi5614xlsnlCe2D3bOasshzhZMb4QvL8iDQ+YpScvLU8uYaNtgG6+ISKt
-	 Md2QbQ94fI3niMu0TDE2KNESr/atTW9uXewhtUSoGnRBhe4gAUtQLrrb0qdKEOASLiuFj
-	 Ja03NY/TMi9LZPZLc3gVUDWHaETGkuVytzilKtLXAilwZFqncSPSE4YvMurhb74OS6w==
+	bh=CbFowsLU/JCqlYR/Lo0Qtp6wyJ3JqgsiSUwYdBui7i4=;
+	b=OEM9tXIJ4LOGlmqplwPclJELpn5a+i4TT4//36LRp1U6k6xP+5nj8isJOi1vIo05CwQX
+	 GiOVDMo8TXyspTcCavuSPAJCqY3/igR1Ztw5Afq6fARgaFQQio/pKSuvPYW6Uo8h3AxMl
+	 3t6ZqTnRLiX5qRkxG5NLITzGIamP8vNn/ZfSkH4Mo4FyU0AIaBMgcKfHtxjOI8AF4Xebx
+	 44radxuq7zsYRc75sT++OJFJO4SnK1epCIMQFSCu7WXotFmoX87YhNoiXPsmGAQmSgqhm
+	 fKQa8eSikXhZaJNOmg++EVyDoguxBXoImtg1Jr+cV0VPYLWqmQCPJbC2tHaF/oPZwIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/VOSS3j";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWc6Gyjm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA8D606A321
-	for <linux-spi@vger.kernel.org>; Sun, 27 Dec 2026 00:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EA3606A31F
+	for <linux-spi@vger.kernel.org>; Sun, 27 Dec 2026 00:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/VOSS3j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1E81F000DC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWc6Gyjm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96DE1F000D9;
 	Sun, 27 Dec 2026 00:49:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798332596;
-	bh=Ia2l88FRfMRh6Z6aofgTPdaMKHkRGHGWIff3B4EASKQ=;
+	s=k20260515; t=1798332597;
+	bh=CbFowsLU/JCqlYR/Lo0Qtp6wyJ3JqgsiSUwYdBui7i4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m/VOSS3jYnv07zzI44RiQWaBn+PWDsVSYXDMh/90YXhvnRDTfM72/ubT+SPhC6kRx
-	 RcWq++6kd0dZ4fvUFI1O7VSJdLsZiXQgG5aCifQ43kMmsFScz7kX8Ghm11tckg1Dil
-	 JxI9MZd2mm7O5svmWWPIXkuuSvlVdXFTBgjT4Snx+DaXtES9NtcL+vuU/JfcoacbP1
-	 5g42FnjQcYQKK7QlEC12gcX05PWy6IodQQU26IuiUfw9HbfjFHXK3wQzRr+RNuMENr
-	 ZvmKljLh0NSqcSoAPJeOrKnAgjknOS5H5QGjeFOeMs6XWllj9293pKYq0JYPasoiIj
-	 vQfdHaqUN+vow==
+	b=OWc6Gyjm/DNw8hh/boQfiojUFc4zUMTV7RvAoKU/rq+jlkI0jjnuKtp9Sz49WGj0F
+	 APvo7nY+kK9zL30QBwCVhKugz0f1OvvI1G0z6QRUrDJwS7Hi+iH2oOOvTopgK6N8HO
+	 8HFg9+UZVqbcfNUVKHSKFUgy+aD5B6bqO5MMU/Uvamgdr4lHEIeDYPT66d2xjYWq5r
+	 6523VnG5SmqwErcHByKPk20x7sBBqamUZ/9Xubb2s70KqjZTP3wvtLE0Za5Z8EfOAZ
+	 4HuYI8Y6TaW/X8d+vMPnXEeW4TzyizQQHKZMq5VFs/p91xD8fJnf5MGl9B0aMufO+x
+	 muPTu+AxUiP7w==
 From: Sasha Levin <sashal@kernel.org>
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-spi@vger.kernel.org
-Subject: [PATCH v2 2/7] spi: topcliff-pch: fix the message queue flush
-Date: Sat, 26 Dec 2026 19:49:48 -0500
-Message-ID: <20261227004954.3107355-3-sashal@kernel.org>
+Subject: [PATCH v2 3/7] spi: topcliff-pch: drop data->lock around the message completion
+Date: Sat, 26 Dec 2026 19:49:49 -0500
+Message-ID: <20261227004954.3107355-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227004954.3107355-1-sashal@kernel.org>
 References: <20261227004954.3107355-1-sashal@kernel.org>
@@ -59,117 +59,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the driver is removed with messages still queued it fails them with
--EIO, but both loops that do this go wrong. They pass data->queue.next
-instead of &data->queue as the list head to list_for_each_entry_safe(),
-so the walk starts after the first message and then visits the list head
-as if it were a spi_message: it writes the status into struct
-pch_spi_data and calls whatever lies where ->complete would be, if it is
-not NULL. They also unlink a message only after its completion has run,
-when its owner may have freed it. Removing the driver can then hang or
-crash the kernel.
+pch_spi_nomore_transfer() calls the completion of a finished message
+with data->lock held. A client that submits its next message from the
+completion with spi_async(), which the SPI API allows and at86rf230
+does, reaches pch_spi_transfer(), which takes data->lock again. The
+worker then spins forever on a lock it already holds, which hangs that
+CPU and every later transfer on the controller.
 
-Add pch_spi_flush_queue(), which moves the queue to a local list under
-data->lock, then unlinks each message before it completes it without the
-lock held.
+Release data->lock around the call.
 
-Later patches remove a third loop of this kind, in pch_spi_set_tx(), and
-turn the plain spin_lock() of the worker into spin_lock_irq().
-
-Found while reviewing a fix for a report from slockdep, a static
-lock-order checker.
+Found with slockdep, a static lock-order checker.
 
 Fixes: e8b17b5b3f30 ("spi/topcliff: Add topcliff platform controller hub (PCH) spi bus driver")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-topcliff-pch.c | 45 ++++++++++++++++------------------
- 1 file changed, 21 insertions(+), 24 deletions(-)
+ drivers/spi/spi-topcliff-pch.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/spi/spi-topcliff-pch.c b/drivers/spi/spi-topcliff-pch.c
-index 0400fbec8f9e6..9cf359954d25a 100644
+index 9cf359954d25a..2b2610a342aed 100644
 --- a/drivers/spi/spi-topcliff-pch.c
 +++ b/drivers/spi/spi-topcliff-pch.c
-@@ -513,6 +513,23 @@ static inline void pch_spi_select_chip(struct pch_spi_data *data,
- 	pch_spi_setup_transfer(pspi);
- }
- 
-+static void pch_spi_flush_queue(struct pch_spi_data *data, int status)
-+{
-+	struct spi_message *pmsg, *tmp;
-+	LIST_HEAD(msgs);
-+
-+	spin_lock(&data->lock);
-+	list_splice_init(&data->queue, &msgs);
-+	spin_unlock(&data->lock);
-+
-+	list_for_each_entry_safe(pmsg, tmp, &msgs, queue) {
-+		list_del_init(&pmsg->queue);
-+		pmsg->status = status;
-+		if (pmsg->complete)
-+			pmsg->complete(pmsg->context);
-+	}
-+}
-+
- static void pch_spi_set_tx(struct pch_spi_data *data, int *bpw)
- {
- 	int size;
-@@ -608,7 +625,6 @@ static void pch_spi_set_tx(struct pch_spi_data *data, int *bpw)
- 
- static void pch_spi_nomore_transfer(struct pch_spi_data *data)
- {
--	struct spi_message *pmsg, *tmp;
- 	dev_dbg(&data->host->dev, "%s called\n", __func__);
- 	/* Invoke complete callback
- 	 * [To the spi core..indicating end of transfer] */
-@@ -645,15 +661,9 @@ static void pch_spi_nomore_transfer(struct pch_spi_data *data)
+@@ -633,7 +633,9 @@ static void pch_spi_nomore_transfer(struct pch_spi_data *data)
+ 	if (data->current_msg->complete) {
  		dev_dbg(&data->host->dev,
- 			"%s suspend/remove initiated, flushing queue\n",
- 			__func__);
--		list_for_each_entry_safe(pmsg, tmp, data->queue.next, queue) {
--			pmsg->status = -EIO;
--
--			if (pmsg->complete)
--				pmsg->complete(pmsg->context);
--
--			/* delete from queue */
--			list_del_init(&pmsg->queue);
--		}
+ 			"%s:Invoking callback of SPI core\n", __func__);
 +		spin_unlock(&data->lock);
-+		pch_spi_flush_queue(data, -EIO);
+ 		data->current_msg->complete(data->current_msg->context);
 +		spin_lock(&data->lock);
  	}
- }
  
-@@ -1103,7 +1113,6 @@ static void pch_spi_handle_dma(struct pch_spi_data *data, int *bpw)
- 
- static void pch_spi_process_messages(struct work_struct *pwork)
- {
--	struct spi_message *pmsg, *tmp;
- 	struct pch_spi_data *data;
- 	int bpw;
- 
-@@ -1115,20 +1124,8 @@ static void pch_spi_process_messages(struct work_struct *pwork)
- 	if (data->board_dat->suspend_sts || (data->status == STATUS_EXITING)) {
- 		dev_dbg(&data->host->dev,
- 			"%s suspend/remove initiated, flushing queue\n", __func__);
--		list_for_each_entry_safe(pmsg, tmp, data->queue.next, queue) {
--			pmsg->status = -EIO;
--
--			if (pmsg->complete) {
--				spin_unlock(&data->lock);
--				pmsg->complete(pmsg->context);
--				spin_lock(&data->lock);
--			}
--
--			/* delete from queue */
--			list_del_init(&pmsg->queue);
--		}
--
- 		spin_unlock(&data->lock);
-+		pch_spi_flush_queue(data, -EIO);
- 		return;
- 	}
- 
+ 	/* update status in global variable */
 -- 
 2.53.0
 

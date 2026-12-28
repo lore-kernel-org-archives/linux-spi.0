@@ -1,61 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478319;
-	b=5mEQaaqUWvwJETGhWAZPUUozXNoB5u/KsJnuplg4LdR8HJh7tMCCnaM8Rid/KGfiRcQI
-	 e5tz5GPNF2ZIoYwsV3SwH6TmdiscIbx1/HoScDCf/8UiQDia5pSS+AOXjRMgrOG2Zrl+a
-	 NizdXB6pkM8OcbbWOtp1/5gSzORUYR6FnXdqTs6YLLb5nMlJGftzDZ7oawNEeS16iViRW
-	 eV16LuigxP5hA1b8YwAUYFLRTrmHF+asUfnhkAlQTN8RXBhngaKfbtxgQO8fw9D/4Pk6q
-	 ovwQYnoUPKpMyQ4oqe0aaUHeexSz2JMlSzH0SsFiooKtq7L6npBUjeMZu6jnf9wU5BQ==
+	t=1798478407;
+	b=Y9zvI3UwL8WUfdldozTRTuaY4gihqXOjWQoYERBijngephX6grMv1ZdsgVxz0xHptIKy
+	 M4hbO7bB1wQMgEBkubEr6D4mLiRbzrwPmYtKuZ8lXKF3rnmgA2pQ8jTJsRVT4AqETlwT1
+	 EgxNXSk4KbDHaYK2757moJQVP6aw++qV81vPn9y6RG/MFVligMDUcLwmMAFrGPcN9hRnz
+	 ym4JIpbGsOFk2+MrfB9tmXgm6ByaxVoLAfczwTvEd1raqlLSYm1BbT9NZ067fVctD/dg3
+	 215TzsxHdawHjsA9QI2+4hPVMo2NUAuaH6rvfBuOQtvJ2wOLJ2podUORoClHNp0rjiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478319;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=sKdFvr2ztVb6bwoIp0vF5s+/wX671MRONBzJz2IbIrw=;
-	b=XQanBe1fD4Xk8xXVEU839OM9t7bk4sr0cRlCV9HUGxic37MneIHvzRokAtj/4Xtkm1qI
-	 jAIhvoPHdI9H4muJRCj+itD3z5oULrVzXF3FYDWxrZ2VaoMByyn7Ttwr2+VsificUPhCv
-	 jbGqJvWEvq0qaJJ/S8bOwvxMeCqhZcx2yU521rmbnMqbh8Pxsx4psBBKU7d7UvNNJ4uNQ
-	 cr1hCrEQNYuogihd2Y3gw13DIwyR5Ef4fs9Am04rkVVO5fFyFabCCnSGEp/XByHkVTEsU
-	 AtQNiFg6oAoXmces8Iv0dBwddXjS77WCkSJQMdMvAh9NuZlsif2sCxA7MAT6NugUwmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
+	bh=cxfFEwd5nt9lczAowJF4AVj2ZfcX1lYOlBx8UMLubbA=;
+	b=u78MtOUpvdeErKj8y1UlflRilD97EPq7tktKMs2KGl+LOjMPk9mdtjXHE570SFFratIB
+	 Xr3me5zZ2ed98mFN4JMBySk+Ph8VhUIdLx8KZ1H+mAGNNROgSOTV9ieUlRzrWPHs0LV9/
+	 zzeJMPmnHAV6M3w5oIqbj+uW+Wr6EIdyCxqdXK3LJNjl4LRCrxQmG5FVVGqHZWeAoG8fz
+	 xW66y+UfwXHBPZNeuc7hJslsVn4/w6lwyJxCl9fA5jh8I6BiR5Zgkl3P/aw3B6b4cM9wS
+	 OBmPeGrsLH2alYM6AuZ7vG5IFTPjSgJ0w7wqJtDNrBFpKNEcZP0OtbkuXdOms8EIYfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GwlC/LK+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iazun2ca;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C45606A31F;
-	Mon, 28 Dec 2026 17:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93319606A31F
+	for <linux-spi@vger.kernel.org>; Mon, 28 Dec 2026 17:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwlC/LK+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F60D1F000D9;
-	Mon, 28 Dec 2026 17:18:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iazun2ca
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22C6C1F000D9;
+	Mon, 28 Dec 2026 17:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478319;
-	bh=sKdFvr2ztVb6bwoIp0vF5s+/wX671MRONBzJz2IbIrw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=GwlC/LK+MjEiniqPBPNkpeFYqj6AuLf5DWJ8mi9IVhwpspqV6UWWZ9OK8eWTjqVB7
-	 11BaR26DJwL3EXENqWi0vwRELwEACuQTcBOl/war6kxpkrXBXdH58MRxeCzsK8Sr/7
-	 6IO/xw/AByYUmvBEKaBqyc3C5zK/29JTLO1Pw73FiXCsacfSOYSNeqJnaRFkDvh+WT
-	 DKv0UpcMyuPy+C+9crUqlINlxZEE0WpMFhpUiu5q5yyTMtNhQO9rz3K7oe4kYF12h1
-	 ZuYx7pR7vsQvgN+4xTm3ma2x22HPk2OAamQNiio1mwf3/LAJ0TovfRttgLKhCCHDMQ
-	 w9T3WoWmFl4Og==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id C87DF432F1A2;
-	Mon, 28 Dec 2026 17:18:37 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Yuichiro Goto <goto@k-tech.co.jp>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Christian Gmeiner <christian.gmeiner@gmail.com>, linux-spi@vger.kernel.org, 
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261224051718.108597-1-goto@k-tech.co.jp>
-References: <20261224051718.108597-1-goto@k-tech.co.jp>
-Subject: Re: [PATCH] spi: imx: Disable interrupts on PIO transfer timeout
-Message-Id: <179841470144.962067.8000284622474847760.b4-ty@b4>
-Date: Sun, 27 Dec 2026 23:38:21 +0000
+	s=k20260515; t=1798478407;
+	bh=cxfFEwd5nt9lczAowJF4AVj2ZfcX1lYOlBx8UMLubbA=;
+	h=Subject:From:Date:To;
+	b=Iazun2ca7TM13GliHlX1KqLge/3iLYZ8w/oXTX7UIHOHifT3MCIG2Q+AneeRPO4K5
+	 WLUSdqf+jrgScHARnR50hTbTytXoDIYU9EWYvxteU+aLOD1yuZdYZdzsrSo3y6P9Ey
+	 W96T0nn1rD/TLABKLI69TV3FQDRUiMek/1sWuqLh9NfAAgc90zVyebPhsEL7f+sTtC
+	 eShdmSxzxIp2ZY6pELHkHmgbE9hofHnvSPRm7ETeWV4kkFs0vfhenqWpfskWFdlcNY
+	 lkUgOGs9s6TOOwgVu1YXILyL9emxl2bpqwooWge4Y3WuYypNqBr2ZNzNaK4/3J63oR
+	 w+8WtrqaD6xtw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 022B43931059;
+	Mon, 28 Dec 2026 17:20:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -65,46 +52,56 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1119; i=broonie@kernel.org;
- h=from:subject:message-id; bh=7/JxQBd5vxmeFhF3GZs9+8QWbFOX0quQF17/41AARts=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNZr6ds6v+UsDS3E+vu1eLV4Ytz9jzxuRH1ZeUAOWLs
- uemr1xZ21HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJzPvF8E/rZ13QxlvbHrL1
- 6HhlJbeprXp8//T9t2Udcx4lPjjHsDWM4X9K6v7MzYbaX19f6rY898Ze99s2D8aFrp/FL8yTnBD
- RNp8LAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+Subject: Patchwork summary for: spi-devel-general
+From: patchwork-bot+spi-devel-general@kernel.org
+Message-Id: 
+ <179847840542.1895330.1660712603134002818.git-patchwork-summary@kernel.org>
+Date: Mon, 28 Dec 2026 17:20:05 +0000
+To: linux-spi@vger.kernel.org, broonie@kernel.org
 
-On Thu, 24 Dec 2026 14:17:18 +0900, Yuichiro Goto wrote:
-> spi: imx: Disable interrupts on PIO transfer timeout
+Hello:
 
-Applied to
+The following patches were marked "accepted", because they were applied to
+broonie/spi.git (for-next):
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+Series: spi: topcliff-pch: fix the message queue and error handling
+  Submitter: Sasha Levin <sashal@kernel.org>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1254492/
+  Lore link: https://lore.kernel.org/r/20261227004954.3107355-1-sashal@kernel.org
+    Patches: [v2,1/7] spi: topcliff-pch: return from the worker when the queue is empty
+             [v2,2/7] spi: topcliff-pch: fix the message queue flush
+             [v2,3/7] spi: topcliff-pch: drop data->lock around the message completion
+             [v2,4/7] spi: topcliff-pch: disable interrupts while the worker holds data->lock
+             [v2,5/7] spi: topcliff-pch: fail the message whose buffers cannot be allocated
+             [v2,6/7] spi: topcliff-pch: fail the message when its DMA setup fails
+             [v2,7/7] spi: topcliff-pch: complete messages with a zero length transfer
 
-Thanks!
+Patch: spi: amlogic: spifc-a4: unmap the data buffer before freeing it
+  Submitter: Thomas Fourier <fourier.thomas@gmail.com>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1248041/
+  Lore link: https://lore.kernel.org/r/20261218125040.102979-1-fourier.thomas@gmail.com
 
-[1/1] spi: imx: Disable interrupts on PIO transfer timeout
-      https://git.kernel.org/broonie/spi/c/d134d81cf0fa
+Patch: spi: imx: Disable interrupts on PIO transfer timeout
+  Submitter: Yuichiro Goto <goto@k-tech.co.jp>
+  Committer: Mark Brown <broonie@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1252822/
+  Lore link: https://lore.kernel.org/r/20261224051718.108597-1-goto@k-tech.co.jp
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Series: [1/3] spi: topcliff-pch: fix the message queue flush
+  Submitter: Sasha Levin <sashal@kernel.org>
+  Patchwork: https://patchwork.kernel.org/series/1245678/
+  Lore link: https://lore.kernel.org/r/20261216155359.897024-1-sashal@kernel.org
+    Patches: [1/3] spi: topcliff-pch: fix the message queue flush
+             [2/3] spi: topcliff-pch: drop data->lock around the message completion
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Total patches: 11
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Thanks,
-Mark
 

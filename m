@@ -1,99 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798451552;
-	b=cWePEFLqumk3EnBBxzeym8GRwpd+HSqoC9tV7Wz+qrIM7y6EBQvEIu4uN5L4eGKU/Pgg
-	 Yo07n75jnd+8wadJA7yqiOLHZ97yNnoYRxpQBak9BnJFeJCl5I29ZwuaeL8UrDKRYrB8q
-	 K6tKx8qM0CsLTyF/bu4F6Md8U2UYuEBX9SjoESgbgsKd088K4Iz1WyrGK3D6apzQv9fiX
-	 aMBCxEGJynRgcm9XS3vFA8UaUkAxhJCoKLMq8vU53E93fpqLM/RY84VvQHVdCALBgnQuG
-	 U+oz5/hE6GZPUfuOaHuboHHJa75xWySlV0wKywNM4roYABXk7HW78meMZrtta6VyU3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=xEB7SW2XiKuad+nEtdIvUPZsUQd+YQ1emt6CrFpXA9s=;
-	b=JdaqiGf+/qC/rXN7bsmhdf2hiBB71mDqECLjH2dWAbrCRBuj8HLPdApiaqiXsnRXNXkX
-	 PJMoo3QKfib2tLNBAf27qzwGh6/k/2pMyPkbhAFcVGiAHYe/ze3m60kfKcDFFR2AO/79+
-	 vAqTGa6gRuO0N0Lhpdw9DAFvnJuLtdlEOSXNVE+POY0gU/dXs0qbzITTdw/IfkBkwdfs4
-	 6HgvNQL2J/KhHa28xAwOf5xoUeS1/Im0m76ItWQqtm67pISspq5eh5iZg/4NztWLBurG/
-	 1+Qs+AhBoAyUYXJwsTXIzGPdkrelCphg6onDB2vjaWggMqtM/WCSeSH7XmlkR9Ebmdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teepydvk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798454178;
+	b=jP9AHlZY3yOkWeLJmw+MHBEVpBgmLIKlHJasXc4dEILMqUa5qFLRcBDOKrSE2oSEcKG4
+	 TdJVUFL4LBQgNqBzRCJ2wjDqszc87U1+gDlD+iTfKAyAP7D7Xkn2salIfQwVLHcP+5AXW
+	 fO0otgiGrBC/zWUIfGBSovqjqtgSGHZ56PU586AgtQlesGOAxuVRN5k96cQsZA3+t7xct
+	 SXvFX4a27o3Bes9Agro+/ODIdnaqg11k2dTvYMB+TSmHjQIWuf1YEUY/zZPbPiFz8d17b
+	 Wm42RocDc7JJwJsBD8StDnKWkDyghHg1/uxbbz04vOWOcMEr4ZyOLPYZRVIUabPVyJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454178;
+	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
+	 From:To:Subject:Cc:X-Mailer:References:In-Reply-To;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
+	b=zh/vsgGagnoX7v7W2vdQVFdUMca2QYz1FQrCLeDYUCsT79N0UkHTkiKgf6xrbNg6sDDy
+	 evJfdWEI4FOvFGmRKZ+v63JsDWkuWrcQndcV6Mbi1tl9YhqcYdTspIvSInj6RshaqvdnB
+	 BU6HCQMP4rSAXnlvVkYWxQycKhpouk5FqrrdyjKacZj7wCUCPTZIO7WNHdZjpKpEy4MB4
+	 nuJJiSFXuuJH2KFgivbwAyXGLJmy0UW7/DTtwZ5tHGemG++s9qcqg7u3+uwKqz+PKXeKv
+	 LzrhN96iUtK24GfuDJv0lDS4wh4L8XQsTv2Y0VgyylAfYoxfPfv2Ln+s4gSI03I5O8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09F9606A31F
-	for <linux-spi@vger.kernel.org>; Mon, 28 Dec 2026 09:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09F9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6586606A682;
+	Mon, 28 Dec 2026 10:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teepydvk
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-866c0001811so1644866a34.3
-        for <linux-spi@vger.kernel.org>; Mon, 28 Dec 2026 01:52:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798451551; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cm5dM0KSo+5lMM9KZfzFRAjuu6Iaw2nV9DOr6rllAUSjXd47jKfXTWnfsui3XgvQCN
-         t9EefgOg0ivxPVuaQSEbtFhemxd72vRzN43igWfh1iUcla6CNQTOo4gBBtWPgZdCPTwn
-         Tu/q/+ci+3nx36/JXdkPxIXfoFv9SOGlOZZCF4Sexve6VTaRiuODqH6BtTJT3J8/RWFX
-         ed5Ob1Ots+/ahSqamg4qcrlPhBi8JvK4SUJp4TbToiuGO1KWSjEV01qAd9fVYBzEY7Ep
-         p4+kFBar7KI/7H6al0+z3bzEOy31nQgiEMkyUizU3G21mgkFzmbtLEXbE1T9XyS5wMpe
-         o9RA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=xEB7SW2XiKuad+nEtdIvUPZsUQd+YQ1emt6CrFpXA9s=;
-        fh=YCi/qVuKTQr3EVgYbVyQlCb44YnETHSUUKL1GHQG3gY=;
-        b=bFunz6mrsRYCcI72IU2tVVPFVuISSyVpr/ynzbFvSu2KDIUPDS5w7fJKLhDTqQ2teR
-         paDd13XYD37nkPF2bigGzcP+6M0xvyxk4kNh842jtbLeXlhxkpXw1ztxxUcF00Jpw8yC
-         MAJy78h42sP5cYufX1DvskHh/1bfpsesZ4y9Fz0tc0CIrzedS95ALt65kKjAo7FqtTr4
-         XdpZP1eoDbIAd3Hk6uDWwPiHRj3D6gIlEiI/We/WcWPbhK9jc945zHCRAeRcKUrRjtmR
-         RF+ZWXyF0L8u6mwMStSrzspiy/0djLvCmDJ4qFCcuLLojJ78z6YwADLACfa/TIkEIQ9y
-         HOwg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798451551; x=1799056351; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xEB7SW2XiKuad+nEtdIvUPZsUQd+YQ1emt6CrFpXA9s=;
-        b=teepydvkZg4OqG/BGzEz0W8Wt1+mW4NbsHnUv0fLdS2GtFkUBrJt744RDEtGEjnBl0
-         Y8AD2nPGXTXJfThwKIddkZM/HuUKxeGmhoWDEn1fkORBbXyoAp482RWJkGM1Yak6qDuV
-         WHyzQPGq35Fg2N8Dn6hkLeQShub3rbe54SGZ7CbiTXa0Wq0kzAkQ5G/hlBmzC8dhVGwW
-         1QWKgDVy99ZIWFQtLwh/n3FW4vwgp+J+hfrD4WlyZyNLmCMNy8FpNMT9j11uO4RSBgRp
-         iAPe+LbbzV+VgFTnDu0VT8/rdbuHRVla0X85b4PgRTnYwTMv+bv6QhdGOQUeVcbVBsM7
-         eAiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798451551; x=1799056351;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xEB7SW2XiKuad+nEtdIvUPZsUQd+YQ1emt6CrFpXA9s=;
-        b=GLSEOtWFtMgysdENtqDNVemQPXi3AUdqoAnUbaGDy+b2xz6iNgJVqN7GKujRyxjeo6
-         9x9x6KAD0hfQrBHdKc8PAsvK+dzdiiUlxhs3Q5CZSo6bcUMYNhOX55ekc8iyrIME+rKC
-         W24wFEBj5IxRVBN4pPLqJm/4addM4fCEUYC0CICcz61AuMkGM5YvbusYJjfYx6vB7iOV
-         YxHwyrcsYbZ9MPUT5jQUwcdj6JFyJGylgOuT8+zowxcfs3ixZeoHNUqisGCBNJA8AJVr
-         UC1wfWSQx1lbdoyQCCXlc2a1gTTAvIsqrYGhHm2TbiMmUCVLKs9qMwuCrFBkdZpm9cat
-         e9AA==
-X-Forwarded-Encrypted: i=1; AL+hErErl8Tv4rKFPtjViC1yiHHrcyOadHkyG0ib19svTWh9BK1ylHQIeLj/6LOYUsKOdMyiuTHmFKKJTp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3fs2Nw9FYqOt+nfK2iZ9rKHUfcmhmCGXQldOEYxK0KtMZqNfe
-	TrC/i6xh+oK8yX27x5JL14DwsoSwxtpW3TjxZ+iHdYJ8Ls3n8fU0xsFIBe/GRkyLtdhTmzXE1EE
-	TafNBYAKkSD4auhvabFmFBburGBGMJGg=
-X-Gm-Gg: AZFdTZedjQdjoXyk19a6WnVtvbTyKkzXgbzu8H2Ys6Dqs09xldsVn4SHn27/uwcySa7
-	4x9o0k1WS2KzIR1YgNMQzxVDUOpqL0rL0qiIT4DeNL83T8ayrKfZq9QS5u5SHUQKMgBQ8xrj/7a
-	geuTSzjhQwiqT2xvB8kqiOpIq60eILUjrFTjHfknaAVnpUxBcySzlbn7Uh13/Ip5KsU8sDmKG93
-	vbvweE0bEda29AqNZzdWgv+q3eMheJpb0lk25BtxbTRDjABHPydmLWMKmo3dUcVyNTt7Tn9zm6C
-	JLrIA/NCkLDkmgVdCNI6sjVWw2pnDVYKxIvGHNqcrgguHbRIqi3tp3FezfFT1hmL8HwxR8MT3sa
-	del3IzFE4Y+p2cQ90T9bOmF0N+BvRQx0zWT2vNVbNUwusFEmvA74cWZ33mQ==
-X-Received: by 2002:a05:6808:c211:b0:594:17d:e9b3 with SMTP id
- 5614622812f47-594017e254emr1969319b6e.5.1798451550684; Mon, 28 Dec 2026
- 01:52:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B8C31F000D9;
+	Mon, 28 Dec 2026 10:36:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454178;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
+	h=Date:From:To:Subject:Cc:References:In-Reply-To;
+	b=LzAUbK38mcnG1WlUvvM4DCkUAjNqUCnuysJFSgE7vExtbHPac3MezTc6jnvfUt+Oj
+	 bKDgZyj+rtWIrpsf3Ce/dNeeIDQrb9v06gOMlYgZG5f2J723j7GXJriiOfnlN3IynF
+	 AcRnhr7780JV1ackvX4e4Q7rlyFGgzYIkTQAfaQAG+gSz1W0B/yIWTOWSyO8dlGH1N
+	 A0jxPMu1+1vwDWIGwyW8ibZJFHO2Mfacx6TnfDHrdLJlKBttU6MM4Z5QC+XNJUOP+4
+	 shBBKnE7mtKhqpm4nvThS7WFRGS1zUfKe6SX9XIn28KHNIko3m7UsmOeeSqocfr2HG
+	 uKzGkrASPeN1g==
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -102,41 +47,93 @@ List-Subscribe: <mailto:linux-spi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261130162743.12168-1-vikrantyadav4802@gmail.com> <179805939926.962067.7228703610746560116.b4-review@b4>
-In-Reply-To: <179805939926.962067.7228703610746560116.b4-review@b4>
-From: Vikrant Yadav <vikrantyadav4802@gmail.com>
-Date: Mon, 28 Dec 2026 15:22:18 +0530
-X-Gm-Features: Aa3M54qIINM9YNQsklkBlmxQa6XMnCEX5jgX1yZE8JNt2saruVKi8hgUtaW3Oy8
-Message-ID: <CAHjiWjLBHqNgUCX+OihW63SZvSY+UmfrEPYsirn7D3wGie6NRw@mail.gmail.com>
-Subject: Re: [PATCH] spi: airoha-snfi: strip plane select bit from dirmap offs
-To: Mark Brown <broonie@kernel.org>
-Cc: lorenzo@kernel.org, ray.liu@airoha.com, mikhail.kshevet@gmail.com, 
-	linux-arm-kernel@lists.infradead.org, linux-spi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 28 Dec 2026 11:36:13 +0100
+Message-Id: <DNWASPLJ058G.IIXAHRCTNGVP@kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
+ <Takahiro.Kuwano@infineon.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
+ <xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
+ <valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
+ <haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
+ <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
+ <pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
+ <tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+ <mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
+ <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+ <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+ <yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
+ <j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
+ <thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
+ <chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+ <imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com> <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com> <874ic3564c.fsf@bootlin.com>
+In-Reply-To: <874ic3564c.fsf@bootlin.com>
 
-On Thu, 24 Dec 2026 at 02:26, Mark Brown <broonie@kernel.org> wrote:
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+On Thu Dec 24, 2026 at 11:24 AM CET, Miquel Raynal wrote:
 >
-> > +     /* offs may carry the plane select bit, keep only the column */
-> > +     offs &= ~desc->info.offset;
+>>> >>>>> That being said, there is another angle to this: mode bits. At th=
+e
+>>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> >>>>> assuming they are only used for xip, which we don't support or ev=
+er
+>>> >>>>> intent to support. *But* the jedec standard says the controller
+>>> >>>>> shall tristate their output during dummy cycles, so they are not
+>>> >>>>> just wait states but also a turnaround time for bidirectional sig=
+nal
+>>> >>>>> lines (so you don't have two drivers on one signal line). So if a
+>>> >>>>> controller will tristate it's output the (conflated) mode bits mi=
+ght
+>>> >>>>> sample as random values. Thus I think we must not conflate the mo=
+de
+>>> >>>>> cycles and the dummy cycles. During mode cycles the controller ha=
+s
+>>> >>>>> to drive a known value on the bus; that is also what the standard
+>>
+>> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
+>> bits match with the pattern, the device enters continuous mode [1].
 >
-> Does this work with SPINAND_HAS_READ_PLANE_SELECT_BIT?
-> REG_SPI_NFI_RD_CTL3 still gets written with just plain offset.
+> Aouch.
 >
-> [...]
-> Similarly with SPINAND_HAS_PROG_PLANE_SELECT_BIT.
+> This would require a lot more than just identifying the mode bits. It
+> requires a buffer attached to the dummy operation or, as hinted on the
+> wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
 
-Yes. The plane bit reaches the controller through desc->info.offset,
-not through offs. spinand_create_dirmap() sets
+But that should be part of the controller, because it's clearly a
+workaround for controllers that doesn't support mode bits.
 
-    info.offset = plane << fls(nand->memorg.pagesize);
+-michael
 
-for every plane's descriptors, whether or not the chip has
-SPINAND_HAS_{READ,PROG}_PLANE_SELECT_BIT, and this driver already
-writes that value to RD_CTL3/PG_CTL2.
+> I will have a look this afternoon, I saw the Cadence xspi also seems to
+> support mode bits. We will see if I can do something useful with it.
 
-The driver never sends offs to the hardware, it only uses it as an
-index/length into txrx_buf. The flags just make the core OR the same
-plane bit into offs as well, and that duplicate is what overflows the
-buffer. The patch removes only that bit, so what the controller is
-programmed with is unchanged.
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI7nhIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/i+HwGAl6vhkgm/eaKfm1MljN9uEp8xUzqWPEQS
+8TWY6ksUpLN+g21J9BNJN5jJdU1Dwb8LAXwK3yiYQztlafvHnZcdA6zTZFWBbUnA
+nqnSP4ZBXiT0c19XalO0u39y10DaLYSmwMY=
+=vA2a
+-----END PGP SIGNATURE-----
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e--

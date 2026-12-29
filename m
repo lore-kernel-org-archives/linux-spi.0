@@ -1,48 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485606;
-	b=3++/rpdcmpr8EGnWLRkXQe9Zcv5rU1lO2/0axMCwu/4+jkd4JKz7FWiE8TS4Jx5Dm8hg
-	 yDCJqotCHtwKZ2u8Dxh+/W2V2xxuM27H8lme56IvKAWyWRVerEtRokZ9CKWqaZ5+LEivb
-	 AEo496DX6E1wOub4wLS8E2CdEcJefMByOYr0MjHaPJv8ejFYN1XvuFdY97WXK6hD+YJhr
-	 d7uhLw6sszlXdFryZ0NmeDyAQYyOThPeyLmI9YZDyGuZB3MY2O3QRndHnkriNxCcY6uXp
-	 QL0QQ3QiOsYiNaEIxxd1FdfPwE6YDc74gqqMroc/nG1Wmx+B1RRQJ2BzHUfMu9mmHgQ==
+	t=1798540041;
+	b=kHptQFNohC0X6TI6+df7mwM2dhlHPJyMy/+DsBGar55QU17sVB3qRqwuwv12Sxg7A8W4
+	 /TAiRuTIWH722l0ambAtO7DjIBAB5sNigZHUI2WLKzJStpXcWa90f0sZXXXzurIdTWq+n
+	 fp7+huHCe/fda3WzyGqMaLA636akqOXB5+u0Q1mxyDheR2GhYUzUEkJYM6KpKt5Dis4cM
+	 Pm3zjw9vM+hBPrFGadvdvkmO+Ec08o21ae4T6GkaiNH/ED/PM5yGCSXuYjA479HARlVtO
+	 UTxCwku0vsBEWhnp1E1lpznqI4zJPM7Fzk2w3b8Ou1P7FoY/6DqaLW/y8b9hE4gHGng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
-	bh=wKvRROSvgnbkLFcHSYlFGRL/h+HSXRB32Sm2Awi14bo=;
-	b=NWVFJz+AV2TC1eaSf6ouy3W2wEak+BHYaaGYvwjGbn9rd30T0bfbKCYn7HpIyno5G4OZ
-	 7ck6AnFnYcXqw8v0FRlnDTRUp0ONcZ9PYBhQntlhLROqvVmuKGBiiGh3vO+EsFFkbO9Dx
-	 G0bL9Ia2f77CvqvzvKECeY7H1sqtXp9gijcsH4gVM801ts4yKTyt0B+yXBxod4fn5VD3u
-	 1UxdR3lC5i+VSW8ksgSZ8lnD+AKUNZBNXOZin5jvzPv+kwcfW/Smx0oF70LkHfvuf1ROB
-	 Dx5tUMmQpoku6iltL/UDDsmZqZvigieDJwVvVhciekCTb+ymKt+VOFukNmLXwDB8guw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540041;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=zNUaCAWSDXIsjXthTUCkUv8W1T+OMDeJuxIz7zLcWlg=;
+	b=B3RkXROn+dtV0IL5vZPQ2xIFgtuE8L7lEaeZhO/VLkDRzw/lJuchq1qE0PKnKjNjNSMb
+	 xZ4aSuUB2bKuDEkuNE6c4gL81HBDpXAXBPtdoXzYM2nMqlRhddf7VVVehplT4zAVmEIgq
+	 jG9DVbh0VsnA0/84NTJw719sgA7JuzMv/XE/cSsFhuQIw4x75taQFCApnasUL009iUQ7/
+	 0NFW3NR0PsY47x3LVCV4/RwGw6U6vFOF264mLgyojwhpCF+zvkK8a7BGj5AS2C3eJTfIl
+	 hYXar+6io0MSJ7YKxYSYjzxj0A4/9zR0cGppXcPKjcJlJzaWQZZpaXfANxWbfNIDPGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5AROY+7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXxKK3mQ;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E023606A31F
-	for <linux-spi@vger.kernel.org>; Mon, 28 Dec 2026 19:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB83D606A31F;
+	Tue, 29 Dec 2026 10:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB83D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5AROY+7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6881F000DA;
-	Mon, 28 Dec 2026 19:20:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798485605;
-	bh=wKvRROSvgnbkLFcHSYlFGRL/h+HSXRB32Sm2Awi14bo=;
-	h=Subject:From:Date:To;
-	b=N5AROY+7sezYgwp3H7R64RcBGn6VpJmBl6JOErlYsEXI3tfe0k5tKMrfp/AP6Gr85
-	 fo1FtvN4zzB6zcuRqi295Asuhw6eDeM1H9s6tHL05ilxwUIKlrwBqM9tsrS3DHOmlM
-	 EDVdJIAZeFi8e6fnNbkRLgiE0klz6f4ZLMZ8yRrHIlG/054rDDZut+KdaWLcGxHA17
-	 f5hj74AFxsOGxl/KRlBNEjI6HoDhA7DbqayJR8paNgVwvWOgAdSiqK5fgDo5M6R3k6
-	 aF80ygPmomeM//L/idgiiNk3hlf2CGLzuv8TBWaooJ9c7qNTAiCuoqtOSSNbmLu+97
-	 zBAVNq2gf9C9w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7C0D13931060;
-	Mon, 28 Dec 2026 19:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXxKK3mQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798540041; x=1830076041;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zNUaCAWSDXIsjXthTUCkUv8W1T+OMDeJuxIz7zLcWlg=;
+  b=YXxKK3mQ2gZAZ26NxsnPIhn3YOU8lx/eQSTQajAPVpytfrhV95Fhx7hj
+   36j3BA2gK99XQiTkhryNIXJ2AHn2QaQdEgeq8SyPWafUBod3AsYh7hoVM
+   LcrM7r0kYbzhgQmTkSPIy0rU9hClAUMCm9IeAsB2fQ+JLLg3ohNitaSxV
+   HdPuvT+QBDeOi9c9JWKDPho99Mgbj4oP52NLw+dFirOSkZWpjkB/Kb3I4
+   BoBz0Q9Bw0lCXLxVquTZTpnV566dXOx/5++etnhGTNmfjSRkCClVlccNi
+   c6GXBhvN4HZihStMsFyOU/zsRGUZ6KDNez/D08xqYcPEvwIvdEhunhDbP
+   A==;
+X-CSE-ConnectionGUID: wMn0u6NJRqGb5ZKOI0vyYg==
+X-CSE-MsgGUID: aBIX2tx7Sha/D5i8AtEiFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7609486"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7609486"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:27:20 -0800
+X-CSE-ConnectionGUID: /ULk5QMiTp6zEVxFyFszkQ==
+X-CSE-MsgGUID: o6SSD2JHTsWXFrb6Z4kcdg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20195331"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:27:18 -0800
+Date: Tue, 29 Dec 2026 12:27:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: Re: [PATCH] spi: pxa2xx-pci: fix clock leak on unregister
+Message-ID: <azOLA5iiiO2HYnze@ashevche-desk.local>
+References: <20261219041447.272337-1-26031212453@stu.xidian.edu.cn>
 X-Mailing-List: linux-spi@vger.kernel.org
 List-Id: <linux-spi.vger.kernel.org>
 List-Post: <mailto:linux-spi@vger.kernel.org>
@@ -52,30 +81,40 @@ List-Unsubscribe: <mailto:linux-spi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-spi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: spi-devel-general
-From: patchwork-bot+spi-devel-general@kernel.org
-Message-Id: 
- <179848560410.1938397.6025139083773102098.git-patchwork-summary@kernel.org>
-Date: Mon, 28 Dec 2026 19:20:04 +0000
-To: linux-spi@vger.kernel.org, broonie@kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219041447.272337-1-26031212453@stu.xidian.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hello:
+On Sat, Dec 19, 2026 at 12:14:47PM +0800, Xincheng Wang wrote:
+> pxa2xx_spi_pci_clk_register() registers a fixed-rate clock using
+> clk_register_fixed_rate(), which allocates a struct clk_fixed_rate.
+> However, pxa2xx_spi_pci_clk_unregister() calls clk_unregister(), which
+> unregisters the clock without freeing the allocated struct clk_fixed_rate.
+> 
+> This leaks a 64-byte struct clk_fixed_rate whenever the device is removed
+> or probe fails after clock registration, as reported by kmemleak during
+> driver unbind testing in QEMU.
+> 
+> Use clk_unregister_fixed_rate() in pxa2xx_spi_pci_clk_unregister() to
+> properly free the fixed-rate clock structure.
 
-The following patches were marked "accepted", because they were applied to
-broonie/spi.git (for-next):
+> Compile-tested on x86-64 with W=1 (no physical hardware).
 
-Patch: spi: airoha-snfi: strip plane select bit from dirmap offs
-  Submitter: Vikrant Yadav <vikrantyadav4802@gmail.com>
-  Committer: Mark Brown <broonie@kernel.org>
-  Patchwork: https://patchwork.kernel.org/series/1227112/
-  Lore link: https://lore.kernel.org/r/20261130162743.12168-1-vikrantyadav4802@gmail.com
+This paragraph may go after the '---' line below.
 
+> Fixes: afa93c9017fd ("spi/pxa2xx-pci: Add common clock framework support in PCI glue layer")
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+> ---
 
-Total patches: 1
+Otherwise LGTM,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+With Best Regards,
+Andy Shevchenko
 
 
